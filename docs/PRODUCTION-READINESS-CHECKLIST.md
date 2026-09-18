@@ -41,6 +41,7 @@
 - [x] 本地 reconciliation gate
 - [x] startup metadata reload（receipt-only）
 - [x] runtime hot add/remove control-plane（receipt-only）
+- [ ] 30-symbol Testnet universe metadata/precision/liquidity gate（10 crypto candidate通过基础候选；20 TradFi 当前 TESTNET metadata 不可用）
 - [ ] live venue runtime hot add/remove
 - [ ] active order/position draining on venue
 - [x] 组合 gross/net risk（local/native）

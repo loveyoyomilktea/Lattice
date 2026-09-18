@@ -1,0 +1,28 @@
+{
+  "status": "BLOCKED",
+  "metadata_invalid_symbols": [
+    "AAPLUSDT",
+    "AMZNUSDT",
+    "GOOGLUSDT",
+    "MSFTUSDT",
+    "METAUSDT",
+    "NVDAUSDT",
+    "TSLAUSDT",
+    "NFLXUSDT",
+    "MSTRUSDT",
+    "COINUSDT",
+    "HOODUSDT",
+    "PLTRUSDT",
+    "AMDUSDT",
+    "INTCUSDT",
+    "ORCLUSDT",
+    "QQQUSDT",
+    "SPYUSDT",
+    "IWMUSDT",
+    "TLTUSDT",
+    "GLDUSDT"
+  ],
+  "metadata_valid": false,
+  "open_orders": 0,
+  "nonzero_positions": 0
+}
