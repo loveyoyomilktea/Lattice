@@ -1,4 +1,7 @@
-use lattice_core::glft::{apply_glft_terminal_adjustment, GlftEnhancementConfig, PenaltyFunction};
+use lattice_core::glft::{
+    apply_glft_terminal_adjustment, apply_stationary_glft_overlay, GlftEnhancementConfig,
+    PenaltyFunction, StationaryGlftConfig,
+};
 
 fn baseline() -> lattice_core::QuotePlan {
     lattice_core::QuotePlan {
@@ -64,4 +67,47 @@ fn glft_rejects_invalid_configuration_and_inputs() {
         &GlftEnhancementConfig::default(),
     );
     assert!(bad_inventory.is_err());
+}
+
+#[test]
+fn stationary_glft_is_disabled_by_default_and_t_free() {
+    let adjusted =
+        apply_stationary_glft_overlay(&baseline(), 2.0, &StationaryGlftConfig::default()).unwrap();
+    assert_eq!(adjusted, baseline());
+}
+
+#[test]
+fn stationary_glft_shifts_center_against_inventory_without_changing_spread() {
+    let config = StationaryGlftConfig {
+        enabled: true,
+        inventory_penalty_quote_per_base: 0.25,
+    };
+    let adjusted = apply_stationary_glft_overlay(&baseline(), 2.0, &config).unwrap();
+    assert_eq!(adjusted.reservation_price, 99.5);
+    assert_eq!(adjusted.bid_price, 99.0);
+    assert_eq!(adjusted.ask_price, 100.0);
+    assert_eq!(adjusted.spread, baseline().spread);
+    assert!(adjusted.bid_post_only && adjusted.ask_post_only);
+    assert!(!adjusted.reduce_only);
+}
+
+#[test]
+fn stationary_glft_fails_closed_for_non_passive_or_invalid_inputs() {
+    let config = StationaryGlftConfig {
+        enabled: true,
+        inventory_penalty_quote_per_base: 0.25,
+    };
+    let mut non_passive = baseline();
+    non_passive.bid_post_only = false;
+    assert!(apply_stationary_glft_overlay(&non_passive, 1.0, &config).is_err());
+    assert!(apply_stationary_glft_overlay(&baseline(), f64::NAN, &config).is_err());
+    assert!(apply_stationary_glft_overlay(
+        &baseline(),
+        1.0,
+        &StationaryGlftConfig {
+            enabled: true,
+            inventory_penalty_quote_per_base: -0.1,
+        }
+    )
+    .is_err());
 }
