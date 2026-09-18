@@ -39,10 +39,10 @@ DEFAULT_TESTNET_SYMBOLS = (
 )
 DEFAULT_TESTNET_QUANTITIES = {
     "BTCUSDT": "0.001", "ETHUSDT": "0.01", "BNBUSDT": "0.01", "XRPUSDT": "10", "SOLUSDT": "0.1",
-    "DOGEUSDT": "10", "ADAUSDT": "10", "TRXUSDT": "10", "LINKUSDT": "0.1", "AVAXUSDT": "0.1",
-    "AMZNUSDT": "0.01", "METAUSDT": "0.01", "NVDAUSDT": "0.01", "GOOGLUSDT": "0.01", "TSLAUSDT": "0.01",
-    "COINUSDT": "0.01", "MSTRUSDT": "0.01", "PLTRUSDT": "0.1", "HOODUSDT": "0.1", "INTCUSDT": "0.1",
-    "SPYUSDT": "0.01", "QQQUSDT": "0.01", "EWJUSDT": "0.01", "SAMSUNGUSDT": "0.01", "SKHYNIXUSDT": "0.01",
+    "DOGEUSDT": "100", "ADAUSDT": "100", "TRXUSDT": "100", "LINKUSDT": "1", "AVAXUSDT": "1",
+    "AMZNUSDT": "0.1", "METAUSDT": "0.1", "NVDAUSDT": "0.1", "GOOGLUSDT": "0.1", "TSLAUSDT": "0.1",
+    "COINUSDT": "0.1", "MSTRUSDT": "0.1", "PLTRUSDT": "0.1", "HOODUSDT": "0.1", "INTCUSDT": "0.1",
+    "SPYUSDT": "0.1", "QQQUSDT": "0.1", "EWJUSDT": "0.1", "SAMSUNGUSDT": "0.1", "SKHYNIXUSDT": "0.1",
 }
 
 
@@ -219,7 +219,7 @@ class FormalMultisymbolLifecycleRunner:
         return self.execute(owner_token=owner_token, symbols=tuple(symbols), quantities=dict(quantities))
 
     def _subprocess_execute(self, *, owner_token: str, symbols: Sequence[str], quantities: Mapping[str, str]) -> Mapping[str, Any]:
-        lifecycle_id = uuid.uuid4().hex[:12]
+        lifecycle_id = uuid.uuid4().hex[:4]
         env = os.environ.copy()
         env.update({
             "LATTICE_OWNER_TOKEN": owner_token,
