@@ -1,0 +1,237 @@
+{
+  "gate": "TESTNET-TRADIFI-ACTUAL-UNIVERSE-CONFIRMATION-2026-09-18",
+  "status": "PASS_PUBLIC_METADATA_DISCOVERY",
+  "total_rows": 739,
+  "tradfi_trading_count": 25,
+  "tradfi_trading_symbols": [
+    "XAUUSDT",
+    "XAGUSDT",
+    "TSLAUSDT",
+    "XPDUSDT",
+    "XPTUSDT",
+    "HOODUSDT",
+    "INTCUSDT",
+    "CRCLUSDT",
+    "AMZNUSDT",
+    "MSTRUSDT",
+    "COINUSDT",
+    "PLTRUSDT",
+    "EWJUSDT",
+    "PAYPUSDT",
+    "METAUSDT",
+    "NVDAUSDT",
+    "GOOGLUSDT",
+    "SPYUSDT",
+    "QQQUSDT",
+    "MVLLUSDT",
+    "KORUUSDT",
+    "SKHYNIXUSDT",
+    "SAMSUNGUSDT",
+    "SOXLUSDT",
+    "SOXSUSDT"
+  ],
+  "tradfi_trading_metadata": [
+    {
+      "symbol": "XAUUSDT",
+      "baseAsset": "XAU",
+      "underlyingType": "COMMODITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "XAGUSDT",
+      "baseAsset": "XAG",
+      "underlyingType": "COMMODITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "TSLAUSDT",
+      "baseAsset": "TSLA",
+      "underlyingType": "EQUITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "XPDUSDT",
+      "baseAsset": "XPD",
+      "underlyingType": "COMMODITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "XPTUSDT",
+      "baseAsset": "XPT",
+      "underlyingType": "COMMODITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "HOODUSDT",
+      "baseAsset": "HOOD",
+      "underlyingType": "EQUITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "INTCUSDT",
+      "baseAsset": "INTC",
+      "underlyingType": "EQUITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "CRCLUSDT",
+      "baseAsset": "CRCL",
+      "underlyingType": "EQUITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "AMZNUSDT",
+      "baseAsset": "AMZN",
+      "underlyingType": "EQUITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "MSTRUSDT",
+      "baseAsset": "MSTR",
+      "underlyingType": "EQUITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "COINUSDT",
+      "baseAsset": "COIN",
+      "underlyingType": "EQUITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "PLTRUSDT",
+      "baseAsset": "PLTR",
+      "underlyingType": "EQUITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "EWJUSDT",
+      "baseAsset": "EWJ",
+      "underlyingType": "EQUITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "PAYPUSDT",
+      "baseAsset": "PAYP",
+      "underlyingType": "EQUITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "METAUSDT",
+      "baseAsset": "META",
+      "underlyingType": "EQUITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "NVDAUSDT",
+      "baseAsset": "NVDA",
+      "underlyingType": "EQUITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "GOOGLUSDT",
+      "baseAsset": "GOOGL",
+      "underlyingType": "EQUITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "SPYUSDT",
+      "baseAsset": "SPY",
+      "underlyingType": "EQUITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "QQQUSDT",
+      "baseAsset": "QQQ",
+      "underlyingType": "EQUITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "MVLLUSDT",
+      "baseAsset": "MVLL",
+      "underlyingType": "EQUITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "KORUUSDT",
+      "baseAsset": "KORU",
+      "underlyingType": "EQUITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "SKHYNIXUSDT",
+      "baseAsset": "SKHYNIX",
+      "underlyingType": "HK_EQUITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "SAMSUNGUSDT",
+      "baseAsset": "SAMSUNG",
+      "underlyingType": "HK_EQUITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "SOXLUSDT",
+      "baseAsset": "SOXL",
+      "underlyingType": "EQUITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    },
+    {
+      "symbol": "SOXSUSDT",
+      "baseAsset": "SOXS",
+      "underlyingType": "EQUITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "quoteAsset": "USDT"
+    }
+  ],
+  "crypto_count": 554,
+  "evidence_boundary": "Public exchangeInfo metadata only; no credentials, orders, positions, or profitability evidence."
+}
