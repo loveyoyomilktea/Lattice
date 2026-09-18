@@ -49,6 +49,13 @@ def supervisor(tmp_path, venue=None, runner=None, **kwargs):
     return WeekSupervisor(config, venue or FakeVenue(), runner or FakeRunner(), governor)
 
 
+def test_lifecycle_owner_token_is_broker_safe():
+    from scripts.testnet_week_supervisor import LifecycleOwner
+    token = LifecycleOwner().acquire("2026-09-18-d01-r01")
+    assert len(token) <= 9
+    assert all(ch.isalnum() or ch in "-_" for ch in token)
+
+
 def test_config_requires_explicit_symbol_quantity_mapping():
     with pytest.raises(ValueError, match="exactly every symbol"):
         WeekConfig(("BTCUSDT",), {"ETHUSDT": "0.001"})

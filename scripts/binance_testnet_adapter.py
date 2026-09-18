@@ -219,6 +219,7 @@ class FormalMultisymbolLifecycleRunner:
             "stdout": completed.stdout[-12000:],
             "stderr": completed.stderr[-12000:],
         }
-        if completed.returncode != 0:
+        if completed.returncode != 0 or "OrderRejected" in completed.stdout or "OrderRejected" in completed.stderr:
+            result["status"] = "FAIL"
             raise RuntimeError(json.dumps(result, sort_keys=True))
         return result

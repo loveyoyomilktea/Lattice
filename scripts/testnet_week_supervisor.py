@@ -87,7 +87,7 @@ class LifecycleOwner:
     def acquire(self, round_id: str) -> str:
         if self.owner_token is not None:
             raise SupervisorError("lifecycle owner already active")
-        self.owner_token = f"lattice-testnet-week-{round_id}-{uuid.uuid4().hex}"
+        self.owner_token = f"w{uuid.uuid4().hex[:8]}"
         return self.owner_token
 
     def release(self) -> None:
