@@ -82,7 +82,7 @@ def main() -> int:
         rounds_per_day=1,
         round_interval_seconds=86400,
     )
-    result = WeekSupervisor(config=config, venue=venue, runner=runner, governor=governor).run()
+    result = WeekSupervisor(config=config, venue=venue, runner=runner, governor=governor, progress_path=OUTPUT).run()
     OUTPUT.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps(result["summary"], sort_keys=True))
     return 0 if result["summary"]["status"] == "PASS" else 1

@@ -102,6 +102,7 @@ class WeekSupervisor:
     governor: SharedRequestGovernor
     clock: Callable[[], float] = time.time
     owner: LifecycleOwner = field(default_factory=LifecycleOwner)
+    progress_path: Path | None = None
 
     def _round_receipt(self, round_id: str, day_index: int, started_at: str) -> dict[str, Any]:
         return {
@@ -121,6 +122,27 @@ class WeekSupervisor:
     @staticmethod
     def _remote_clean(readback: Mapping[str, Any]) -> bool:
         return readback.get("open_orders") in ([], 0) and readback.get("nonzero_positions") in ([], 0)
+
+    def _write_progress(self, rounds: list[dict[str, Any]], stopped_reason: str | None) -> None:
+        if self.progress_path is None:
+            return
+        successful = sum(r["status"] == "PASS" for r in rounds)
+        payload = {
+            "schema": "lattice.testnet_week_supervisor.v1",
+            "evidence_boundary": "TESTNET observation only; production forbidden",
+            "config": self.config.as_receipt(),
+            "summary": {
+                "status": "PASS" if len(rounds) == self.config.days * self.config.rounds_per_day and successful == len(rounds) else ("FAIL_CLOSED_INCIDENT" if stopped_reason else "IN_PROGRESS"),
+                "planned_rounds": self.config.days * self.config.rounds_per_day,
+                "completed_rounds": len(rounds),
+                "successful_rounds": successful,
+                "stopped_reason": stopped_reason,
+                "automatic_re_quarantine": all(r["re_quarantine"] is True for r in rounds),
+            },
+            "daily_receipts": rounds,
+        }
+        self.progress_path.parent.mkdir(parents=True, exist_ok=True)
+        self.progress_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
 
     def run(self, *, start_day: date | None = None) -> dict[str, Any]:
         """Run only through injected adapters; every failed gate stops immediately."""
@@ -172,6 +194,7 @@ class WeekSupervisor:
                         receipt["re_quarantine"] = False
                         receipt["errors"].append(f"re-quarantine {type(error).__name__}: {error}")
                     receipt["request_governor"] = self.governor_snapshot()
+                    self._write_progress(rounds, stopped_reason)
                 if stopped_reason is not None:
                     break
                 if day_index < self.config.days - 1 and self.config.round_interval_seconds > 0:
