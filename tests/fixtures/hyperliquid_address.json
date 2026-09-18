@@ -1,0 +1,25 @@
+{
+  "userFills": [
+    {"coin":"BTC","px":"100","sz":"2","side":"B","crossed":false,"fee":"0.20","closedPnl":"1.50","time":1700000000000},
+    {"coin":"ETH","px":"50","sz":"4","side":"A","crossed":true,"fee":"0.30","closedPnl":"-0.50","time":1700000001000},
+    {"coin":"BTC","px":"110","sz":"1","side":"A","crossed":false,"fee":"0.10","closedPnl":"0.25","time":1700000002000}
+  ],
+  "historicalOrders": [
+    {"coin":"BTC","order":{"t":{"limit":{"tif":"Alo"}}},"status":"filled"},
+    {"coin":"ETH","order":{"t":{"limit":{"tif":"Gtc"}}},"status":"filled"},
+    {"coin":"SOL","order":{"t":{"limit":{"tif":"Alo"}}},"status":"canceled"}
+  ],
+  "clearinghouseState": {
+    "marginSummary":{"accountValue":"1000","totalNtlPos":"80","totalRawUsd":"920"},
+    "assetPositions":[
+      {"position":{"coin":"BTC","szi":"1.5","entryPx":"100","positionValue":"150","unrealizedPnl":"10"}},
+      {"position":{"coin":"ETH","szi":"-2","entryPx":"50","positionValue":"100","unrealizedPnl":"-4"}}
+    ]
+  },
+  "portfolio": [{"accountValue":"1000","totalPnl":"12"}],
+  "userFees": {"dailyUserFees":"0.60","feeSchedule":{"maker":"0.0001","taker":"0.00035"}},
+  "userFunding": [
+    {"delta":{"coin":"BTC","usdc":"-0.40"}},
+    {"delta":{"coin":"ETH","usdc":"0.15"}}
+  ]
+}

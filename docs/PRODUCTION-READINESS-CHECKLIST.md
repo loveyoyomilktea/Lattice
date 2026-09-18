@@ -43,7 +43,8 @@
 - [x] runtime hot add/remove control-plane（receipt-only）
 - [ ] live venue runtime hot add/remove
 - [ ] active order/position draining on venue
-- [x] changing universe under portfolio gross/net limits（local/native）
+- [x] 组合 gross/net risk（local/native）
+- [x] trading metrics：maker/taker、gross/net exposure、FIFO turnover/duration、refresh/cancel、request weight（local/native）
 
 ### 4. 策略经济性
 - [ ] 足够分层样本

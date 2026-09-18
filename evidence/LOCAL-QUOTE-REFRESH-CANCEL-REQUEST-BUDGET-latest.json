@@ -1,0 +1,32 @@
+{
+  "receipt_version": 1,
+  "receipt_type": "local_quote_refresh_cancel_request_budget",
+  "status": "PASS_LOCAL_QUOTE_REFRESH_CANCEL_BUDGET",
+  "order_events": 3,
+  "refresh_count": 2,
+  "cancel_count": 1,
+  "refresh_rate": 0.6666666666666666,
+  "cancel_rate": 0.3333333333333333,
+  "endpoint_categories": [
+    "signed:GET:/fapi/v1/openOrders",
+    "signed:DELETE:/fapi/v1/order"
+  ],
+  "successful_requests": 1,
+  "weight_usage": 1,
+  "weight_remaining": 1199,
+  "category_usage": {
+    "signed:GET:/fapi/v1/openOrders": 1
+  },
+  "weight_budget": 1200,
+  "budget_violations": 1,
+  "blocked_categories": [
+    "signed:DELETE:/fapi/v1/order"
+  ],
+  "http_418_fail_closed": true,
+  "transport_calls": 0,
+  "network_calls": 0,
+  "venue_connected": false,
+  "orders_submitted": 0,
+  "production_readiness": "NOT_READY",
+  "evidence_boundary": "Local order-event accounting and weighted request governor only; no network, venue, or production evidence."
+}

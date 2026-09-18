@@ -7,6 +7,7 @@ pub mod economics;
 pub mod glft;
 pub mod inventory;
 pub mod markout;
+pub mod metrics;
 pub mod microstructure;
 pub mod quote_signals;
 pub mod risk;

@@ -1,0 +1,144 @@
+{
+  "attribution": {
+    "by_group": {
+      "BTCUSDT|1s|low|flat|BUY|false": {
+        "adverse_selection_markout": {
+          "mean_bps": -100.0,
+          "total_bps": -100.0
+        },
+        "count": 1,
+        "direction": "BUY",
+        "entry_execution_deviation": {
+          "mean_bps": -9.999999999999432,
+          "total_bps": -9.999999999999432
+        },
+        "flatten_execution_deviation": {
+          "mean_bps": 10.101010101009527,
+          "total_bps": 10.101010101009527
+        },
+        "flatten_fees": 0.02,
+        "funding": -0.03,
+        "horizon": "1s",
+        "instrument": "BTCUSDT",
+        "inventory": "flat",
+        "maker_entry": {
+          "mean_bps": 9.999999999999432,
+          "total_bps": 9.999999999999432
+        },
+        "maker_fees": 0.01,
+        "realized_net": -1.6600000000000228,
+        "reconnect": "false",
+        "volatility": "low"
+      },
+      "ETHUSDT|5s|high|long|SELL|true": {
+        "adverse_selection_markout": {
+          "mean_bps": 0.0,
+          "total_bps": 0.0
+        },
+        "count": 1,
+        "direction": "SELL",
+        "entry_execution_deviation": {
+          "mean_bps": 9.999999999999432,
+          "total_bps": 9.999999999999432
+        },
+        "flatten_execution_deviation": {
+          "mean_bps": -10.101010101009527,
+          "total_bps": -10.101010101009527
+        },
+        "flatten_fees": 0.02,
+        "funding": -0.03,
+        "horizon": "5s",
+        "instrument": "ETHUSDT",
+        "inventory": "long",
+        "maker_entry": {
+          "mean_bps": -9.999999999999432,
+          "total_bps": -9.999999999999432
+        },
+        "maker_fees": 0.01,
+        "realized_net": 1.5400000000000227,
+        "reconnect": "true",
+        "volatility": "high"
+      }
+    },
+    "count": 2,
+    "group_by": [
+      "instrument",
+      "horizon",
+      "volatility",
+      "inventory",
+      "direction",
+      "reconnect"
+    ],
+    "groups": [
+      {
+        "adverse_selection_markout": {
+          "mean_bps": -100.0,
+          "total_bps": -100.0
+        },
+        "count": 1,
+        "direction": "BUY",
+        "entry_execution_deviation": {
+          "mean_bps": -9.999999999999432,
+          "total_bps": -9.999999999999432
+        },
+        "flatten_execution_deviation": {
+          "mean_bps": 10.101010101009527,
+          "total_bps": 10.101010101009527
+        },
+        "flatten_fees": 0.02,
+        "funding": -0.03,
+        "horizon": "1s",
+        "instrument": "BTCUSDT",
+        "inventory": "flat",
+        "maker_entry": {
+          "mean_bps": 9.999999999999432,
+          "total_bps": 9.999999999999432
+        },
+        "maker_fees": 0.01,
+        "realized_net": -1.6600000000000228,
+        "reconnect": "false",
+        "volatility": "low"
+      },
+      {
+        "adverse_selection_markout": {
+          "mean_bps": 0.0,
+          "total_bps": 0.0
+        },
+        "count": 1,
+        "direction": "SELL",
+        "entry_execution_deviation": {
+          "mean_bps": 9.999999999999432,
+          "total_bps": 9.999999999999432
+        },
+        "flatten_execution_deviation": {
+          "mean_bps": -10.101010101009527,
+          "total_bps": -10.101010101009527
+        },
+        "flatten_fees": 0.02,
+        "funding": -0.03,
+        "horizon": "5s",
+        "instrument": "ETHUSDT",
+        "inventory": "long",
+        "maker_entry": {
+          "mean_bps": -9.999999999999432,
+          "total_bps": -9.999999999999432
+        },
+        "maker_fees": 0.01,
+        "realized_net": 1.5400000000000227,
+        "reconnect": "true",
+        "volatility": "high"
+      }
+    ]
+  },
+  "evidence_boundary": "local deterministic accounting only; no venue, Testnet, or production evidence",
+  "group_by": [
+    "instrument",
+    "horizon",
+    "volatility",
+    "inventory",
+    "direction",
+    "reconnect"
+  ],
+  "receipt_type": "fee_adjusted_attribution",
+  "schema_version": 1
+}

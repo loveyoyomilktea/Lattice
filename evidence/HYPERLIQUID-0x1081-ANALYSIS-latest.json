@@ -1,0 +1,85 @@
+{
+  "address": "0x1081e214bd6f0137234b92432d9b6033b88965b7",
+  "breadth": {
+    "fill_coins": [
+      "io:DRAM",
+      "io:IONQ",
+      "mkts:SMALL2000",
+      "mkts:USBOND",
+      "mkts:USTECH",
+      "para:ANSEM",
+      "para:CIFR",
+      "para:CRDO",
+      "para:STX",
+      "para:TREAD",
+      "para:UNITREE",
+      "para:VST",
+      "xyz:AAOI",
+      "xyz:AVGO",
+      "xyz:BABA",
+      "xyz:BB",
+      "xyz:BE",
+      "xyz:BMNR",
+      "xyz:COST",
+      "xyz:CXMT",
+      "xyz:EUR",
+      "xyz:GBP",
+      "xyz:GIGADEV",
+      "xyz:GME",
+      "xyz:HIMS",
+      "xyz:HYUNDAI",
+      "xyz:IREN",
+      "xyz:JP225",
+      "xyz:KIOXIA",
+      "xyz:KR200",
+      "xyz:KSTR",
+      "xyz:MINIMAX",
+      "xyz:MRNA",
+      "xyz:NCLD",
+      "xyz:NET",
+      "xyz:NFLX",
+      "xyz:NOK",
+      "xyz:PALLADIUM",
+      "xyz:PLATINUM",
+      "xyz:PURRDAT",
+      "xyz:QCOM",
+      "xyz:SHEIN",
+      "xyz:SMH",
+      "xyz:SNXX",
+      "xyz:SOFTBANK",
+      "xyz:TLT",
+      "xyz:UNITREE",
+      "xyz:WDC",
+      "xyz:ZHIPU"
+    ],
+    "order_coins": [],
+    "position_count": 0
+  },
+  "execution": {
+    "maker_count": 1558,
+    "maker_notional": 936148.902234,
+    "maker_taker_count_ratio": 3.524886877828054,
+    "maker_taker_ratio": 4.513470751909611,
+    "taker_count": 442,
+    "taker_notional": 207412.200874
+  },
+  "orders": {
+    "alo_count": 1996,
+    "alo_ratio": 0.998,
+    "order_count": 2000
+  },
+  "pnl": {
+    "closed_pnl": -202.408504,
+    "fees": 59.349136,
+    "funding": 518.997691
+  },
+  "snapshot": {
+    "gross_position_value": 0.0,
+    "net_position_value": 0.0
+  },
+  "warnings": [
+    "Endpoint responses do not share an enforced time window; ratios and PnL are all-time/as-returned snapshots",
+    "userFills and historicalOrders completeness depends on endpoint pagination/limits",
+    "userFees has no dailyUserFees scalar; fees use returned fill-level fee sum"
+  ]
+}
