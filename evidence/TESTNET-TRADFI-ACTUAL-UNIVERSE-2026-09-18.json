@@ -1,0 +1,21 @@
+{
+  "gate": "TESTNET_TRADFI_ACTUAL_UNIVERSE_DISCOVERY_2026-09-18",
+  "status": "NO_TRADFI_STOCK_OR_ETF_PERPETUALS_FOUND",
+  "environment": "Binance Futures TESTNET",
+  "query": "GET /fapi/v1/exchangeInfo public read-only",
+  "filters": {"status":"TRADING","contractType":"PERPETUAL","quoteAsset":"USDT"},
+  "result": {
+    "trading_usdt_perpetual_count": 528,
+    "underlying_type_counts": {"COIN":512,"PREMARKET":14,"INDEX":2},
+    "premarket_symbols": ["EPICUSDT","0GUSDT","MONUSDT","YBUSDT","METUSDT","KITEUSDT","CCUSDT","STABLEUSDT","SENTUSDT","BREVUSDT","ZAMAUSDT","FOGOUSDT","MEGAUSDT","ESPUSDT"],
+    "index_symbols": ["BTCDOMUSDT","ALLUSDT"],
+    "stock_etf_candidate_matches": [],
+    "stock_etf_candidate_count": 0
+  },
+  "decision": "Do not fabricate a 20-symbol TradFi list. Binance Futures TESTNET currently exposes no matching stock/ETF perpetuals for the requested candidates.",
+  "orders_submitted": 0,
+  "positions_created": 0,
+  "quarantine_restored": true,
+  "production_readiness": "NOT_READY",
+  "evidence_boundary": "Public exchangeInfo metadata only; no credentials, orders, positions, or profitability evidence."
+}

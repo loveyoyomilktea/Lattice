@@ -1,0 +1,28 @@
+{
+  "status": "PASS_PUBLIC_METADATA_DISCOVERY",
+  "tradfi_candidate_matches": [],
+  "all_trading_usdt_perpetual_count": 528,
+  "candidate_names": [
+    "AAPL",
+    "AMZN",
+    "GOOGL",
+    "MSFT",
+    "META",
+    "NVDA",
+    "TSLA",
+    "NFLX",
+    "MSTR",
+    "COIN",
+    "HOOD",
+    "PLTR",
+    "AMD",
+    "INTC",
+    "ORCL",
+    "QQQ",
+    "SPY",
+    "IWM",
+    "TLT",
+    "GLD"
+  ],
+  "evidence_boundary": "Public exchangeInfo only; no credentials, no orders, no positions."
+}

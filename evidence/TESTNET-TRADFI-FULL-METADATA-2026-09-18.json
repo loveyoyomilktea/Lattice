@@ -1,0 +1,3705 @@
+{
+  "status": "PASS_PUBLIC_METADATA_DISCOVERY",
+  "count": 528,
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BCHUSDT",
+    "XRPUSDT",
+    "LTCUSDT",
+    "TRXUSDT",
+    "ETCUSDT",
+    "LINKUSDT",
+    "XLMUSDT",
+    "ADAUSDT",
+    "DASHUSDT",
+    "ZECUSDT",
+    "XTZUSDT",
+    "BNBUSDT",
+    "ATOMUSDT",
+    "ONTUSDT",
+    "IOTAUSDT",
+    "BATUSDT",
+    "VETUSDT",
+    "NEOUSDT",
+    "QTUMUSDT",
+    "IOSTUSDT",
+    "THETAUSDT",
+    "ALGOUSDT",
+    "ZILUSDT",
+    "KNCUSDT",
+    "ZRXUSDT",
+    "COMPUSDT",
+    "DOGEUSDT",
+    "SXPUSDT",
+    "KAVAUSDT",
+    "BANDUSDT",
+    "RLCUSDT",
+    "SNXUSDT",
+    "DOTUSDT",
+    "YFIUSDT",
+    "CRVUSDT",
+    "TRBUSDT",
+    "RUNEUSDT",
+    "SUSHIUSDT",
+    "EGLDUSDT",
+    "SOLUSDT",
+    "ICXUSDT",
+    "STORJUSDT",
+    "UNIUSDT",
+    "AVAXUSDT",
+    "ENJUSDT",
+    "KSMUSDT",
+    "NEARUSDT",
+    "AAVEUSDT",
+    "FILUSDT",
+    "RSRUSDT",
+    "LRCUSDT",
+    "BELUSDT",
+    "AXSUSDT",
+    "ZENUSDT",
+    "SKLUSDT",
+    "GRTUSDT",
+    "BNTUSDT",
+    "1INCHUSDT",
+    "CHZUSDT",
+    "SANDUSDT",
+    "ANKRUSDT",
+    "RVNUSDT",
+    "SFPUSDT",
+    "COTIUSDT",
+    "CHRUSDT",
+    "MANAUSDT",
+    "ALICEUSDT",
+    "HBARUSDT",
+    "ONEUSDT",
+    "DENTUSDT",
+    "CELRUSDT",
+    "HOTUSDT",
+    "MTLUSDT",
+    "OGNUSDT",
+    "1000SHIBUSDT",
+    "GTCUSDT",
+    "BTCDOMUSDT",
+    "MASKUSDT",
+    "IOTXUSDT",
+    "C98USDT",
+    "ATAUSDT",
+    "DYDXUSDT",
+    "1000XECUSDT",
+    "GALAUSDT",
+    "CELOUSDT",
+    "ARUSDT",
+    "ARPAUSDT",
+    "CTSIUSDT",
+    "LPTUSDT",
+    "ENSUSDT",
+    "PEOPLEUSDT",
+    "ROSEUSDT",
+    "DUSKUSDT",
+    "FLOWUSDT",
+    "IMXUSDT",
+    "API3USDT",
+    "GMTUSDT",
+    "APEUSDT",
+    "WOOUSDT",
+    "JASMYUSDT",
+    "OPUSDT",
+    "XMRUSDT",
+    "INJUSDT",
+    "STGUSDT",
+    "SPELLUSDT",
+    "1000LUNCUSDT",
+    "LUNA2USDT",
+    "LDOUSDT",
+    "APTUSDT",
+    "QNTUSDT",
+    "FXSUSDT",
+    "HOOKUSDT",
+    "MAGICUSDT",
+    "TUSDT",
+    "HIGHUSDT",
+    "MINAUSDT",
+    "ASTRUSDT",
+    "PHBUSDT",
+    "FETUSDT",
+    "GMXUSDT",
+    "CFXUSDT",
+    "STXUSDT",
+    "ACHUSDT",
+    "SSVUSDT",
+    "CKBUSDT",
+    "LQTYUSDT",
+    "USDCUSDT",
+    "ARBUSDT",
+    "IDUSDT",
+    "JOEUSDT",
+    "TRUUSDT",
+    "RDNTUSDT",
+    "HFTUSDT",
+    "XVSUSDT",
+    "BLURUSDT",
+    "EDUUSDT",
+    "1000PEPEUSDT",
+    "1000FLOKIUSDT",
+    "UMAUSDT",
+    "SUIUSDT",
+    "NMRUSDT",
+    "MAVUSDT",
+    "XVGUSDT",
+    "WLDUSDT",
+    "PENDLEUSDT",
+    "ARKMUSDT",
+    "AGLDUSDT",
+    "YGGUSDT",
+    "DODOXUSDT",
+    "SEIUSDT",
+    "CYBERUSDT",
+    "ARKUSDT",
+    "BICOUSDT",
+    "BIGTIMEUSDT",
+    "WAXPUSDT",
+    "BSVUSDT",
+    "RIFUSDT",
+    "POLYXUSDT",
+    "GASUSDT",
+    "POWRUSDT",
+    "TIAUSDT",
+    "CAKEUSDT",
+    "MEMEUSDT",
+    "TOKENUSDT",
+    "ORDIUSDT",
+    "STEEMUSDT",
+    "ILVUSDT",
+    "NTRNUSDT",
+    "KASUSDT",
+    "BEAMXUSDT",
+    "1000BONKUSDT",
+    "PYTHUSDT",
+    "SUPERUSDT",
+    "USTCUSDT",
+    "ONGUSDT",
+    "ETHWUSDT",
+    "JTOUSDT",
+    "1000SATSUSDT",
+    "AUCTIONUSDT",
+    "1000RATSUSDT",
+    "ACEUSDT",
+    "MOVRUSDT",
+    "TWTUSDT",
+    "AIUSDT",
+    "XAIUSDT",
+    "WIFUSDT",
+    "MANTAUSDT",
+    "ONDOUSDT",
+    "LSKUSDT",
+    "ALTUSDT",
+    "JUPUSDT",
+    "ZETAUSDT",
+    "RONINUSDT",
+    "DYMUSDT",
+    "OMUSDT",
+    "PIXELUSDT",
+    "STRKUSDT",
+    "GLMUSDT",
+    "PORTALUSDT",
+    "TONUSDT",
+    "AXLUSDT",
+    "MYROUSDT",
+    "METISUSDT",
+    "AEVOUSDT",
+    "VANRYUSDT",
+    "BOMEUSDT",
+    "ETHFIUSDT",
+    "ENAUSDT",
+    "WUSDT",
+    "TNSRUSDT",
+    "SAGAUSDT",
+    "TAOUSDT",
+    "REZUSDT",
+    "BBUSDT",
+    "NOTUSDT",
+    "TURBOUSDT",
+    "IOUSDT",
+    "ZKUSDT",
+    "MEWUSDT",
+    "LISTAUSDT",
+    "ZROUSDT",
+    "RENDERUSDT",
+    "BANANAUSDT",
+    "RAREUSDT",
+    "GUSDT",
+    "SYNUSDT",
+    "SYSUSDT",
+    "VOXELUSDT",
+    "BRETTUSDT",
+    "POPCATUSDT",
+    "SUNUSDT",
+    "DOGSUSDT",
+    "MBOXUSDT",
+    "CHESSUSDT",
+    "FLUXUSDT",
+    "QUICKUSDT",
+    "RPLUSDT",
+    "POLUSDT",
+    "NEIROUSDT",
+    "1MBABYDOGEUSDT",
+    "FIDAUSDT",
+    "FIOUSDT",
+    "CATIUSDT",
+    "GHSTUSDT",
+    "HMSTRUSDT",
+    "REIUSDT",
+    "COSUSDT",
+    "EIGENUSDT",
+    "DIAUSDT",
+    "1000CATUSDT",
+    "SCRUSDT",
+    "GOATUSDT",
+    "MOODENGUSDT",
+    "SAFEUSDT",
+    "SANTOSUSDT",
+    "PONKEUSDT",
+    "CETUSUSDT",
+    "COWUSDT",
+    "1000000MOGUSDT",
+    "GRASSUSDT",
+    "DRIFTUSDT",
+    "SWELLUSDT",
+    "PNUTUSDT",
+    "ACTUSDT",
+    "HIPPOUSDT",
+    "1000XUSDT",
+    "DEGENUSDT",
+    "BANUSDT",
+    "AKTUSDT",
+    "SLERFUSDT",
+    "SCRTUSDT",
+    "1000WHYUSDT",
+    "1000CHEEMSUSDT",
+    "THEUSDT",
+    "MORPHOUSDT",
+    "CHILLGUYUSDT",
+    "KAIAUSDT",
+    "AEROUSDT",
+    "ACXUSDT",
+    "ORCAUSDT",
+    "MOVEUSDT",
+    "RAYSOLUSDT",
+    "VIRTUALUSDT",
+    "SPXUSDT",
+    "KOMAUSDT",
+    "MEUSDT",
+    "AVAUSDT",
+    "VELODROMEUSDT",
+    "MOCAUSDT",
+    "VANAUSDT",
+    "PENGUUSDT",
+    "LUMIAUSDT",
+    "USUALUSDT",
+    "KMNOUSDT",
+    "CGPTUSDT",
+    "AIXBTUSDT",
+    "FARTCOINUSDT",
+    "HIVEUSDT",
+    "DEXEUSDT",
+    "PHAUSDT",
+    "DFUSDT",
+    "GRIFFAINUSDT",
+    "ZEREBROUSDT",
+    "BIOUSDT",
+    "COOKIEUSDT",
+    "ALCHUSDT",
+    "SWARMSUSDT",
+    "SONICUSDT",
+    "DUSDT",
+    "PROMUSDT",
+    "SUSDT",
+    "SOLVUSDT",
+    "ARCUSDT",
+    "AVAAIUSDT",
+    "TRUMPUSDT",
+    "MELANIAUSDT",
+    "VTHOUSDT",
+    "ANIMEUSDT",
+    "PIPPINUSDT",
+    "VINEUSDT",
+    "VVVUSDT",
+    "BERAUSDT",
+    "TSTUSDT",
+    "LAYERUSDT",
+    "HEIUSDT",
+    "IPUSDT",
+    "GPSUSDT",
+    "SHELLUSDT",
+    "KAITOUSDT",
+    "REDUSDT",
+    "VICUSDT",
+    "EPICUSDT",
+    "BMTUSDT",
+    "MUBARAKUSDT",
+    "FORMUSDT",
+    "TUTUSDT",
+    "BIDUSDT",
+    "BROCCOLI714USDT",
+    "BROCCOLIF3BUSDT",
+    "BANANAS31USDT",
+    "SIRENUSDT",
+    "BRUSDT",
+    "PLUMEUSDT",
+    "JELLYJELLYUSDT",
+    "PAXGUSDT",
+    "WALUSDT",
+    "FUNUSDT",
+    "MLNUSDT",
+    "ATHUSDT",
+    "BABYUSDT",
+    "FORTHUSDT",
+    "PROMPTUSDT",
+    "STOUSDT",
+    "FHEUSDT",
+    "KERNELUSDT",
+    "INITUSDT",
+    "BANKUSDT",
+    "EPTUSDT",
+    "DEEPUSDT",
+    "HYPERUSDT",
+    "FISUSDT",
+    "JSTUSDT",
+    "SIGNUSDT",
+    "WCTUSDT",
+    "GUNUSDT",
+    "PARTIUSDT",
+    "NILUSDT",
+    "PUNDIXUSDT",
+    "AIOTUSDT",
+    "DOLOUSDT",
+    "HAEDALUSDT",
+    "SXTUSDT",
+    "ALPINEUSDT",
+    "ASRUSDT",
+    "B2USDT",
+    "MILKUSDT",
+    "SYRUPUSDT",
+    "OBOLUSDT",
+    "DOODUSDT",
+    "OGUSDT",
+    "ZKJUSDT",
+    "SKYAIUSDT",
+    "NXPCUSDT",
+    "AGTUSDT",
+    "BUSDT",
+    "AUSDT",
+    "SOPHUSDT",
+    "MERLUSDT",
+    "HYPEUSDT",
+    "TAIKOUSDT",
+    "SQDUSDT",
+    "PUMPBTCUSDT",
+    "MYXUSDT",
+    "FUSDT",
+    "NEWTUSDT",
+    "DMCUSDT",
+    "HUSDT",
+    "SAHARAUSDT",
+    "ICNTUSDT",
+    "BULLAUSDT",
+    "IDOLUSDT",
+    "MUSDT",
+    "CROSSUSDT",
+    "AINUSDT",
+    "CUSDT",
+    "VELVETUSDT",
+    "TACUSDT",
+    "ERAUSDT",
+    "TAUSDT",
+    "SLPUSDT",
+    "ZORAUSDT",
+    "TAGUSDT",
+    "ZRCUSDT",
+    "ESPORTSUSDT",
+    "TREEUSDT",
+    "PLAYUSDT",
+    "NAORISUSDT",
+    "TOWNSUSDT",
+    "PROVEUSDT",
+    "ALLUSDT",
+    "INUSDT",
+    "YALAUSDT",
+    "CARVUSDT",
+    "AIOUSDT",
+    "XNYUSDT",
+    "USELESSUSDT",
+    "DAMUSDT",
+    "SAPIENUSDT",
+    "CUDISUSDT",
+    "AWEUSDT",
+    "SOONUSDT",
+    "HUMAUSDT",
+    "LAUSDT",
+    "RESOLVUSDT",
+    "SPKUSDT",
+    "XPLUSDT",
+    "WLFIUSDT",
+    "BASUSDT",
+    "BTRUSDT",
+    "MITOUSDT",
+    "HEMIUSDT",
+    "LINEAUSDT",
+    "QUSDT",
+    "PTBUSDT",
+    "ARIAUSDT",
+    "TAKEUSDT",
+    "PUFFERUSDT",
+    "PORT3USDT",
+    "1000000BOBUSDT",
+    "SKATEUSDT",
+    "HOMEUSDT",
+    "FLOCKUSDT",
+    "SKYUSDT",
+    "AVNTUSDT",
+    "HOLOUSDT",
+    "XPINUSDT",
+    "UBUSDT",
+    "TOSHIUSDT",
+    "STBLUSDT",
+    "0GUSDT",
+    "BARDUSDT",
+    "ASTERUSDT",
+    "TRADOORUSDT",
+    "BLESSUSDT",
+    "FLUIDUSDT",
+    "COAIUSDT",
+    "HANAUSDT",
+    "MIRAUSDT",
+    "AKEUSDT",
+    "ORDERUSDT",
+    "LIGHTUSDT",
+    "XANUSDT",
+    "4USDT",
+    "GIGGLEUSDT",
+    "MONUSDT",
+    "YBUSDT",
+    "METUSDT",
+    "EULUSDT",
+    "\u6d4b\u8bd5\u6d4b\u8bd5USDT",
+    "LABUSDT",
+    "RIVERUSDT",
+    "\u5e01\u5b89\u4eba\u751fUSDT",
+    "APRUSDT",
+    "ONUSDT",
+    "42USDT",
+    "COMMONUSDT",
+    "KITEUSDT",
+    "ATUSDT",
+    "CCUSDT",
+    "STABLEUSDT",
+    "JCTUSDT",
+    "CLANKERUSDT",
+    "BEATUSDT",
+    "SENTUSDT",
+    "BOBUSDT",
+    "POWERUSDT",
+    "WETUSDT",
+    "NIGHTUSDT",
+    "USUSDT",
+    "CYSUSDT",
+    "RAVEUSDT",
+    "ZKPUSDT",
+    "GUAUSDT",
+    "IRUSDT",
+    "BREVUSDT",
+    "COLLECTUSDT",
+    "MAGMAUSDT",
+    "ZAMAUSDT",
+    "FOGOUSDT",
+    "FRAXUSDT",
+    "SPORTFUNUSDT",
+    "AIAUSDT",
+    "ACUUSDT",
+    "\u6211\u8e0f\u9a6c\u6765\u4e86USDT",
+    "SKRUSDT",
+    "SPACEUSDT",
+    "FIGHTUSDT",
+    "BIRBUSDT",
+    "GWEIUSDT",
+    "MEGAUSDT",
+    "INXUSDT",
+    "TRIAUSDT",
+    "ESPUSDT",
+    "AZTECUSDT",
+    "BSBUSDT",
+    "\u725b\u6765USDT"
+  ],
+  "metadata": {
+    "BTCUSDT": {
+      "baseAsset": "BTC",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ETHUSDT": {
+      "baseAsset": "ETH",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BCHUSDT": {
+      "baseAsset": "BCH",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "XRPUSDT": {
+      "baseAsset": "XRP",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "LTCUSDT": {
+      "baseAsset": "LTC",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TRXUSDT": {
+      "baseAsset": "TRX",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ETCUSDT": {
+      "baseAsset": "ETC",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "LINKUSDT": {
+      "baseAsset": "LINK",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "XLMUSDT": {
+      "baseAsset": "XLM",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ADAUSDT": {
+      "baseAsset": "ADA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "DASHUSDT": {
+      "baseAsset": "DASH",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ZECUSDT": {
+      "baseAsset": "ZEC",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "XTZUSDT": {
+      "baseAsset": "XTZ",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BNBUSDT": {
+      "baseAsset": "BNB",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ATOMUSDT": {
+      "baseAsset": "ATOM",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ONTUSDT": {
+      "baseAsset": "ONT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "IOTAUSDT": {
+      "baseAsset": "IOTA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BATUSDT": {
+      "baseAsset": "BAT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "VETUSDT": {
+      "baseAsset": "VET",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "NEOUSDT": {
+      "baseAsset": "NEO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "QTUMUSDT": {
+      "baseAsset": "QTUM",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "IOSTUSDT": {
+      "baseAsset": "IOST",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "THETAUSDT": {
+      "baseAsset": "THETA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ALGOUSDT": {
+      "baseAsset": "ALGO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ZILUSDT": {
+      "baseAsset": "ZIL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "KNCUSDT": {
+      "baseAsset": "KNC",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ZRXUSDT": {
+      "baseAsset": "ZRX",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "COMPUSDT": {
+      "baseAsset": "COMP",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "DOGEUSDT": {
+      "baseAsset": "DOGE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SXPUSDT": {
+      "baseAsset": "SXP",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "KAVAUSDT": {
+      "baseAsset": "KAVA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BANDUSDT": {
+      "baseAsset": "BAND",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "RLCUSDT": {
+      "baseAsset": "RLC",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SNXUSDT": {
+      "baseAsset": "SNX",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "DOTUSDT": {
+      "baseAsset": "DOT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "YFIUSDT": {
+      "baseAsset": "YFI",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "CRVUSDT": {
+      "baseAsset": "CRV",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TRBUSDT": {
+      "baseAsset": "TRB",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "RUNEUSDT": {
+      "baseAsset": "RUNE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SUSHIUSDT": {
+      "baseAsset": "SUSHI",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "EGLDUSDT": {
+      "baseAsset": "EGLD",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SOLUSDT": {
+      "baseAsset": "SOL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ICXUSDT": {
+      "baseAsset": "ICX",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "STORJUSDT": {
+      "baseAsset": "STORJ",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "UNIUSDT": {
+      "baseAsset": "UNI",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "AVAXUSDT": {
+      "baseAsset": "AVAX",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ENJUSDT": {
+      "baseAsset": "ENJ",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "KSMUSDT": {
+      "baseAsset": "KSM",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "NEARUSDT": {
+      "baseAsset": "NEAR",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "AAVEUSDT": {
+      "baseAsset": "AAVE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "FILUSDT": {
+      "baseAsset": "FIL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "RSRUSDT": {
+      "baseAsset": "RSR",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "LRCUSDT": {
+      "baseAsset": "LRC",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BELUSDT": {
+      "baseAsset": "BEL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "AXSUSDT": {
+      "baseAsset": "AXS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ZENUSDT": {
+      "baseAsset": "ZEN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SKLUSDT": {
+      "baseAsset": "SKL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "GRTUSDT": {
+      "baseAsset": "GRT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BNTUSDT": {
+      "baseAsset": "BNT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "1INCHUSDT": {
+      "baseAsset": "1INCH",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "CHZUSDT": {
+      "baseAsset": "CHZ",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SANDUSDT": {
+      "baseAsset": "SAND",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ANKRUSDT": {
+      "baseAsset": "ANKR",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "RVNUSDT": {
+      "baseAsset": "RVN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SFPUSDT": {
+      "baseAsset": "SFP",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "COTIUSDT": {
+      "baseAsset": "COTI",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "CHRUSDT": {
+      "baseAsset": "CHR",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MANAUSDT": {
+      "baseAsset": "MANA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ALICEUSDT": {
+      "baseAsset": "ALICE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "HBARUSDT": {
+      "baseAsset": "HBAR",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ONEUSDT": {
+      "baseAsset": "ONE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "DENTUSDT": {
+      "baseAsset": "DENT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "CELRUSDT": {
+      "baseAsset": "CELR",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "HOTUSDT": {
+      "baseAsset": "HOT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MTLUSDT": {
+      "baseAsset": "MTL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "OGNUSDT": {
+      "baseAsset": "OGN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "1000SHIBUSDT": {
+      "baseAsset": "1000SHIB",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "GTCUSDT": {
+      "baseAsset": "GTC",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BTCDOMUSDT": {
+      "baseAsset": "BTCDOM",
+      "underlyingType": "INDEX",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MASKUSDT": {
+      "baseAsset": "MASK",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "IOTXUSDT": {
+      "baseAsset": "IOTX",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "C98USDT": {
+      "baseAsset": "C98",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ATAUSDT": {
+      "baseAsset": "ATA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "DYDXUSDT": {
+      "baseAsset": "DYDX",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "1000XECUSDT": {
+      "baseAsset": "1000XEC",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "GALAUSDT": {
+      "baseAsset": "GALA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "CELOUSDT": {
+      "baseAsset": "CELO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ARUSDT": {
+      "baseAsset": "AR",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ARPAUSDT": {
+      "baseAsset": "ARPA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "CTSIUSDT": {
+      "baseAsset": "CTSI",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "LPTUSDT": {
+      "baseAsset": "LPT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ENSUSDT": {
+      "baseAsset": "ENS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "PEOPLEUSDT": {
+      "baseAsset": "PEOPLE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ROSEUSDT": {
+      "baseAsset": "ROSE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "DUSKUSDT": {
+      "baseAsset": "DUSK",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "FLOWUSDT": {
+      "baseAsset": "FLOW",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "IMXUSDT": {
+      "baseAsset": "IMX",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "API3USDT": {
+      "baseAsset": "API3",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "GMTUSDT": {
+      "baseAsset": "GMT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "APEUSDT": {
+      "baseAsset": "APE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "WOOUSDT": {
+      "baseAsset": "WOO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "JASMYUSDT": {
+      "baseAsset": "JASMY",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "OPUSDT": {
+      "baseAsset": "OP",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "XMRUSDT": {
+      "baseAsset": "XMR",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "INJUSDT": {
+      "baseAsset": "INJ",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "STGUSDT": {
+      "baseAsset": "STG",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SPELLUSDT": {
+      "baseAsset": "SPELL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "1000LUNCUSDT": {
+      "baseAsset": "1000LUNC",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "LUNA2USDT": {
+      "baseAsset": "LUNA2",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "LDOUSDT": {
+      "baseAsset": "LDO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "APTUSDT": {
+      "baseAsset": "APT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "QNTUSDT": {
+      "baseAsset": "QNT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "FXSUSDT": {
+      "baseAsset": "FXS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "HOOKUSDT": {
+      "baseAsset": "HOOK",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MAGICUSDT": {
+      "baseAsset": "MAGIC",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TUSDT": {
+      "baseAsset": "T",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "HIGHUSDT": {
+      "baseAsset": "HIGH",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MINAUSDT": {
+      "baseAsset": "MINA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ASTRUSDT": {
+      "baseAsset": "ASTR",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "PHBUSDT": {
+      "baseAsset": "PHB",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "FETUSDT": {
+      "baseAsset": "FET",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "GMXUSDT": {
+      "baseAsset": "GMX",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "CFXUSDT": {
+      "baseAsset": "CFX",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "STXUSDT": {
+      "baseAsset": "STX",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ACHUSDT": {
+      "baseAsset": "ACH",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SSVUSDT": {
+      "baseAsset": "SSV",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "CKBUSDT": {
+      "baseAsset": "CKB",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "LQTYUSDT": {
+      "baseAsset": "LQTY",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "USDCUSDT": {
+      "baseAsset": "USDC",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ARBUSDT": {
+      "baseAsset": "ARB",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "IDUSDT": {
+      "baseAsset": "ID",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "JOEUSDT": {
+      "baseAsset": "JOE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TRUUSDT": {
+      "baseAsset": "TRU",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "RDNTUSDT": {
+      "baseAsset": "RDNT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "HFTUSDT": {
+      "baseAsset": "HFT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "XVSUSDT": {
+      "baseAsset": "XVS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BLURUSDT": {
+      "baseAsset": "BLUR",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "EDUUSDT": {
+      "baseAsset": "EDU",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "1000PEPEUSDT": {
+      "baseAsset": "1000PEPE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "1000FLOKIUSDT": {
+      "baseAsset": "1000FLOKI",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "UMAUSDT": {
+      "baseAsset": "UMA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SUIUSDT": {
+      "baseAsset": "SUI",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "NMRUSDT": {
+      "baseAsset": "NMR",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MAVUSDT": {
+      "baseAsset": "MAV",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "XVGUSDT": {
+      "baseAsset": "XVG",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "WLDUSDT": {
+      "baseAsset": "WLD",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "PENDLEUSDT": {
+      "baseAsset": "PENDLE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ARKMUSDT": {
+      "baseAsset": "ARKM",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "AGLDUSDT": {
+      "baseAsset": "AGLD",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "YGGUSDT": {
+      "baseAsset": "YGG",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "DODOXUSDT": {
+      "baseAsset": "DODOX",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SEIUSDT": {
+      "baseAsset": "SEI",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "CYBERUSDT": {
+      "baseAsset": "CYBER",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ARKUSDT": {
+      "baseAsset": "ARK",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BICOUSDT": {
+      "baseAsset": "BICO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BIGTIMEUSDT": {
+      "baseAsset": "BIGTIME",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "WAXPUSDT": {
+      "baseAsset": "WAXP",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BSVUSDT": {
+      "baseAsset": "BSV",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "RIFUSDT": {
+      "baseAsset": "RIF",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "POLYXUSDT": {
+      "baseAsset": "POLYX",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "GASUSDT": {
+      "baseAsset": "GAS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "POWRUSDT": {
+      "baseAsset": "POWR",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TIAUSDT": {
+      "baseAsset": "TIA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "CAKEUSDT": {
+      "baseAsset": "CAKE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MEMEUSDT": {
+      "baseAsset": "MEME",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TOKENUSDT": {
+      "baseAsset": "TOKEN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ORDIUSDT": {
+      "baseAsset": "ORDI",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "STEEMUSDT": {
+      "baseAsset": "STEEM",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ILVUSDT": {
+      "baseAsset": "ILV",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "NTRNUSDT": {
+      "baseAsset": "NTRN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "KASUSDT": {
+      "baseAsset": "KAS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BEAMXUSDT": {
+      "baseAsset": "BEAMX",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "1000BONKUSDT": {
+      "baseAsset": "1000BONK",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "PYTHUSDT": {
+      "baseAsset": "PYTH",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SUPERUSDT": {
+      "baseAsset": "SUPER",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "USTCUSDT": {
+      "baseAsset": "USTC",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ONGUSDT": {
+      "baseAsset": "ONG",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ETHWUSDT": {
+      "baseAsset": "ETHW",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "JTOUSDT": {
+      "baseAsset": "JTO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "1000SATSUSDT": {
+      "baseAsset": "1000SATS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "AUCTIONUSDT": {
+      "baseAsset": "AUCTION",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "1000RATSUSDT": {
+      "baseAsset": "1000RATS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ACEUSDT": {
+      "baseAsset": "ACE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MOVRUSDT": {
+      "baseAsset": "MOVR",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TWTUSDT": {
+      "baseAsset": "TWT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "AIUSDT": {
+      "baseAsset": "AI",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "XAIUSDT": {
+      "baseAsset": "XAI",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "WIFUSDT": {
+      "baseAsset": "WIF",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MANTAUSDT": {
+      "baseAsset": "MANTA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ONDOUSDT": {
+      "baseAsset": "ONDO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "LSKUSDT": {
+      "baseAsset": "LSK",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ALTUSDT": {
+      "baseAsset": "ALT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "JUPUSDT": {
+      "baseAsset": "JUP",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ZETAUSDT": {
+      "baseAsset": "ZETA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "RONINUSDT": {
+      "baseAsset": "RONIN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "DYMUSDT": {
+      "baseAsset": "DYM",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "OMUSDT": {
+      "baseAsset": "OM",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "PIXELUSDT": {
+      "baseAsset": "PIXEL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "STRKUSDT": {
+      "baseAsset": "STRK",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "GLMUSDT": {
+      "baseAsset": "GLM",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "PORTALUSDT": {
+      "baseAsset": "PORTAL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TONUSDT": {
+      "baseAsset": "TON",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "AXLUSDT": {
+      "baseAsset": "AXL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MYROUSDT": {
+      "baseAsset": "MYRO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "METISUSDT": {
+      "baseAsset": "METIS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "AEVOUSDT": {
+      "baseAsset": "AEVO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "VANRYUSDT": {
+      "baseAsset": "VANRY",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BOMEUSDT": {
+      "baseAsset": "BOME",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ETHFIUSDT": {
+      "baseAsset": "ETHFI",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ENAUSDT": {
+      "baseAsset": "ENA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "WUSDT": {
+      "baseAsset": "W",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TNSRUSDT": {
+      "baseAsset": "TNSR",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SAGAUSDT": {
+      "baseAsset": "SAGA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TAOUSDT": {
+      "baseAsset": "TAO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "REZUSDT": {
+      "baseAsset": "REZ",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BBUSDT": {
+      "baseAsset": "BB",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "NOTUSDT": {
+      "baseAsset": "NOT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TURBOUSDT": {
+      "baseAsset": "TURBO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "IOUSDT": {
+      "baseAsset": "IO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ZKUSDT": {
+      "baseAsset": "ZK",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MEWUSDT": {
+      "baseAsset": "MEW",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "LISTAUSDT": {
+      "baseAsset": "LISTA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ZROUSDT": {
+      "baseAsset": "ZRO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "RENDERUSDT": {
+      "baseAsset": "RENDER",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BANANAUSDT": {
+      "baseAsset": "BANANA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "RAREUSDT": {
+      "baseAsset": "RARE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "GUSDT": {
+      "baseAsset": "G",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SYNUSDT": {
+      "baseAsset": "SYN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SYSUSDT": {
+      "baseAsset": "SYS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "VOXELUSDT": {
+      "baseAsset": "VOXEL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BRETTUSDT": {
+      "baseAsset": "BRETT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "POPCATUSDT": {
+      "baseAsset": "POPCAT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SUNUSDT": {
+      "baseAsset": "SUN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "DOGSUSDT": {
+      "baseAsset": "DOGS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MBOXUSDT": {
+      "baseAsset": "MBOX",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "CHESSUSDT": {
+      "baseAsset": "CHESS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "FLUXUSDT": {
+      "baseAsset": "FLUX",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "QUICKUSDT": {
+      "baseAsset": "QUICK",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "RPLUSDT": {
+      "baseAsset": "RPL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "POLUSDT": {
+      "baseAsset": "POL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "NEIROUSDT": {
+      "baseAsset": "NEIRO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "1MBABYDOGEUSDT": {
+      "baseAsset": "1MBABYDOGE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "FIDAUSDT": {
+      "baseAsset": "FIDA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "FIOUSDT": {
+      "baseAsset": "FIO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "CATIUSDT": {
+      "baseAsset": "CATI",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "GHSTUSDT": {
+      "baseAsset": "GHST",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "HMSTRUSDT": {
+      "baseAsset": "HMSTR",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "REIUSDT": {
+      "baseAsset": "REI",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "COSUSDT": {
+      "baseAsset": "COS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "EIGENUSDT": {
+      "baseAsset": "EIGEN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "DIAUSDT": {
+      "baseAsset": "DIA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "1000CATUSDT": {
+      "baseAsset": "1000CAT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SCRUSDT": {
+      "baseAsset": "SCR",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "GOATUSDT": {
+      "baseAsset": "GOAT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MOODENGUSDT": {
+      "baseAsset": "MOODENG",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SAFEUSDT": {
+      "baseAsset": "SAFE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SANTOSUSDT": {
+      "baseAsset": "SANTOS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "PONKEUSDT": {
+      "baseAsset": "PONKE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "CETUSUSDT": {
+      "baseAsset": "CETUS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "COWUSDT": {
+      "baseAsset": "COW",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "1000000MOGUSDT": {
+      "baseAsset": "1000000MOG",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "GRASSUSDT": {
+      "baseAsset": "GRASS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "DRIFTUSDT": {
+      "baseAsset": "DRIFT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SWELLUSDT": {
+      "baseAsset": "SWELL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "PNUTUSDT": {
+      "baseAsset": "PNUT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ACTUSDT": {
+      "baseAsset": "ACT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "HIPPOUSDT": {
+      "baseAsset": "HIPPO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "1000XUSDT": {
+      "baseAsset": "1000X",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "DEGENUSDT": {
+      "baseAsset": "DEGEN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BANUSDT": {
+      "baseAsset": "BAN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "AKTUSDT": {
+      "baseAsset": "AKT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SLERFUSDT": {
+      "baseAsset": "SLERF",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SCRTUSDT": {
+      "baseAsset": "SCRT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "1000WHYUSDT": {
+      "baseAsset": "1000WHY",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "1000CHEEMSUSDT": {
+      "baseAsset": "1000CHEEMS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "THEUSDT": {
+      "baseAsset": "THE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MORPHOUSDT": {
+      "baseAsset": "MORPHO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "CHILLGUYUSDT": {
+      "baseAsset": "CHILLGUY",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "KAIAUSDT": {
+      "baseAsset": "KAIA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "AEROUSDT": {
+      "baseAsset": "AERO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ACXUSDT": {
+      "baseAsset": "ACX",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ORCAUSDT": {
+      "baseAsset": "ORCA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MOVEUSDT": {
+      "baseAsset": "MOVE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "RAYSOLUSDT": {
+      "baseAsset": "RAYSOL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "VIRTUALUSDT": {
+      "baseAsset": "VIRTUAL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SPXUSDT": {
+      "baseAsset": "SPX",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "KOMAUSDT": {
+      "baseAsset": "KOMA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MEUSDT": {
+      "baseAsset": "ME",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "AVAUSDT": {
+      "baseAsset": "AVA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "VELODROMEUSDT": {
+      "baseAsset": "VELODROME",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MOCAUSDT": {
+      "baseAsset": "MOCA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "VANAUSDT": {
+      "baseAsset": "VANA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "PENGUUSDT": {
+      "baseAsset": "PENGU",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "LUMIAUSDT": {
+      "baseAsset": "LUMIA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "USUALUSDT": {
+      "baseAsset": "USUAL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "KMNOUSDT": {
+      "baseAsset": "KMNO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "CGPTUSDT": {
+      "baseAsset": "CGPT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "AIXBTUSDT": {
+      "baseAsset": "AIXBT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "FARTCOINUSDT": {
+      "baseAsset": "FARTCOIN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "HIVEUSDT": {
+      "baseAsset": "HIVE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "DEXEUSDT": {
+      "baseAsset": "DEXE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "PHAUSDT": {
+      "baseAsset": "PHA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "DFUSDT": {
+      "baseAsset": "DF",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "GRIFFAINUSDT": {
+      "baseAsset": "GRIFFAIN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ZEREBROUSDT": {
+      "baseAsset": "ZEREBRO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BIOUSDT": {
+      "baseAsset": "BIO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "COOKIEUSDT": {
+      "baseAsset": "COOKIE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ALCHUSDT": {
+      "baseAsset": "ALCH",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SWARMSUSDT": {
+      "baseAsset": "SWARMS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SONICUSDT": {
+      "baseAsset": "SONIC",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "DUSDT": {
+      "baseAsset": "D",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "PROMUSDT": {
+      "baseAsset": "PROM",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SUSDT": {
+      "baseAsset": "S",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SOLVUSDT": {
+      "baseAsset": "SOLV",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ARCUSDT": {
+      "baseAsset": "ARC",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "AVAAIUSDT": {
+      "baseAsset": "AVAAI",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TRUMPUSDT": {
+      "baseAsset": "TRUMP",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MELANIAUSDT": {
+      "baseAsset": "MELANIA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "VTHOUSDT": {
+      "baseAsset": "VTHO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ANIMEUSDT": {
+      "baseAsset": "ANIME",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "PIPPINUSDT": {
+      "baseAsset": "PIPPIN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "VINEUSDT": {
+      "baseAsset": "VINE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "VVVUSDT": {
+      "baseAsset": "VVV",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BERAUSDT": {
+      "baseAsset": "BERA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TSTUSDT": {
+      "baseAsset": "TST",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "LAYERUSDT": {
+      "baseAsset": "LAYER",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "HEIUSDT": {
+      "baseAsset": "HEI",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "IPUSDT": {
+      "baseAsset": "IP",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "GPSUSDT": {
+      "baseAsset": "GPS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SHELLUSDT": {
+      "baseAsset": "SHELL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "KAITOUSDT": {
+      "baseAsset": "KAITO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "REDUSDT": {
+      "baseAsset": "RED",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "VICUSDT": {
+      "baseAsset": "VIC",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "EPICUSDT": {
+      "baseAsset": "EPIC",
+      "underlyingType": "PREMARKET",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BMTUSDT": {
+      "baseAsset": "BMT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MUBARAKUSDT": {
+      "baseAsset": "MUBARAK",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "FORMUSDT": {
+      "baseAsset": "FORM",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TUTUSDT": {
+      "baseAsset": "TUT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BIDUSDT": {
+      "baseAsset": "BID",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BROCCOLI714USDT": {
+      "baseAsset": "BROCCOLI714",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BROCCOLIF3BUSDT": {
+      "baseAsset": "BROCCOLIF3B",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BANANAS31USDT": {
+      "baseAsset": "BANANAS31",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SIRENUSDT": {
+      "baseAsset": "SIREN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BRUSDT": {
+      "baseAsset": "BR",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "PLUMEUSDT": {
+      "baseAsset": "PLUME",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "JELLYJELLYUSDT": {
+      "baseAsset": "JELLYJELLY",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "PAXGUSDT": {
+      "baseAsset": "PAXG",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "WALUSDT": {
+      "baseAsset": "WAL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "FUNUSDT": {
+      "baseAsset": "FUN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MLNUSDT": {
+      "baseAsset": "MLN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ATHUSDT": {
+      "baseAsset": "ATH",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BABYUSDT": {
+      "baseAsset": "BABY",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "FORTHUSDT": {
+      "baseAsset": "FORTH",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "PROMPTUSDT": {
+      "baseAsset": "PROMPT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "STOUSDT": {
+      "baseAsset": "STO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "FHEUSDT": {
+      "baseAsset": "FHE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "KERNELUSDT": {
+      "baseAsset": "KERNEL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "INITUSDT": {
+      "baseAsset": "INIT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BANKUSDT": {
+      "baseAsset": "BANK",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "EPTUSDT": {
+      "baseAsset": "EPT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "DEEPUSDT": {
+      "baseAsset": "DEEP",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "HYPERUSDT": {
+      "baseAsset": "HYPER",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "FISUSDT": {
+      "baseAsset": "FIS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "JSTUSDT": {
+      "baseAsset": "JST",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SIGNUSDT": {
+      "baseAsset": "SIGN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "WCTUSDT": {
+      "baseAsset": "WCT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "GUNUSDT": {
+      "baseAsset": "GUN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "PARTIUSDT": {
+      "baseAsset": "PARTI",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "NILUSDT": {
+      "baseAsset": "NIL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "PUNDIXUSDT": {
+      "baseAsset": "PUNDIX",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "AIOTUSDT": {
+      "baseAsset": "AIOT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "DOLOUSDT": {
+      "baseAsset": "DOLO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "HAEDALUSDT": {
+      "baseAsset": "HAEDAL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SXTUSDT": {
+      "baseAsset": "SXT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ALPINEUSDT": {
+      "baseAsset": "ALPINE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ASRUSDT": {
+      "baseAsset": "ASR",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "B2USDT": {
+      "baseAsset": "B2",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MILKUSDT": {
+      "baseAsset": "MILK",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SYRUPUSDT": {
+      "baseAsset": "SYRUP",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "OBOLUSDT": {
+      "baseAsset": "OBOL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "DOODUSDT": {
+      "baseAsset": "DOOD",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "OGUSDT": {
+      "baseAsset": "OG",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ZKJUSDT": {
+      "baseAsset": "ZKJ",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SKYAIUSDT": {
+      "baseAsset": "SKYAI",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "NXPCUSDT": {
+      "baseAsset": "NXPC",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "AGTUSDT": {
+      "baseAsset": "AGT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BUSDT": {
+      "baseAsset": "B",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "AUSDT": {
+      "baseAsset": "A",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SOPHUSDT": {
+      "baseAsset": "SOPH",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MERLUSDT": {
+      "baseAsset": "MERL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "HYPEUSDT": {
+      "baseAsset": "HYPE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TAIKOUSDT": {
+      "baseAsset": "TAIKO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SQDUSDT": {
+      "baseAsset": "SQD",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "PUMPBTCUSDT": {
+      "baseAsset": "PUMPBTC",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MYXUSDT": {
+      "baseAsset": "MYX",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "FUSDT": {
+      "baseAsset": "F",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "NEWTUSDT": {
+      "baseAsset": "NEWT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "DMCUSDT": {
+      "baseAsset": "DMC",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "HUSDT": {
+      "baseAsset": "H",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SAHARAUSDT": {
+      "baseAsset": "SAHARA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ICNTUSDT": {
+      "baseAsset": "ICNT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BULLAUSDT": {
+      "baseAsset": "BULLA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "IDOLUSDT": {
+      "baseAsset": "IDOL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MUSDT": {
+      "baseAsset": "M",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "CROSSUSDT": {
+      "baseAsset": "CROSS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "AINUSDT": {
+      "baseAsset": "AIN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "CUSDT": {
+      "baseAsset": "C",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "VELVETUSDT": {
+      "baseAsset": "VELVET",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TACUSDT": {
+      "baseAsset": "TAC",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ERAUSDT": {
+      "baseAsset": "ERA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TAUSDT": {
+      "baseAsset": "TA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SLPUSDT": {
+      "baseAsset": "SLP",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ZORAUSDT": {
+      "baseAsset": "ZORA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TAGUSDT": {
+      "baseAsset": "TAG",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ZRCUSDT": {
+      "baseAsset": "ZRC",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ESPORTSUSDT": {
+      "baseAsset": "ESPORTS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TREEUSDT": {
+      "baseAsset": "TREE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "PLAYUSDT": {
+      "baseAsset": "PLAY",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "NAORISUSDT": {
+      "baseAsset": "NAORIS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TOWNSUSDT": {
+      "baseAsset": "TOWNS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "PROVEUSDT": {
+      "baseAsset": "PROVE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ALLUSDT": {
+      "baseAsset": "ALL",
+      "underlyingType": "INDEX",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "INUSDT": {
+      "baseAsset": "IN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "YALAUSDT": {
+      "baseAsset": "YALA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "CARVUSDT": {
+      "baseAsset": "CARV",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "AIOUSDT": {
+      "baseAsset": "AIO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "XNYUSDT": {
+      "baseAsset": "XNY",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "USELESSUSDT": {
+      "baseAsset": "USELESS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "DAMUSDT": {
+      "baseAsset": "DAM",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SAPIENUSDT": {
+      "baseAsset": "SAPIEN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "CUDISUSDT": {
+      "baseAsset": "CUDIS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "AWEUSDT": {
+      "baseAsset": "AWE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SOONUSDT": {
+      "baseAsset": "SOON",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "HUMAUSDT": {
+      "baseAsset": "HUMA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "LAUSDT": {
+      "baseAsset": "LA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "RESOLVUSDT": {
+      "baseAsset": "RESOLV",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SPKUSDT": {
+      "baseAsset": "SPK",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "XPLUSDT": {
+      "baseAsset": "XPL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "WLFIUSDT": {
+      "baseAsset": "WLFI",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BASUSDT": {
+      "baseAsset": "BAS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BTRUSDT": {
+      "baseAsset": "BTR",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MITOUSDT": {
+      "baseAsset": "MITO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "HEMIUSDT": {
+      "baseAsset": "HEMI",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "LINEAUSDT": {
+      "baseAsset": "LINEA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "QUSDT": {
+      "baseAsset": "Q",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "PTBUSDT": {
+      "baseAsset": "PTB",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ARIAUSDT": {
+      "baseAsset": "ARIA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TAKEUSDT": {
+      "baseAsset": "TAKE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "PUFFERUSDT": {
+      "baseAsset": "PUFFER",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "PORT3USDT": {
+      "baseAsset": "PORT3",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "1000000BOBUSDT": {
+      "baseAsset": "1000000BOB",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SKATEUSDT": {
+      "baseAsset": "SKATE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "HOMEUSDT": {
+      "baseAsset": "HOME",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "FLOCKUSDT": {
+      "baseAsset": "FLOCK",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SKYUSDT": {
+      "baseAsset": "SKY",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "AVNTUSDT": {
+      "baseAsset": "AVNT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "HOLOUSDT": {
+      "baseAsset": "HOLO",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "XPINUSDT": {
+      "baseAsset": "XPIN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "UBUSDT": {
+      "baseAsset": "UB",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TOSHIUSDT": {
+      "baseAsset": "TOSHI",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "STBLUSDT": {
+      "baseAsset": "STBL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "0GUSDT": {
+      "baseAsset": "0G",
+      "underlyingType": "PREMARKET",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BARDUSDT": {
+      "baseAsset": "BARD",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ASTERUSDT": {
+      "baseAsset": "ASTER",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TRADOORUSDT": {
+      "baseAsset": "TRADOOR",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BLESSUSDT": {
+      "baseAsset": "BLESS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "FLUIDUSDT": {
+      "baseAsset": "FLUID",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "COAIUSDT": {
+      "baseAsset": "COAI",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "HANAUSDT": {
+      "baseAsset": "HANA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MIRAUSDT": {
+      "baseAsset": "MIRA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "AKEUSDT": {
+      "baseAsset": "AKE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ORDERUSDT": {
+      "baseAsset": "ORDER",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "LIGHTUSDT": {
+      "baseAsset": "LIGHT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "XANUSDT": {
+      "baseAsset": "XAN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "4USDT": {
+      "baseAsset": "4",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "GIGGLEUSDT": {
+      "baseAsset": "GIGGLE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MONUSDT": {
+      "baseAsset": "MON",
+      "underlyingType": "PREMARKET",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "YBUSDT": {
+      "baseAsset": "YB",
+      "underlyingType": "PREMARKET",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "METUSDT": {
+      "baseAsset": "MET",
+      "underlyingType": "PREMARKET",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "EULUSDT": {
+      "baseAsset": "EUL",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "\u6d4b\u8bd5\u6d4b\u8bd5USDT": {
+      "baseAsset": "\u6d4b\u8bd5\u6d4b\u8bd5",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "LABUSDT": {
+      "baseAsset": "LAB",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "RIVERUSDT": {
+      "baseAsset": "RIVER",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "\u5e01\u5b89\u4eba\u751fUSDT": {
+      "baseAsset": "\u5e01\u5b89\u4eba\u751f",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "APRUSDT": {
+      "baseAsset": "APR",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ONUSDT": {
+      "baseAsset": "ON",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "42USDT": {
+      "baseAsset": "42",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "COMMONUSDT": {
+      "baseAsset": "COMMON",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "KITEUSDT": {
+      "baseAsset": "KITE",
+      "underlyingType": "PREMARKET",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ATUSDT": {
+      "baseAsset": "AT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "CCUSDT": {
+      "baseAsset": "CC",
+      "underlyingType": "PREMARKET",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "STABLEUSDT": {
+      "baseAsset": "STABLE",
+      "underlyingType": "PREMARKET",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "JCTUSDT": {
+      "baseAsset": "JCT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "CLANKERUSDT": {
+      "baseAsset": "CLANKER",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BEATUSDT": {
+      "baseAsset": "BEAT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SENTUSDT": {
+      "baseAsset": "SENT",
+      "underlyingType": "PREMARKET",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BOBUSDT": {
+      "baseAsset": "BOB",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "POWERUSDT": {
+      "baseAsset": "POWER",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "WETUSDT": {
+      "baseAsset": "WET",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "NIGHTUSDT": {
+      "baseAsset": "NIGHT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "USUSDT": {
+      "baseAsset": "US",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "CYSUSDT": {
+      "baseAsset": "CYS",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "RAVEUSDT": {
+      "baseAsset": "RAVE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ZKPUSDT": {
+      "baseAsset": "ZKP",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "GUAUSDT": {
+      "baseAsset": "GUA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "IRUSDT": {
+      "baseAsset": "IR",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BREVUSDT": {
+      "baseAsset": "BREV",
+      "underlyingType": "PREMARKET",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "COLLECTUSDT": {
+      "baseAsset": "COLLECT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MAGMAUSDT": {
+      "baseAsset": "MAGMA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ZAMAUSDT": {
+      "baseAsset": "ZAMA",
+      "underlyingType": "PREMARKET",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "FOGOUSDT": {
+      "baseAsset": "FOGO",
+      "underlyingType": "PREMARKET",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "FRAXUSDT": {
+      "baseAsset": "FRAX",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SPORTFUNUSDT": {
+      "baseAsset": "SPORTFUN",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "AIAUSDT": {
+      "baseAsset": "AIA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ACUUSDT": {
+      "baseAsset": "ACU",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "\u6211\u8e0f\u9a6c\u6765\u4e86USDT": {
+      "baseAsset": "\u6211\u8e0f\u9a6c\u6765\u4e86",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SKRUSDT": {
+      "baseAsset": "SKR",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "SPACEUSDT": {
+      "baseAsset": "SPACE",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "FIGHTUSDT": {
+      "baseAsset": "FIGHT",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BIRBUSDT": {
+      "baseAsset": "BIRB",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "GWEIUSDT": {
+      "baseAsset": "GWEI",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "MEGAUSDT": {
+      "baseAsset": "MEGA",
+      "underlyingType": "PREMARKET",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "INXUSDT": {
+      "baseAsset": "INX",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "TRIAUSDT": {
+      "baseAsset": "TRIA",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "ESPUSDT": {
+      "baseAsset": "ESP",
+      "underlyingType": "PREMARKET",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "AZTECUSDT": {
+      "baseAsset": "AZTEC",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "BSBUSDT": {
+      "baseAsset": "BSB",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    },
+    "\u725b\u6765USDT": {
+      "baseAsset": "\u725b\u6765",
+      "underlyingType": "COIN",
+      "contractType": "PERPETUAL",
+      "status": "TRADING"
+    }
+  },
+  "evidence_boundary": "Public exchangeInfo only; no credentials/orders/positions."
+}
