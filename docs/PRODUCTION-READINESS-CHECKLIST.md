@@ -45,6 +45,8 @@
 - [ ] active order/position draining on venue
 - [x] 组合 gross/net risk（local/native）
 - [x] trading metrics：maker/taker、gross/net exposure、FIFO turnover/duration、refresh/cancel、request weight（local/native）
+- [x] stationary GLFT-inspired overlay（local/native，默认关闭，research-only）
+- [x] dynamic portfolio risk controller（local/native，permission/admission 已接线；venue/prod 未证明）
 
 ### 4. 策略经济性
 - [ ] 足够分层样本

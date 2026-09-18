@@ -1,0 +1,32 @@
+{
+  "gate": "STATIONARY_GLFT_INSPIRED_OVERLAY_2026-09-18",
+  "status": "PASS_LOCAL_RESEARCH_ONLY",
+  "scope": "Pure Rust deterministic local validation; no network, Testnet, or production actions.",
+  "api": {
+    "module": "crates/market-maker-rs/src/glft.rs",
+    "function": "apply_stationary_glft_overlay",
+    "config": "StationaryGlftConfig",
+    "default_enabled": false,
+    "inventory_unit": "base currency units",
+    "penalty_unit": "quote currency price shift per base currency unit",
+    "formula": "reservation = as_reservation - inventory_base * inventory_penalty_quote_per_base",
+    "terminal_time_dependency": false
+  },
+  "invariants": {
+    "as_spread_owner": true,
+    "spread_unchanged": true,
+    "post_only_preserved": true,
+    "reduce_only_preserved": true,
+    "non_passive_baseline_fails_closed": true,
+    "invalid_or_non_finite_inputs_fail_closed": true
+  },
+  "validation": {
+    "red": "cargo test -p lattice-core --test glft failed before implementation with unresolved stationary API imports",
+    "green": "cargo test -p lattice-core --test glft: 7 passed, 0 failed",
+    "workspace": "cargo test --workspace: PASS",
+    "format": "cargo fmt --all -- --check: PASS",
+    "clippy": "cargo clippy --workspace --all-targets -- -D warnings: PASS"
+  },
+  "promotion_status": "RESEARCH_ONLY",
+  "production_readiness": "NOT_READY"
+}

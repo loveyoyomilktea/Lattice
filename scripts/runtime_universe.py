@@ -3,6 +3,8 @@ from __future__ import annotations
 from decimal import Decimal, InvalidOperation
 from copy import deepcopy
 from dataclasses import dataclass
+import hashlib
+import json
 from typing import Any
 
 
@@ -14,6 +16,74 @@ class RuntimeInstrumentState:
     owned_open_orders: int = 0
     nonzero_positions: int = 0
     reconciled: bool = False
+
+
+@dataclass(frozen=True)
+class PortfolioRiskController:
+    """Fail-closed dynamic portfolio risk controller for the Python boundary."""
+    gross_budget: float
+    net_budget: float
+    pending_budget: float
+    volatility_budget: float
+    concentration_limit: float
+    liquidity_fraction: float
+    available_margin: float
+
+    def evaluate(self, inputs: list[dict[str, object]]) -> dict[str, object]:
+        budgets = (self.gross_budget, self.net_budget, self.pending_budget,
+                   self.volatility_budget, self.available_margin)
+        if not inputs or any(not isinstance(v, (int, float)) or not float(v) > 0 or not float(v) == float(v) for v in budgets):
+            raise ValueError("risk configuration is invalid")
+        if not 0 < self.concentration_limit <= 1 or not 0 < self.liquidity_fraction <= 1:
+            raise ValueError("risk configuration is invalid")
+        gross = net = pending = volatility = correlation = 0.0
+        concentration = 0.0
+        symbol_budgets = {}
+        normalized = []
+        for row in inputs:
+            required = ("symbol", "position", "pending_buy", "pending_sell", "candidate", "is_buy", "mark", "liquidity", "volatility", "margin_rate", "correlation_weight")
+            if any(key not in row for key in required):
+                raise ValueError("risk input is incomplete")
+            vals = [row[k] for k in required[1:] if k != "is_buy"]
+            if any(not isinstance(v, (int, float)) or not float(v) == float(v) for v in vals):
+                raise ValueError("risk input is invalid")
+            mark = float(row["mark"])
+            candidate = float(row["candidate"])
+            if not isinstance(row["symbol"], str) or not row["symbol"] or mark <= 0 or candidate <= 0 or float(row["pending_buy"]) < 0 or float(row["pending_sell"]) < 0 or float(row["liquidity"]) <= 0 or float(row["volatility"]) < 0 or float(row["margin_rate"]) <= 0 or not 0 <= float(row["correlation_weight"]) <= 1:
+                raise ValueError("risk input is invalid")
+            signed = candidate if row["is_buy"] else -candidate
+            position = float(row["position"]) + float(row["pending_buy"]) - float(row["pending_sell"]) + signed
+            g = (abs(float(row["position"])) + float(row["pending_buy"]) + float(row["pending_sell"]) + candidate) * mark
+            p = (float(row["pending_buy"]) + float(row["pending_sell"]) + candidate) * mark
+            budget = min(float(row["liquidity"]) * self.liquidity_fraction, self.gross_budget * self.concentration_limit, self.available_margin / float(row["margin_rate"]))
+            if budget <= 0:
+                raise ValueError("risk budget is invalid")
+            gross += g; net += position * mark; pending += p; volatility += g * float(row["volatility"]); correlation += g * float(row["correlation_weight"]); concentration = max(concentration, g / budget); symbol_budgets[row["symbol"]] = budget
+            normalized.append(dict(row))
+        utilization = {"gross": gross / self.gross_budget, "net": abs(net) / self.net_budget, "pending": pending / self.pending_budget, "correlation": correlation / self.gross_budget, "concentration": concentration, "volatility": volatility / self.volatility_budget}
+        checks = (("gross_exceeded", utilization["gross"]), ("net_exceeded", utilization["net"]), ("pending_exceeded", utilization["pending"]), ("correlation_exceeded", utilization["correlation"]), ("concentration_exceeded", utilization["concentration"]), ("volatility_exceeded", utilization["volatility"]))
+        decision = next((name for name, value in checks if value > 1.0), "allowed")
+        return {"decision": decision, "gross_notional": gross, "net_notional": net, "pending_notional": pending, "volatility_notional": volatility, "utilization": utilization, "symbol_budgets": symbol_budgets, "inputs": normalized}
+
+    def quote_permission(self, row: dict[str, object], *, post_only: bool,
+                         reduce_only: bool, stationary_glft_overlay: float | None = None) -> dict[str, object]:
+        """Return a deterministic local admission decision without changing A&S."""
+        if not post_only or (not reduce_only and stationary_glft_overlay is not None and not isinstance(stationary_glft_overlay, (int, float))):
+            reason = "non_maker"
+            allowed = False
+            risk = None
+        else:
+            risk = self.evaluate([row])
+            before = float(row["position"]) + float(row["pending_buy"]) - float(row["pending_sell"])
+            signed = float(row["candidate"]) if row["is_buy"] else -float(row["candidate"])
+            reducing = before != 0 and abs(before + signed) < abs(before)
+            if reduce_only and reducing:
+                reason, allowed = "reduce_only_allowed", True
+            else:
+                reason, allowed = risk["decision"], risk["decision"] == "allowed"
+        payload = {"version": 1, "symbol": row.get("symbol"), "candidate": row.get("candidate"), "is_buy": row.get("is_buy"), "post_only": post_only, "reduce_only": reduce_only, "reason": reason, "stationary_glft_applied": stationary_glft_overlay is not None}
+        digest = hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        return {"allowed": allowed, "reason": reason, "risk": risk, "stationary_glft_applied": stationary_glft_overlay is not None, "receipt_hash": digest}
 
 
 def _decimal(value: object, label: str) -> float:

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from scripts.runtime_universe import RuntimeUniverse, resolve_runtime_universe
+from scripts.runtime_universe import PortfolioRiskController, RuntimeUniverse, resolve_runtime_universe
 
 
 def _row(symbol: str, **overrides):
@@ -125,3 +125,21 @@ def test_metadata_refresh_failure_is_atomic_and_reconciliation_fail_closed():
     assert runtime.state_for("BTCUSDT").reconciled is False
     assert runtime.reconcile("BTCUSDT", owned_open_orders=0, nonzero_positions=0) == (True, "terminal_clean")
     assert runtime.state_for("BTCUSDT").reconciled is True
+
+
+def test_portfolio_controller_returns_dynamic_budgets_and_fail_closes_invalid_input():
+    controller = PortfolioRiskController(
+        gross_budget=100.0, net_budget=100.0, pending_budget=50.0,
+        volatility_budget=20.0, concentration_limit=0.75,
+        liquidity_fraction=0.5, available_margin=1000.0,
+    )
+    result = controller.evaluate([
+        {"symbol": "BTCUSDT", "position": 0.0, "pending_buy": 0.0,
+         "pending_sell": 0.0, "candidate": 0.1, "is_buy": True,
+         "mark": 100.0, "liquidity": 1000.0, "volatility": 0.1,
+         "margin_rate": 0.1, "correlation_weight": 1.0},
+    ])
+    assert result["decision"] == "allowed"
+    assert result["utilization"]["gross"] == 0.1
+    with pytest.raises(ValueError):
+        controller.evaluate([{**result["inputs"][0], "mark": float("nan")}])
