@@ -65,7 +65,9 @@ def make_adapter(tmp_path: Path, transport=None):
 
 
 def test_defaults_are_explicit_and_testnet_only():
-    assert DEFAULT_TESTNET_SYMBOLS == ("BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT", "XRPUSDT")
+    assert len(DEFAULT_TESTNET_SYMBOLS) == 30
+    assert DEFAULT_TESTNET_SYMBOLS[:10] == ("BTCUSDT", "ETHUSDT", "BNBUSDT", "XRPUSDT", "SOLUSDT", "DOGEUSDT", "ADAUSDT", "TRXUSDT", "LINKUSDT", "AVAXUSDT")
+    assert len(DEFAULT_TESTNET_QUANTITIES) == 30
     assert set(DEFAULT_TESTNET_QUANTITIES) == set(DEFAULT_TESTNET_SYMBOLS)
     with pytest.raises(ValueError, match="TESTNET"):
         BinanceTestnetVenueAdapter("k", "s", base_url="https://fapi.binance.com")

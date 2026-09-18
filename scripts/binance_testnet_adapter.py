@@ -30,13 +30,21 @@ from scripts.binance_rest_safety import (
 )
 
 DEFAULT_TESTNET_BASE_URL = "https://testnet.binancefuture.com"
-DEFAULT_TESTNET_SYMBOLS = ("BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT", "XRPUSDT")
+DEFAULT_TESTNET_SYMBOLS = (
+    "BTCUSDT", "ETHUSDT", "BNBUSDT", "XRPUSDT", "SOLUSDT",
+    "DOGEUSDT", "ADAUSDT", "TRXUSDT", "LINKUSDT", "AVAXUSDT",
+    "AAPLUSDT", "AMZNUSDT", "GOOGLUSDT", "MSFTUSDT", "METAUSDT",
+    "NVDAUSDT", "TSLAUSDT", "NFLXUSDT", "MSTRUSDT", "COINUSDT",
+    "HOODUSDT", "PLTRUSDT", "AMDUSDT", "INTCUSDT", "ORCLUSDT",
+    "QQQUSDT", "SPYUSDT", "IWMUSDT", "TLTUSDT", "GLDUSDT",
+)
 DEFAULT_TESTNET_QUANTITIES = {
-    "BTCUSDT": "0.001",
-    "ETHUSDT": "0.01",
-    "SOLUSDT": "0.1",
-    "BNBUSDT": "0.01",
-    "XRPUSDT": "10",
+    "BTCUSDT": "0.001", "ETHUSDT": "0.01", "BNBUSDT": "0.01", "XRPUSDT": "10", "SOLUSDT": "0.1",
+    "DOGEUSDT": "10", "ADAUSDT": "10", "TRXUSDT": "10", "LINKUSDT": "0.1", "AVAXUSDT": "0.1",
+    "AAPLUSDT": "0.1", "AMZNUSDT": "0.01", "GOOGLUSDT": "0.01", "MSFTUSDT": "0.01", "METAUSDT": "0.01",
+    "NVDAUSDT": "0.01", "TSLAUSDT": "0.01", "NFLXUSDT": "0.01", "MSTRUSDT": "0.01", "COINUSDT": "0.01",
+    "HOODUSDT": "0.1", "PLTRUSDT": "0.1", "AMDUSDT": "0.01", "INTCUSDT": "0.1", "ORCLUSDT": "0.01",
+    "QQQUSDT": "0.01", "SPYUSDT": "0.01", "IWMUSDT": "0.01", "TLTUSDT": "0.1", "GLDUSDT": "0.01",
 }
 
 
@@ -126,6 +134,15 @@ class BinanceTestnetVenueAdapter:
             and by_symbol[symbol].get("quoteAsset") == "USDT"
             for symbol in symbols
         )
+        metadata_invalid_symbols = [
+            symbol for symbol in symbols
+            if not (
+                isinstance(by_symbol.get(symbol), dict)
+                and by_symbol[symbol].get("status") == "TRADING"
+                and by_symbol[symbol].get("contractType") == "PERPETUAL"
+                and by_symbol[symbol].get("quoteAsset") == "USDT"
+            )
+        ]
         nonzero = self._nonzero_positions(positions)
         hedge = mode["dualSidePosition"]
         clean = not orders and not nonzero
@@ -137,6 +154,7 @@ class BinanceTestnetVenueAdapter:
             "position_mode": "HEDGE" if hedge else "NETTING",
             "can_trade": account.get("canTrade"),
             "metadata_valid": metadata_valid,
+            "metadata_invalid_symbols": metadata_invalid_symbols,
         }
 
     @staticmethod

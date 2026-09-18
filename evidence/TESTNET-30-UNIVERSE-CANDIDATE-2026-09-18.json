@@ -1,0 +1,29 @@
+{
+  "schema": "lattice.testnet.universe.v2",
+  "status": "CANDIDATE_PENDING_TESTNET_METADATA_PREFLIGHT",
+  "selection_policy": {
+    "crypto": "Top market-cap non-stable crypto candidates, then filtered by Binance Futures TESTNET perpetual metadata",
+    "tradfi": "Explicit equity/ETF perpetual fixtures, then filtered by Binance Futures TESTNET metadata",
+    "final_universe": "Runtime-configured; this is not a system limit"
+  },
+  "crypto_top10_candidates": [
+    "BTCUSDT", "ETHUSDT", "BNBUSDT", "XRPUSDT", "SOLUSDT",
+    "DOGEUSDT", "ADAUSDT", "TRXUSDT", "LINKUSDT", "AVAXUSDT"
+  ],
+  "tradfi_20_candidates": [
+    "AAPLUSDT", "AMZNUSDT", "GOOGLUSDT", "MSFTUSDT", "METAUSDT",
+    "NVDAUSDT", "TSLAUSDT", "NFLXUSDT", "MSTRUSDT", "COINUSDT",
+    "HOODUSDT", "PLTRUSDT", "AMDUSDT", "INTCUSDT", "ORCLUSDT",
+    "QQQUSDT", "SPYUSDT", "IWMUSDT", "TLTUSDT", "GLDUSDT"
+  ],
+  "quantities": {
+    "BTCUSDT": "0.001", "ETHUSDT": "0.01", "BNBUSDT": "0.01", "XRPUSDT": "10", "SOLUSDT": "0.1",
+    "DOGEUSDT": "10", "ADAUSDT": "10", "TRXUSDT": "10", "LINKUSDT": "0.1", "AVAXUSDT": "0.1",
+    "AAPLUSDT": "0.1", "AMZNUSDT": "0.01", "GOOGLUSDT": "0.01", "MSFTUSDT": "0.01", "METAUSDT": "0.01",
+    "NVDAUSDT": "0.01", "TSLAUSDT": "0.01", "NFLXUSDT": "0.01", "MSTRUSDT": "0.01", "COINUSDT": "0.01",
+    "HOODUSDT": "0.1", "PLTRUSDT": "0.1", "AMDUSDT": "0.01", "INTCUSDT": "0.1", "ORCLUSDT": "0.01",
+    "QQQUSDT": "0.01", "SPYUSDT": "0.01", "IWMUSDT": "0.01", "TLTUSDT": "0.1", "GLDUSDT": "0.01"
+  },
+  "evidence_boundary": "Candidate configuration only; no metadata, liquidity, precision, order, or profitability approval yet.",
+  "production_readiness": "NOT_READY"
+}
