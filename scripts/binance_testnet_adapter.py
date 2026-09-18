@@ -128,7 +128,7 @@ class BinanceTestnetVenueAdapter:
         metadata_valid = all(
             isinstance(by_symbol.get(symbol), dict)
             and by_symbol[symbol].get("status") == "TRADING"
-            and by_symbol[symbol].get("contractType") == "PERPETUAL"
+            and by_symbol[symbol].get("contractType") in ("PERPETUAL", "TRADIFI_PERPETUAL")
             and by_symbol[symbol].get("quoteAsset") == "USDT"
             for symbol in symbols
         )
@@ -137,7 +137,7 @@ class BinanceTestnetVenueAdapter:
             if not (
                 isinstance(by_symbol.get(symbol), dict)
                 and by_symbol[symbol].get("status") == "TRADING"
-                and by_symbol[symbol].get("contractType") == "PERPETUAL"
+                and by_symbol[symbol].get("contractType") in ("PERPETUAL", "TRADIFI_PERPETUAL")
                 and by_symbol[symbol].get("quoteAsset") == "USDT"
             )
         ]
