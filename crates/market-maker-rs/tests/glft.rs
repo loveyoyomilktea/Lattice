@@ -37,6 +37,19 @@ fn glft_terminal_penalty_shifts_reservation_against_inventory() {
 }
 
 #[test]
+fn glft_exponential_matches_upstream_second_order_approximation() {
+    let config = GlftEnhancementConfig {
+        enabled: true,
+        terminal_penalty: 1.0,
+        terminal_time_ms: 1_000,
+        current_time_ms: 500,
+        penalty_function: PenaltyFunction::Exponential,
+    };
+    let adjusted = apply_glft_terminal_adjustment(&baseline(), 1.0, 0.2, &config).unwrap();
+    assert!((adjusted.reservation_price - 99.375).abs() < 1e-12);
+}
+
+#[test]
 fn glft_rejects_invalid_configuration_and_inputs() {
     let bad = GlftEnhancementConfig {
         enabled: true,

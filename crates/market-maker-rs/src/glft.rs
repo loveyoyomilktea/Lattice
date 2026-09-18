@@ -67,7 +67,7 @@ pub fn apply_glft_terminal_adjustment(
     let ratio = remaining as f64 / config.terminal_time_ms as f64;
     let factor = match config.penalty_function {
         PenaltyFunction::Linear => 1.0 - ratio,
-        PenaltyFunction::Exponential => (-ratio).exp(),
+        PenaltyFunction::Exponential => 1.0 - ratio + (ratio * ratio) / 2.0,
         PenaltyFunction::Quadratic => (1.0 - ratio).powi(2),
     };
     let adjustment = inventory * config.terminal_penalty * factor;
