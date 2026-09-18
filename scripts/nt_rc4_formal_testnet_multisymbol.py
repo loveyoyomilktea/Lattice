@@ -539,7 +539,7 @@ def metadata_valid_for_symbols(exchange_info: object, symbols: tuple[str, ...]) 
         return False
     return all(
         row.get("status") == "TRADING"
-        and row.get("contractType") == "PERPETUAL"
+        and row.get("contractType") in ("PERPETUAL", "TRADIFI_PERPETUAL")
         and row.get("quoteAsset") == "USDT"
         and isinstance(row.get("pricePrecision"), int)
         and isinstance(row.get("quantityPrecision"), int)

@@ -264,6 +264,8 @@ def test_metadata_validation_rejects_duplicates_and_wrong_contract_fields():
     assert not metadata_valid_for_symbols({"symbols": [wrong_contract]}, ("BTCUSDT",))
     wrong_precision = dict(base, pricePrecision="2")
     assert not metadata_valid_for_symbols({"symbols": [wrong_precision]}, ("BTCUSDT",))
+    tradfi = dict(base, symbol="AMZNUSDT", contractType="TRADIFI_PERPETUAL")
+    assert metadata_valid_for_symbols({"symbols": [tradfi]}, ("AMZNUSDT",))
 
 
 def test_remote_position_mode_is_explicit_and_malformed_readback_fails_closed():
