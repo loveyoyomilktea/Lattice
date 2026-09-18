@@ -78,8 +78,8 @@
 - [x] 本地 rollback 双 release/显式 receipt 前置条件
 - [ ] deployment/rollback rehearsal（外部：BLOCKED）
 - [x] 本地 release artifact SHA-256/lockfile/无凭据合同测试
-- [ ] pinned dependency/config versions 的 committed clean release baseline（当前无 commit：BLOCKED）
-- [ ] committed/auditable release artifact（当前无 commit、无部署验收：BLOCKED）
+- [x] pinned dependency/config versions 的 committed clean release baseline（commit 4a3fef1，已推送 GitHub）
+- [x] committed/auditable release artifact（本地 manifest + commit baseline；生产主机加载和部署验收仍 BLOCKED）
 
 ### 7. Canary
 - [ ] production read-only canary
