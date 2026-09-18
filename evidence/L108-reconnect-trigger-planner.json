@@ -1,0 +1,26 @@
+{
+  "project": "Project Lattice",
+  "gate": "L108_bounded_repeated_market_trading_reconnect_trigger_validation",
+  "status": "PASS_LOCAL_PLANNER_RECEIPT",
+  "runner": "scripts/reconnect_planner.py::plan_reconnect_triggers",
+  "verified": {
+    "count": 3,
+    "first_threshold_quotes": 20,
+    "repeat_step_quotes": 100,
+    "thresholds": [20, 200, 300],
+    "complete_by_quotes": 300,
+    "budget_insufficient_case": {"available_quotes": 100, "status": "INCOMPLETE_BUDGET"}
+  },
+  "formula": "first trigger at 20; subsequent triggers at repeat_step * (request_index + 1)",
+  "evidence_boundary": "Local deterministic trigger-planning receipt only; no reconnect was requested, no venue connection was changed, and no order/account state was touched.",
+  "not_proven": [
+    "three actual market reconnects",
+    "three actual trading-stream reconnects",
+    "simultaneous market/trading recovery",
+    "active-position repeated reconnect",
+    "long-duration stability"
+  ],
+  "production_readiness": "NOT_READY",
+  "next_gate": "L109 bounded repeated market reconnect receipt-only run using a budget that reaches every planned threshold",
+  "quality_gates": {"python_full_tests": "85 passed", "rust_workspace": "PASS", "cargo_fmt_check": "PASS", "cargo_clippy_deny_warnings": "PASS", "json_validation": "PASS", "git_diff_check": "PASS"}
+}

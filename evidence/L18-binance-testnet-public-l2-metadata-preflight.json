@@ -1,0 +1,16 @@
+{
+  "project": "Project Lattice",
+  "gate": "L18_binance_testnet_public_l2_metadata_preflight",
+  "status": "PASS_PUBLIC_REST_ONLY",
+  "evidence_level": "Binance Futures TESTNET public REST",
+  "runner": "/root/nt-v2-market-maker/scripts/binance_testnet_public_l2_preflight.py",
+  "symbols": ["BTCUSDT", "ETHUSDT"],
+  "results": {
+    "BTCUSDT": {"metadata_matches": 1, "status": "TRADING", "contract_type": "PERPETUAL", "quote_asset": "USDT", "depth_bids": 20, "depth_asks": 20, "best_bid": "77282.10", "best_ask": "77288.00", "crossed": false, "price_precision": 2, "quantity_precision": 4},
+    "ETHUSDT": {"metadata_matches": 1, "status": "TRADING", "contract_type": "PERPETUAL", "quote_asset": "USDT", "depth_bids": 20, "depth_asks": 20, "best_bid": "2522.54", "best_ask": "2523.21", "crossed": false, "price_precision": 2, "quantity_precision": 3}
+  },
+  "execution": {"credentials_used": false, "execution_client": false, "orders_submitted": 0},
+  "verification": {"runner_exit_code": 0, "json_validation": "PASS"},
+  "boundary": "Proves public Binance Futures TESTNET REST exchangeInfo and depth snapshots for two mutable development symbols. Does not prove NT native DataEngine/WebSocket receipt, sequence continuity, reconnect, order execution, fills, markout, profitability, or production readiness.",
+  "production_readiness": "NOT_READY"
+}

@@ -1,0 +1,25 @@
+{
+  "project": "Project Lattice",
+  "gate": "L31_restore_reconcile_clean_remote_case",
+  "status": "PASS_LOCAL",
+  "evidence_boundary": "Local restore/reconciliation behavior only; no live NT service, Testnet, or production evidence.",
+  "verified": {
+    "owned_remote_order": true,
+    "flat_remote_position": true,
+    "reconciliation_ready": true,
+    "foreign_remote_order_stays_closed": true,
+    "nonzero_position_policy": "closed",
+    "lifecycle_tests": 14
+  },
+  "commands": {
+    "tests": "cargo test -p lattice-lifecycle",
+    "quality": "cargo clippy --workspace --all-targets -- -D warnings",
+    "format": "cargo fmt --all -- --check"
+  },
+  "limitations": [
+    "No NT restart/service wiring yet.",
+    "No venue position-mode or remote API integration.",
+    "No Testnet execution or production evidence.",
+    "Production readiness remains NOT_READY."
+  ]
+}

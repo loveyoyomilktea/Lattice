@@ -1,0 +1,18 @@
+{
+  "phase": "L11 execution-price-deviation versus adverse-selection attribution gate",
+  "project": "/root/nt-v2-market-maker",
+  "scope": "Research-only accounting helper",
+  "implementation": {
+    "mid_markout_bps": "direction-aware entry-mid to horizon-mid movement",
+    "execution_price_deviation_bps": "direction-aware execution price versus reference price movement"
+  },
+  "contracts": {
+    "BUY_execution_deviation": "(execution_price-reference_price)/reference_price*10000",
+    "SELL_execution_deviation": "(reference_price-execution_price)/reference_price*10000",
+    "BUY_mid_markout": "(horizon_mid-entry_mid)/entry_mid*10000",
+    "SELL_mid_markout": "(entry_mid-horizon_mid)/entry_mid*10000"
+  },
+  "tests": {"directional_attribution": "PASS", "full_python_suite": "24 passed", "py_compile": "PASS", "cargo_test": "PASS", "clippy": "PASS", "fmt": "PASS"},
+  "gate_decision": "RESEARCH_ONLY",
+  "evidence_boundary": "Execution-price deviation and horizon adverse-selection markout are now separate, direction-aware accounting fields. This changes no default quote behavior, risk limits, order semantics, or production status."
+}

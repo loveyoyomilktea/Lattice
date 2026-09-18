@@ -1,0 +1,38 @@
+{
+  "project": "Project Lattice",
+  "gate": "L19_binance_testnet_native_l2_receipt",
+  "status": "BLOCKED_PUBLIC_WS_NO_EVENTS",
+  "evidence_level": "NT rc4 LiveNode native BinanceDataClient TESTNET receipt-only",
+  "runner": "/root/nt-v2-market-maker/scripts/nt_rc4_testnet_native_l2_receipt.py",
+  "symbols": ["BTCUSDT.BINANCE", "ETHUSDT.BINANCE"],
+  "runtime": {
+    "nautilus_trader": "2.0.0rc4",
+    "nt_source_commit": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d",
+    "environment": "SANDBOX",
+    "binance_environment": "TESTNET",
+    "product_type": "USD_M"
+  },
+  "startup": {
+    "data_client_registered": true,
+    "market_websocket_connected": true,
+    "public_websocket_connected": true,
+    "subscriptions_accepted_by_data_engine": ["BTCUSDT.BINANCE", "ETHUSDT.BINANCE"],
+    "bounded_duration_secs": 20,
+    "graceful_shutdown": true
+  },
+  "receipt": {
+    "BTCUSDT.BINANCE": {"book_deltas": 0, "native_ready": 0, "signals": 0, "signal_errors": 0, "crossed": 0},
+    "ETHUSDT.BINANCE": {"book_deltas": 0, "native_ready": 0, "signals": 0, "signal_errors": 0, "crossed": 0},
+    "callback_errors": 0,
+    "orders_submitted": 0
+  },
+  "execution": {"credentials_used": false, "execution_client": false, "orders_submitted": 0, "venue_orders": false},
+  "interpretation": {
+    "proved": "NT LiveNode built, native Binance TESTNET data client connected, public WebSockets connected, requested subscriptions issued, and shutdown completed without execution side effects.",
+    "blocked": "No native BookDelta events arrived for either requested symbol during the bounded 20-second window.",
+    "separate_rest_evidence": "L18 public REST depth and metadata passed independently.",
+    "next_diagnosis": "Inspect installed Binance Futures TESTNET stream endpoint and subscription/replay behavior; do not enable credentials or orders and do not treat connection as data receipt."
+  },
+  "boundary": "This is a blocked native WebSocket receipt attempt, not a venue-data failure verdict and not a production claim.",
+  "production_readiness": "NOT_READY"
+}

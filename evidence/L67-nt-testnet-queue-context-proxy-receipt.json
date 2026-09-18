@@ -1,0 +1,90 @@
+{
+  "project": "Project Lattice",
+  "gate": "L67_nt_testnet_queue_context_proxy_receipt",
+  "status": "PASS_NATIVE_TESTNET_L2_TRADE_RECEIPT_ONLY",
+  "environment": "Binance Futures TESTNET public market data",
+  "evidence_boundary": "Real NT rc4 native L2+Trade receipt with explicit queue-context proxy observation; proxy is not promoted to default quote logic and no orders were submitted.",
+  "runtime": {
+    "runner": "scripts/nt_rc4_testnet_native_l2_receipt.py",
+    "callbacks": ["on_book_deltas", "on_trade"],
+    "execution_client": false,
+    "credentials_used": false,
+    "orders_submitted": 0,
+    "node_exit_code": 0
+  },
+  "receipt": {
+    "BTCUSDT-PERP.BINANCE": {
+      "book_deltas": 121,
+      "trade_events": 66,
+      "signal_updates": 121,
+      "quote_updates": 121,
+      "admissions": 121,
+      "normalized_ofi": 0.0,
+      "realized_volatility": 0.0000023491981675827978,
+      "default_queue_pressure": 0.0,
+      "queue_proxy": 0.19435736677115983,
+      "signal_state_sequence": 121,
+      "crossed": 0,
+      "signal_errors": 0,
+      "quote_errors": 0,
+      "non_passive": 0,
+      "admission_rejections": 0
+    },
+    "ETHUSDT-PERP.BINANCE": {
+      "book_deltas": 91,
+      "trade_events": 27,
+      "signal_updates": 91,
+      "quote_updates": 91,
+      "admissions": 91,
+      "normalized_ofi": 0.0,
+      "realized_volatility": 0.0,
+      "default_queue_pressure": 0.0,
+      "queue_proxy": 0.49832915622389307,
+      "signal_state_sequence": 91,
+      "crossed": 0,
+      "signal_errors": 0,
+      "quote_errors": 0,
+      "non_passive": 0,
+      "admission_rejections": 0
+    }
+  },
+  "queue_proxy_contract": {
+    "quote_side": "BUY",
+    "own_ahead": 0.0,
+    "same_side_depth": "current bid size",
+    "opposite_depth": "current ask size",
+    "recent_trade_qty": "last per-instrument TradeTick size",
+    "same_side_trade": "derived from quote side versus aggressor side",
+    "default_quote_queue_weight": 0.0,
+    "promoted_to_default": false
+  },
+  "verified_invariants": {
+    "trade_events_keyed_per_instrument": true,
+    "queue_proxy_keyed_per_instrument": true,
+    "both_queue_proxies_nonzero": true,
+    "default_quote_logic_unchanged": true,
+    "all_l2_signal_quote_admission_updates_valid": true,
+    "callback_errors": 0
+  },
+  "verification": {
+    "python_full_tests": "PASS, 54 passed",
+    "py_compile": "PASS",
+    "formal_l2_trade_receipt": "PASS_NATIVE_TESTNET_L2_TRADE_RECEIPT_ONLY",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "historical_failures_resolved": [
+    "Queue proxy JSON key serialization now uses instrument strings.",
+    "Trade-side state dictionaries now use the same string-key contract as L2 state, eliminating per-instrument KeyError."
+  ],
+  "limitations": [
+    "own_ahead=0 is a proxy, not venue queue-position estimation.",
+    "Queue proxy is observation-only and is not applied to quote reservation or spread.",
+    "A single bounded run is not queue-model calibration, profitability, or production evidence.",
+    "No Testnet orders or fills were submitted.",
+    "BTC/ETH remain mutable development fixtures, not final universe or system limits.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

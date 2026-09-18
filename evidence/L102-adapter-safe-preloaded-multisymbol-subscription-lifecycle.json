@@ -1,0 +1,28 @@
+{
+  "project": "Project Lattice",
+  "gate": "L102_adapter_safe_preloaded_multisymbol_subscription_lifecycle_receipt",
+  "status": "PASS_RECEIPT_ONLY",
+  "runner": "scripts/nt_rc4_l102_preloaded_subscription_receipt.py",
+  "environment": "NT 2.0.0rc4 BacktestEngine preloaded multi-instrument L2 subscription control",
+  "fixture_symbols": ["BTCUSDT.BINANCE", "ETHUSDT.BINANCE"],
+  "events": {"BTCUSDT.BINANCE": 101, "ETHUSDT.BINANCE": 201},
+  "subscription_control": {
+    "initial_subscribe_calls": 2,
+    "unsubscribe_calls": 1,
+    "resubscribe_calls": 1,
+    "total_subscribe_calls": 3,
+    "registry_final": {"BTCUSDT.BINANCE": true, "ETHUSDT.BINANCE": true},
+    "unknown_instrument_rejected_by_unit_boundary": true,
+    "duplicate_operation_rejected_by_unit_boundary": true
+  },
+  "errors": [],
+  "execution": {"execution_client": false, "orders_submitted": 0, "remote_state_changed": false},
+  "validation": {"subscription_registry_tests": "3 passed", "python_full_tests": "80 passed", "rust_quality": "PASS", "git_diff_check": "PASS"},
+  "evidence_boundary": "NT rc4 preloaded multi-instrument subscription lifecycle receipt only; not proof of unpreloaded runtime injection, live venue hot update, fills, profitability, or production readiness.",
+  "limitations": [
+    "The receipt uses deterministic BacktestEngine L2 data, not a live WebSocket stream.",
+    "Both instruments were preloaded before subscription; unpreloaded add remains blocked by adapter capability.",
+    "BTCUSDT and ETHUSDT remain mutable development fixtures, not final universe or capacity limit."
+  ],
+  "next_gate": "L103 adapter-safe live TESTNET preloaded multi-instrument subscription receipt, subject to bounded runtime and no execution client"
+}

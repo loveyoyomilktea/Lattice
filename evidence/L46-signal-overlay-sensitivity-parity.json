@@ -1,0 +1,26 @@
+{
+  "project": "Project Lattice",
+  "gate": "L46_signal_overlay_sensitivity_parity",
+  "status": "PASS_LOCAL_NATIVE",
+  "evidence_boundary": "Local release PyO3 sensitivity/parity evidence only; formal NT strategy on_quote and Testnet strategy execution remain unproven.",
+  "verified": {
+    "nonzero_ofi_observed": true,
+    "nonzero_queue_pressure_observed": true,
+    "reservation_changes_with_overlay_weights": true,
+    "spread_unchanged_when_volatility_weight_zero": true,
+    "signal_sequence_preserved": true,
+    "passive_flags_preserved": true,
+    "default_A_and_S_parameters_changed": false,
+    "orders_submitted": 0,
+    "python_tests": 52,
+    "rust_workspace_tests": "PASS",
+    "clippy": "PASS",
+    "fmt": "PASS"
+  },
+  "limitations": [
+    "OFI output scale is currently the existing primitive contract and requires explicit unit normalization before production wiring.",
+    "This does not prove venue fill improvement or profitability.",
+    "Formal NT strategy on_quote wiring remains pending.",
+    "Production readiness remains NOT_READY."
+  ]
+}

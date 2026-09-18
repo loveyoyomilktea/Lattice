@@ -1,0 +1,20 @@
+{
+  "project": "Project Lattice",
+  "gate": "L20_binance_testnet_native_l2_receipt_fixed_instrument_id",
+  "status": "PASS_NATIVE_TESTNET_L2_RECEIPT_ONLY",
+  "evidence_level": "NT rc4 LiveNode native BinanceDataClient TESTNET receipt-only",
+  "runner": "/root/nt-v2-market-maker/scripts/nt_rc4_testnet_native_l2_receipt.py",
+  "runtime": {"nautilus_trader": "2.0.0rc4", "nt_source_commit": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d", "environment": "SANDBOX", "binance_environment": "TESTNET", "product_type": "USD_M"},
+  "root_cause_fixed": "Futures adapter requires BTCUSDT-PERP.BINANCE / ETHUSDT-PERP.BINANCE; prior Spot-style IDs BTCUSDT.BINANCE / ETHUSDT.BINANCE produced subscriptions without BookDelta events.",
+  "startup": {"data_client_registered": true, "market_websocket_connected": true, "public_websocket_connected": true, "subscriptions_accepted": true, "bounded_duration_secs": 20, "graceful_shutdown": true},
+  "receipt": {
+    "BTCUSDT-PERP.BINANCE": {"book_deltas": 103, "native_ready": 103, "signals": 103, "signal_errors": 0, "crossed": 0, "last_sequence": 426433613933},
+    "ETHUSDT-PERP.BINANCE": {"book_deltas": 78, "native_ready": 78, "signals": 78, "signal_errors": 0, "crossed": 0, "last_sequence": 426433613634},
+    "callback_errors": 0,
+    "orders_submitted": 0
+  },
+  "execution": {"credentials_used": false, "execution_client": false, "orders_submitted": 0, "venue_orders": false},
+  "verification": {"runner_exit_code": 0, "py_compile": "PASS", "json_validation": "PASS"},
+  "boundary": "Proves NT LiveNode + native Binance Futures TESTNET public WebSocket L2 receipt for two Futures InstrumentIds and Rust signal snapshot invocation. Does not prove order execution, fills, markout, profitability, reconnect, scaling, or production readiness.",
+  "production_readiness": "NOT_READY"
+}

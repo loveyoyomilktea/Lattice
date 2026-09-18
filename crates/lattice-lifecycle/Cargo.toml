@@ -1,0 +1,11 @@
+[package]
+name = "lattice-lifecycle"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+lattice-core = { path = "../market-maker-rs" }
+
+[lints]
+workspace = true

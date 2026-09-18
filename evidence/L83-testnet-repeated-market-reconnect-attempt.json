@@ -1,0 +1,42 @@
+{
+  "project": "Project Lattice",
+  "gate": "L83_testnet_repeated_market_reconnect_attempt",
+  "status": "PARTIAL_TESTNET_RECONNECT_OBSERVATION",
+  "runner": "scripts/nt_rc4_formal_testnet_multisymbol.py",
+  "environment": "Binance Futures TESTNET",
+  "fixture_symbols": ["BTCUSDT", "ETHUSDT"],
+  "parameters": {
+    "inside_spread": true,
+    "request_reconnect": true,
+    "reconnect_endpoint": "market",
+    "requested_reconnect_count": 2,
+    "entry_timeout_quotes": 150,
+    "flatten_delay_quotes": 0
+  },
+  "reconnect": {
+    "requested": 1,
+    "succeeded": 1,
+    "subscriptions_restored": true,
+    "order_book_snapshots_rebuilt": true,
+    "second_reconnect": "not_triggered; runner requires 200 QuoteTicks and ETH reached 93"
+  },
+  "lifecycle": {
+    "BTCUSDT": {"entry_filled_quantity": 0.001, "entry_liquidity": "MAKER", "flatten_filled_quantity": 0.001, "flatten_liquidity": "TAKER", "position_closed": true, "realized_net": -0.05384556},
+    "ETHUSDT": {"entry_filled_quantity": 0.010, "entry_liquidity": "MAKER", "flatten_filled_quantity": 0.010, "flatten_liquidity": "TAKER", "position_closed": true, "realized_net": -0.01616796}
+  },
+  "termination": {
+    "runner_exit_code": 0,
+    "external_timeout_used": false,
+    "runner_cleanup": {"canceled_open_orders": 0, "remaining_open_orders": 0, "nonzero_positions": 0, "remote_terminal_clean": true},
+    "independent_signed_preflight": {"can_trade": true, "position_mode": "HEDGE", "hedge_mode": true, "remote_open_orders": 0, "remote_nonzero_positions": 0}
+  },
+  "limitations": [
+    "Only one of the requested two reconnects occurred; this is an incomplete reconnect cohort.",
+    "The result proves one market-stream reconnect with lifecycle completion, not repeated reconnect stability.",
+    "One round trip per symbol and negative realized net are observation only; no strategy tuning is authorized.",
+    "No trading-stream reconnect, long-duration recovery, queue calibration, or production evidence.",
+    "BTCUSDT and ETHUSDT remain mutable development fixtures, not final universe or capacity limit.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

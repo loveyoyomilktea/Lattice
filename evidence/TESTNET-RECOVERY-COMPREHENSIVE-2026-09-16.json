@@ -1,0 +1,50 @@
+{
+  "project": "Project Lattice",
+  "gate": "TESTNET-RECOVERY-COMPREHENSIVE-2026-09-16",
+  "status": "FAIL_CLOSED_INCIDENT",
+  "environment": "Binance Futures TESTNET",
+  "configured_symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT"
+  ],
+  "runner_exit_code": 0,
+  "runner_natural_shutdown": true,
+  "observed_incident": "late SOLUSDT maker fill after reduce-only flatten; NT logged fill for closed position and created a new position",
+  "cleanup": {
+    "canceled_open_orders": 0,
+    "nonzero_positions": 0,
+    "remaining_open_orders": 0,
+    "remote_terminal_clean": true,
+    "request_budget": {
+      "categories": {
+        "signed:GET:/fapi/v1/openOrders": 2,
+        "signed:GET:/fapi/v2/positionRisk": 1
+      },
+      "configured": 20,
+      "remaining": 17,
+      "used": 3
+    }
+  },
+  "remote_readback_after_cleanup": {
+    "canceled_open_orders": 0,
+    "nonzero_positions": 0,
+    "remaining_open_orders": 0,
+    "remote_terminal_clean": true,
+    "request_budget": {
+      "categories": {
+        "signed:GET:/fapi/v1/openOrders": 2,
+        "signed:GET:/fapi/v2/positionRisk": 1
+      },
+      "configured": 20,
+      "remaining": 17,
+      "used": 3
+    }
+  },
+  "retries": 0,
+  "quarantine_restored": true,
+  "production": "NOT_READY",
+  "raw_log": "evidence/TESTNET-RECOVERY-COMPREHENSIVE-latest.log",
+  "cleanup_log": "evidence/TESTNET-RECOVERY-INCIDENT-CLEANUP-latest.log",
+  "boundary": "Lifecycle incident and cleanup evidence only; not PASS, not profitability, not production evidence"
+}

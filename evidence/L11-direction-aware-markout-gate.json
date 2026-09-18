@@ -1,0 +1,10 @@
+{
+  "phase": "L11 direction-aware markout attribution gate",
+  "project": "/root/nt-v2-market-maker",
+  "scope": "Research-only accounting helper and runner receipt field",
+  "implementation": "mid_markout_bps(side, entry_mid, horizon_mid)",
+  "contracts": {"BUY": "(horizon_mid-entry_mid)/entry_mid*10000", "SELL": "(entry_mid-horizon_mid)/entry_mid*10000"},
+  "tests": {"buy_positive_move": "PASS", "sell_favorable_move": "PASS", "focused_pytest": "9 passed", "py_compile": "PASS", "cargo_test": "PASS", "clippy": "PASS", "fmt": "PASS"},
+  "gate_decision": "RESEARCH_ONLY",
+  "evidence_boundary": "Direction-aware markout attribution is now explicitly tested for BUY and SELL. It does not change default quote behavior, risk limits, execution semantics, or production status."
+}

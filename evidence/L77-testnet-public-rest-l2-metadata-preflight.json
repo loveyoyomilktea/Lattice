@@ -1,0 +1,22 @@
+{
+  "project": "Project Lattice",
+  "gate": "L77_testnet_public_rest_l2_metadata_preflight",
+  "status": "PASS_PUBLIC_REST_ONLY",
+  "runner": "scripts/binance_testnet_public_l2_preflight.py",
+  "environment": "Binance Futures TESTNET public REST",
+  "credentials_used": false,
+  "execution_client": false,
+  "orders_submitted": 0,
+  "results": {
+    "BTCUSDT": {"metadata_matches": 1, "status": "TRADING", "contract_type": "PERPETUAL", "quote_asset": "USDT", "price_precision": 2, "quantity_precision": 4, "depth_bids": 20, "depth_asks": 20, "crossed": false, "last_update_id": 427396970708, "best_bid": "76661.40", "best_ask": "76678.80"},
+    "ETHUSDT": {"metadata_matches": 1, "status": "TRADING", "contract_type": "PERPETUAL", "quote_asset": "USDT", "price_precision": 2, "quantity_precision": 3, "depth_bids": 20, "depth_asks": 20, "crossed": false, "last_update_id": 427396969194, "best_bid": "2476.69", "best_ask": "2476.85"}
+  },
+  "verification": {"runner_exit_code": 0, "status_from_runner": "PASS_PUBLIC_REST_ONLY", "json_valid": true},
+  "limitations": [
+    "Public REST depth snapshots do not prove NT native WebSocket sequence integrity or reconnect recovery.",
+    "No signed account state, position mode, open-order, or position preflight was performed.",
+    "No execution, fill, markout, fee, profitability, or production evidence.",
+    "Symbols are mutable development fixtures, not final universe or system limit."
+  ],
+  "production_readiness": "NOT_READY"
+}

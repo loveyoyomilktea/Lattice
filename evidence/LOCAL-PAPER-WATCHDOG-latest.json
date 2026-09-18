@@ -1,0 +1,13 @@
+{
+  "status": "PASS_LOCAL_WATCHDOG",
+  "heartbeat_at": 1789691562.6137576,
+  "venue_connected": false,
+  "orders_submitted": 0,
+  "production_readiness": "NOT_READY",
+  "scope": "local Paper/Shadow receipt freshness contract",
+  "watchdog_validation": {
+    "valid": true,
+    "alert": null,
+    "age_seconds": 0.0
+  }
+}

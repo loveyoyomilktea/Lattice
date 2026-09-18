@@ -1,0 +1,1 @@
+{"canceled_open_orders": 0, "nonzero_positions": 0, "remaining_open_orders": 0, "remote_terminal_clean": true, "request_budget": {"categories": {"signed:GET:/fapi/v1/openOrders": 2, "signed:GET:/fapi/v2/positionRisk": 1}, "configured": 20, "remaining": 17, "used": 3}}

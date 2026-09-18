@@ -1,0 +1,81 @@
+{
+  "project": "Project Lattice",
+  "gate": "L112_bounded_order_enabled_testnet_lifecycle_only_after_fresh_preflight",
+  "status": "PARTIAL_PASS_TESTNET_LIFECYCLE",
+  "environment": "Binance Futures TESTNET",
+  "runner": "scripts/nt_rc4_formal_testnet_lifecycle.py",
+  "configured_fixture_scope": ["BTCUSDT"],
+  "preflight": {
+    "fresh_signed_readonly": true,
+    "account_can_trade": true,
+    "position_mode": "HEDGE",
+    "open_orders_before": 0,
+    "nonzero_positions_before": 0,
+    "metadata": "native NT instrument resolution completed; BTCUSDT-PERP.BINANCE subscribed"
+  },
+  "execution_lifecycle": {
+    "quote_ticks": 54,
+    "normal_entry": {
+      "side": "BUY",
+      "quantity": "0.003",
+      "order_type": "LIMIT",
+      "post_only": true,
+      "reduce_only": false,
+      "submitted": 1,
+      "accepted": 1,
+      "filled": 1,
+      "liquidity_side": "MAKER",
+      "venue_order_id": "28586304161",
+      "fill_price": "76789.80",
+      "commission": "0.04607388 USDT"
+    },
+    "emergency_flatten": {
+      "side": "SELL",
+      "quantity": "0.003",
+      "order_type": "MARKET",
+      "post_only": false,
+      "reduce_only": true,
+      "submitted": 1,
+      "accepted": 1,
+      "filled": 1,
+      "liquidity_side": "TAKER",
+      "venue_order_id": "28586304295",
+      "fill_price": "76788.30",
+      "commission": "0.09214596 USDT"
+    },
+    "position_closed_event": true,
+    "strategy_errors": []
+  },
+  "remote_readback": {
+    "independent_readback": true,
+    "account_can_trade": true,
+    "position_mode": "HEDGE",
+    "open_orders_before_cleanup": 0,
+    "nonzero_positions_before_cleanup": 0,
+    "canceled_open_orders": 0,
+    "remaining_open_orders": 0,
+    "nonzero_positions_after": 0,
+    "remote_terminal_clean": true
+  },
+  "process": {
+    "tool_timeout_seconds": 240,
+    "observed": "runner received SIGTERM during NT residual-event wait after lifecycle completion",
+    "process_remaining_after_timeout": false,
+    "runner_exit_code": 124,
+    "termination_status": "NOT_CLEANLY_VERIFIED_WITHIN_TOOL_TIMEOUT"
+  },
+  "quality": {
+    "targeted_python_tests": "13 passed",
+    "cargo_test_workspace": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "evidence_boundary": "Real TESTNET order submit/accept/fill/cancel-readback lifecycle and explicit maker/taker attribution for one BTCUSDT fixture round trip.",
+  "limitations": [
+    "Single mutable development fixture; not final universe or capacity evidence.",
+    "One round trip; no profitability or production-performance claim.",
+    "Maker entry and taker flatten are intentionally reported separately; realized result was negative before any broader inference.",
+    "Runner termination was tool-timeout affected, so the gate remains PARTIAL_PASS rather than PASS.",
+    "No default A&S, queue weight, candidate, or production configuration was changed.",
+    "Production readiness remains NOT_READY."
+  ]
+}

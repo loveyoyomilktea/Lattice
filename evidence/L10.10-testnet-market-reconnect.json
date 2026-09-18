@@ -1,0 +1,36 @@
+{
+  "phase": "L10.10 controlled same-session Binance Futures TESTNET market-data reconnect",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "environment": "BINANCE_FUTURES_TESTNET",
+  "account_alias": "ACCOUNT-A",
+  "instrument": "BTCUSDT-PERP.BINANCE",
+  "runner": "scripts/nt_rc4_formal_testnet_multisymbol.py",
+  "reconnect_request": {
+    "enabled_by": "LATTICE_TESTNET_REQUEST_RECONNECT=1",
+    "client_id": "BINANCE",
+    "endpoint": "binance-futures-market-streams",
+    "request_result": "accepted",
+    "observed": [
+      "Requested socket reconnect",
+      "WebSocket reconnected, restoring subscriptions",
+      "WebSocket reconnected, rebuilding order book snapshots"
+    ]
+  },
+  "runtime": {
+    "quote_ticks_after_reconnect": 416,
+    "entry_orders_submitted": 1,
+    "entry_fills": 0,
+    "orders_canceled_by_cleanup": 1,
+    "callback_errors": 0,
+    "tracebacks": 0
+  },
+  "remote_terminal_readback": {
+    "remaining_open_orders": 0,
+    "nonzero_positions": 0,
+    "remote_terminal_clean": true
+  },
+  "local_validation": {"python_tests": "8 passed", "py_compile": "PASS", "cargo_test_workspace": "PASS", "cargo_clippy_deny_warnings": "PASS", "cargo_fmt_check": "PASS"},
+  "status": "PASS_WITHOUT_FILL",
+  "evidence_boundary": "A same-session Binance Futures TESTNET market-data socket reconnect was explicitly requested through NautilusTrader Strategy.reconnect_socket using the adapter's exact endpoint, accepted by LiveNode, and observed restoring subscriptions and rebuilding order book snapshots. The order was not filled and was safely canceled; no execution reconnect, fill continuity, profitability, multi-symbol reconnect, or production readiness is claimed."
+}

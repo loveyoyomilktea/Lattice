@@ -1,0 +1,7 @@
+{
+  "manual_blocked": true,
+  "status": 418,
+  "recorded_at": 1789469605,
+  "reason": "Binance TESTNET HTTP 418 observed twice; operator quarantine until explicit clearance",
+  "retry_policy": "Do not request Binance REST or start order-enabled runners while manual_blocked is true"
+}

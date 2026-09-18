@@ -1,0 +1,45 @@
+{
+  "project": "Project Lattice",
+  "gate": "L14_nt_native_l2_signal_to_as_quote_plan",
+  "status": "PASS_WITH_EXPECTED_EDGE_REJECTIONS",
+  "evidence_level": "local NT rc4 BacktestEngine native L2 receipt-only",
+  "runner": "/root/nt-v2-market-maker/scripts/nt_rc4_l2_receipt.py",
+  "runtime": {
+    "python": "/root/nt-v2-market-maker/.venv-nt-rc4/bin/python",
+    "nautilus_trader": "2.0.0rc4",
+    "nt_source_commit": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d",
+    "pyo3_artifact": "/root/nt-v2-market-maker/target/release/lattice_py.so"
+  },
+  "receipt": {
+    "instrument": "BTCUSDT.BINANCE",
+    "book_deltas": 201,
+    "native_snapshot_ready": true,
+    "crossed_book_count": 0,
+    "signal_updates": 96,
+    "signal_errors": 0,
+    "quote_plan_updates": 63,
+    "quote_plan_errors": 33,
+    "quote_plan_error_class": "InsufficientExpectedEdge",
+    "admission_updates": 63,
+    "admission_rejections": 0,
+    "callback_errors": 0,
+    "orders_submitted": 0
+  },
+  "verification": {
+    "runner_exit_code": 0,
+    "python_tests": "44 passed",
+    "cargo_test_workspace": "PASS",
+    "cargo_clippy_workspace_all_targets_deny_warnings": "PASS",
+    "cargo_fmt_check": "PASS"
+  },
+  "interpretation": {
+    "baseline": "A&S compute_quote_plan is executed before signal overlay",
+    "overlay": "OBI signal is passed through an explicit nonzero reservation-price weight; OFI/queue weights remain zero in this receipt fixture",
+    "fail_closed": "33 narrow-spread observations were rejected because expected edge did not cover the configured maker fee/edge floor; core was not weakened",
+    "execution_client": false,
+    "venue_contact": false
+  },
+  "boundary": "Proves the native L2 callback reaches signal snapshot, A&S baseline, explicit signal overlay, and admission through the loaded PyO3 artifact. The 33 expected-edge rejections remain an economics fixture observation, not a production failure. Does not prove live venue execution, fills, markout, profitability, reconnect, or production readiness.",
+  "production_readiness": "NOT_READY",
+  "default_quote_change": "BLOCKED"
+}

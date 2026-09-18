@@ -1,0 +1,39 @@
+{
+  "phase": "L10.9 controlled real Testnet partial-fill continuation attempt",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "environment": "BINANCE_FUTURES_TESTNET",
+  "account_alias": "ACCOUNT-A",
+  "credential_values_logged": false,
+  "runner": "scripts/nt_rc4_formal_testnet_lifecycle.py",
+  "configuration": {
+    "instrument": "BTCUSDT-PERP.BINANCE",
+    "entry_quantity": 0.003,
+    "entry_price_mode": "inside_spread_one_tick_below_ask",
+    "post_only": true,
+    "flatten_reduce_only": true
+  },
+  "runtime": {
+    "entry_submitted": 1,
+    "entry_accepted": 1,
+    "entry_fill_events": 1,
+    "entry_filled_quantity": 0.003,
+    "entry_liquidity_side": "MAKER",
+    "flatten_submitted": 1,
+    "flatten_accepted": 1,
+    "flatten_fill_events": 1,
+    "flatten_filled_quantity": 0.003,
+    "flatten_liquidity_side": "TAKER",
+    "position_closed": 1,
+    "callback_errors": 0,
+    "tracebacks": 0
+  },
+  "remote_terminal_readback": {
+    "open_orders": 0,
+    "nonzero_positions": 0,
+    "remote_terminal_clean": true
+  },
+  "status": "PARTIAL_PASS",
+  "partial_fill_observed": false,
+  "evidence_boundary": "The exact release Rust/PyO3 tracker handled a fresh real 0.003 BTC maker fill and reduce-only flatten with clean remote readback. The more aggressive inside-spread price improved execution but the venue delivered the entry as one full fill, not multiple partial fills. Therefore fresh real multi-partial-fill continuation remains unproven; no PASS upgrade is made."
+}

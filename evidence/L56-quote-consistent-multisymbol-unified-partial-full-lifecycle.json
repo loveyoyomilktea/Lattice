@@ -1,0 +1,41 @@
+{
+  "project": "Project Lattice",
+  "gate": "L56_quote_consistent_multisymbol_unified_partial_full_lifecycle",
+  "status": "PASS_LOCAL_BACKTEST",
+  "evidence_boundary": "Isolated deterministic NT rc4 BacktestEngine fixture; synthetic ask depth and fill prices are derived consistently from the unified Rust/PyO3 quote plan. Not venue, Testnet, profitability, or production evidence.",
+  "runtime": {
+    "runner": "scripts/nt_rc4_local_multisymbol_unified_quote_fixture.py",
+    "engine": "BacktestEngine",
+    "runner_exit_code": 0,
+    "orders_submitted_to_venue": 0,
+    "legacy_l54_runner_preserved": true
+  },
+  "fixture_contract": {
+    "symbols": ["BTCUSDT.BINANCE", "ETHUSDT.BINANCE"],
+    "state_model": "independent strategy instance per instrument",
+    "synthetic_ask_depth": true,
+    "fill_price_source": "actual unified compute_signal_quote_plan bid_price",
+    "default_as_parameters_changed": false,
+    "signal_overlay_weights": {"obi": 0.0, "ofi": 0.0, "queue": 0.0, "volatility_spread": 0.0}
+  },
+  "states": {
+    "BTCUSDT.BINANCE": {"book_deltas": 202, "submit_requests": 1, "accepted": 1, "partial_fills": 1, "final_fills": 1, "filled_quantity": "0.002", "maker_fills": 2, "emergency_submitted": 1, "emergency_filled": 1, "emergency_reduce_only_seen": true, "position_opened": true, "position_closed": true, "errors": 0},
+    "ETHUSDT.BINANCE": {"book_deltas": 202, "submit_requests": 1, "accepted": 1, "partial_fills": 1, "final_fills": 1, "filled_quantity": "0.002", "maker_fills": 2, "emergency_submitted": 1, "emergency_filled": 1, "emergency_reduce_only_seen": true, "position_opened": true, "position_closed": true, "errors": 0}
+  },
+  "verification": {
+    "python_full_tests": "PASS, 54 passed",
+    "py_compile": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "historical_blocker_resolved": "L55 old fixture used original best-bid fill prices and lacked an initial ask side; L56 isolates the fixture migration and derives fills from the actual planner output.",
+  "limitations": [
+    "Synthetic local fills do not prove venue-side partial-fill behavior.",
+    "Signal overlay is disabled, so no improvement over baseline is claimed.",
+    "The fixture is development-only and does not define final universe or system limits.",
+    "No Binance Testnet order or fill was submitted.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

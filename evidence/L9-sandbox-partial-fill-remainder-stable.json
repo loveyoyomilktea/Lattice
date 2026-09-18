@@ -1,0 +1,30 @@
+{
+  "phase": "L9 Sandbox partial-fill remainder stable after multi-order tracking fix",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "environment": "Environment.SANDBOX",
+  "strategy": "SandboxOpenCloseStrategy",
+  "instrument": "BTCUSDT.BINANCE",
+  "runtime": {
+    "book_deltas": 19,
+    "entry_submitted": 1,
+    "entry_filled_events": 8,
+    "entry_filled_quantity": 0.0009999999999999998,
+    "flatten_submitted": 1,
+    "flatten_filled_events": 8,
+    "flatten_filled_quantity": 0.0009999999999999998,
+    "flatten_pending_quantity": 0.0,
+    "flatten_orders_remaining": 0,
+    "position_opened": 1,
+    "position_closed": 1,
+    "maker_fills": 0,
+    "taker_fills": 16,
+    "total_commission": 0.157608,
+    "flatten_reduce_only": true,
+    "errors": []
+  },
+  "fix": "Track all flatten orders by client_order_id; reconcile cumulative entry fills against cumulative filled and pending flatten quantities; clamp tiny floating-point residue to zero.",
+  "status": "PASS",
+  "prior_blocked_evidence": "evidence/L9-sandbox-partial-fill-remainder-blocked.json",
+  "evidence_boundary": "Local NT rc4 Sandbox simulated partial-fill continuation and reduce-only cleanup passed with all tracked remainder cleared and PositionClosed. This is not real venue/Testnet/production evidence."
+}

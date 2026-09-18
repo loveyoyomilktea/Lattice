@@ -1,0 +1,15 @@
+{
+  "phase": "L5 remote reconciliation PyO3 binding",
+  "project": "/root/nt-v2-market-maker",
+  "artifact": "target/release/lattice_py.so",
+  "artifact_sha256": "1fe6283a8753907967f98e9765b40e9aafdfad67b32834fa9476b4927b5435f9",
+  "contracts": {
+    "owned_and_foreign_order_tuple": [1, 1, 0, true],
+    "nonzero_position_tuple": [0, 0, 1, false],
+    "python_import": "PASS",
+    "network_calls": 0,
+    "remote_mutations": 0
+  },
+  "status": "PASS",
+  "evidence_boundary": "Python can pass supplied remote snapshots into the Rust reconciliation core through the exact release PyO3 artifact. No network read or remote mutation was performed; Testnet account reconciliation and reconnect remain unproven."
+}

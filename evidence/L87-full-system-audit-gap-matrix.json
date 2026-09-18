@@ -1,0 +1,51 @@
+{
+  "project": "Project Lattice",
+  "gate": "L87_full_system_audit_gap_matrix",
+  "status": "PASS_AUDIT_BASELINE_WITH_PRODUCTION_BLOCKERS",
+  "repository": "/root/nt-v2-market-maker",
+  "verified_baseline": {
+    "python_tests": "55 passed",
+    "python_tests_collected": 55,
+    "rust_workspace_tests": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS",
+    "native_release_artifact": "target/release/lattice_py.so loaded and called",
+    "latest_testnet_evidence": "L86 trading-stream reconnect with active-position flatten",
+    "remote_terminal_state": {"open_orders": 0, "nonzero_positions": 0, "position_mode": "HEDGE", "can_trade": true},
+    "current_order_enabled_runner": "stopped",
+    "git_state": "no commits; repository files untracked"
+  },
+  "component_matrix": [
+    {"component": "NT rc4 native Data/Execution/LiveNode", "status": "PASS_TESTNET_RECEIPT_AND_EXECUTION", "evidence": ["L49", "L62", "L64", "L86"], "blocking_gap": "long-duration production-like stability"},
+    {"component": "A&S baseline and fee-aware passive quote", "status": "PASS_LOCAL_AND_TESTNET_LIFECYCLE_PATH", "evidence": ["L48", "L56", "L81", "L86"], "blocking_gap": "no multi-sample fee-adjusted profitability evidence"},
+    {"component": "microprice/OBI current-state fair value", "status": "WIRED_WITH_LOCAL_AND_RECEIPT_EVIDENCE", "evidence": ["L48", "L49", "L74", "L75"], "blocking_gap": "stratified adverse-selection improvement not proven"},
+    {"component": "OFI/signed trade flow", "status": "IMPLEMENTED_AND_PARTIALLY_WIRED", "evidence": ["L48", "L63", "L64"], "blocking_gap": "micro-alpha shadow labels and promotion evidence"},
+    {"component": "queue proxy/context", "status": "SHADOW_ONLY", "evidence": ["L66", "L67", "L73", "L74"], "blocking_gap": "not venue queue position; default weight remains zero"},
+    {"component": "per-instrument runtime quote state", "status": "PASS_RECEIPT_ONLY", "evidence": ["L74", "L75"], "blocking_gap": "full execution ownership integration and restart adoption"},
+    {"component": "order lifecycle/partial fill/finalize", "status": "PASS_BOUNDED_TESTNET", "evidence": ["L80", "L81", "L82"], "blocking_gap": "broader fault-injection and long-run cohort"},
+    {"component": "market-stream reconnect", "status": "PASS_BOUNDED_TESTNET", "evidence": ["L84", "L85"], "blocking_gap": "long-duration repeated recovery"},
+    {"component": "trading-stream reconnect", "status": "PASS_SINGLE_BOUNDED_TESTNET", "evidence": ["L86"], "blocking_gap": "repeated/long-duration recovery"},
+    {"component": "dynamic universe", "status": "PASS_LOCAL_CODE_TESTS_ONLY", "evidence": ["Rust universe tests"], "blocking_gap": "runtime metadata reload and hot add/remove not venue-verified"},
+    {"component": "portfolio risk/pending exposure", "status": "PASS_LOCAL_NATIVE_TESTS", "evidence": ["Rust risk/admission tests"], "blocking_gap": "active multi-symbol runtime integration under changing universe"},
+    {"component": "attribution", "status": "IMPLEMENTED_SINGLE_SAMPLE_OBSERVATION", "evidence": ["L80", "L81", "L82", "L86"], "blocking_gap": "multi-horizon, stratified, sufficient cohort"},
+    {"component": "long-duration Paper/Shadow", "status": "NOT_PROVEN", "evidence": [], "blocking_gap": "service supervision, metrics, memory, latency, recovery"},
+    {"component": "production account/operations", "status": "NOT_READY", "evidence": [], "blocking_gap": "production metadata, permissions, kill switch, rollout, monitoring, recovery"}
+  ],
+  "priority_gaps": [
+    "micro-alpha signal contract, future-mid labels, frozen baseline/candidate A/B, and stratified attribution",
+    "long-duration TESTNET shadow and Paper/Sandbox stability",
+    "runtime metadata reload and dynamic universe hot add/remove with draining/reconciliation",
+    "repeated trading-stream recovery and broader failure injection",
+    "production operations and account-isolation review",
+    "README and stale documentation update to reflect actual NT/Testnet state"
+  ],
+  "hard_boundaries": [
+    "No default A&S/quote behavior change from current observations",
+    "No queue-weight promotion from current evidence",
+    "No production connection",
+    "Current symbols are mutable development fixtures, not final universe or system limits",
+    "Testnet execution evidence is not production performance evidence"
+  ],
+  "next_gate": "L89_micro_alpha_shadow_runtime_future_mid_cohort",
+  "production_readiness": "NOT_READY"
+}

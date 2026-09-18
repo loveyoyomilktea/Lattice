@@ -1,0 +1,36 @@
+{
+  "phase": "Project Lattice complete isolation remediation",
+  "project": "/root/nt-v2-market-maker",
+  "status": "ISOLATED_RUNTIME_VERIFIED",
+  "isolated_runtime": {
+    "python": "/root/nt-v2-market-maker/.venv-nt-rc4/bin/python",
+    "python_version": "3.12.3",
+    "nautilus_trader_version": "2.0.0rc4",
+    "nautilus_import": "/root/nt-v2-market-maker/.venv-nt-rc4/lib/python3.12/site-packages/nautilus_trader",
+    "nautilus_source": "/root/nt-v2-market-maker/vendor/nautilus-trader",
+    "nautilus_source_commit": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d",
+    "pyo3_artifact": "/root/nt-v2-market-maker/target/release/lattice_py.so",
+    "old_project_binding_present": false
+  },
+  "isolation_checks": {
+    "old_path_references_in_visible_project": 0,
+    "old_path_references_in_local_venv": 0,
+    "old_project_symlinks": 0,
+    "old_project_runtime_reused": false,
+    "old_project_business_source_reused": false,
+    "local_maker_lifecycle": "PASS",
+    "local_partial_fill": "PASS",
+    "local_subscription_control": "PASS",
+    "local_l2_receipt": "PASS",
+    "localenv_testnet_smoke": {"instrument": "BTCUSDT-PERP.BINANCE", "entry_maker_fill": true, "reduce_only_flatten": true, "position_closed": true, "remote_terminal_clean": true}
+  },
+  "quality_gates": {
+    "python_tests": "30 passed",
+    "py_compile": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_clippy_deny_warnings": "PASS",
+    "cargo_fmt_check": "PASS",
+    "provenance_json": "PASS"
+  },
+  "evidence_boundary": "Project Lattice no longer depends on the old project's filesystem path or Python runtime. NautilusTrader rc4 is now available from the Lattice-local runtime and vendored source. This proves isolation and local regression only; it does not upgrade prior Testnet evidence to production readiness."
+}

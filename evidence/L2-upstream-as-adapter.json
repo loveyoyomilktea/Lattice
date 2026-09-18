@@ -1,0 +1,25 @@
+{
+  "phase": "L2 upstream A&S adapter boundary",
+  "project": "Project Lattice",
+  "upstream": {
+    "repository": "https://github.com/joaquinbejar/market-maker-rs",
+    "tag": "v0.3.0",
+    "commit": "36899f3e910997400bc95c3a8f3606776c002fbe"
+  },
+  "adapter_crate": "crates/lattice-adapter",
+  "behavior": {
+    "f64_to_decimal_boundary": "PASS",
+    "upstream_a_s_call": "PASS",
+    "non_finite_input_rejection": "PASS",
+    "post_only": true,
+    "reduce_only": false,
+    "execution_side_effects": false
+  },
+  "verification": {
+    "cargo_test_workspace": "PASS",
+    "workspace_tests_passed": 9,
+    "cargo_clippy_deny_warnings": "PASS",
+    "cargo_fmt_check": "PASS"
+  },
+  "evidence_boundary": "This proves the pinned upstream A&S function is called through an isolated Rust adapter with input validation and maker-only output flags. It does not prove NT rc4 native L2 receipt, execution, fill, venue calibration, Testnet, profitability, or production readiness."
+}

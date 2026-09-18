@@ -1,0 +1,43 @@
+{
+  "phase": "L10.11 controlled real Testnet multi-symbol lifecycle",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "environment": "BINANCE_FUTURES_TESTNET",
+  "account_alias": "ACCOUNT-A",
+  "credential_values_logged": false,
+  "runner": "scripts/nt_rc4_formal_testnet_multisymbol.py",
+  "configured_symbols": ["BTCUSDT", "ETHUSDT"],
+  "fixture_boundary": "BTCUSDT/ETHUSDT are a mutable development Testnet fixture for this run, not the final production universe or a system limit.",
+  "quantities": {"BTCUSDT": "0.001", "ETHUSDT": "0.01"},
+  "runtime": {
+    "BTCUSDT": {
+      "normal_order": {"submitted": 1, "accepted": 1, "post_only": true, "reduce_only": false},
+      "entry_fill_events": 1,
+      "entry_filled_quantity": "0.0007",
+      "entry_liquidity_side": "MAKER",
+      "flatten_orders": 1,
+      "flatten_fill_events": 1,
+      "flatten_quantity": "0.0007",
+      "flatten_reduce_only": true,
+      "position_closed": true,
+      "target_completed": false
+    },
+    "ETHUSDT": {
+      "normal_order": {"submitted": 1, "accepted": 1, "post_only": true, "reduce_only": false},
+      "entry_fill_events": 1,
+      "entry_filled_quantity": "0.010",
+      "entry_liquidity_side": "MAKER",
+      "flatten_orders": 1,
+      "flatten_fill_events": 1,
+      "flatten_quantity": "0.010",
+      "flatten_reduce_only": true,
+      "position_closed": true,
+      "target_completed": true
+    }
+  },
+  "safety_fix": "Strategy stop now occurs only when every configured instrument tracker is flat; one instrument cannot terminate another instrument's lifecycle.",
+  "remote_terminal_readback": {"open_orders": 0, "nonzero_positions": 0, "remote_terminal_clean": true},
+  "local_validation": {"python_tests": "8 passed", "py_compile": "PASS", "cargo_test_workspace": "PASS", "cargo_clippy_deny_warnings": "PASS", "cargo_fmt_check": "PASS"},
+  "status": "PARTIAL_PASS",
+  "evidence_boundary": "Real two-symbol NT rc4 Testnet startup, native data/execution, per-symbol maker submission, per-symbol Rust tracker flatten, and clean remote readback passed. BTCUSDT observed a partial entry of 0.0007 and exact flatten; ETHUSDT completed 0.010 entry and flatten. The BTC target was not fully completed before the bounded external timeout, so full multi-symbol target completion and reconnect soak remain pending. This is not production evidence."
+}

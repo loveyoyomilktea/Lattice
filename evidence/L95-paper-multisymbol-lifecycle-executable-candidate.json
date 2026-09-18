@@ -1,0 +1,37 @@
+{
+  "project": "Project Lattice",
+  "gate": "L95_paper_multisymbol_lifecycle_with_executable_candidate_isolation",
+  "status": "PASS_PAPER_LIFECYCLE_RESEARCH_OBSERVATION",
+  "runner": "scripts/paper_multisymbol_lifecycle.py",
+  "environment": "Local deterministic Paper/Replay fixture",
+  "instruments": ["BTC", "ETH"],
+  "candidate_definition": "executable candidate bid is shifted +0.05 versus baseline bid",
+  "fill_model": "candidate BUY fills only when aggressor_side=SELL and trade_price reaches candidate bid; flatten uses actual filled quantity",
+  "fee_model": {"maker_fee_rate": 0.0002, "flatten_fee_rate": 0.0004},
+  "aggregate": {
+    "baseline": {"cases": 2, "fills": 0, "partial_fills": 0, "flattened_quantity": 0.0, "open_quantity": 0.0, "maker_fee": 0.0, "flatten_fee": 0.0, "realized_net": 0.0, "position_isolated": true},
+    "candidate": {"cases": 2, "fills": 2, "partial_fills": 2, "flattened_quantity": 1.1, "open_quantity": 0.0, "maker_fee": 0.0358988, "flatten_fee": 0.071848, "realized_net": 0.0182532, "position_isolated": true}
+  },
+  "per_instrument": {
+    "BTC": {"entry_quantity": 0.4, "flattened_quantity": 0.4, "open_quantity": 0.0, "realized_net": -0.0798672},
+    "ETH": {"entry_quantity": 0.7, "flattened_quantity": 0.7, "open_quantity": 0.0, "realized_net": 0.0981204}
+  },
+  "execution_safety": {"default_quote_impact": false, "orders_submitted_to_venue": 0},
+  "validation": {"targeted_tests": "2 passed", "python_full_tests": "69 passed", "py_compile": "PASS", "json_validation": "PASS", "git_diff_check": "PASS"},
+  "interpretation": {
+    "candidate_lifecycle_isolated": true,
+    "partial_fill_flatten_proven_in_paper": true,
+    "candidate_improvement": "NOT_PROVEN",
+    "promotion_status": "RESEARCH_ONLY",
+    "note": "The candidate lifecycle is isolated and flattens actual filled quantity; the two-case mixed PnL is too small and synthetic for alpha or profitability conclusions."
+  },
+  "limitations": [
+    "Local deterministic Paper/Replay only; no venue execution evidence.",
+    "Only two synthetic cases; no parameter selection or profitability promotion.",
+    "No queue position, latency, amend/cancel, reject, reconnect, or portfolio risk stress in this harness.",
+    "Candidate remains research-only; default A&S and queue weight are unchanged.",
+    "Current cases are not the final universe or system limit.",
+    "Production readiness remains NOT_READY."
+  ],
+  "next_gate": "L96_dynamic_universe_runtime_metadata_reload_and_atomic_state"
+}

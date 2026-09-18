@@ -1,0 +1,20 @@
+{
+  "status": "PASS_LOCAL_PAPER_SOAK_RECEIPT_ONLY",
+  "iterations": 100000,
+  "cases_processed": 200000,
+  "fills": 200000,
+  "flattened_quantity": 125000.0,
+  "realized_net": -8751.749967002126,
+  "elapsed_seconds": 0.7720214070286602,
+  "iterations_per_second": 129530.08697631572,
+  "max_rss_kb": 17536,
+  "rss_max_bytes": 17956864,
+  "callback_latency_p50_seconds": 6.814952939748764e-06,
+  "callback_latency_p99_seconds": 1.350603997707367e-05,
+  "reconnect_recoveries": 0,
+  "reconciliation_checks": 200000,
+  "reconciliation_failures": 0,
+  "venue_connected": false,
+  "orders_submitted": 0,
+  "production_readiness": "NOT_READY"
+}

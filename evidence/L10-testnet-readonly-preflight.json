@@ -1,0 +1,22 @@
+{
+  "phase": "L10.2 Binance Futures TESTNET read-only preflight",
+  "project": "/root/nt-v2-market-maker",
+  "environment": "BINANCE_FUTURES_TESTNET",
+  "account_alias": "ACCOUNT-A",
+  "credential_source": "/etc/trading-prod/ACCOUNT-A/credentials.env",
+  "credential_values_logged": false,
+  "remote_read_only": true,
+  "remote_mutations": 0,
+  "orders_submitted": 0,
+  "preflight": {
+    "server_time_reachable": true,
+    "can_trade": true,
+    "hedge_mode": true,
+    "exchange_symbols": 735,
+    "open_orders": 0,
+    "nonzero_positions": 0,
+    "active_position_symbols": []
+  },
+  "status": "PASS",
+  "evidence_boundary": "Real Binance Futures TESTNET signed read-only preflight passed with clean remote orders/positions and Hedge Mode enabled. No order was submitted or mutated. This does not prove NT formal ExecutionEngine lifecycle, fill, flatten, economics, Testnet soak, or production readiness."
+}

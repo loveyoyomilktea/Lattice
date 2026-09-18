@@ -1,0 +1,47 @@
+{
+  "project": "Project Lattice",
+  "gate": "L43_live_nondefault_symbol_preflight_scope",
+  "status": "PASS_TESTNET_READ_ONLY",
+  "evidence_boundary": "Explicit SOLUSDT public metadata/depth and signed account preflight only; no LiveNode, execution, or order mutation.",
+  "runtime_scope": {
+    "environment_variable": "LATTICE_TESTNET_SYMBOLS=SOLUSDT",
+    "symbols": ["SOLUSDT"],
+    "final_universe_claim": false
+  },
+  "public_metadata_depth": {
+    "status": "PASS_PUBLIC_REST_ONLY",
+    "metadata_matches": 1,
+    "symbol_status": "TRADING",
+    "contract_type": "PERPETUAL",
+    "quote_asset": "USDT",
+    "price_precision": 4,
+    "quantity_precision": 2,
+    "depth_bids": 20,
+    "depth_asks": 20,
+    "crossed": false,
+    "credentials_used": false,
+    "orders_submitted": 0
+  },
+  "signed_native_preflight": {
+    "status": "PASS",
+    "position_mode": "HEDGE",
+    "can_trade": true,
+    "remote_open_orders": 0,
+    "remote_nonzero_positions": 0,
+    "live_node_created": false,
+    "orders_submitted": 0
+  },
+  "quality": {
+    "python_tests": 33,
+    "rust_workspace_tests": "PASS",
+    "clippy": "PASS",
+    "fmt": "PASS",
+    "json": "PASS",
+    "diff_check": "PASS"
+  },
+  "limitations": [
+    "SOLUSDT is a mutable development fixture, not a final universe or capacity limit.",
+    "No SOLUSDT Testnet order lifecycle or fill evidence.",
+    "Production readiness remains NOT_READY."
+  ]
+}

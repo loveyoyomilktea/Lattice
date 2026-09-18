@@ -1,0 +1,77 @@
+{
+  "status": "PASS_LOCAL_SUPERVISED_PAPER_RESTART_RECEIPT_ONLY",
+  "metrics": {
+    "completed_runs": 5,
+    "failed_runs": 0,
+    "latency_min_seconds": 0.11556795903015882,
+    "latency_p50_seconds": 0.11735116201452911,
+    "latency_max_seconds": 0.15997721906751394
+  },
+  "runs": [
+    {
+      "run": 1,
+      "returncode": 0,
+      "stdout_present": true,
+      "stderr_present": false,
+      "elapsed_seconds": 0.11735116201452911,
+      "status": "PASS_LOCAL_PAPER_SOAK_RECEIPT_ONLY",
+      "iterations": 10000,
+      "cases_processed": 20000,
+      "orders_submitted": 0,
+      "venue_connected": false
+    },
+    {
+      "run": 2,
+      "returncode": 0,
+      "stdout_present": true,
+      "stderr_present": false,
+      "elapsed_seconds": 0.11556795903015882,
+      "status": "PASS_LOCAL_PAPER_SOAK_RECEIPT_ONLY",
+      "iterations": 10000,
+      "cases_processed": 20000,
+      "orders_submitted": 0,
+      "venue_connected": false
+    },
+    {
+      "run": 3,
+      "returncode": 0,
+      "stdout_present": true,
+      "stderr_present": false,
+      "elapsed_seconds": 0.11582388705573976,
+      "status": "PASS_LOCAL_PAPER_SOAK_RECEIPT_ONLY",
+      "iterations": 10000,
+      "cases_processed": 20000,
+      "orders_submitted": 0,
+      "venue_connected": false
+    },
+    {
+      "run": 4,
+      "returncode": 0,
+      "stdout_present": true,
+      "stderr_present": false,
+      "elapsed_seconds": 0.11944576702080667,
+      "status": "PASS_LOCAL_PAPER_SOAK_RECEIPT_ONLY",
+      "iterations": 10000,
+      "cases_processed": 20000,
+      "orders_submitted": 0,
+      "venue_connected": false
+    },
+    {
+      "run": 5,
+      "returncode": 0,
+      "stdout_present": true,
+      "stderr_present": false,
+      "elapsed_seconds": 0.15997721906751394,
+      "status": "PASS_LOCAL_PAPER_SOAK_RECEIPT_ONLY",
+      "iterations": 10000,
+      "cases_processed": 20000,
+      "orders_submitted": 0,
+      "venue_connected": false
+    }
+  ],
+  "restart_count": 5,
+  "elapsed_seconds": 0.6299694599583745,
+  "venue_connected": false,
+  "orders_submitted": 0,
+  "production_readiness": "NOT_READY"
+}

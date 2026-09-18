@@ -1,0 +1,36 @@
+{
+  "project": "Project Lattice",
+  "gate": "L22_deterministic_paper_partial_fill_flatten",
+  "status": "PASS_DETERMINISTIC_LOCAL_LIFECYCLE",
+  "evidence_level": "local NT rc4 BacktestEngine deterministic TradeTick/L2 fixture",
+  "runner": "/root/nt-v2-market-maker/scripts/nt_rc4_local_partial_fill.py",
+  "instrument": "BTCUSDT.BINANCE",
+  "lifecycle": {
+    "book_deltas": 201,
+    "submit_requests": 1,
+    "submitted": 1,
+    "accepted": 1,
+    "partial_fills": 1,
+    "final_fills": 1,
+    "filled_quantity": 0.002,
+    "maker_fills": 2,
+    "emergency_reduce_only_seen": true,
+    "emergency_submit_requests": 1,
+    "emergency_submitted": 1,
+    "emergency_filled": 1,
+    "position_opened": true,
+    "position_closed": true,
+    "total_commission": 0.040754,
+    "markout_bps": [0.0, 0.0, -3.4352456200618344],
+    "post_only_seen": true,
+    "normal_reduce_only_seen": false
+  },
+  "execution": {"real_venue": false, "credentials_used": false, "testnet_orders": false, "orders_submitted_to_binance": 0},
+  "verification": {"runner_exit_code": 0, "status_from_runner": "PASS", "python_tests": "44 passed", "json_validation": "PASS"},
+  "interpretation": {
+    "proved": "Deterministic local NT lifecycle handles maker entry partial/full fills, incremental quantity accounting, explicit reduce-only flatten, PositionClosed, fees, and local markout observation.",
+    "not_proved": "Binance venue maker fills, real partial-fill behavior, Testnet flatten, profitability, or production readiness."
+  },
+  "boundary": "Synthetic local execution fixture only; deliberately separate from Binance Futures TESTNET and production evidence.",
+  "production_readiness": "NOT_READY"
+}

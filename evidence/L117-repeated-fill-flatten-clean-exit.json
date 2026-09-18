@@ -1,0 +1,73 @@
+{
+  "project": "Project Lattice",
+  "gate": "L117_repeat_bounded_testnet_fill_flatten_clean_exit_after_timer_cancellation",
+  "status": "PASS_TESTNET_REPEATED_FILL_FLATTEN_CLEAN_EXIT",
+  "environment": "Binance Futures TESTNET",
+  "instrument": "BTCUSDT-PERP.BINANCE",
+  "fixture_note": "mutable development fixture, not final universe",
+  "runs": [
+    {
+      "run": 1,
+      "fixture": "default maker entry",
+      "exit_code": 0,
+      "quote_ticks": 31,
+      "maker_entry_fills": 1,
+      "maker_entry_qty": "0.003",
+      "flatten_fills": 1,
+      "flatten_qty": "0.003",
+      "position_closed": 1,
+      "normal_post_only": true,
+      "normal_reduce_only": false,
+      "flatten_reduce_only": true,
+      "remote_terminal_clean": true,
+      "remote_remaining_open_orders": 0,
+      "remote_nonzero_positions": 0,
+      "realized_pnl_usdt": -0.15821514,
+      "log": "/root/.hermes/cache/terminal-output/out-1789466720-668053-2d90.log"
+    },
+    {
+      "run": 2,
+      "fixture": "LATTICE_TESTNET_INSIDE_SPREAD=1",
+      "exit_code": 0,
+      "quote_ticks": 5,
+      "maker_entry_fills": 1,
+      "maker_entry_qty": "0.001",
+      "maker_entry_terminal": "OrderExpired",
+      "flatten_fills": 1,
+      "flatten_qty": "0.001",
+      "position_closed": 1,
+      "normal_post_only": true,
+      "normal_reduce_only": false,
+      "flatten_reduce_only": true,
+      "remote_terminal_clean": true,
+      "remote_remaining_open_orders": 0,
+      "remote_nonzero_positions": 0,
+      "realized_pnl_usdt": -0.04893444,
+      "log": "/root/.hermes/cache/terminal-output/out-1789466795-668053-4110.log"
+    }
+  ],
+  "observed_lifecycle": "maker LIMIT post_only fill -> actual-quantity MARKET reduce_only flatten -> PositionClosed -> deferred ShutdownSystem -> residual events -> Event loop stopped",
+  "partial_entry_contract": "OrderExpired finalizes FlattenTracker target to actual entry-filled quantity before shutdown decision",
+  "shutdown_warning_absent": "Failed to send time event message: channel closed",
+  "safety": {
+    "orders_testnet_only": true,
+    "normal_orders_maker_only": true,
+    "flatten_exception_explicit_reduce_only_taker": true,
+    "production_connected": false,
+    "default_as_changed": false,
+    "default_queue_weight_changed": false
+  },
+  "quality": {
+    "python_targeted_tests": "11 passed",
+    "rust_workspace": "PASS",
+    "cargo_fmt": "PASS",
+    "cargo_clippy_deny_warnings": "PASS",
+    "py_compile": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "limitations": [
+    "Two bounded lifecycle observations, not profitability evidence",
+    "Observed realized net was negative in both samples; no promotion of quote logic",
+    "Not production readiness evidence"
+  ]
+}

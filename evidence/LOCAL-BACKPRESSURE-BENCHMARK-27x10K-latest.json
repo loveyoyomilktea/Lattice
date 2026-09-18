@@ -1,0 +1,15 @@
+{
+  "status": "PASS_LOCAL_BACKPRESSURE_RECEIPT_ONLY",
+  "symbols": 27,
+  "events_per_symbol": 10000,
+  "queue_size": 64,
+  "submitted_events": 270000,
+  "processed_events": 270000,
+  "dropped_events": 0,
+  "max_queue_depth": 27,
+  "elapsed_seconds": 2.0321787940338254,
+  "events_per_second": 132862.3252996635,
+  "venue_connected": false,
+  "orders_submitted": 0,
+  "production_readiness": "NOT_READY"
+}

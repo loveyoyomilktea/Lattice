@@ -1,0 +1,43 @@
+{
+  "project": "Project Lattice",
+  "gate": "L72_queue_direction_overlay_research",
+  "status": "PASS_LOCAL_RESEARCH_CONTRACT",
+  "evidence_boundary": "Local deterministic Rust/PyO3 queue-direction overlay comparison only; no execution, venue, profitability, or production evidence.",
+  "positive_vector": {
+    "queue_context": {"own_ahead": 2.0, "same_side_depth": 10.0, "opposite_depth": 5.0, "recent_trade_qty": 1.0, "same_side_trade": true},
+    "queue_pressure": 0.48333333333333334,
+    "queue_weight": 0.001,
+    "reservation_delta": 0.0004833333333351675
+  },
+  "negative_vector": {
+    "queue_context": {"own_ahead": 10.0, "same_side_depth": 10.0, "opposite_depth": 5.0, "recent_trade_qty": 1.0, "same_side_trade": false},
+    "queue_pressure": -0.08333333333333333,
+    "queue_weight": 0.001,
+    "reservation_delta": -0.00008333333333609971
+  },
+  "verified_invariants": {
+    "positive_queue_pressure_moves_reservation_up": true,
+    "negative_queue_pressure_moves_reservation_down": true,
+    "direction_and_reservation_sign_match": true,
+    "default_queue_weight_changed": false,
+    "orders_submitted": 0,
+    "execution_client": false
+  },
+  "verification": {
+    "targeted_test": "PASS, 1 passed",
+    "standalone_comparison": "PASS, exit code 0",
+    "python_full_tests": "PASS, 54 passed",
+    "py_compile": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "limitations": [
+    "This confirms directional arithmetic only, not queue signal quality or profitability.",
+    "own_ahead is a controlled input/proxy, not venue queue-position estimation.",
+    "Queue weight remains research-only and disabled in the default path.",
+    "No Testnet orders or fills were submitted.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

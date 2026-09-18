@@ -1,0 +1,25 @@
+{
+  "project": "Project Lattice",
+  "gate": "L34_mode_aware_restore_runtime_propagation",
+  "status": "PASS_LOCAL",
+  "evidence_boundary": "Local combined restore/reconciliation path only; actual NT/Binance adapter mode readback and restart wiring are not integrated.",
+  "verified": {
+    "mode_mismatch_propagates_through_combined_entrypoint": true,
+    "mode_mismatch_fail_closed": true,
+    "clean_netting_compatibility": true,
+    "remote_foreign_and_nonzero_state_policies": true,
+    "lifecycle_tests": 15,
+    "remote_mode_tests": 4
+  },
+  "commands": {
+    "tests": "cargo test --workspace",
+    "quality": "cargo clippy --workspace --all-targets -- -D warnings",
+    "format": "cargo fmt --all -- --check"
+  },
+  "limitations": [
+    "Actual mode remains caller-supplied.",
+    "No NT restart/service wiring.",
+    "No Testnet execution or production evidence.",
+    "Production readiness remains NOT_READY."
+  ]
+}

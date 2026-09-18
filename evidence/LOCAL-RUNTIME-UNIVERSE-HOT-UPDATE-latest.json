@@ -1,0 +1,49 @@
+{
+  "gate": "L98_nt_rc4_receipt_only_runtime_hot_add_remove",
+  "status": "PASS_RECEIPT_ONLY",
+  "events": {
+    "BTCUSDT": 201,
+    "ETHUSDT": 201
+  },
+  "operations": [
+    {
+      "op": "add",
+      "instrument": "ETHUSDT",
+      "result": [
+        true,
+        "applied"
+      ]
+    },
+    {
+      "op": "drain",
+      "instrument": "BTCUSDT",
+      "result": [
+        true,
+        "applied"
+      ]
+    },
+    {
+      "op": "reconcile",
+      "instrument": "BTCUSDT",
+      "result": "terminal_clean"
+    },
+    {
+      "op": "remove",
+      "instrument": "BTCUSDT",
+      "result": [
+        true,
+        "applied"
+      ]
+    }
+  ],
+  "final_symbols": [
+    "ETHUSDT"
+  ],
+  "execution_client": false,
+  "orders_submitted": 0,
+  "control_errors": [],
+  "startup_metadata_reload": "NOT_EXERCISED_IN_THIS_RECEIPT",
+  "runtime_hot_update": "EXERCISED",
+  "venue_drain": "NOT_PROVEN",
+  "evidence_boundary": "NT rc4 native L2 callback plus local runtime control-plane; no venue hot update or execution evidence"
+}

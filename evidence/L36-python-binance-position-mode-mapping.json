@@ -1,0 +1,26 @@
+{
+  "project": "Project Lattice",
+  "gate": "L36_python_binance_position_mode_mapping",
+  "status": "PASS_LOCAL",
+  "evidence_boundary": "Python Binance TESTNET preflight mapping only; no live preflight invocation or order submission in this gate.",
+  "verified": {
+    "dualSidePosition_true_maps_to": "HEDGE",
+    "dualSidePosition_false_maps_to": "NETTING",
+    "malformed_response_fails_closed": true,
+    "preflight_returns_explicit_position_mode": true,
+    "python_tests": 27,
+    "rust_workspace_quality": "PASS"
+  },
+  "commands": {
+    "python_tests": "./.venv-nt-rc4/bin/python -m pytest tests/test_nt_rc4_formal_testnet_multisymbol.py -q",
+    "rust_tests": "cargo test --workspace",
+    "quality": "cargo clippy --workspace --all-targets -- -D warnings",
+    "format": "cargo fmt --all -- --check"
+  },
+  "limitations": [
+    "Mapped Python mode is not yet connected to Rust preflight or an NT adapter boundary.",
+    "No live credentialed preflight was run in this gate.",
+    "No Testnet order was submitted.",
+    "Production readiness remains NOT_READY."
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "project": "Project Lattice",
+  "gate": "L11_testnet_attribution_3symbol_observation",
+  "evidence_level": "Binance Futures TESTNET",
+  "raw_log": "evidence/L11-testnet-attribution-run-20260911-3symbol.log",
+  "fixture_symbols": ["BTCUSDT", "ETHUSDT", "SOLUSDT"],
+  "runtime": {
+    "nt_version": "2.0.0rc4",
+    "nt_source_commit": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d",
+    "flatten_delay_quotes": 25,
+    "normal_post_only": true,
+    "normal_reduce_only": false,
+    "flatten_market": true,
+    "flatten_reduce_only": true,
+    "configured_quantities": {
+      "BTCUSDT": "0.001",
+      "ETHUSDT": "0.01",
+      "SOLUSDT": "1"
+    }
+  },
+  "preflight": {
+    "remote_open_orders": 0,
+    "remote_nonzero_positions": 0,
+    "hedge_mode": true,
+    "can_trade": true,
+    "status": "PASS"
+  },
+  "observations": {
+    "BTCUSDT": {
+      "quote_ticks": 41,
+      "entry_reference_mid": 77671.45,
+      "horizon_reference_mid": 77640.25,
+      "mid_markout_bps": -4.016919987974615,
+      "entry_execution_deviation_bps": -0.00643737177597565,
+      "flatten_execution_deviation_bps": -4.024974159665895,
+      "fees": 0.04657788,
+      "realized_net": -0.10897787999999418,
+      "entry_liquidity": "MAKER",
+      "flatten_liquidity": "TAKER",
+      "errors": []
+    },
+    "ETHUSDT": {
+      "quote_ticks": 109,
+      "entry_reference_mid": 2505.59,
+      "horizon_reference_mid": 2505.42,
+      "mid_markout_bps": -0.6784829122085926,
+      "entry_execution_deviation_bps": 0.9179474694583638,
+      "flatten_execution_deviation_bps": -7.304164571209327,
+      "fees": 0.015026000000000001,
+      "realized_net": -0.03732600000000018,
+      "entry_liquidity": "MAKER",
+      "flatten_liquidity": "TAKER",
+      "errors": []
+    },
+    "SOLUSDT": {
+      "quote_ticks": 36,
+      "entry_reference_mid": 101.52,
+      "horizon_reference_mid": 101.39,
+      "mid_markout_bps": -12.805358550038953,
+      "entry_execution_deviation_bps": -4.925137903861028,
+      "flatten_execution_deviation_bps": -18.62116579544339,
+      "fees": 0.06077448,
+      "realized_net": -0.3295744799999988,
+      "entry_liquidity": "MAKER",
+      "flatten_liquidity": "TAKER",
+      "errors": []
+    }
+  },
+  "shutdown": {
+    "runner_exit_code": 0,
+    "remote_terminal_clean": true,
+    "remote_open_orders_after_cleanup": 0,
+    "remote_nonzero_positions_after_cleanup": 0,
+    "status": "PASS"
+  },
+  "interpretation": {
+    "status": "OBSERVATION_ONLY",
+    "samples": 3,
+    "mean_mid_markout_bps": -5.833587150074053,
+    "negative_markout_count": 3,
+    "realized_net_negative_count": 3,
+    "total_realized_net": -0.4758783599999932,
+    "default_quote_change": "BLOCKED",
+    "production_release": "BLOCKED",
+    "note": "Three-symbol development fixture receipt; not a profitability, toxicity calibration, or production PASS. SOLUSDT entry was materially partial-filled and flatten tracker completed the full exposure."
+  }
+}

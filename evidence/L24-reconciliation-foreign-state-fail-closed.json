@@ -1,0 +1,25 @@
+{
+  "project": "Project Lattice",
+  "gate": "L24_reconciliation_foreign_state_fail_closed",
+  "status": "PASS_LOCAL_RECONCILIATION_GATE",
+  "evidence_level": "local Rust/PyO3 reconciliation tests",
+  "change": "Remote reconciliation ready now requires foreign_orders == 0 and nonzero_positions == 0; foreign orders remain counted but never open recovery gate.",
+  "coverage": {
+    "owned_and_foreign_multisymbol_orders": "PASS",
+    "foreign_order_with_flat_positions_ready": "false",
+    "nonzero_position_ready": "false",
+    "invalid_order_status": "fails closed",
+    "empty_owner_token": "fails closed",
+    "multi_instrument_foreign_state": "PASS; BTC/ETH foreign state keeps gate closed"
+  },
+  "verification": {
+    "python_tests": "45 passed",
+    "cargo_test_workspace": "PASS",
+    "cargo_clippy_deny_warnings": "PASS",
+    "cargo_fmt_check": "PASS",
+    "loaded_pyo3_artifact": "/root/nt-v2-market-maker/target/release/lattice_py.so"
+  },
+  "execution": {"credentials_used": false, "execution_client": false, "testnet_orders": false, "orders_submitted": 0},
+  "boundary": "Proves local owner-token filtering and fail-closed recovery predicate only. Does not prove remote exchange reconciliation, restart adoption, Testnet order ownership, or production readiness.",
+  "production_readiness": "NOT_READY"
+}

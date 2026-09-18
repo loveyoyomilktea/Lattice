@@ -1,0 +1,24 @@
+{
+  "phase": "L9 Project Lattice NT rc4 Sandbox receipt-only",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "environment": "Environment.SANDBOX",
+  "strategy": "LatticeSandboxStrategy",
+  "instrument": "BTCUSDT.BINANCE",
+  "simulated_execution_client": true,
+  "credentials": false,
+  "runtime": {
+    "controlled_duration_seconds": 20,
+    "book_deltas": 19,
+    "native_ready": true,
+    "computation_updates": 19,
+    "admission_updates": 19,
+    "admission_rejections": 0,
+    "orders_submitted": 0,
+    "errors": [],
+    "event_loop_stopped": true,
+    "all_engine_clients_disconnected": true
+  },
+  "status": "PASS",
+  "evidence_boundary": "Project Lattice's own NT rc4 Sandbox receipt-only strategy reached native L2, PyO3/upstream A&S computation, and unified admission observation with no order submission. This is Sandbox receipt evidence only; it does not prove Sandbox order economics, Testnet, venue calibration, profitability, or production readiness."
+}

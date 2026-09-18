@@ -1,0 +1,77 @@
+{
+  "project": "Project Lattice",
+  "gate": "L82_testnet_reconnect_after_entry_partial_fill_flatten",
+  "status": "PASS_TESTNET_RECONNECT_PARTIAL_FILL_FLATTEN",
+  "runner": "scripts/nt_rc4_formal_testnet_multisymbol.py",
+  "environment": "Binance Futures TESTNET",
+  "fixture_symbols": ["BTCUSDT", "ETHUSDT"],
+  "parameters": {
+    "inside_spread": true,
+    "request_reconnect_after_entry": true,
+    "reconnect_endpoint": "market",
+    "reconnect_count": 1,
+    "entry_timeout_quotes": 150,
+    "flatten_delay_quotes": 0,
+    "normal_entry": "LIMIT BUY, post_only=true, reduce_only=false",
+    "emergency_flatten": "MARKET SELL, post_only=false, reduce_only=true"
+  },
+  "reconnect": {
+    "requested": 1,
+    "endpoint": "binance-futures-market-streams",
+    "result": "Reconnect succeeded; WebSocket reconnected, subscriptions restored, order book snapshots rebuilt"
+  },
+  "per_symbol": {
+    "BTCUSDT": {
+      "entry_filled_quantity": 0.001,
+      "entry_liquidity": "MAKER",
+      "entry_price": 76754.70,
+      "entry_fee": 0.01535094,
+      "flatten_filled_quantity": 0.001,
+      "flatten_liquidity": "TAKER",
+      "flatten_price": 76737.30,
+      "flatten_fee": 0.03069492,
+      "position_closed": true,
+      "realized_net": -0.06344586
+    },
+    "ETHUSDT": {
+      "entry_filled_quantity": 0.009,
+      "configured_quantity": 0.01,
+      "entry_liquidity": "MAKER",
+      "entry_price": 2478.54,
+      "entry_fee": 0.00446137,
+      "entry_order_terminal": "expired after partial fill",
+      "flatten_filled_quantity": 0.009,
+      "flatten_liquidity": "TAKER",
+      "flatten_price": 2478.53,
+      "flatten_fee": 0.00892270,
+      "position_closed": true,
+      "realized_net": -0.01347407,
+      "partial_entry_finalize_exercised": true
+    }
+  },
+  "termination": {
+    "runner_shutdown_reason": "all configured testnet positions flat",
+    "runner_exit_code": 0,
+    "external_timeout_used": false,
+    "runner_cleanup": {"canceled_open_orders": 0, "remaining_open_orders": 0, "nonzero_positions": 0, "remote_terminal_clean": true},
+    "independent_signed_preflight": {"can_trade": true, "position_mode": "HEDGE", "hedge_mode": true, "remote_open_orders": 0, "remote_nonzero_positions": 0}
+  },
+  "quality_gates": {
+    "python_full_tests": "55 passed",
+    "rust_workspace_tests": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS",
+    "native_release_artifact_import": "PASS",
+    "json_validation": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "limitations": [
+    "One round trip per symbol; this remains execution/lifecycle observation, not profitability evidence.",
+    "Both realized-net observations are negative; no default A&S or parameter change is authorized.",
+    "Reconnect evidence covers one market-stream reconnect only, not repeated reconnects or trading-stream reconnect.",
+    "No queue-position calibration or production equivalence.",
+    "BTCUSDT and ETHUSDT remain mutable development fixtures, not final universe or capacity limit.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

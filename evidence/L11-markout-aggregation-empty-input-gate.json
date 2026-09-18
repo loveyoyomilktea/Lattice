@@ -1,0 +1,9 @@
+{
+  "phase": "L11 markout aggregation empty/mixed validity gate",
+  "project": "/root/nt-v2-market-maker",
+  "scope": "Research-only accounting",
+  "change": "summarize_markouts now rejects empty input and validates every sample before returning any aggregate",
+  "tests": {"empty_input_rejected": "PASS", "mixed_validity_rejected": "PASS", "full_python_suite": "29 passed", "py_compile": "PASS", "cargo_test": "PASS", "clippy": "PASS", "fmt": "PASS"},
+  "gate_decision": "RESEARCH_ONLY",
+  "evidence_boundary": "The markout aggregator cannot silently emit an empty or partial-validity result. This improves evidence integrity only; it does not alter default quoting, execution, risk limits, or production status."
+}

@@ -1,0 +1,49 @@
+{
+  "project": "Project Lattice",
+  "gate": "L97_runtime_universe_atomic_add_remove_draining_reconcile",
+  "status": "PASS_LOCAL_RUNTIME_BOUNDARY",
+  "runner": "scripts.runtime_universe.RuntimeUniverse",
+  "environment": "local receipt/test boundary; no venue connection",
+  "scope": {
+    "startup_metadata_reload": "reused and preserved from L96",
+    "runtime_hot_add_remove": true,
+    "fixture_symbols": ["BTCUSDT", "ETHUSDT"],
+    "final_universe": "not defined; fixtures are not a production universe or capacity limit"
+  },
+  "verified": [
+    "hot add creates independent per-instrument runtime state",
+    "duplicate add fails atomically",
+    "removal requires draining",
+    "owned open orders block removal",
+    "nonzero positions block removal",
+    "terminal reconciliation is required before removal",
+    "unknown and multi-change failures preserve prior universe and state",
+    "successful removal clears instrument metadata and runtime state"
+  ],
+  "tests": {
+    "targeted_python": "5 passed",
+    "python_full": "74 passed",
+    "rust_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "execution": {
+    "execution_client": false,
+    "orders_submitted": 0,
+    "testnet_run": false,
+    "remote_readback": "not applicable; no remote state changed"
+  },
+  "interpretation": {
+    "runtime_hot_add_remove": "PROVEN_LOCAL_BOUNDARY_ONLY",
+    "NT_live_runtime_hot_add_remove": "NOT_PROVEN",
+    "metadata_reload": "PROVEN at L96 public REST resolution",
+    "production_readiness": "NOT_READY"
+  },
+  "limitations": [
+    "The boundary is not wired into a running NT LiveNode control plane yet.",
+    "No Testnet order, fill, reconciliation, or remote hot-update evidence was collected.",
+    "BTCUSDT and ETHUSDT remain mutable development fixtures, not final universe selection."
+  ],
+  "next_gate": "Wire RuntimeUniverse into the NT rc4 control-plane receipt without ExecutionClient, then exercise live receipt-only hot add/drain/reconcile/remove."
+}

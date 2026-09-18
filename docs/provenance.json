@@ -1,0 +1,48 @@
+{
+  "project": "Project Lattice",
+  "repository_root": "/root/nt-v2-market-maker",
+  "status": "IMPLEMENTATION_IN_PROGRESS",
+  "production_readiness": "NO",
+  "nt": {
+    "framework": "NautilusTrader",
+    "version": "2.0.0rc4",
+    "source_commit": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d",
+    "source_path": "/root/nt-v2-market-maker/vendor/nautilus-trader",
+    "python_environment": "/root/nt-v2-market-maker/.venv-nt-rc4/bin/python",
+    "python_import_path": "/root/nt-v2-market-maker/.venv-nt-rc4/lib/python3.12/site-packages/nautilus_trader"
+  },
+  "microstructure_sim": {
+    "commit": "ca9fe4c1dd0b14587e0658ad23d41b7ba836d447",
+    "source_path": null,
+    "cargo_lock_sha256": "ab7924835c2d64a6483f9736397f89f2727d53f9ce3ca49d1426f7b72e996e04",
+    "integration_status": "NOT_CONNECTED_TO_NEW_PROJECT"
+  },
+  "github_market_maker_rs": {
+    "repository": "https://github.com/joaquinbejar/market-maker-rs",
+    "tag": "v0.3.0",
+    "commit": "36899f3e910997400bc95c3a8f3606776c002fbe",
+    "vendor_path": "/root/nt-v2-market-maker/vendor/market-maker-rs",
+    "package_version": "0.3.0",
+    "edition": "2024",
+    "integration_status": "VENDORED_AND_CONNECTED_THROUGH_LATTICE_ADAPTER"
+  },
+  "toolchain": {
+    "rustc": "1.97.1 (8bab26f4f 2026-07-14)",
+    "cargo": "1.97.1 (c980f4866 2026-06-30)",
+    "python": "3.12.3 (main, Jun 19 2026, 12:46:00) [GCC 13.3.0]",
+    "maturin": "NOT_INSTALLED"
+  },
+  "isolation": {
+    "old_project_source_copied": false,
+    "old_project_business_source_copied": false,
+    "old_project_artifact_reused": false,
+    "old_project_runtime_reused": false,
+    "isolated_runtime": true,
+    "isolated_runtime_root": "/root/nt-v2-market-maker/.venv-nt-rc4",
+    "isolated_nt_source_root": "/root/nt-v2-market-maker/vendor/nautilus-trader",
+    "old_project_python_artifact_removed": true,
+    "credentials_in_workspace": false,
+    "execution_enabled": false
+  },
+  "evidence_boundary": "This provenance records discovered source and environment identity only. It does not prove NT integration, execution, Testnet behavior, calibration, profitability, or production readiness."
+}

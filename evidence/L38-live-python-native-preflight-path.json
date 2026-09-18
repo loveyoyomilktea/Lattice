@@ -1,0 +1,34 @@
+{
+  "project": "Project Lattice",
+  "gate": "L38_live_python_to_native_preflight_path",
+  "status": "PASS_LOCAL_NATIVE",
+  "evidence_boundary": "Mocked signed Binance response through the rebuilt release PyO3 preflight path; no network call, credentials, or order mutation.",
+  "verified": {
+    "dual_side_position_mapping": "true -> HEDGE",
+    "native_gate_invoked": true,
+    "native_gate_arguments_include": [
+      "TESTNET",
+      "can_trade",
+      "expected HEDGE",
+      "actual HEDGE",
+      "open order count",
+      "Decimal-zero position count",
+      "metadata validity"
+    ],
+    "python_tests": 31,
+    "native_release_artifact": "target/release/lattice_py.so",
+    "orders_submitted": 0
+  },
+  "commands": {
+    "python_tests": "PYTHONPATH=target/release:$PWD .venv-nt-rc4/bin/python -m pytest tests/test_lattice_py_binding.py tests/test_nt_rc4_formal_testnet_multisymbol.py -q",
+    "rust_tests": "cargo test --workspace",
+    "quality": "cargo clippy --workspace --all-targets -- -D warnings",
+    "format": "cargo fmt --all -- --check"
+  },
+  "limitations": [
+    "Signed Binance TESTNET network preflight is not yet executed in this gate.",
+    "The mocked path uses metadata_valid=true after separate local assumptions; live exchangeInfo validation remains separate.",
+    "No Testnet order was submitted.",
+    "Production readiness remains NOT_READY."
+  ]
+}

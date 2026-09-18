@@ -1,0 +1,35 @@
+{
+  "project": "Project Lattice",
+  "gate": "LOCAL_PRODUCTION_OPERATIONS_EVIDENCE_INVENTORY",
+  "status": "PARTIAL_LOCAL_WITH_EXTERNAL_BLOCKERS",
+  "scope": "local filesystem and pure contract validation only; no network, Binance, Testnet, production, credentials, or order submission",
+  "production_readiness": "NOT_READY",
+  "controls": {
+    "isolation": {"status": "PASS_LOCAL", "evidence": "LOCAL-ACCOUNT-API-IP-ISOLATION-latest.json", "external_status": "BLOCKED"},
+    "least_privilege": {"status": "PASS_LOCAL_CONTRACT", "evidence": "tests/test_production_ops_gates.py::test_least_privilege_contract_requires_no_transfer_and_explicit_disable", "external_status": "BLOCKED"},
+    "kill_switch": {"status": "PASS_LOCAL", "evidence": "tests/test_production_guard.py", "external_status": "BLOCKED"},
+    "watchdog": {"status": "PASS_LOCAL_RECEIPT_CONTRACT", "evidence": "tests/test_local_watchdog_contract.py", "external_status": "BLOCKED"},
+    "metrics": {"status": "PASS_LOCAL_RECEIPT_ONLY", "evidence": "LOCAL-SUPERVISED-PAPER-METRICS-latest.json", "external_status": "BLOCKED"},
+    "rollback": {"status": "PASS_LOCAL_PRECONDITION", "evidence": "LOCAL-RELEASE-ROLLBACK-PRECONDITION-latest.json", "external_status": "BLOCKED"},
+    "release_artifact": {"status": "PASS_LOCAL_CONTRACT", "evidence": "tests/test_production_ops_gates.py::test_release_artifact_contract_requires_pinned_local_inputs", "external_status": "BLOCKED"}
+  },
+  "verification": {
+    "targeted_pytest": {"status": "BLOCKED_TEST_DEPENDENCY", "command": "python3 -m pytest -q tests/test_production_ops_gates.py tests/test_production_guard.py tests/test_local_watchdog_contract.py tests/test_evidence_integrity_check.py", "result": "No module named pytest"},
+    "python_compileall": {"status": "PASS_LOCAL", "command": "python3 -m compileall -q scripts tests", "result": "exit 0"},
+    "cargo_test_workspace": {"status": "PASS_LOCAL", "command": "cargo test --workspace", "result": "exit 0; 63 tests passed; one existing dead_code warning"},
+    "contract_smoke": {"status": "PASS_LOCAL", "result": "least_privilege and release_artifact validators accepted safe fixtures"},
+    "network_access": false,
+    "orders_submitted": 0,
+    "venue_connected": false,
+    "credentials_read": false,
+    "rest_governor_or_cleanup_modified": false
+  },
+  "external_blockers": [
+    "provider/IAM permission readback and withdrawal-disable proof",
+    "production/Testnet account and egress isolation readback",
+    "remote watchdog/liveness/alerting and kill-switch exercise",
+    "production metrics/dashboard and long-duration stability",
+    "real deployment, atomic release switch, rollback rehearsal, and signed artifact verification",
+    "committed clean release baseline"
+  ]
+}

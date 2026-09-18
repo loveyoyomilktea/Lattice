@@ -1,0 +1,22 @@
+{
+  "phase": "L5 NT runtime event to Rust lifecycle mapping",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "instrument": "BTCUSDT.BINANCE",
+  "runtime": {
+    "book_deltas": 201,
+    "submit_requests": 1,
+    "submitted": 1,
+    "accepted": 1,
+    "canceled": 1,
+    "filled": 0,
+    "rejected": 0,
+    "post_only": true,
+    "reduce_only": false
+  },
+  "nt_event_sequence": ["submitted", "accepted", "cancel_requested", "canceled"],
+  "rust_replayed_state": "canceled",
+  "py_extension_artifact": "target/release/lattice_py.so",
+  "status": "PASS",
+  "evidence_boundary": "Real local NT rc4 BacktestEngine events were collected and replayed through the Rust ManagedOrder state machine via the exact release PyO3 artifact. This proves local event mapping only; reconnect, remote reconciliation, Testnet, and production remain unproven."
+}

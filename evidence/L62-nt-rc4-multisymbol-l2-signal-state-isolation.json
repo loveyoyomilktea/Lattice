@@ -1,0 +1,74 @@
+{
+  "project": "Project Lattice",
+  "gate": "L62_nt_rc4_multisymbol_l2_signal_state_isolation",
+  "status": "PASS_NATIVE_TESTNET_L2_RECEIPT_ONLY",
+  "environment": "Binance Futures TESTNET public market data",
+  "evidence_boundary": "Real NT rc4 LiveNode native BinanceDataClient L2 receipt-only runner; per-instrument SignalStateStore is updated after native signal construction; no credentials, no ExecutionClient, no order mutation.",
+  "runtime": {
+    "runner": "scripts/nt_rc4_testnet_native_l2_receipt.py",
+    "nt_version": "2.0.0rc4",
+    "callback": "on_book_deltas",
+    "execution_client": false,
+    "credentials_used": false,
+    "orders_submitted": 0,
+    "signal_state_ready": true,
+    "runner_exit_code": 0
+  },
+  "receipt": {
+    "BTCUSDT-PERP.BINANCE": {
+      "deltas": 106,
+      "l2_ready": 106,
+      "signals": 106,
+      "quotes": 106,
+      "admissions": 106,
+      "signal_state": {"sequence": 106, "ofi": 0.0, "queue_pressure": 0.0, "realized_volatility": 0.0},
+      "crossed": 0,
+      "signal_errors": 0,
+      "quote_errors": 0,
+      "non_passive": 0,
+      "admission_rejections": 0,
+      "last_venue_sequence": 427208137292
+    },
+    "ETHUSDT-PERP.BINANCE": {
+      "deltas": 71,
+      "l2_ready": 71,
+      "signals": 71,
+      "quotes": 71,
+      "admissions": 71,
+      "signal_state": {"sequence": 71, "ofi": 0.0, "queue_pressure": 0.0, "realized_volatility": 0.0},
+      "crossed": 0,
+      "signal_errors": 0,
+      "quote_errors": 0,
+      "non_passive": 0,
+      "admission_rejections": 0,
+      "last_venue_sequence": 427208127569
+    },
+    "callback_errors": 0,
+    "quantization": "pass",
+    "passivity": "pass"
+  },
+  "verified_invariants": {
+    "each_instrument_has_independent_state": true,
+    "state_updates_follow_successful_signal_build": true,
+    "logical_signal_sequence_is_monotonic_per_instrument": true,
+    "native_l2_and_signal_counts_match_per_instrument": true,
+    "all_configured_instruments_ready": true,
+    "receipt_pass_requires_signal_state_ready": true
+  },
+  "verification": {
+    "python_full_tests": "PASS, 54 passed",
+    "py_compile": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "historical_failure_resolved": "An earlier on_quote integration run failed on stop because InstrumentId keys and string readback keys differed; L61 normalized keys, and L62 reuses the corrected string-key contract in the L2 runner.",
+  "limitations": [
+    "OFI and queue are zero in this runner because the L2 receipt path does not provide previous-book/trade queue inputs; nonzero signal behavior remains research-only evidence.",
+    "L2 receipt proves transport/native decision processing for this bounded run, not execution lifecycle, profitability, or production stability.",
+    "BTC/ETH are mutable development fixtures, not final universe or system limits.",
+    "No Testnet orders or fills were submitted.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

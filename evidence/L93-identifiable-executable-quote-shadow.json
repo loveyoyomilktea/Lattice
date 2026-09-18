@@ -1,0 +1,40 @@
+{
+  "project": "Project Lattice",
+  "gate": "L93_identifiable_executable_quote_shadow",
+  "status": "PASS_LOCAL_EXECUTABLE_QUOTE_RESEARCH_CONTRACT",
+  "evidence_boundary": "Local deterministic executable quote mapping only; no default enablement, venue execution, fill, or profitability evidence.",
+  "implementation": {
+    "module": "scripts/micro_alpha_executable.py",
+    "mapping": "reservation_price +/- half_spread -> tick-quantized bid/ask",
+    "candidate_effect": "executable bid/ask move with reservation center",
+    "default_quote_impact": false,
+    "orders_submitted": 0
+  },
+  "vectors": [
+    {"baseline_reservation": 100.0, "candidate_reservation": 100.05, "half_spread": 0.5, "baseline_bid": 99.5, "baseline_ask": 100.5, "candidate_bid": 99.55, "candidate_ask": 100.55, "bid_delta": 0.05, "ask_delta": 0.05},
+    {"baseline_reservation": 200.0, "candidate_reservation": 199.95, "half_spread": 0.5, "baseline_bid": 199.5, "baseline_ask": 200.5, "candidate_bid": 199.45, "candidate_ask": 200.45, "bid_delta": -0.05, "ask_delta": -0.05}
+  ],
+  "validation": {
+    "targeted_tests": "2 passed",
+    "python_full_tests": "65 passed",
+    "py_compile": "PASS",
+    "json_validation": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "interpretation": {
+    "executable_field_identifiable": true,
+    "alpha_proven": false,
+    "promotion_status": "RESEARCH_ONLY",
+    "note": "Reservation-to-executable-price mapping is now testable; candidate has not yet been compared with sufficient real or justified fill outcomes."
+  },
+  "limitations": [
+    "No live TESTNET executable candidate cohort was run; this receipt has zero orders.",
+    "No queue-position, fill-probability, maker execution deviation, adverse selection, fee, or realized-net evidence.",
+    "Candidate remains shadow-only; default A&S and queue weight are unchanged.",
+    "Current vectors are synthetic and are not venue evidence.",
+    "Current symbols/fixtures are not the final universe or system limit.",
+    "Production readiness remains NOT_READY."
+  ],
+  "next_gate": "L94_paper_replay_executable_baseline_candidate_cohort",
+  "production_readiness": "NOT_READY"
+}

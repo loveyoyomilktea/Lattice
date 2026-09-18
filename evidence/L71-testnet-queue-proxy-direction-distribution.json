@@ -1,0 +1,78 @@
+{
+  "project": "Project Lattice",
+  "gate": "L71_testnet_queue_proxy_direction_distribution",
+  "status": "PASS_NATIVE_TESTNET_L2_TRADE_RECEIPT_ONLY",
+  "environment": "Binance Futures TESTNET public market data",
+  "evidence_boundary": "Bounded real NT rc4 L2+Trade receipt with per-instrument queue proxy direction/range statistics; proxy remains research-only and does not alter default quote logic.",
+  "runtime": {
+    "runner": "scripts/nt_rc4_testnet_native_l2_receipt.py",
+    "orders_submitted": 0,
+    "execution_client": false,
+    "credentials_used": false,
+    "node_exit_code": 0
+  },
+  "receipt": {
+    "BTCUSDT-PERP.BINANCE": {
+      "book_deltas": 138,
+      "trade_events": 75,
+      "signal_updates": 138,
+      "quote_updates": 138,
+      "admissions": 138,
+      "queue_proxy_seen": 137,
+      "queue_proxy_final": 0.5001177059933193,
+      "queue_proxy_positive_count": 137,
+      "queue_proxy_negative_count": 0,
+      "queue_proxy_min": 0.4986267573297007,
+      "queue_proxy_max": 0.7673813147712774,
+      "default_queue_pressure": 0.0,
+      "signal_errors": 0,
+      "quote_errors": 0,
+      "non_passive": 0
+    },
+    "ETHUSDT-PERP.BINANCE": {
+      "book_deltas": 182,
+      "trade_events": 176,
+      "signal_updates": 182,
+      "quote_updates": 182,
+      "admissions": 182,
+      "queue_proxy_seen": 182,
+      "queue_proxy_final": 0.5001773975882635,
+      "queue_proxy_positive_count": 182,
+      "queue_proxy_negative_count": 0,
+      "queue_proxy_min": 0.4875663952932206,
+      "queue_proxy_max": 0.8733833483143776,
+      "default_queue_pressure": 0.0,
+      "signal_errors": 0,
+      "quote_errors": 0,
+      "non_passive": 0
+    }
+  },
+  "verified_invariants": {
+    "every_instrument_has_proxy_updates": true,
+    "proxy_values_bounded_by_rust_contract": true,
+    "positive_proxy_observed_for_both_instruments": true,
+    "negative_proxy_observed": false,
+    "negative_sample_absence_not_interpreted_as_signal_quality": true,
+    "default_quote_queue_weight": 0.0,
+    "queue_proxy_promoted": false,
+    "callback_errors": 0,
+    "orders_submitted": 0
+  },
+  "verification": {
+    "python_full_tests": "PASS, 54 passed",
+    "py_compile": "PASS",
+    "formal_l2_trade_receipt": "PASS_NATIVE_TESTNET_L2_TRADE_RECEIPT_ONLY",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "limitations": [
+    "This is one bounded market-state observation; the absence of negative proxy samples is not evidence of predictive value or profitability.",
+    "own_ahead=0 remains a proxy and is not venue queue-position estimation.",
+    "Queue proxy remains observation-only and does not affect reservation, spread, size, or order commands.",
+    "No Testnet orders or fills were submitted.",
+    "BTC/ETH remain mutable development fixtures, not final universe or system limits.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

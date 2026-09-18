@@ -1,0 +1,26 @@
+{
+  "project": "Project Lattice",
+  "gate": "L25_restart_snapshot_restore_and_adoption_gate",
+  "status": "PASS_LOCAL_RESTART_STATE_GATE",
+  "evidence_level": "local Rust lifecycle snapshot/restore tests plus PyO3 reconciliation regression",
+  "coverage": {
+    "partial_order_snapshot_round_trip": "PASS",
+    "restored_state": "PartiallyFilled with remaining quantity preserved",
+    "malformed_filled_quantity": "rejected with InvalidQuantity",
+    "foreign_order_recovery_gate": "closed",
+    "nonzero_position_recovery_gate": "closed",
+    "multi_instrument_foreign_state": "closed for BTC/ETH mixed remote snapshot",
+    "owner_token_filtering": "PASS"
+  },
+  "verification": {
+    "python_tests": "45 passed",
+    "cargo_test_workspace": "PASS",
+    "cargo_clippy_deny_warnings": "PASS",
+    "cargo_fmt_check": "PASS",
+    "loaded_pyo3_artifact": "/root/nt-v2-market-maker/target/release/lattice_py.so",
+    "json_validation": "PASS"
+  },
+  "execution": {"credentials_used": false, "execution_client": false, "testnet_orders": false, "orders_submitted": 0},
+  "boundary": "Proves local lifecycle snapshot/restore validation and conservative adoption gate semantics. Does not prove persisted production storage, remote exchange restart adoption, Testnet ownership, or production readiness.",
+  "production_readiness": "NOT_READY"
+}

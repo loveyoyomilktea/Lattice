@@ -1,0 +1,15 @@
+{
+  "phase": "L10 partial-fill flatten tracker PyO3 binding",
+  "project": "/root/nt-v2-market-maker",
+  "artifact": "target/release/lattice_py.so",
+  "artifact_sha256": "8c8fc9f84b72dae7464d77068c1ab2bc2cea251856c5f09326c0be7ce01da58d",
+  "contracts": [
+    {"target": 0.001, "entry_fills": [0.0003, 0.0007], "flatten_fills": [0.0003, 0.0007], "entry_total": 0.001, "flatten_total": 0.001, "flat": true},
+    {"target": 0.001, "entry_fills": [0.0002, 0.0002, 0.0006], "flatten_fills": [0.0002, 0.0002, 0.0006], "entry_total": 0.001, "flatten_total": 0.001, "flat": true}
+  ],
+  "python_import": "PASS",
+  "network_calls": 0,
+  "remote_mutations": 0,
+  "status": "PASS",
+  "evidence_boundary": "Python can invoke the Rust FlattenTracker through the exact release PyO3 artifact for multiple partial fills without overflattening. Formal Testnet runner integration and fresh Testnet multi-partial-fill evidence remain pending."
+}

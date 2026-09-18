@@ -1,0 +1,20 @@
+{
+  "phase": "L11 formal Testnet attribution wiring",
+  "project": "/root/nt-v2-market-maker",
+  "scope": "Research-only event accounting in the formal multisymbol runner",
+  "implementation": {
+    "native_fill_extraction": "price, quantity, commission from NT fill events",
+    "entry_reference": "first observed quote mid at entry fill",
+    "horizon_reference": "quote mid at delayed flatten submission",
+    "aggregation": "maker entry execution, taker flatten execution, fees, direction-aware net"
+  },
+  "tests": {
+    "fill_field_extraction": "PASS",
+    "missing_field_fail_closed": "PASS",
+    "full_python_suite": "34 passed",
+    "py_compile": "PASS"
+  },
+  "remote_testnet_execution": "NOT_RUN_IN_THIS_STEP",
+  "gate_decision": "RESEARCH_ONLY",
+  "evidence_boundary": "The formal runner now records non-secret fill economics and emits independent attribution fields when a complete entry/flatten cycle is observed. No Testnet run was executed in this step, no historical evidence was rewritten, default quote behavior is unchanged, and production remains blocked."
+}

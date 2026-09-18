@@ -1,0 +1,29 @@
+{
+  "project": "Project Lattice",
+  "gate": "L42_runtime_fixture_to_live_metadata_scope",
+  "status": "PASS_LOCAL_PLUS_TESTNET_READ_ONLY",
+  "evidence_boundary": "Runtime symbol-scope wiring plus real signed read-only default Binance Futures TESTNET preflight; no LiveNode or order mutation.",
+  "verified": {
+    "runtime_symbols_forwarded_to_preflight": true,
+    "mocked_nondefault_SOL_fixture_metadata_path": true,
+    "native_metadata_gate_receives_runtime_result": true,
+    "live_default_preflight": {
+      "status": "PASS",
+      "position_mode": "HEDGE",
+      "can_trade": true,
+      "remote_open_orders": 0,
+      "remote_nonzero_positions": 0,
+      "orders_submitted": 0
+    },
+    "python_tests": 33,
+    "rust_workspace_tests": "PASS",
+    "clippy": "PASS",
+    "fmt": "PASS"
+  },
+  "limitations": [
+    "The live run used the current default development fixture; it is not the final trading universe.",
+    "No live non-default symbol order or lifecycle experiment.",
+    "No Testnet order was submitted.",
+    "Production readiness remains NOT_READY."
+  ]
+}

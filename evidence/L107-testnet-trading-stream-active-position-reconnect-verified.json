@@ -1,0 +1,41 @@
+{
+  "project": "Project Lattice",
+  "gate": "L107_testnet_trading_stream_reconnect_active_position_gate",
+  "status": "PASS_REUSED_VERIFIED_RECEIPT",
+  "source_evidence": "evidence/L86-testnet-trading-stream-reconnect-active-position-flatten.json",
+  "source_runner": "scripts/nt_rc4_formal_testnet_multisymbol.py",
+  "environment": "Binance Futures TESTNET",
+  "verified_scope": {
+    "trading_stream_reconnect": true,
+    "active_position_at_trigger": true,
+    "reconnect_requested": 1,
+    "reconnect_succeeded": 1,
+    "endpoint": "binance-futures-trading",
+    "multi_instrument": ["BTCUSDT", "ETHUSDT"],
+    "post_reconnect_flatten": true,
+    "runner_exit_code": 0,
+    "remote_open_orders": 0,
+    "remote_nonzero_positions": 0,
+    "independent_signed_preflight": "can_trade=true, HEDGE, zero orders/positions"
+  },
+  "order_semantics": {
+    "normal_entry": "post_only=true, reduce_only=false",
+    "emergency_flatten": "post_only=false, reduce_only=true"
+  },
+  "evidence_boundary": "One historical real TESTNET trading-stream reconnect while positions were active, followed by flatten and independent remote clean read-back. This is lifecycle/reconciliation evidence only.",
+  "not_proven": [
+    "repeated trading-stream reconnect",
+    "market and trading stream simultaneous recovery",
+    "long-duration recovery",
+    "production execution equivalence",
+    "profitability or parameter improvement"
+  ],
+  "limitations": [
+    "The source run has one round trip per fixture symbol and negative realized-net observations.",
+    "No new order-enabled experiment was run in L107; prior remote cleanup evidence is retained in L86.",
+    "BTCUSDT and ETHUSDT remain mutable development fixtures, not final universe or capacity limit.",
+    "Production readiness remains NOT_READY."
+  ],
+  "next_gate": "L108 bounded repeated market/trading reconnect planning and receipt-only trigger validation before any further order-enabled experiment",
+  "quality_gates": {"python_full_tests": "82 passed", "rust_workspace": "PASS", "cargo_fmt_check": "PASS", "cargo_clippy_deny_warnings": "PASS", "json_validation": "PASS", "git_diff_check": "PASS"}
+}

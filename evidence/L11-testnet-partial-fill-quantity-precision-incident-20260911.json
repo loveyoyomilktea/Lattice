@@ -1,0 +1,38 @@
+{
+  "project": "Project Lattice",
+  "gate": "L11_testnet_partial_fill_quantity_precision_incident",
+  "evidence_level": "Binance Futures TESTNET",
+  "raw_log": "evidence/L11-testnet-late-rejection-fixed-20260911.log",
+  "fixture_symbols": ["BTCUSDT", "ETHUSDT", "SOLUSDT"],
+  "runtime": {"entry_timeout_quotes": 20, "flatten_delay_quotes": 5},
+  "incident": {
+    "symbol": "SOLUSDT",
+    "entry_partial_fill": "0.16",
+    "flatten_quantity_before_fix": "16000000000000003",
+    "risk_denial": "QUANTITY_PRECISION_EXCEEDS_MAXIMUM",
+    "runner_exit_code": 124,
+    "remote_terminal_before_emergency_cleanup": false
+  },
+  "emergency_cleanup": {
+    "symbol": "SOLUSDT",
+    "position_side": "LONG",
+    "side": "SELL",
+    "quantity": "0.16",
+    "remote_open_orders_after": 0,
+    "remote_nonzero_positions_after": 0,
+    "remote_terminal_clean": true,
+    "status": "PASS"
+  },
+  "fix": {
+    "function": "format_order_quantity",
+    "behavior": "canonical Decimal formatting using configured quantity precision",
+    "test_added": "test_flatten_quantity_is_canonical_decimal_not_binary_float_artifact",
+    "local_tests_after_fix": "39 passed"
+  },
+  "classification": {
+    "status": "FAIL_CLOSED_INCIDENT",
+    "attribution_samples": 0,
+    "production_release": "BLOCKED",
+    "note": "Do not use this run for strategy attribution. Re-run Testnet lifecycle after quantity precision fix."
+  }
+}

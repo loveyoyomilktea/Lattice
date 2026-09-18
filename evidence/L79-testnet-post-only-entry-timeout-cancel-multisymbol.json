@@ -1,0 +1,62 @@
+{
+  "project": "Project Lattice",
+  "gate": "L79_testnet_post_only_entry_timeout_cancel_multisymbol",
+  "status": "PASS_TESTNET_MAKER_LIFECYCLE_NO_FILL",
+  "runner": "scripts/nt_rc4_formal_testnet_multisymbol.py",
+  "environment": "Binance Futures TESTNET",
+  "fixture_symbols": ["BTCUSDT", "ETHUSDT"],
+  "parameters": {
+    "entry_timeout_quotes": 50,
+    "flatten_delay_quotes": 0,
+    "normal_entry": "LIMIT BUY, post_only=true, reduce_only=false",
+    "quantities": {"BTCUSDT": "0.001", "ETHUSDT": "0.01"},
+    "external_timeout_seconds": 180
+  },
+  "per_symbol": {
+    "ETHUSDT": {
+      "quote_ticks": 347,
+      "submit": 1,
+      "accepted": 1,
+      "venue_order_id": "16793187372",
+      "fills": 0,
+      "terminal_event": "canceled_after_entry_timeout",
+      "flatten_orders": 0,
+      "attribution_samples": 0
+    },
+    "BTCUSDT": {
+      "quote_ticks": 56,
+      "submit": 1,
+      "accepted": 1,
+      "venue_order_id": "28583175354",
+      "fills": 0,
+      "terminal_event": "canceled_after_entry_timeout",
+      "flatten_orders": 0,
+      "attribution_samples": 0
+    }
+  },
+  "remote_verification": {
+    "runner_cleanup": {"canceled_open_orders": 0, "remaining_open_orders": 0, "nonzero_positions": 0, "remote_terminal_clean": true},
+    "independent_signed_preflight": {"can_trade": true, "position_mode": "HEDGE", "hedge_mode": true, "remote_open_orders": 0, "remote_nonzero_positions": 0},
+    "preflight_exit_code": 0
+  },
+  "execution_summary": {
+    "orders_submitted": 2,
+    "orders_accepted": 2,
+    "fills": 0,
+    "partial_fills": 0,
+    "flatten_orders": 0,
+    "residual_orders": 0,
+    "residual_positions": 0,
+    "external_timeout_used": false,
+    "runner_exit_code": 0
+  },
+  "limitations": [
+    "This is venue lifecycle evidence for submit -> accepted -> timeout cancel only.",
+    "No fill, partial fill, flatten, markout, fee, realized-net, queue calibration, or profitability evidence.",
+    "No emergency reduce-only continuation was exercised because both entries had zero fill.",
+    "The runner records entry_timeout as a terminal lifecycle marker; this is not a failure when remote state is clean.",
+    "BTCUSDT and ETHUSDT remain mutable development fixtures, not final universe or capacity limit.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

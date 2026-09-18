@@ -1,0 +1,32 @@
+{
+  "phase": "L10.9 real Testnet larger-order continuation attempt",
+  "project": "/root/nt-v2-market-maker",
+  "environment": "BINANCE_FUTURES_TESTNET",
+  "instrument": "BTCUSDT-PERP.BINANCE",
+  "configuration": {
+    "entry_quantity": 0.020,
+    "entry_price_mode": "best_bid",
+    "post_only": true,
+    "flatten_reduce_only": true
+  },
+  "runtime": {
+    "entry_fill_events": 1,
+    "entry_filled_quantity": 0.0200,
+    "entry_liquidity_side": "MAKER",
+    "flatten_fill_events": 2,
+    "flatten_fill_quantities": [0.0159, 0.0041],
+    "flatten_total": 0.0200,
+    "position_closed": 1,
+    "callback_errors": 0,
+    "tracebacks": 0,
+    "overflatten": false
+  },
+  "remote_terminal_readback": {
+    "open_orders": 0,
+    "nonzero_positions": 0,
+    "remote_terminal_clean": true
+  },
+  "status": "PARTIAL_PASS",
+  "partial_entry_observed": false,
+  "evidence_boundary": "A larger 0.020 BTC maker order was fully filled in one entry event and flattened in two reduce-only taker fill events. This adds no evidence of repeated entry partial-fill continuation, but confirms the tracker and flatten path remain safe for a larger controlled Testnet quantity. Reconnect soak, multi-symbol execution, profitability, and production readiness remain unproven."
+}

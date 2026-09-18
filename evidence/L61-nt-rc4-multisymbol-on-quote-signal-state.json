@@ -1,0 +1,60 @@
+{
+  "project": "Project Lattice",
+  "gate": "L61_nt_rc4_multisymbol_on_quote_signal_state_isolation",
+  "status": "PASS_RECEIPT_ONLY",
+  "environment": "Binance Futures TESTNET public market data",
+  "evidence_boundary": "Real NT rc4 LiveNode on_quote QuoteTick callbacks update per-instrument SignalStateStore through the unified Rust/PyO3 boundary; no credentials, no ExecutionClient, no order mutation.",
+  "runtime": {
+    "runner": "scripts/nt_rc4_quote_receipt.py",
+    "nt_version": "2.0.0rc4",
+    "nt_source_commit": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d",
+    "callback": "on_quote",
+    "execution_client": false,
+    "credentials_used": false,
+    "orders_submitted": 0,
+    "node_exit_code": 0,
+    "signal_state_ready": true
+  },
+  "receipt": {
+    "BTCUSDT-PERP.BINANCE": {
+      "quote_updates": 46,
+      "signal_updates": 46,
+      "signal_state": {"sequence": 46, "ofi": 0.0, "queue_pressure": 0.0, "realized_volatility": 0.0}
+    },
+    "ETHUSDT-PERP.BINANCE": {
+      "quote_updates": 121,
+      "signal_updates": 121,
+      "signal_state": {"sequence": 121, "ofi": 0.0, "queue_pressure": 0.0, "realized_volatility": 0.0}
+    },
+    "callback_errors": 0,
+    "quote_errors": 0,
+    "signal_errors": 0,
+    "non_passive": 0,
+    "quantization": "pass",
+    "passivity": "pass"
+  },
+  "verified_invariants": {
+    "per_instrument_state_keys_are_strings": true,
+    "per_instrument_sequences_are_exact_logical_u64": true,
+    "signal_state_completeness_is_required_for_pass": true,
+    "cross_instrument_state_pollution_observed": false
+  },
+  "historical_failure_resolved": "An earlier run correctly failed on_stop because SignalStateStore was initialized with InstrumentId keys while readback used strings; initialization now normalizes all keys to strings and the rerun passed.",
+  "verification": {
+    "python_signal_state_test": "PASS",
+    "formal_testnet_receipt": "PASS_RECEIPT_ONLY",
+    "python_full_tests": "PASS, 54 passed",
+    "py_compile": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "limitations": [
+    "QuoteTick receipt is not L2 synchronization or execution lifecycle evidence.",
+    "OFI and queue values are zero in this L1 QuoteTick runner because no trade/book-delta history is used here; nonzero signal behavior remains covered separately by research receipts.",
+    "No orders or fills were submitted; no maker execution, markout, profitability, or production evidence.",
+    "BTC/ETH are mutable development fixtures, not final universe or system limits.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

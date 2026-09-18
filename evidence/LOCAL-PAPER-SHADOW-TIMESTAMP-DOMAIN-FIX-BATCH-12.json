@@ -1,0 +1,39 @@
+{
+  "project": "Project Lattice",
+  "phase": "LOCAL_PAPER_SHADOW_COHORT_AND_TIMESTAMP_DOMAIN_FIX",
+  "status": "PASS_LOCAL_RESEARCH_COHORT_AND_REGRESSION",
+  "network_access": "none",
+  "root_cause": "FrozenShadowCohort shared signal and quote timestamps, rejecting valid next signals after later quote timestamps.",
+  "fix": {
+    "file": "scripts/micro_alpha_cohort.py",
+    "change": "separate _last_signal_ts_ns and _last_quote_ts_ns domains",
+    "regression": "tests/test_micro_alpha_cohort_timestamp_domains.py"
+  },
+  "verification": {
+    "targeted_cohort_tests": "3 passed",
+    "full_python": "113 passed",
+    "compileall": "PASS",
+    "cargo_test_workspace": "PASS",
+    "evidence_integrity": "valid=true"
+  },
+  "cohort": {
+    "paper_cases": 10000,
+    "shadow_instruments": ["BTC", "ETH"],
+    "shadow_horizons_ms": [1000, 5000],
+    "paired_observations": 20000,
+    "pending": 0,
+    "promotion_status": "RESEARCH_ONLY",
+    "default_quote_impact": false
+  },
+  "interpretation": [
+    "candidate and baseline shadow markouts used the same event stream and were numerically identical in this fixture",
+    "paper candidate positive result is fixture/model observation only, not alpha or profitability evidence",
+    "no default A&S, reservation, spread, queue, or inventory behavior changed"
+  ],
+  "boundaries": [
+    "local Paper/Shadow only",
+    "not Binance Testnet or production evidence",
+    "production_readiness remains NOT_READY",
+    "Binance manual quarantine unchanged"
+  ]
+}

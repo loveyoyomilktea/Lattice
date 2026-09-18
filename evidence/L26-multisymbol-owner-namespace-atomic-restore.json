@@ -1,0 +1,26 @@
+{
+  "project": "Project Lattice",
+  "gate": "L26_multisymbol_owner_namespace_atomic_restore",
+  "status": "PASS_LOCAL_ATOMIC_RESTORE_GATE",
+  "evidence_level": "local Rust lifecycle snapshot/restore tests",
+  "coverage": {
+    "btc_eth_owned_namespace_batch": "PASS; both snapshots restored atomically",
+    "foreign_snapshot_in_batch": "whole batch rejected with OwnershipMismatch",
+    "duplicate_snapshot_id": "whole batch rejected with OwnershipMismatch",
+    "malformed_filled_quantity": "rejected during restore",
+    "partial_state_round_trip": "remaining quantity preserved",
+    "foreign_remote_order_recovery": "closed by L24 predicate"
+  },
+  "verification": {
+    "state_machine_tests": "7 passed",
+    "python_tests": "45 passed",
+    "cargo_test_workspace": "PASS",
+    "cargo_clippy_deny_warnings": "PASS",
+    "cargo_fmt_check": "PASS",
+    "loaded_pyo3_artifact": "/root/nt-v2-market-maker/target/release/lattice_py.so",
+    "json_validation": "PASS"
+  },
+  "execution": {"credentials_used": false, "execution_client": false, "testnet_orders": false, "orders_submitted": 0},
+  "boundary": "Proves local atomic multi-instrument owner-namespace snapshot restore and fail-closed malformed/foreign/duplicate handling. Does not prove durable storage format, process crash recovery, remote exchange adoption, Testnet ownership, or production readiness.",
+  "production_readiness": "NOT_READY"
+}

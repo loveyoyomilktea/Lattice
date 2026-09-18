@@ -1,0 +1,22 @@
+{
+  "project": "Project Lattice",
+  "gate": "L105_diagnose_fix_preloaded_unsubscribe_resubscribe_ordering",
+  "status": "PASS_TESTNET_RECEIPT_ONLY",
+  "runner": "scripts/nt_rc4_l105_resubscribe_ordering_receipt.py",
+  "environment": "Binance Futures TESTNET public market data via NT LiveNode/native BinanceDataClient",
+  "symbols": ["BTCUSDT-PERP.BINANCE", "ETHUSDT-PERP.BINANCE"],
+  "events": {"BTCUSDT-PERP.BINANCE": 179, "ETHUSDT-PERP.BINANCE": 106},
+  "command_log": [
+    {"operation": "unsubscribe", "registry": [true, "unsubscribed"]},
+    {"operation": "resubscribe", "registry": [true, "subscribed"]}
+  ],
+  "subscription_control": {"total_subscribe_calls": 3, "unsubscribe_calls": 1, "resubscribe_calls": 1, "final_registry": {"BTCUSDT-PERP.BINANCE": true, "ETHUSDT-PERP.BINANCE": true}},
+  "runtime_reconciliation": {"BTCUSDT-PERP.BINANCE": {"owned_open_orders": 0, "nonzero_positions": 0, "reconciled": true}, "ETHUSDT-PERP.BINANCE": {"owned_open_orders": 0, "nonzero_positions": 0, "reconciled": true}},
+  "errors": [],
+  "shutdown": {"bounded_duration_secs": 20, "self_shutdown": true, "node_exit_code": 0},
+  "execution": {"execution_client": false, "credentials_used": false, "orders_submitted": 0, "remote_state_changed": false},
+  "root_cause_fixed": "Resubscribe is now issued by a timer only after local unsubscribe state is confirmed; ETH callback no longer races the BTC unsubscribe.",
+  "validation": {"python_full_tests": "80 passed", "rust_quality": "PASS", "git_diff_check": "PASS"},
+  "evidence_boundary": "Real Binance Futures TESTNET public market data + NT LiveNode preloaded subscription lifecycle; no unpreloaded injection, execution, fills, profitability, or production evidence.",
+  "limitations": ["This proves preloaded subscription ordering only; it does not provide an API for unpreloaded runtime instrument injection.", "No signed account endpoints were used because there was no execution client or order path.", "BTCUSDT/ETHUSDT remain mutable development fixtures."]
+}

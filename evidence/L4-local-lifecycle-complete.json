@@ -1,0 +1,38 @@
+{
+  "phase": "L4 deterministic local lifecycle complete",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "instrument": "BTCUSDT.BINANCE",
+  "fixture": "NT vendor Binance depth fixture plus deterministic TradeTick fills and markout",
+  "normal_order": {
+    "side": "BUY",
+    "quantity": "0.002000",
+    "post_only": true,
+    "reduce_only": false,
+    "submit_requests": 1,
+    "submitted": 1,
+    "accepted": 1,
+    "partial_fills": 1,
+    "final_fills": 1,
+    "maker_fills": 2,
+    "filled_quantity": 0.002,
+    "commission": 0.040754
+  },
+  "risk_cleanup": {
+    "emergency_submit_requests": 1,
+    "emergency_submitted": 1,
+    "emergency_filled": 1,
+    "emergency_order_side": "SELL",
+    "emergency_post_only": false,
+    "emergency_reduce_only": true,
+    "position_opened": true,
+    "position_closed": true,
+    "terminal_net_position": 0.0
+  },
+  "markout_bps": [0.0, 0.0, -3.4352456200618344],
+  "book_deltas": 201,
+  "rejected": 0,
+  "status": "PASS",
+  "runtime_command": "/root/nt-v2-market-maker/.venv-nt-rc4/bin/python scripts/nt_rc4_local_partial_fill.py",
+  "evidence_boundary": "Local NT rc4 BacktestEngine proves normal post-only maker submit/accept, deterministic partial/full maker fills, commission observation, markout observation, explicit emergency reduce-only flatten, PositionClosed, and terminal net position zero. This is local synthetic fixture evidence only; not real venue/Testnet/production economics or calibration evidence."
+}

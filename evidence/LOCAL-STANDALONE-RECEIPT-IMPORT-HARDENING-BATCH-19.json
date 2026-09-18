@@ -1,0 +1,30 @@
+{
+  "project": "Project Lattice",
+  "phase": "LOCAL_STANDALONE_RECEIPT_IMPORT_HARDENING_BATCH_19",
+  "status": "PASS_LOCAL_STANDALONE_IMPORT_SMOKE",
+  "network_access": "none",
+  "finding": {
+    "files": [
+      "scripts/binance_testnet_public_l2_preflight.py",
+      "scripts/nt_rc4_l99_metadata_reconcile_receipt.py"
+    ],
+    "issue": "direct repository-root invocation/import could not reliably resolve scripts package without implicit PYTHONPATH"
+  },
+  "fix": {
+    "behavior": "initialize repository root on sys.path before project-local imports",
+    "network_behavior": "unchanged; smoke did not execute main or make REST requests"
+  },
+  "verification": {
+    "direct_import_smoke": "2 passed with PYTHONPATH unset",
+    "full_python": "118 passed with PYTHONPATH unset",
+    "compileall": "PASS",
+    "evidence_integrity": "valid=true"
+  },
+  "boundaries": [
+    "standalone import/entrypoint correctness only",
+    "no Binance network access",
+    "no venue/Testnet evidence",
+    "production_readiness remains NOT_READY",
+    "manual quarantine unchanged"
+  ]
+}

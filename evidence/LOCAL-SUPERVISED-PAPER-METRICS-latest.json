@@ -1,0 +1,21 @@
+{
+  "completed_runs": 50,
+  "failed_runs": 0,
+  "latency_min_seconds": 0.19973746500909328,
+  "latency_p50_seconds": 0.22222624300047755,
+  "latency_max_seconds": 0.2970936018973589,
+  "callback_latency_p50_seconds": 6.837071850895882e-06,
+  "callback_latency_p99_seconds": 4.732701927423477e-05,
+  "rss_max_bytes": 14942208,
+  "reconnect_recoveries": 0,
+  "reconciliation_failures": 0,
+  "status": "PASS_LOCAL_SUPERVISED_PAPER_RESTART_RECEIPT_ONLY",
+  "venue_connected": false,
+  "orders_submitted": 0,
+  "production_readiness": "NOT_READY",
+  "contract_validation": {
+    "valid": true,
+    "scope": "local-only",
+    "production_readiness": "NOT_READY"
+  }
+}

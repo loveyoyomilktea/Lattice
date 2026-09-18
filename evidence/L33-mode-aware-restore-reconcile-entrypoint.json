@@ -1,0 +1,25 @@
+{
+  "project": "Project Lattice",
+  "gate": "L33_mode_aware_restore_reconcile_entrypoint",
+  "status": "PASS_LOCAL",
+  "evidence_boundary": "Local mode-aware persistence/reconciliation entrypoint only; actual NT/Binance mode readback and restart wiring are not integrated.",
+  "verified": {
+    "expected_actual_mode_propagation": true,
+    "mode_mismatch_fail_closed_through_entrypoint": true,
+    "default_netting_wrapper_preserved": true,
+    "remote_foreign_and_nonzero_state_policies_preserved": true,
+    "lifecycle_tests": 14,
+    "remote_mode_tests": 4
+  },
+  "commands": {
+    "tests": "cargo test --workspace",
+    "quality": "cargo clippy --workspace --all-targets -- -D warnings",
+    "format": "cargo fmt --all -- --check"
+  },
+  "limitations": [
+    "Actual mode is still supplied by the caller; no Binance/NT adapter readback.",
+    "No NT restart/service wiring.",
+    "No Testnet execution or production evidence.",
+    "Production readiness remains NOT_READY."
+  ]
+}

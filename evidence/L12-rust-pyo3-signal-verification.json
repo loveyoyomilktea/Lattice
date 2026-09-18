@@ -1,0 +1,31 @@
+{
+  "project": "Project Lattice",
+  "gate": "L12_rust_pyo3_signal_verification",
+  "status": "PASS_LOCAL_VERIFICATION",
+  "evidence_level": "local Rust + loaded PyO3 artifact",
+  "repository_root": "/root/nt-v2-market-maker",
+  "runtime": {
+    "python": "/root/nt-v2-market-maker/.venv-nt-rc4/bin/python",
+    "loaded_module": "/root/nt-v2-market-maker/target/release/lattice_py.so",
+    "exports_verified": ["build_signal_snapshot", "PyFlattenTracker"]
+  },
+  "changes": [
+    "removed duplicate QueueState import",
+    "retained explicit clippy allowance for the PyO3 compatibility function's argument count"
+  ],
+  "verification": {
+    "cargo_fmt_check": "PASS",
+    "cargo_build_lattice_py_release": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_clippy_workspace_all_targets_deny_warnings": "PASS",
+    "python_binding_tests": "43 passed",
+    "python_module_import_and_exports": "PASS"
+  },
+  "execution": {
+    "execution_enabled": false,
+    "orders_submitted": 0,
+    "venue_contact": false
+  },
+  "boundary": "This closes the local Rust/PyO3 signal-binding verification only; it does not prove NT native DataEngine integration, Binance Testnet behavior, attribution, profitability, or production readiness.",
+  "production_readiness": "NOT_READY"
+}

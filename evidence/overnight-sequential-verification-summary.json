@@ -1,0 +1,49 @@
+{
+  "project": "Project Lattice",
+  "gate": "overnight_sequential_testnet_verification",
+  "evidence_level": "Binance Futures TESTNET",
+  "fixture_symbols": ["BTCUSDT", "ETHUSDT", "SOLUSDT"],
+  "phases": {
+    "precision-lifecycle": {
+      "status": "PASS",
+      "runner_exit_code": 0,
+      "remote_terminal_clean": true,
+      "valid_attribution_samples": 2,
+      "mean_mid_markout_bps": -5.746142359387305,
+      "total_realized_net": -0.13042625,
+      "precision_denials": 0,
+      "evidence_log": "evidence/overnight-precision-lifecycle.log"
+    },
+    "h100-cohort": {
+      "status": "PASS",
+      "runner_exit_code": 0,
+      "remote_terminal_clean": true,
+      "valid_attribution_samples": 3,
+      "horizon_quote_ticks": 100,
+      "mean_mid_markout_bps": -4.416741953405314,
+      "total_realized_net": -0.19258324999999998,
+      "precision_denials": 0,
+      "evidence_log": "evidence/overnight-h100-cohort.log"
+    },
+    "reconnect-cohort": {
+      "status": "PASS",
+      "runner_exit_code": 0,
+      "remote_terminal_clean": true,
+      "valid_attribution_samples": 3,
+      "reconnect_after_entry": true,
+      "reconnect_markers_observed": 4,
+      "mean_mid_markout_bps": -3.613728413996677,
+      "total_realized_net": -0.22909084999999998,
+      "precision_denials": 0,
+      "evidence_log": "evidence/overnight-reconnect-cohort.log"
+    }
+  },
+  "overall": {
+    "status": "SEQUENTIAL_VERIFICATION_PASS",
+    "all_phases_exit_zero": true,
+    "all_remote_terminal_clean": true,
+    "production_release": "BLOCKED",
+    "default_quote_change": "BLOCKED",
+    "note": "All three sequential phases passed their lifecycle boundaries. Attribution remains research-only and the fixture universe is not a production universe."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "project": "Project Lattice",
+  "gate": "L29_snapshot_file_batch_restore_gate",
+  "status": "PASS_LOCAL",
+  "evidence_boundary": "Local lifecycle restore call-path test only; no NT runtime, Testnet, or production evidence.",
+  "entrypoint": "lattice_lifecycle::persistence::restore_owned_snapshot_file",
+  "verified": {
+    "complete_multisymbol_batch": true,
+    "owner_namespace_validation": true,
+    "duplicate_validation": true,
+    "malformed_record_fails_before_return": true,
+    "partial_batch_not_returned": true,
+    "test_count": 12
+  },
+  "commands": {
+    "tests": "cargo test -p lattice-lifecycle",
+    "quality": "cargo clippy --workspace --all-targets -- -D warnings",
+    "format": "cargo fmt --all -- --check"
+  },
+  "limitations": [
+    "The helper is not yet called by an NT runtime restart/reconciliation service.",
+    "No crash injection at the exact rename/fsync boundary.",
+    "Testnet execution remains disabled.",
+    "Production readiness remains NOT_READY."
+  ]
+}

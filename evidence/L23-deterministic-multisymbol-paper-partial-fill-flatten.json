@@ -1,0 +1,17 @@
+{
+  "project": "Project Lattice",
+  "gate": "L23_deterministic_multisymbol_paper_partial_fill_flatten",
+  "status": "PASS_DETERMINISTIC_MULTI_INSTRUMENT_LOCAL_LIFECYCLE",
+  "evidence_level": "local NT rc4 BacktestEngine deterministic synthetic L2/TradeTick fixture",
+  "runner": "/root/nt-v2-market-maker/scripts/nt_rc4_local_multisymbol_partial_fill.py",
+  "symbols": ["BTCUSDT.BINANCE", "ETHUSDT.BINANCE"],
+  "per_instrument": {
+    "BTCUSDT.BINANCE": {"book_deltas": 201, "submit_requests": 1, "accepted": 1, "partial_fills": 1, "final_fills": 1, "filled_quantity": 0.002, "emergency_submitted": 1, "emergency_filled": 1, "position_opened": true, "position_closed": true, "maker_fills": 2, "emergency_reduce_only_seen": true, "errors": 0},
+    "ETHUSDT.BINANCE": {"book_deltas": 201, "submit_requests": 1, "accepted": 1, "partial_fills": 1, "final_fills": 1, "filled_quantity": 0.002, "emergency_submitted": 1, "emergency_filled": 1, "position_opened": true, "position_closed": true, "maker_fills": 2, "emergency_reduce_only_seen": true, "errors": 0}
+  },
+  "execution": {"local_backtest_only": true, "credentials_used": false, "testnet_orders": false, "orders_submitted_to_venue": 0},
+  "verification": {"runner_exit_code": 0, "python_tests": "44 passed", "json_validation": "PASS"},
+  "interpretation": {"proved": "Two independent Strategy instances in one NT BacktestEngine preserve per-instrument partial-fill quantities, maker entry semantics, reduce-only flatten, PositionClosed, and error isolation.", "not_proved": "Real venue multi-symbol fills, Testnet lifecycle, reconciliation against remote state, markout profitability, or production readiness."},
+  "boundary": "Synthetic local lifecycle fixture only; separate from Binance Futures TESTNET evidence.",
+  "production_readiness": "NOT_READY"
+}

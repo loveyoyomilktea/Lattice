@@ -1,0 +1,16 @@
+{
+  "project": "Project Lattice",
+  "gate": "L11_testnet_attribution_h100_3symbol_batch4",
+  "evidence_level": "Binance Futures TESTNET",
+  "raw_log": "evidence/L11-testnet-attribution-run-20260911-h100-3symbol-batch4.log",
+  "fixture_symbols": ["BTCUSDT", "ETHUSDT", "SOLUSDT"],
+  "runtime": {"entry_timeout_quotes": 1000, "flatten_delay_quotes": 100, "normal_post_only": true, "normal_reduce_only": false, "flatten_reduce_only": true},
+  "preflight": {"remote_open_orders": 0, "remote_nonzero_positions": 0, "hedge_mode": true, "can_trade": true, "status": "PASS"},
+  "observations": {
+    "BTCUSDT": {"quote_ticks": 757, "mid_markout_bps": 0.9801182378997835, "entry_execution_deviation_bps": -0.006364404142579249, "flatten_execution_deviation_bps": -0.9736584037213072, "fees": 0.04713718, "realized_net": -0.04703717999999418, "entry_liquidity": "MAKER", "flatten_liquidity": "TAKER", "errors": []},
+    "ETHUSDT": {"quote_ticks": 1001, "attribution": null, "errors": ["entry_timeout"], "status": "NO_FILL"},
+    "SOLUSDT": {"quote_ticks": 779, "mid_markout_bps": -1.938172303517397, "entry_execution_deviation_bps": -3.876344607034794, "flatten_execution_deviation_bps": -10.128913443830726, "fees": 0.061856190000000005, "realized_net": -0.14635619000000558, "entry_liquidity": "MAKER", "flatten_liquidity": "TAKER", "errors": []}
+  },
+  "lifecycle": {"runner_exit_code": 0, "remote_terminal_clean": true, "remote_open_orders_after": 0, "remote_nonzero_positions_after": 0, "status": "PASS"},
+  "interpretation": {"status": "PARTIAL_COHORT_OBSERVATION_ONLY", "expected_samples": 3, "valid_attribution_samples": 2, "mean_mid_markout_bps_valid_samples": -0.47902703280880676, "total_realized_net_valid_samples": -0.19339336999999976, "negative_net_count": 2, "default_quote_change": "BLOCKED", "production_release": "BLOCKED", "note": "ETHUSDT had no fill and was excluded; do not treat this as a complete 3-symbol cohort."}
+}

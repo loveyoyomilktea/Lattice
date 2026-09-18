@@ -1,0 +1,10 @@
+{
+  "phase": "L11 markout aggregation fail-closed integration",
+  "project": "/root/nt-v2-market-maker",
+  "scope": "Research-only accounting",
+  "change": "summarize_markouts now validates every sample before calculating any aggregate",
+  "regression": "An invalid zero entry reference previously raised ZeroDivisionError during aggregation; it now fails closed with ValueError before aggregation.",
+  "tests": {"invalid_sample_rejected_by_aggregator": "PASS", "full_python_suite": "27 passed", "py_compile": "PASS", "cargo_test": "PASS", "clippy": "PASS", "fmt": "PASS"},
+  "gate_decision": "RESEARCH_ONLY",
+  "evidence_boundary": "This change protects evidence integrity and does not alter default quoting, execution, risk limits, or production status."
+}

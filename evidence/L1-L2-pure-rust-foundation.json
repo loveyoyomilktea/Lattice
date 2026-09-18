@@ -1,0 +1,34 @@
+{
+  "phase": "L1-L2 pure Rust foundation",
+  "project": "Project Lattice",
+  "typed_boundary": {
+    "market_snapshot": true,
+    "inventory_snapshot": true,
+    "account_snapshot": true,
+    "quote_config": true,
+    "quote_plan": true,
+    "risk_decision": true,
+    "order_plan": true,
+    "metrics_event": true
+  },
+  "fail_closed_account_validation": {
+    "fresh_tradable_snapshot": "PASS",
+    "stale_snapshot": "PASS",
+    "cannot_trade": "PASS"
+  },
+  "microstructure": {
+    "microprice_golden_vector": "PASS",
+    "imbalance_golden_vector": "PASS",
+    "crossed_book_rejection": "PASS",
+    "invalid_size_rejection": "PASS",
+    "non_finite_rejection": "PASS"
+  },
+  "verification": {
+    "cargo_test_workspace": "PASS",
+    "tests_passed": 7,
+    "tests_failed": 0,
+    "cargo_clippy_deny_warnings": "PASS",
+    "cargo_fmt_check": "PASS"
+  },
+  "evidence_boundary": "This proves only the new project's pure Rust typed/microstructure foundation. NT rc4 native receipt, authoritative venue L2 runtime, order execution, fills, reconciliation, Testnet, calibration, profitability, and production readiness are not proven."
+}

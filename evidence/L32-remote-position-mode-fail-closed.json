@@ -1,0 +1,24 @@
+{
+  "project": "Project Lattice",
+  "gate": "L32_remote_position_mode_fail_closed",
+  "status": "PASS_LOCAL",
+  "evidence_boundary": "Local mode-aware reconciliation only; adapter-reported venue mode and NT restart wiring are not yet integrated.",
+  "verified": {
+    "expected_actual_mode_comparison": true,
+    "hedge_netting_mismatch_rejected": true,
+    "mismatch_rejected_before_order_position_scan": true,
+    "legacy_default_wrapper_preserves_netting_behavior": true,
+    "production_or_testnet": false
+  },
+  "commands": {
+    "tests": "cargo test -p lattice-lifecycle",
+    "quality": "cargo clippy --workspace --all-targets -- -D warnings",
+    "format": "cargo fmt --all -- --check"
+  },
+  "limitations": [
+    "Actual mode is supplied by the caller; no Binance/NT adapter readback yet.",
+    "No NT restart/service wiring.",
+    "No Testnet execution or production evidence.",
+    "Production readiness remains NOT_READY."
+  ]
+}

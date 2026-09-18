@@ -1,0 +1,44 @@
+{
+  "project": "Project Lattice",
+  "gate": "L69_queue_proxy_default_path_separation",
+  "status": "PASS_NATIVE_TESTNET_L2_TRADE_RECEIPT_ONLY",
+  "environment": "Binance Futures TESTNET public market data",
+  "evidence_boundary": "Real NT rc4 L2+Trade receipt with per-instrument queue proxy observation; proxy remains research-only and is not applied to default quote logic.",
+  "runtime": {
+    "runner": "scripts/nt_rc4_testnet_native_l2_receipt.py",
+    "orders_submitted": 0,
+    "execution_client": false,
+    "credentials_used": false,
+    "node_exit_code": 0
+  },
+  "receipt": {
+    "BTCUSDT-PERP.BINANCE": {"book_deltas": 96, "trade_events": 38, "signal_updates": 96, "quote_updates": 96, "admissions": 96, "queue_proxy": 0.500050923756951, "queue_proxy_seen": 93, "default_queue_pressure": 0.0, "signal_errors": 0, "quote_errors": 0, "non_passive": 0},
+    "ETHUSDT-PERP.BINANCE": {"book_deltas": 94, "trade_events": 32, "signal_updates": 94, "quote_updates": 94, "admissions": 94, "queue_proxy": 0.49999088341054215, "queue_proxy_seen": 92, "default_queue_pressure": 0.0, "signal_errors": 0, "quote_errors": 0, "non_passive": 0}
+  },
+  "verified_invariants": {
+    "every_instrument_queue_proxy_seen": true,
+    "queue_proxy_nonzero_for_both_instruments": true,
+    "default_quote_queue_weight": 0.0,
+    "queue_proxy_promoted": false,
+    "trade_and_l2_state_keyed_by_instrument_string": true,
+    "callback_errors": 0
+  },
+  "verification": {
+    "python_full_tests": "PASS, 54 passed",
+    "py_compile": "PASS",
+    "formal_l2_trade_receipt": "PASS_NATIVE_TESTNET_L2_TRADE_RECEIPT_ONLY",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "historical_failure_resolved": "A previous run lacked complete queue proxy output and the final receipt predicate did not require per-instrument proxy updates; L69 adds explicit counters and a hard readiness condition.",
+  "limitations": [
+    "own_ahead=0 remains a proxy, not venue queue-position estimation.",
+    "Queue proxy is observational and does not affect reservation price, spread, size, or order commands.",
+    "This bounded receipt is not queue-model calibration, profitability, or production evidence.",
+    "No Testnet orders or fills were submitted.",
+    "BTC/ETH remain mutable development fixtures, not final universe or system limits.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

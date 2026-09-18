@@ -1,0 +1,26 @@
+{
+  "phase": "L6 inventory risk foundation",
+  "project": "/root/nt-v2-market-maker",
+  "module": "crates/market-maker-rs/src/inventory.rs",
+  "layers": {
+    "target_zone": "IMPLEMENTED",
+    "soft_band": "PASS",
+    "hard_limit": "PASS",
+    "emergency_state": "PASS"
+  },
+  "directional_semantics": {
+    "long_sell_reduces_exposure": "PASS",
+    "long_buy_at_hard_limit": "PASS",
+    "short_buy_reduces_exposure": "PASS",
+    "short_sell_at_hard_limit": "PASS"
+  },
+  "invalid_configuration_fail_closed": "PASS",
+  "verification": {
+    "targeted_tests": 3,
+    "workspace_tests_passed": 23,
+    "cargo_clippy_deny_warnings": "PASS",
+    "cargo_fmt_check": "PASS"
+  },
+  "execution_side_effects": 0,
+  "evidence_boundary": "Pure Rust inventory risk semantics are proven. The module is not yet connected to the default NT quote path, real account snapshots, Testnet, or production execution."
+}

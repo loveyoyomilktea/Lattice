@@ -1,0 +1,64 @@
+{
+  "project": "Project Lattice",
+  "gate": "L116_eliminate_post_event_loop_channel_closed_shutdown_warning_and_repeat_no_fill_cancel",
+  "status": "PASS_TESTNET_REPEATED_NO_FILL_CANCEL_CLEAN_EXIT",
+  "environment": "Binance Futures TESTNET",
+  "instrument": "BTCUSDT-PERP.BINANCE",
+  "fixture_note": "single mutable development fixture; not final universe",
+  "control": "LATTICE_TESTNET_BELOW_BID_TICKS=20 (explicit no-fill fixture only; default remains 0)",
+  "runs": [
+    {
+      "run": 1,
+      "exit_code": 0,
+      "quote_ticks": 60,
+      "submitted": 1,
+      "accepted": 1,
+      "canceled": 1,
+      "filled": 0,
+      "flatten_submitted": 0,
+      "position_closed": 0,
+      "remote_terminal_clean": true,
+      "remote_remaining_open_orders": 0,
+      "remote_nonzero_positions": 0,
+      "log": "/root/.hermes/cache/terminal-output/out-1789466193-668053-d490.log"
+    },
+    {
+      "run": 2,
+      "exit_code": 0,
+      "quote_ticks": 60,
+      "submitted": 1,
+      "accepted": 1,
+      "canceled": 1,
+      "filled": 0,
+      "flatten_submitted": 0,
+      "position_closed": 0,
+      "remote_terminal_clean": true,
+      "remote_remaining_open_orders": 0,
+      "remote_nonzero_positions": 0,
+      "log": "/root/.hermes/cache/terminal-output/out-1789466234-668053-d950.log"
+    }
+  ],
+  "observed_lifecycle": "Accepted -> PendingCancel -> Canceled; deferred ShutdownSystem; residual events completed; Event loop stopped",
+  "shutdown_warning_absent": "Failed to send time event message: channel closed",
+  "safety": {
+    "orders_were_testnet_only": true,
+    "maker_entry_post_only": true,
+    "reduce_only_flatten_used": false,
+    "production_connected": false,
+    "default_as_changed": false,
+    "default_queue_weight_changed": false
+  },
+  "quality": {
+    "python_targeted_tests": "10 passed",
+    "rust_workspace": "PASS",
+    "cargo_fmt": "PASS",
+    "cargo_clippy_deny_warnings": "PASS",
+    "py_compile": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "limitations": [
+    "No profitability conclusion",
+    "No production readiness conclusion",
+    "No fill-quality/adverse-selection sample from no-fill runs"
+  ]
+}

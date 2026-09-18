@@ -1,0 +1,32 @@
+{
+  "project": "Project Lattice",
+  "gate": "L96_testnet_runtime_metadata_reload_and_atomic_state",
+  "status": "PASS_PUBLIC_REST_RUNTIME_RESOLUTION",
+  "runner": "scripts/runtime_universe.py::resolve_runtime_universe",
+  "environment": "Binance Futures TESTNET public REST exchangeInfo",
+  "requested": ["BTCUSDT", "ETHUSDT"],
+  "selected": ["BTCUSDT", "ETHUSDT"],
+  "rejected": {},
+  "metadata": {
+    "BTCUSDT": {"status": "TRADING", "contract_type": "PERPETUAL", "quote_asset": "USDT", "price_precision": 2, "quantity_precision": 4, "tick_size": 0.1, "step_size": 0.0001, "min_quantity": 0.0001},
+    "ETHUSDT": {"status": "TRADING", "contract_type": "PERPETUAL", "quote_asset": "USDT", "price_precision": 2, "quantity_precision": 3, "tick_size": 0.01, "step_size": 0.001, "min_quantity": 0.001}
+  },
+  "atomic": true,
+  "execution_client": false,
+  "orders_submitted": 0,
+  "validation": {"targeted_tests": "2 passed", "python_full_tests": "71 passed", "py_compile": "PASS", "json_validation": "PASS", "git_diff_check": "PASS"},
+  "interpretation": {
+    "startup_metadata_resolution": "PROVEN",
+    "runtime_hot_add_remove": "NOT_PROVEN",
+    "final_universe": "NOT_DEFINED",
+    "note": "Live metadata resolves both requested fixtures with venue filters and isolated state symbols; this does not prove running hot add/remove or final production universe selection."
+  },
+  "limitations": [
+    "Public REST exchangeInfo only; no NT runtime hot add/remove was exercised.",
+    "BTCUSDT and ETHUSDT are mutable development fixtures, not final universe or capacity limit.",
+    "No order, fill, risk, lifecycle, or production evidence from this gate.",
+    "Production readiness remains NOT_READY."
+  ],
+  "next_gate": "L97_runtime_universe_atomic_add_remove_draining_reconcile",
+  "production_readiness": "NOT_READY"
+}

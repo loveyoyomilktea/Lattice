@@ -1,0 +1,28 @@
+{
+  "phase": "L10.10 active-position same-session Binance Futures TESTNET trading reconnect",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "environment": "BINANCE_FUTURES_TESTNET",
+  "account_alias": "ACCOUNT-A",
+  "instrument": "BTCUSDT-PERP.BINANCE",
+  "runner": "scripts/nt_rc4_formal_testnet_multisymbol.py",
+  "configuration": {"entry_quantity": "0.010", "reconnect_after_entry": true, "reconnect_endpoint": "binance-futures-trading"},
+  "runtime": {
+    "entry_fill_events": 1,
+    "entry_filled_quantity": "0.0008",
+    "entry_liquidity_side": "MAKER",
+    "reconnect_requested_after_entry_fill": true,
+    "reconnect_request_accepted": true,
+    "flatten_fill_events": 1,
+    "flatten_quantity": "0.0008",
+    "flatten_reduce_only": true,
+    "flatten_liquidity_side": "TAKER",
+    "position_closed": true,
+    "callback_errors": 0,
+    "tracebacks": 0,
+    "trading_ws_reconnected": true
+  },
+  "remote_terminal_readback": {"remaining_open_orders": 0, "nonzero_positions": 0, "remote_terminal_clean": true},
+  "status": "PASS",
+  "evidence_boundary": "A real Binance Futures TESTNET maker partial fill created an active LONG exposure; the same-session trading WebSocket reconnect was requested immediately after the entry fill, accepted, observed as WS trading API reconnected, and the exact filled exposure was subsequently flattened reduce-only with PositionClosed and clean remote readback. This proves the observed single-instrument active-position reconnect path only; multi-symbol reconnect soak, repeated reconnects, venue calibration, profitability, and production readiness remain unproven."
+}

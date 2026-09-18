@@ -1,0 +1,19 @@
+{
+  "receipt_version": 1,
+  "receipt_type": "local_event_loop_backpressure",
+  "status": "PASS_LOCAL_BACKPRESSURE_RECEIPT_ONLY",
+  "symbols": 10,
+  "events_per_symbol": 10000,
+  "queue_size": 128,
+  "submitted_events": 100000,
+  "processed_events": 100000,
+  "dropped_events": 0,
+  "max_queue_depth": 10,
+  "elapsed_seconds": 0.8440672329161316,
+  "events_per_second": 118473.9747028377,
+  "venue_connected": false,
+  "orders_submitted": 0,
+  "production_readiness": "NOT_READY",
+  "event_loop_model": "bounded_fifo_single_consumer",
+  "evidence_boundary": "Local bounded FIFO callback processing only; no venue latency or production capacity evidence."
+}

@@ -1,0 +1,27 @@
+{
+  "project": "Project Lattice",
+  "gate": "L100_runtime_universe_control_plane_live_testnet_metadata_receipt_only",
+  "status": "PASS_RECEIPT_ONLY",
+  "runner": "scripts/nt_rc4_l100_live_metadata_receipt.py",
+  "environment": "Binance Futures TESTNET public REST exchangeInfo + NT 2.0.0rc4 native L2 receipt",
+  "metadata_source": "https://testnet.binancefuture.com/fapi/v1/exchangeInfo",
+  "native_l2_events": 402,
+  "receipts": [
+    {"operation": "metadata_refresh", "result": [true, "refreshed"]},
+    {"operation": "reconcile_failure_injection", "result": [false, "orders_remain"]},
+    {"operation": "drain", "result": [true, "applied"]},
+    {"operation": "reconcile_terminal_clean", "result": [true, "terminal_clean"]},
+    {"operation": "remove", "result": [true, "applied"]}
+  ],
+  "final_symbols": [],
+  "execution": {"execution_client": false, "orders_submitted": 0, "credentials_used": false, "remote_orders_or_positions_changed": false},
+  "validation": {"runtime_unit_tests": "8 passed", "python_full_tests": "77 passed", "rust_workspace": "PASS", "cargo_fmt_check": "PASS", "cargo_clippy_deny_warnings": "PASS", "json_validation": "PASS", "git_diff_check": "PASS"},
+  "evidence_boundary": "Live TESTNET public metadata source plus NT rc4 native L2 callback and local control-plane receipt only; not live NT subscription hot reconfiguration, fill, queue, profitability, or production evidence.",
+  "limitations": [
+    "The exchangeInfo request was public REST only; no signed account or execution endpoint was used.",
+    "The NT event stream remains deterministic fixture data; no live WebSocket or LiveNode subscription reconfiguration was attempted.",
+    "BTCUSDT/ETHUSDT are mutable development fixtures, not final universe or capacity limit.",
+    "Production readiness remains NOT_READY."
+  ],
+  "next_gate": "L101 live NT TESTNET receipt-only subscription/control-plane dynamic update, subject to adapter capability verification"
+}

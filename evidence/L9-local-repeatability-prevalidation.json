@@ -1,0 +1,15 @@
+{
+  "phase": "L9 local bounded repeatability prevalidation",
+  "project": "/root/nt-v2-market-maker",
+  "runner": "scripts/nt_rc4_local_maker_lifecycle.py",
+  "runs": 3,
+  "results": [
+    {"book_deltas": 201, "submitted": 1, "accepted": 1, "canceled": 1, "filled": 0, "rejected": 0, "rust_replayed_state": "canceled", "status": "PASS"},
+    {"book_deltas": 201, "submitted": 1, "accepted": 1, "canceled": 1, "filled": 0, "rejected": 0, "rust_replayed_state": "canceled", "status": "PASS"},
+    {"book_deltas": 201, "submitted": 1, "accepted": 1, "canceled": 1, "filled": 0, "rejected": 0, "rust_replayed_state": "canceled", "status": "PASS"}
+  ],
+  "stable_event_sequence": ["submitted", "accepted", "cancel_requested", "canceled"],
+  "execution_client": "local backtest only",
+  "status": "PASS",
+  "evidence_boundary": "Three repeated local NT rc4 Backtest lifecycle runs are stable. This is repeatability prevalidation only, not a Paper/Sandbox bounded soak, not Testnet, and not production evidence."
+}

@@ -1,0 +1,35 @@
+{
+  "project": "Project Lattice",
+  "remediation": "Binance TESTNET HTTP 418 IP-ban fail-closed hardening",
+  "status": "PASS_LOCAL_SAFETY_REMEDIATION_NO_NETWORK_RETRY",
+  "trigger": "Two L122 fresh signed preflight attempts returned HTTP 418; no orders or LiveNode started.",
+  "changes": [
+    "Added shared scripts/binance_rest_safety.py for host-wide cooldown and manual quarantine.",
+    "HTTP 429/418 now persist cooldown and raise BinanceRateLimitBlocked; no automatic retry.",
+    "Uses Retry-After/body retryAfter when available; conservative fallback for missing 418 metadata.",
+    "Added interprocess file lock and 0.5s minimum spacing across Binance REST requests.",
+    "Protected lifecycle, multisymbol, L99, L100, and public L2 REST probes.",
+    "Added manual quarantine evidence/binance-rest-cooldown.json with manual_blocked=true.",
+    "Entry remote readback remains read-only and now cannot bypass the shared guard."
+  ],
+  "quarantine": {
+    "path": "evidence/binance-rest-cooldown.json",
+    "manual_blocked": true,
+    "operator_clearance_required": true,
+    "network_calls_after_trigger": 0
+  },
+  "verification": {
+    "safety_tests": "3 passed",
+    "python_full_tests": "96 passed",
+    "py_compile": "PASS",
+    "git_diff_check": "PASS",
+    "rust_workspace": "PASS",
+    "cargo_fmt": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "next_action": "Do not clear quarantine or call Binance until operator explicitly authorizes a low-frequency recovery probe after the ban window; first request must be read-only preflight and must honor Retry-After.",
+  "limitations": [
+    "The actual Retry-After was not captured by the pre-fix urllib exception path, so ban expiry is unknown.",
+    "No claim is made that Binance has already unbanned the IP."
+  ]
+}

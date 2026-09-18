@@ -1,0 +1,58 @@
+{
+  "project": "Project Lattice",
+  "checkpoint": "MAINLINE_INTEGRATED_LOCAL_STRATEGY_2026-09-15",
+  "overall_status": "LOCAL_MAINLINE_BASELINE_VERIFIED_TESTNET_BLOCKED",
+  "production_readiness": "NOT_READY",
+  "architecture": {
+    "nt": "NautilusTrader v2.0.0rc4 native Data/Execution/LiveNode boundary",
+    "project": "Rust lattice-core + PyO3 + lifecycle/reconciliation",
+    "strategy_baseline": "A&S reservation/spread with current microprice/OBI fair-value displacement, volatility spread control, inventory center/exposure control",
+    "execution_policy": "normal post-only maker-only; explicit reduce-only taker emergency exception"
+  },
+  "mainline_verified": {
+    "path": "L2/Quote/Trade -> signal/fair-value -> unified PyO3 quote -> post-only maker -> partial/full fill -> reduce-only flatten -> terminal state",
+    "integrated_receipt": "evidence/MAINLINE-INTEGRATED-LOCAL-STRATEGY-RECEIPT.json",
+    "unified_multisymbol_quote_lifecycle": "PASS_LOCAL_BACKTEST",
+    "multisymbol_partial_full_lifecycle": "PASS_LOCAL_BACKTEST",
+    "maker_cancel_lifecycle": "PASS_LOCAL_BACKTEST",
+    "shadow_pairing": {
+      "paired_observations": 4000,
+      "pending": 0,
+      "promotion_status": "RESEARCH_ONLY",
+      "default_quote_impact": false
+    }
+  },
+  "quality": {
+    "python": "119 passed with PYTHONPATH unset",
+    "compileall": "PASS",
+    "evidence_integrity": "valid=true",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS",
+    "native_artifact": "target/release/lattice_py.so"
+  },
+  "external_gates": {
+    "last_readonly_recovery": "L123 PASS signed read-only preflight",
+    "last_clean_testnet_lifecycle": "L124 partial fixture: BTC/ETH fill-flatten with market reconnect, remote clean",
+    "latest_attempt": "L125 BLOCKED_TESTNET_SIGNED_PREFLIGHT_HTTP418",
+    "latest_attempt_orders_submitted": 0,
+    "latest_attempt_livenode_started": false,
+    "quarantine": "manual_blocked=true"
+  },
+  "remaining_main_gates": [
+    "Testnet recovery after explicit quarantine clearance: one bounded comprehensive lifecycle, not repeated micro-gates",
+    "long-duration NT/Paper/Shadow stability with explicit memory/latency/recovery metrics",
+    "venue-side runtime universe hot add/remove and active exposure draining",
+    "stratified attribution cohort sufficient for any promotion decision",
+    "production account isolation, operations, release, rollback, and canary"
+  ],
+  "hard_boundaries": [
+    "current symbols are mutable development fixtures, not final universe",
+    "local Backtest/Paper/Shadow is not venue or production evidence",
+    "shadow and Paper results remain research/observation only",
+    "default A&S, queue weight, and quote behavior unchanged",
+    "repository has no commits yet; release checkpoint still needs an auditable commit"
+  ],
+  "next_single_blocking_gate": "TESTNET_RECOVERY_ONE_COMPREHENSIVE_BOUNDED_PHASE_AFTER_418_CLEARANCE",
+  "batch_policy": "Do not create additional micro-batches unless a mainline gate fails and the fix is required for that gate."
+}

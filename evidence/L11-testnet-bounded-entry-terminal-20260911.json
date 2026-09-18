@@ -1,0 +1,48 @@
+{
+  "project": "Project Lattice",
+  "gate": "L11_bounded_entry_terminal_testnet_incident",
+  "evidence_level": "Binance Futures TESTNET",
+  "raw_log": "evidence/L11-testnet-bounded-entry-terminal-20260911.log",
+  "fixture_symbols": ["BTCUSDT", "ETHUSDT", "SOLUSDT"],
+  "runtime": {
+    "entry_timeout_quotes": 20,
+    "flatten_delay_quotes": 100,
+    "normal_post_only": true,
+    "normal_reduce_only": false
+  },
+  "preflight": {
+    "remote_open_orders": 0,
+    "remote_nonzero_positions": 0,
+    "hedge_mode": true,
+    "can_trade": true,
+    "status": "PASS"
+  },
+  "observed": {
+    "BTCUSDT": "maker entry filled; position remained open when other symbols reached entry terminal",
+    "ETHUSDT": "entry timeout and cancel",
+    "SOLUSDT": "entry timeout and cancel",
+    "runner_exit_code": 0,
+    "runner_cleanup_before_manual_intervention": {
+      "remote_open_orders": 0,
+      "remote_nonzero_positions": 1,
+      "remote_terminal_clean": false
+    }
+  },
+  "emergency_cleanup": {
+    "symbol": "BTCUSDT",
+    "position_side": "LONG",
+    "side": "SELL",
+    "quantity": "0.0010",
+    "reduce_only_semantics": "Hedge Mode positionSide-directed market close; Binance rejects reduceOnly in Hedge Mode",
+    "remote_open_orders_after": 0,
+    "remote_nonzero_positions_after": 0,
+    "remote_terminal_clean": true,
+    "status": "PASS"
+  },
+  "classification": {
+    "status": "FAIL_CLOSED_INCIDENT",
+    "attribution_samples": 0,
+    "production_release": "BLOCKED",
+    "note": "The pre-fix terminal predicate incorrectly treated any filled symbol as terminal. Fix requires filled symbols to remain active until tracker.is_flat()."
+  }
+}

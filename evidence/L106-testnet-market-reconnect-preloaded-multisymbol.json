@@ -1,0 +1,18 @@
+{
+  "project": "Project Lattice",
+  "gate": "L106_testnet_market_reconnect_preloaded_multisymbol_runtime_state",
+  "status": "PASS_TESTNET_RECEIPT_ONLY",
+  "runner": "scripts/nt_rc4_l106_reconnect_receipt.py",
+  "environment": "Binance Futures TESTNET public market data via NT LiveNode/native BinanceDataClient",
+  "symbols": ["BTCUSDT-PERP.BINANCE", "ETHUSDT-PERP.BINANCE"],
+  "events": {"BTCUSDT-PERP.BINANCE": 162, "ETHUSDT-PERP.BINANCE": 232},
+  "reconnect": {"endpoint": "binance-futures-market-streams", "requests": 1, "trigger": {"instrument": "BTCUSDT-PERP.BINANCE", "events": 1}, "adapter_log": ["Reconnect succeeded", "WebSocket reconnected, restoring subscriptions", "WebSocket reconnected, rebuilding order book snapshots"]},
+  "runtime_reconciliation": {"BTCUSDT-PERP.BINANCE": {"owned_open_orders": 0, "nonzero_positions": 0, "reconciled": true}, "ETHUSDT-PERP.BINANCE": {"owned_open_orders": 0, "nonzero_positions": 0, "reconciled": true}},
+  "subscription_registry": {"BTCUSDT-PERP.BINANCE": true, "ETHUSDT-PERP.BINANCE": true},
+  "errors": [],
+  "shutdown": {"bounded_duration_secs": 20, "self_shutdown": true, "node_exit_code": 0},
+  "execution": {"execution_client": false, "credentials_used": false, "orders_submitted": 0, "remote_state_changed": false},
+  "validation": {"reconnect_control_tests": "2 passed", "python_full_tests": "82 passed", "rust_quality": "PASS", "git_diff_check": "PASS"},
+  "evidence_boundary": "Real Binance Futures TESTNET public market-data reconnect with preloaded multi-instrument runtime state; market-stream recovery only, not trading-stream recovery, active-position recovery, fills, profitability, or production evidence.",
+  "limitations": ["This run was flat and had no resting orders; it does not prove recovery with active positions or execution stream state.", "No signed account endpoints or ExecutionClient were used.", "BTCUSDT/ETHUSDT remain mutable development fixtures, not final universe or capacity limit."]
+}

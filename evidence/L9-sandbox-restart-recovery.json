@@ -1,0 +1,13 @@
+{
+  "phase": "L9 Sandbox restart recovery",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "environment": "Environment.SANDBOX",
+  "runs": 2,
+  "results": [
+    {"book_deltas": 13, "native_ready": true, "computation_updates": 13, "admission_updates": 13, "admission_rejections": 0, "orders_submitted": 0, "reconciliation_success": true, "all_clients_disconnected": true, "event_loop_stopped": true, "tracebacks": 0, "errors": 0, "status": "PASS"},
+    {"book_deltas": 14, "native_ready": true, "computation_updates": 14, "admission_updates": 14, "admission_rejections": 0, "orders_submitted": 0, "reconciliation_success": true, "all_clients_disconnected": true, "event_loop_stopped": true, "tracebacks": 0, "errors": 0, "status": "PASS"}
+  ],
+  "status": "PASS",
+  "evidence_boundary": "Two independent Sandbox stop/restart runs restored startup reconciliation, native L2, Rust/PyO3 computation, and admission observation. This is restart recovery evidence, not same-session network reconnect, Testnet, venue calibration, or production evidence."
+}

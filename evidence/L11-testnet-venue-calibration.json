@@ -1,0 +1,21 @@
+{
+  "phase": "L11 initial Binance Futures TESTNET venue calibration",
+  "project": "/root/nt-v2-market-maker",
+  "environment": "BINANCE_FUTURES_TESTNET",
+  "source_runs": ["evidence/L10.10-testnet-reconnect-soak-3x.json", "controlled calibration rounds 2 and 3"],
+  "metadata_readback": {
+    "BTCUSDT": {"status": "TRADING", "tick_size": "0.10", "min_qty": "0.0001", "step_size": "0.0001", "min_notional": "50", "price_precision": 2, "quantity_precision": 4},
+    "ETHUSDT": {"status": "TRADING", "tick_size": "0.01", "min_qty": "0.001", "step_size": "0.001", "min_notional": "20", "price_precision": 2, "quantity_precision": 3}
+  },
+  "observed_round_trips": [
+    {"round": 1, "instrument": "BTCUSDT-PERP.BINANCE", "maker_entry": {"qty": "0.0010", "price": "79589.80", "commission": "0.01591795", "fee_bps": 2.0}, "taker_flatten": {"qty": "0.0010", "price": "79557.40", "commission": "0.03182295", "fee_bps": 4.0}, "gross_price_pnl": -0.0324, "total_commission": 0.0477409, "round_trip_net_after_fees": -0.0801409},
+    {"round": 1, "instrument": "ETHUSDT-PERP.BINANCE", "maker_entry": {"qty": "0.010", "price": "2516.38", "commission": "0.00503276", "fee_bps": 2.0}, "taker_flatten": {"qty": "0.010", "price": "2514.93", "commission": "0.01005972", "fee_bps": 4.0}, "gross_price_pnl": -0.0145, "total_commission": 0.01509248, "round_trip_net_after_fees": -0.02959248},
+    {"round": 2, "instrument": "BTCUSDT-PERP.BINANCE", "maker_entry": {"qty": "0.0007", "price": "79211.10", "commission": "0.01108955", "fee_bps": 2.0}, "taker_flatten": {"qty": "0.0007", "price": "79210.00", "commission": "0.02217880", "fee_bps": 4.0}, "gross_price_pnl": -0.00077, "total_commission": 0.03326835, "round_trip_net_after_fees": -0.03403835},
+    {"round": 2, "instrument": "ETHUSDT-PERP.BINANCE", "maker_entry": {"qty": "0.010", "price": "2507.08", "commission": "0.00501416", "fee_bps": 2.0}, "taker_flatten": {"qty": "0.010", "price": "2504.59", "commission": "0.01001836", "fee_bps": 4.0}, "gross_price_pnl": -0.0249, "total_commission": 0.01503252, "round_trip_net_after_fees": -0.03993252},
+    {"round": 3, "instrument": "ETHUSDT-PERP.BINANCE", "maker_entry": {"qty": "0.010", "price": "2510.24", "commission": "0.00502048", "fee_bps": 2.0}, "taker_flatten": {"qty": "0.010", "price": "2510.19", "commission": "0.01004075", "fee_bps": 4.0}, "gross_price_pnl": -0.0005, "total_commission": 0.01506123, "round_trip_net_after_fees": -0.01556123},
+    {"round": 3, "instrument": "BTCUSDT-PERP.BINANCE", "maker_entry": {"qty": "0.0010", "price": "79305.00", "commission": "0.01586100", "fee_bps": 2.0}, "taker_flatten": {"qty": "0.0010", "price": "79299.50", "commission": "0.03171980", "fee_bps": 4.0}, "gross_price_pnl": -0.0055, "total_commission": 0.0475808, "round_trip_net_after_fees": -0.0530808}
+  ],
+  "sample_count": 6,
+  "status": "CALIBRATION_RECEIPT",
+  "evidence_boundary": "This is an initial venue metadata and fee/price attribution receipt from six controlled Testnet round trips. It confirms observed approximately 2 bps maker plus 4 bps taker commissions for this account/run and records gross price movement separately from fees. All six observations are lifecycle cost measurements, not a profitability conclusion; sample size remains insufficient for production calibration or strategy approval."
+}

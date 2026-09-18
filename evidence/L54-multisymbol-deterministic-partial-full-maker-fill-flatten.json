@@ -1,0 +1,67 @@
+{
+  "project": "Project Lattice",
+  "gate": "L54_multisymbol_deterministic_partial_full_maker_fill_flatten",
+  "status": "PASS_LOCAL_BACKTEST",
+  "evidence_boundary": "Two independent NT rc4 Strategy instances in one deterministic BacktestEngine; synthetic local fixture only, not Sandbox venue behavior, Binance Testnet, profitability, or production evidence.",
+  "runtime": {
+    "runner": "scripts/nt_rc4_local_multisymbol_partial_fill.py",
+    "engine": "BacktestEngine",
+    "runner_exit_code": 0,
+    "execution": "local_backtest_only",
+    "orders_submitted_to_venue": 0
+  },
+  "fixture": {
+    "symbols": ["BTCUSDT.BINANCE", "ETHUSDT.BINANCE"],
+    "state_model": "one independent LocalPartialFillStrategy per instrument",
+    "price_scales": {"BTCUSDT.BINANCE": 1.0, "ETHUSDT.BINANCE": 0.5},
+    "depth_source": "vendor/nautilus-trader/test_data/binance depth snapshot/update",
+    "fill_source": "synthetic per-instrument TradeTick partial/final/markout sequence"
+  },
+  "states": {
+    "BTCUSDT.BINANCE": {
+      "book_deltas": 201,
+      "submit_requests": 1,
+      "accepted": 1,
+      "partial_fills": 1,
+      "final_fills": 1,
+      "filled_quantity": "0.002",
+      "maker_fills": 2,
+      "emergency_submitted": 1,
+      "emergency_filled": 1,
+      "emergency_reduce_only_seen": true,
+      "position_opened": true,
+      "position_closed": true,
+      "errors": 0
+    },
+    "ETHUSDT.BINANCE": {
+      "book_deltas": 201,
+      "submit_requests": 1,
+      "accepted": 1,
+      "partial_fills": 1,
+      "final_fills": 1,
+      "filled_quantity": "0.002",
+      "maker_fills": 2,
+      "emergency_submitted": 1,
+      "emergency_filled": 1,
+      "emergency_reduce_only_seen": true,
+      "position_opened": true,
+      "position_closed": true,
+      "errors": 0
+    }
+  },
+  "verification": {
+    "python_full_tests": "PASS, 54 passed",
+    "py_compile": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "limitations": [
+    "Both instruments used synthetic local TradeTick fills; venue-side partial-fill behavior is not proven.",
+    "This runner remains on the legacy direct-bid entry path, not the L51 unified Sandbox quote path.",
+    "No Testnet order, real fill, fee attribution, markout cohort, or profitability conclusion.",
+    "BTC/ETH are mutable development fixtures, not final universe or system limits.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

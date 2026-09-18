@@ -1,0 +1,32 @@
+{
+  "project": "Project Lattice",
+  "gate": "LOCAL_BINANCE_REST_ENTRYPOINT_AUDIT_2026-09-16",
+  "status": "PASS_LOCAL_SAFETY_RECEIPT_ONLY",
+  "audit_method": "Python AST scan of scripts/*.py",
+  "direct_urlopen_violations": [],
+  "guarded_entrypoints": [
+    "scripts/binance_testnet_public_l2_preflight.py",
+    "scripts/nt_rc4_formal_testnet_lifecycle.py",
+    "scripts/nt_rc4_formal_testnet_multisymbol.py",
+    "scripts/nt_rc4_l100_live_metadata_receipt.py",
+    "scripts/nt_rc4_l99_metadata_reconcile_receipt.py"
+  ],
+  "controls": {
+    "shared_safe_urlopen": true,
+    "cooldown_and_manual_quarantine": true,
+    "pre_network_request_budget": true,
+    "single_preflight_owner_for_overnight_runner": true
+  },
+  "verification": {
+    "network_calls": 0,
+    "quarantine": "manual_blocked=true",
+    "orders_submitted": 0,
+    "livenode_started": false
+  },
+  "boundary": [
+    "AST coverage proves repository entrypoint routing, not third-party adapter internals.",
+    "This is local audit evidence only; it does not clear 418 quarantine or prove Testnet/production behavior.",
+    "Production release remains NOT_READY."
+  ],
+  "next_gate": "LOCAL_FULL_RECOVERY_RUNNER_STATIC_CONTRACT_AND_OPERATOR_CLEARANCE_CHECK"
+}

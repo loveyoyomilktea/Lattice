@@ -1,0 +1,35 @@
+{
+  "project": "Project Lattice",
+  "gate": "LOCAL_RECOVERY_OPERATOR_CLEARANCE_2026-09-16",
+  "status": "PASS_LOCAL_FAIL_CLOSED_RECEIPT_ONLY",
+  "changes": {
+    "file": "scripts/overnight_lattice_progress.py",
+    "startup_order": "operator clearance is checked before runner import, credential loading, or phase startup",
+    "standalone_entrypoint": "repository-root execution initializes import path before loading shared REST guard",
+    "no_authorization_bypass": true
+  },
+  "verification": {
+    "recovery_regression_tests": "4 passed",
+    "python_full_suite": "125 passed",
+    "compileall": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS",
+    "git_diff_check": "PASS",
+    "standalone_runner": "blocked at manual quarantine before runner/credential initialization",
+    "network_calls": 0,
+    "evidence_integrity": "valid=true"
+  },
+  "external_state": {
+    "binance_testnet": "NOT_RUN",
+    "manual_quarantine": true,
+    "orders_submitted": 0,
+    "livenode_started": false
+  },
+  "boundary": [
+    "This proves local recovery startup safety only.",
+    "No operator clearance was granted or simulated against the real quarantine file.",
+    "No Testnet recovery, venue lifecycle, Paper/Shadow duration, attribution, or production readiness claim is made."
+  ],
+  "next_gate": "EXPLICIT_OPERATOR_CLEARANCE_REQUIRED_BEFORE_SINGLE_TESTNET_RECOVERY_PROBE"
+}

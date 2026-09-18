@@ -1,0 +1,68 @@
+{
+  "project": "Project Lattice",
+  "gate": "L11_testnet_attribution_process_lifecycle_rerun",
+  "evidence_level": "Binance Futures TESTNET",
+  "raw_log": "evidence/L11-testnet-attribution-run-20260911-rerun.log",
+  "fixture_symbols": ["BTCUSDT", "ETHUSDT"],
+  "runtime": {
+    "nt_version": "2.0.0rc4",
+    "nt_source_commit": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d",
+    "flatten_delay_quotes": 25,
+    "normal_post_only": true,
+    "normal_reduce_only": false,
+    "flatten_market": true,
+    "flatten_reduce_only": true
+  },
+  "preflight": {
+    "remote_open_orders": 0,
+    "remote_nonzero_positions": 0,
+    "hedge_mode": true,
+    "can_trade": true,
+    "status": "PASS"
+  },
+  "observations": {
+    "BTCUSDT": {
+      "quote_ticks": 98,
+      "entry_reference_mid": 77790.55,
+      "horizon_reference_mid": 77790.55,
+      "mid_markout_bps": 0.0,
+      "entry_execution_deviation_bps": -0.006427515939006779,
+      "flatten_execution_deviation_bps": -0.006427515939006779,
+      "fees": 0.0466743,
+      "realized_net": -0.0466743,
+      "entry_liquidity": "MAKER",
+      "flatten_liquidity": "TAKER",
+      "errors": []
+    },
+    "ETHUSDT": {
+      "quote_ticks": 42,
+      "entry_reference_mid": 2503.71,
+      "horizon_reference_mid": 2504.0,
+      "mid_markout_bps": 1.1582811108313806,
+      "entry_execution_deviation_bps": 0.5991109193959802,
+      "flatten_execution_deviation_bps": -2.1565495207666276,
+      "fees": 0.01502156,
+      "realized_net": -0.01902156000000091,
+      "entry_liquidity": "MAKER",
+      "flatten_liquidity": "TAKER",
+      "errors": []
+    }
+  },
+  "shutdown": {
+    "strategy_shutdown_reason": "all configured testnet positions flat",
+    "runner_exit_code": 0,
+    "remote_terminal_clean": true,
+    "remote_open_orders_after_cleanup": 0,
+    "remote_nonzero_positions_after_cleanup": 0,
+    "status": "PASS"
+  },
+  "interpretation": {
+    "status": "OBSERVATION_ONLY",
+    "samples": 2,
+    "mean_mid_markout_bps": 0.5791405554156903,
+    "realized_net_negative_count": 2,
+    "default_quote_change": "BLOCKED",
+    "production_release": "BLOCKED",
+    "note": "Small fixture receipt; not a profitability, toxicity calibration, or production PASS."
+  }
+}

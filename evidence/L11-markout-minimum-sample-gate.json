@@ -1,0 +1,10 @@
+{
+  "phase": "L11 markout minimum-sample gate",
+  "project": "/root/nt-v2-market-maker",
+  "scope": "Research-only statistical guard",
+  "implementation": "summarize_markouts_with_gate(samples, min_samples)",
+  "behavior": "rejects non-positive minimum and insufficient sample count; delegates per-sample validation to summarize_markouts",
+  "tests": {"insufficient_samples_rejected": "PASS", "sufficient_samples_accepted": "PASS", "full_python_suite": "30 passed", "py_compile": "PASS", "cargo_test": "PASS", "clippy": "PASS", "fmt": "PASS"},
+  "gate_decision": "RESEARCH_ONLY",
+  "evidence_boundary": "The minimum-sample gate prevents small markout sets from being treated as stable estimates. It does not define a production threshold, alter defaults, or approve profitability."
+}

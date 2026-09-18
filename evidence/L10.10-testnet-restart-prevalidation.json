@@ -1,0 +1,22 @@
+{
+  "phase": "L10.10 repeated fresh Testnet lifecycle restart prevalidation",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "environment": "BINANCE_FUTURES_TESTNET",
+  "account_alias": "ACCOUNT-A",
+  "runs": 2,
+  "configuration": {
+    "instrument": "BTCUSDT-PERP.BINANCE",
+    "entry_quantity": 0.001,
+    "entry_price_mode": "inside_spread_one_tick_below_ask",
+    "normal_post_only": true,
+    "flatten_reduce_only": true
+  },
+  "results": [
+    {"entry_fill_events": 1, "flatten_fill_events": 1, "position_closed": 1, "callback_errors": 0, "tracebacks": 0, "remote_terminal_clean": true},
+    {"entry_fill_events": 1, "flatten_fill_events": 1, "position_closed": 1, "callback_errors": 0, "tracebacks": 0, "remote_terminal_clean": true}
+  ],
+  "process_exit": "external_timeout_after_cleanup_in_both_runs",
+  "status": "PASS_RESTART_PREVALIDATION",
+  "evidence_boundary": "Two sequential fresh formal NT rc4 Binance Futures TESTNET sessions each completed maker entry, reduce-only flatten, PositionClosed, and clean remote readback. This proves repeated startup/reconciliation/lifecycle prevalidation, not same-session network reconnect or reconnect recovery. L10.10 reconnect soak remains pending."
+}

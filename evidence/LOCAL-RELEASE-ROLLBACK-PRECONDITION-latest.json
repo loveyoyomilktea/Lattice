@@ -1,0 +1,21 @@
+{
+  "project": "Project Lattice",
+  "gate": "LOCAL_RELEASE_ROLLBACK_PRECONDITION_RECEIPT",
+  "status": "PASS_LOCAL_FAIL_CLOSED_PRECONDITION",
+  "checks": {
+    "production_guard_tests": {
+      "returncode": 0,
+      "stdout": "4 passed in 0.03s",
+      "stderr_present": false
+    },
+    "empty_control_dir": {
+      "status": "BLOCKED_FAIL_CLOSED",
+      "reason": "kill switch is not explicitly clear"
+    }
+  },
+  "kill_switch_created": false,
+  "venue_connected": false,
+  "orders_submitted": 0,
+  "production_readiness": "NOT_READY",
+  "release_decision": "BLOCKED_UNTIL_ACCOUNT_ISOLATION_WATCHDOG_ROLLBACK_AND_MANUAL_CANARY_EVIDENCE"
+}

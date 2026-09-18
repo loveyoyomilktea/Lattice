@@ -1,0 +1,12 @@
+{
+  "phase": "L11 controlled Testnet formal mid-price markout observation",
+  "project": "/root/nt-v2-market-maker",
+  "environment": "BINANCE_FUTURES_TESTNET",
+  "instrument": "BTCUSDT-PERP.BINANCE",
+  "configuration": {"entry_quantity_target": "0.001", "inside_spread": true, "flatten_delay_quote_ticks": 100},
+  "runtime": {"entry_fill": {"qty": "0.0010", "price": "78937.20", "commission": "0.01578744", "liquidity_side": "MAKER"}, "entry_reference_mid": 78937.25, "horizon_reference_mid": 78934.75, "flatten_fill": {"qty": "0.0010", "price": "78926.40", "commission": "0.03157055", "liquidity_side": "TAKER", "reduce_only": true}, "position_closed": true, "callback_errors": 0, "tracebacks": 0},
+  "attribution": {"mid_markout_bps": -0.31670726, "gross_price_pnl_vs_entry": -0.0108, "total_fees": 0.04735799, "net_after_fees_vs_entry": -0.05815799},
+  "remote_terminal_readback": {"remaining_open_orders": 0, "nonzero_positions": 0, "remote_terminal_clean": true},
+  "status": "FORMAL_MARKOUT_OBSERVATION_RECEIPT",
+  "evidence_boundary": "This second formal markout observation persisted independent entry and horizon quote-mid references over 100 quote ticks. The mid-price markout was -0.3167 bps and the realized round trip was negative after taker flatten and fees. Two observations are insufficient for a stable toxicity estimate, profitability conclusion, strategy approval, or production readiness."
+}

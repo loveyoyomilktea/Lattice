@@ -1,0 +1,36 @@
+{
+  "project": "Project Lattice",
+  "gate": "L66_queue_context_pyo3_contract",
+  "status": "PASS_LOCAL_NATIVE_RESEARCH_CONTRACT",
+  "evidence_boundary": "Local explicit queue-context adapter to Rust/PyO3 signal calculation only; no execution, venue, or production evidence.",
+  "implementation": {
+    "adapter": "scripts/queue_context.py::build_queue_context",
+    "inputs": ["quote_side", "own_ahead", "bid_size", "ask_size", "trade_qty", "aggressor_side"],
+    "outputs": ["own_ahead", "same_side_depth", "opposite_depth", "recent_trade_qty", "same_side_trade"],
+    "validation": ["quote/aggressor side enum", "finite non-negative values", "positive both-side depth", "own_ahead <= same_side_depth"],
+    "default_path_enabled": false
+  },
+  "receipt": {
+    "buy_quote_sell_aggressor": {"same_side_trade": true, "queue_pressure": 0.48333333333333334},
+    "buy_quote_buy_aggressor": {"same_side_trade": false, "queue_pressure": 0.3166666666666667},
+    "sell_quote_buy_aggressor": {"same_side_trade": true, "queue_pressure": 0.34545454545454546},
+    "orders_submitted": 0,
+    "execution_client": false
+  },
+  "verification": {
+    "targeted_queue_context_test": "PASS, 1 passed",
+    "standalone_receipt": "PASS, exit code 0",
+    "python_full_tests": "PASS, 54 passed",
+    "py_compile": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "limitations": [
+    "Queue context is a research/local contract; it is not yet wired into default TESTNET quote logic.",
+    "Own-ahead is supplied by the caller in this contract; venue queue position estimation is not proven.",
+    "No Testnet orders or fills were submitted.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

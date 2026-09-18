@@ -1,0 +1,20 @@
+{
+  "phase": "L10.10 multi-symbol active-position trading reconnect with all fixture symbols active",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "environment": "BINANCE_FUTURES_TESTNET",
+  "account_alias": "ACCOUNT-A",
+  "configured_symbols": ["BTCUSDT", "ETHUSDT"],
+  "fixture_boundary": "Mutable development Testnet fixture only; not final universe or system limit.",
+  "configuration": {"inside_spread": true, "reconnect_after_first_entry": true, "reconnect_endpoint": "binance-futures-trading", "quantities": {"BTCUSDT": "0.001", "ETHUSDT": "0.01"}},
+  "reconnect": {"requested": true, "accepted": true, "observed": "WS trading API reconnected"},
+  "runtime": {
+    "ETHUSDT": {"entry_fill_events": 1, "entry_quantity": "0.010", "entry_liquidity_side": "MAKER", "flatten_fill_events": 1, "flatten_quantity": "0.010", "flatten_reduce_only": true, "position_closed": true},
+    "BTCUSDT": {"entry_fill_events": 1, "entry_quantity": "0.0010", "entry_liquidity_side": "MAKER", "entry_fill_observed_after_reconnect": true, "flatten_fill_events": 1, "flatten_quantity": "0.0010", "flatten_reduce_only": true, "position_closed": true},
+    "callback_errors": 0,
+    "tracebacks": 0
+  },
+  "remote_terminal_readback": {"canceled_open_orders": 0, "remaining_open_orders": 0, "nonzero_positions": 0, "remote_terminal_clean": true},
+  "status": "PASS",
+  "evidence_boundary": "Both configured development fixture symbols became active in the same formal Testnet session. Trading WebSocket reconnect was requested after the first entry fill and observed successful; the second symbol's entry fill arrived after reconnect, and both symbols completed exact reduce-only flatten with PositionClosed and clean remote readback. This proves the observed two-symbol reconnect path only; repeated long-duration reconnect soak, dynamic production universe, profitability, and production readiness remain unproven."
+}

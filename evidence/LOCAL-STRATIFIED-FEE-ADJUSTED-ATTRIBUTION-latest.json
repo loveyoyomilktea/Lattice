@@ -1,0 +1,240 @@
+{
+  "status": "PAPER_STRATIFIED_RESEARCH_ONLY",
+  "stratification_fields": [
+    "instrument",
+    "horizon_ms",
+    "volatility_regime",
+    "inventory_regime",
+    "direction",
+    "reconnect_mode"
+  ],
+  "groups": [
+    {
+      "strata": {
+        "instrument": "BTCUSDT",
+        "horizon_ms": 1000,
+        "volatility_regime": "low",
+        "inventory_regime": "flat",
+        "direction": "BUY",
+        "reconnect_mode": "none"
+      },
+      "cases": 1,
+      "baseline": {
+        "cases": 1,
+        "fills": 0,
+        "maker_fee": 0.0,
+        "flatten_fee": 0.0,
+        "realized_net": 0.0,
+        "mean_adverse_selection_bps": null
+      },
+      "candidate": {
+        "cases": 1,
+        "fills": 1,
+        "maker_fee": 0.019908000000000002,
+        "flatten_fee": 0.039760000000000004,
+        "realized_net": -0.19966800000000057,
+        "mean_adverse_selection_bps": 14.064697609001463
+      }
+    },
+    {
+      "strata": {
+        "instrument": "BTCUSDT",
+        "horizon_ms": 1000,
+        "volatility_regime": "low",
+        "inventory_regime": "long",
+        "direction": "BUY",
+        "reconnect_mode": "trading"
+      },
+      "cases": 1,
+      "baseline": {
+        "cases": 1,
+        "fills": 0,
+        "maker_fee": 0.0,
+        "flatten_fee": 0.0,
+        "realized_net": 0.0,
+        "mean_adverse_selection_bps": null
+      },
+      "candidate": {
+        "cases": 1,
+        "fills": 1,
+        "maker_fee": 0.019908000000000002,
+        "flatten_fee": 0.039760000000000004,
+        "realized_net": -0.19966800000000057,
+        "mean_adverse_selection_bps": 14.064697609001463
+      }
+    },
+    {
+      "strata": {
+        "instrument": "BTCUSDT",
+        "horizon_ms": 5000,
+        "volatility_regime": "high",
+        "inventory_regime": "flat",
+        "direction": "BUY",
+        "reconnect_mode": "none"
+      },
+      "cases": 1,
+      "baseline": {
+        "cases": 1,
+        "fills": 0,
+        "maker_fee": 0.0,
+        "flatten_fee": 0.0,
+        "realized_net": 0.0,
+        "mean_adverse_selection_bps": null
+      },
+      "candidate": {
+        "cases": 1,
+        "fills": 1,
+        "maker_fee": 0.019908000000000002,
+        "flatten_fee": 0.03968,
+        "realized_net": -0.3995880000000034,
+        "mean_adverse_selection_bps": 34.15712276471804
+      }
+    },
+    {
+      "strata": {
+        "instrument": "BTCUSDT",
+        "horizon_ms": 5000,
+        "volatility_regime": "high",
+        "inventory_regime": "long",
+        "direction": "BUY",
+        "reconnect_mode": "trading"
+      },
+      "cases": 1,
+      "baseline": {
+        "cases": 1,
+        "fills": 0,
+        "maker_fee": 0.0,
+        "flatten_fee": 0.0,
+        "realized_net": 0.0,
+        "mean_adverse_selection_bps": null
+      },
+      "candidate": {
+        "cases": 1,
+        "fills": 1,
+        "maker_fee": 0.019908000000000002,
+        "flatten_fee": 0.03968,
+        "realized_net": -0.3995880000000034,
+        "mean_adverse_selection_bps": 34.15712276471804
+      }
+    },
+    {
+      "strata": {
+        "instrument": "ETHUSDT",
+        "horizon_ms": 1000,
+        "volatility_regime": "low",
+        "inventory_regime": "flat",
+        "direction": "BUY",
+        "reconnect_mode": "none"
+      },
+      "cases": 1,
+      "baseline": {
+        "cases": 1,
+        "fills": 0,
+        "maker_fee": 0.0,
+        "flatten_fee": 0.0,
+        "realized_net": 0.0,
+        "mean_adverse_selection_bps": null
+      },
+      "candidate": {
+        "cases": 1,
+        "fills": 1,
+        "maker_fee": 0.019908000000000002,
+        "flatten_fee": 0.039760000000000004,
+        "realized_net": -0.19966800000000057,
+        "mean_adverse_selection_bps": 14.064697609001463
+      }
+    },
+    {
+      "strata": {
+        "instrument": "ETHUSDT",
+        "horizon_ms": 1000,
+        "volatility_regime": "low",
+        "inventory_regime": "long",
+        "direction": "BUY",
+        "reconnect_mode": "trading"
+      },
+      "cases": 1,
+      "baseline": {
+        "cases": 1,
+        "fills": 0,
+        "maker_fee": 0.0,
+        "flatten_fee": 0.0,
+        "realized_net": 0.0,
+        "mean_adverse_selection_bps": null
+      },
+      "candidate": {
+        "cases": 1,
+        "fills": 1,
+        "maker_fee": 0.019908000000000002,
+        "flatten_fee": 0.039760000000000004,
+        "realized_net": -0.19966800000000057,
+        "mean_adverse_selection_bps": 14.064697609001463
+      }
+    },
+    {
+      "strata": {
+        "instrument": "ETHUSDT",
+        "horizon_ms": 5000,
+        "volatility_regime": "high",
+        "inventory_regime": "flat",
+        "direction": "BUY",
+        "reconnect_mode": "none"
+      },
+      "cases": 1,
+      "baseline": {
+        "cases": 1,
+        "fills": 0,
+        "maker_fee": 0.0,
+        "flatten_fee": 0.0,
+        "realized_net": 0.0,
+        "mean_adverse_selection_bps": null
+      },
+      "candidate": {
+        "cases": 1,
+        "fills": 1,
+        "maker_fee": 0.019908000000000002,
+        "flatten_fee": 0.03968,
+        "realized_net": -0.3995880000000034,
+        "mean_adverse_selection_bps": 34.15712276471804
+      }
+    },
+    {
+      "strata": {
+        "instrument": "ETHUSDT",
+        "horizon_ms": 5000,
+        "volatility_regime": "high",
+        "inventory_regime": "long",
+        "direction": "BUY",
+        "reconnect_mode": "trading"
+      },
+      "cases": 1,
+      "baseline": {
+        "cases": 1,
+        "fills": 0,
+        "maker_fee": 0.0,
+        "flatten_fee": 0.0,
+        "realized_net": 0.0,
+        "mean_adverse_selection_bps": null
+      },
+      "candidate": {
+        "cases": 1,
+        "fills": 1,
+        "maker_fee": 0.019908000000000002,
+        "flatten_fee": 0.03968,
+        "realized_net": -0.3995880000000034,
+        "mean_adverse_selection_bps": 34.15712276471804
+      }
+    }
+  ],
+  "promotion_status": "RESEARCH_ONLY",
+  "default_quote_impact": false,
+  "evidence_boundary": "local deterministic Paper fee-aware attribution only; no venue or production evidence",
+  "project": "Project Lattice",
+  "gate": "LOCAL-STRATIFIED-FEE-ADJUSTED-ATTRIBUTION",
+  "case_count": 8,
+  "candidate_default": "disabled",
+  "production_readiness": "NOT_READY",
+  "orders_submitted": 0,
+  "venue_connected": false,
+  "interpretation": "research-only; no promotion or default A&S/quote change"
+}

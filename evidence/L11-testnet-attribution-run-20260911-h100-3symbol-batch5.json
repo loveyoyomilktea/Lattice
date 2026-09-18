@@ -1,0 +1,16 @@
+{
+  "project": "Project Lattice",
+  "gate": "L11_testnet_attribution_h100_3symbol_batch5",
+  "evidence_level": "Binance Futures TESTNET",
+  "raw_log": "evidence/L11-testnet-attribution-run-20260911-h100-3symbol-batch5.log",
+  "fixture_symbols": ["BTCUSDT", "ETHUSDT", "SOLUSDT"],
+  "runtime": {"entry_timeout_quotes": 1000, "flatten_delay_quotes": 100, "normal_post_only": true, "normal_reduce_only": false, "flatten_reduce_only": true},
+  "preflight": {"remote_open_orders": 0, "remote_nonzero_positions": 0, "hedge_mode": true, "can_trade": true, "status": "PASS"},
+  "observations": {
+    "BTCUSDT": {"attribution": null, "errors": ["post_only_rejection_-5022"], "status": "REJECTED"},
+    "ETHUSDT": {"mid_markout_bps": -6.6329650695791065, "entry_execution_deviation_bps": -5.386887816622462, "flatten_execution_deviation_bps": -0.1342820037171349, "fees": 0.01563924, "realized_net": -0.019239240000001274, "status": "VALID"},
+    "SOLUSDT": {"mid_markout_bps": -2.4166263895607236, "entry_execution_deviation_bps": -4.833252779120073, "flatten_execution_deviation_bps": -12.08605269518975, "fees": 0.062, "realized_net": -0.16200000000000853, "status": "VALID"}
+  },
+  "lifecycle": {"runner_exit_code": 124, "remote_terminal_clean": true, "remote_open_orders_after": 0, "remote_nonzero_positions_after": 0, "status": "PARTIAL_PASS"},
+  "interpretation": {"status": "PARTIAL_COHORT_OBSERVATION_ONLY", "expected_samples": 3, "valid_attribution_samples": 2, "rejected_symbols": ["BTCUSDT"], "mean_mid_markout_bps_valid_samples": -4.524795694598915, "total_realized_net_valid_samples": -0.1812392400000098, "default_quote_change": "BLOCKED", "production_release": "BLOCKED", "note": "Remote terminal was clean, but runner required external timeout after a post-only rejection path. A bounded terminal recheck was added before the next run."}
+}

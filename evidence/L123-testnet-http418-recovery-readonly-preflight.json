@@ -1,0 +1,20 @@
+{
+  "project": "Project Lattice",
+  "gate": "BINANCE_TESTNET_HTTP418_RECOVERY_READONLY_PREFLIGHT",
+  "status": "PASS_SIGNED_READ_ONLY_PREFLIGHT",
+  "command": ".venv-nt-rc4/bin/python scripts/nt_rc4_formal_testnet_multisymbol.py --preflight-only",
+  "result": {
+    "can_trade": true,
+    "hedge_mode": true,
+    "position_mode": "HEDGE",
+    "remote_nonzero_positions": 0,
+    "remote_open_orders": 0,
+    "status": "PASS"
+  },
+  "orders_submitted": 0,
+  "live_node_started": false,
+  "execution_client_registered": false,
+  "recovery_probe": "one bounded read-only request sequence after explicit operator clearance",
+  "quarantine_reenabled": false,
+  "evidence_boundary": "Binance Futures TESTNET signed read-only account preflight only; no order lifecycle, fill, profitability, or production evidence"
+}

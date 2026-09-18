@@ -1,0 +1,9 @@
+/target
+*.pyc
+__pycache__/
+.env
+.venv/
+.venv-nt-rc4/
+vendor/
+evidence/*.lock
+evidence/*.tmp

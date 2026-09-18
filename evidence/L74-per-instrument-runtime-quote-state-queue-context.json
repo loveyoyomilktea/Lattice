@@ -1,0 +1,73 @@
+{
+  "project": "Project Lattice",
+  "gate": "L74_per_instrument_runtime_quote_state_queue_context_integration",
+  "status": "PASS_NATIVE_TESTNET_L2_TRADE_RECEIPT_ONLY",
+  "evidence_boundary": "Real NT rc4 Binance Futures TESTNET public L2+Trade receipt; runtime state integration only. No credentials, ExecutionClient, orders, fills, profitability, or production evidence.",
+  "implementation": {
+    "state_module": "scripts/runtime_quote_state.py",
+    "ownership": "one RuntimeQuoteState per configured instrument; unknown instruments fail closed",
+    "tracked_fields": ["signal", "queue_context", "quote prices", "signal sequence", "quote sequence", "active order ownership", "pending order ownership"],
+    "lifecycle": "adopt -> pending -> terminal clears active and pending ownership",
+    "default_quote_parameters_changed": false,
+    "default_quote_queue_weight": 0.0,
+    "queue_proxy_promoted": false
+  },
+  "local_verification": {
+    "red_before_implementation": "ModuleNotFoundError: scripts.runtime_quote_state",
+    "targeted_regression": "PASS, 1 passed",
+    "full_python_tests": "PASS, 55 passed",
+    "py_compile": "PASS"
+  },
+  "testnet_receipt": {
+    "runner": "scripts/nt_rc4_testnet_native_l2_receipt.py",
+    "environment": "Binance Futures TESTNET public market data",
+    "symbols": ["BTCUSDT-PERP.BINANCE", "ETHUSDT-PERP.BINANCE"],
+    "duration_seconds": 20,
+    "orders_submitted": 0,
+    "execution_client": false,
+    "credentials_used": false,
+    "callback_errors": 0,
+    "node_exit_code": 0,
+    "BTCUSDT-PERP.BINANCE": {
+      "book_deltas": 109,
+      "trade_events": 39,
+      "signals": 109,
+      "quotes": 109,
+      "quantized": 109,
+      "non_passive": 0,
+      "admission_rejections": 0,
+      "runtime_last_signal_sequence": 109,
+      "runtime_last_quote_sequence": 109,
+      "active_order_id": null,
+      "pending_order_id": null,
+      "queue_context_seen": true
+    },
+    "ETHUSDT-PERP.BINANCE": {
+      "book_deltas": 96,
+      "trade_events": 36,
+      "signals": 96,
+      "quotes": 96,
+      "quantized": 96,
+      "non_passive": 0,
+      "admission_rejections": 0,
+      "runtime_last_signal_sequence": 96,
+      "runtime_last_quote_sequence": 96,
+      "active_order_id": null,
+      "pending_order_id": null,
+      "queue_context_seen": true
+    }
+  },
+  "quality_gates": {
+    "rust_workspace_tests": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "limitations": [
+    "The runtime order lifecycle methods are local ownership boundaries only; this receipt submitted no orders and does not prove execution reconciliation.",
+    "queue context uses own_ahead=0 proxy and is not venue queue-position estimation.",
+    "Current BTC/ETH symbols are mutable development fixtures, not final universe or capacity limit.",
+    "No fill, markout, fee, realized-net, queue calibration, or production evidence.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

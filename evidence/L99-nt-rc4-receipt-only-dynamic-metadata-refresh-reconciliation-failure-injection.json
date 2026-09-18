@@ -1,0 +1,26 @@
+{
+  "project": "Project Lattice",
+  "gate": "L99_nt_rc4_receipt_only_dynamic_metadata_refresh_reconciliation_failure_injection",
+  "status": "PASS_RECEIPT_ONLY",
+  "runner": "scripts/nt_rc4_l99_metadata_reconcile_receipt.py",
+  "environment": "NT 2.0.0rc4 BacktestEngine native L2 callback; no ExecutionClient",
+  "native_l2_events": 402,
+  "receipts": [
+    {"operation": "metadata_refresh", "result": [true, "refreshed"]},
+    {"operation": "reconcile_failure_injection", "result": [false, "orders_remain"]},
+    {"operation": "drain", "result": [true, "applied"]},
+    {"operation": "reconcile_terminal_clean", "result": [true, "terminal_clean"]},
+    {"operation": "remove", "result": [true, "applied"]}
+  ],
+  "final_symbols": [],
+  "control_errors": [],
+  "execution": {"execution_client": false, "orders_submitted": 0, "remote_state_changed": false},
+  "validation": {"runtime_unit_tests": "8 passed", "native_l2_receipt": "PASS", "python_full_tests": "77 passed", "rust_quality": "PASS"},
+  "evidence_boundary": "NT rc4 native L2 callback plus in-process metadata/control-plane failure injection; not live venue hot-update, fill, queue, profitability, or production evidence.",
+  "limitations": [
+    "Metadata refresh used a deterministic exchangeInfo-shaped fixture rather than live REST during the callback run.",
+    "Failure injection proved orders-remain fail-closed; no actual remote order or position existed.",
+    "Final empty universe is a local transaction result, not a production configuration."
+  ],
+  "next_gate": "L100 runtime universe control-plane receipt with live TESTNET metadata source, still receipt-only and no ExecutionClient"
+}

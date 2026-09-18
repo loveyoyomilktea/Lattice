@@ -1,0 +1,51 @@
+{
+  "project": "Project Lattice",
+  "gate": "L53_deterministic_partial_full_maker_fill_flatten",
+  "status": "PASS_LOCAL_BACKTEST",
+  "evidence_boundary": "Local NautilusTrader rc4 BacktestEngine deterministic TradeTick-driven synthetic lifecycle; not Sandbox venue behavior, Binance Testnet, profitability, or production evidence.",
+  "runtime": {
+    "runner": "scripts/nt_rc4_local_partial_fill.py",
+    "engine": "BacktestEngine",
+    "instrument": "BTCUSDT.BINANCE",
+    "runner_exit_code": 0,
+    "data_source": "vendor/nautilus-trader/test_data/binance depth snapshot/update plus synthetic TradeTick fill fixture"
+  },
+  "lifecycle": {
+    "book_deltas": 201,
+    "entry_submit_requests": 1,
+    "entry_submitted": 1,
+    "entry_accepted": 1,
+    "entry_partial_fill_events": 1,
+    "entry_final_fill_events": 1,
+    "entry_filled_quantity": "0.002",
+    "maker_fill_events": 2,
+    "entry_post_only": true,
+    "entry_reduce_only": false,
+    "flatten_submit_requests": 1,
+    "flatten_submitted": 1,
+    "flatten_fill_events": 1,
+    "flatten_reduce_only": true,
+    "position_opened": true,
+    "position_closed": true,
+    "pending_flatten_quantity": "0.0",
+    "total_commission": 0.040754,
+    "markout_bps_observed": [0.0, 0.0, -3.4352456200618344],
+    "overflatten": false,
+    "status": "PASS"
+  },
+  "verification": {
+    "python_full_tests": "PASS, 54 passed",
+    "py_compile": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "limitations": [
+    "TradeTick fills are synthetic deterministic fixtures, not venue-side fills.",
+    "Observed markout is a local observation, not a profitability or strategy-quality conclusion.",
+    "This gate is separate from L52 Environment.SANDBOX and L49 Binance Futures TESTNET receipt-only evidence.",
+    "No Binance Testnet order was submitted.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

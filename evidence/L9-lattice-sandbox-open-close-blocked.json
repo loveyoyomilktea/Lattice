@@ -1,0 +1,27 @@
+{
+  "phase": "L9 Project Lattice NT rc4 Sandbox simulated open-close",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "environment": "Environment.SANDBOX",
+  "strategy": "SandboxOpenCloseStrategy",
+  "instrument": "BTCUSDT.BINANCE",
+  "simulated_execution_client": true,
+  "credentials": false,
+  "runtime": {
+    "controlled_duration_seconds": 20,
+    "entry_order_type": "LIMIT",
+    "entry_post_only": false,
+    "entry_quantity": "0.00100",
+    "entry_submitted": 1,
+    "entry_filled": 0,
+    "flatten_submitted": 0,
+    "flatten_filled": 0,
+    "position_opened": 0,
+    "position_closed": 0,
+    "errors": [],
+    "terminal_engine_shutdown": true
+  },
+  "status": "BLOCKED",
+  "blocker": "Sandbox accepted the entry order but no matching market flow filled it during the controlled public-data window; therefore reduce-only flatten and PositionClosed were not exercised.",
+  "evidence_boundary": "Sandbox accepted/no-fill evidence only. No real credentials or venue order; no claim of simulated fill, flatten, Testnet, profitability, or production readiness."
+}

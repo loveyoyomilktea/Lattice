@@ -1,0 +1,34 @@
+{
+  "project": "Project Lattice",
+  "gate": "SINGLE_PREFLIGHT_OWNER_LOCAL_REMEDIATION_2026-09-16",
+  "status": "PASS_LOCAL_SAFETY_REMEDIATION_NO_NETWORK",
+  "root_cause": "overnight orchestrator preflighted each phase and the child order-enabled runner preflighted again",
+  "change": {
+    "file": "scripts/overnight_lattice_progress.py",
+    "behavior": "child multisymbol runner is the sole preflight owner; outer orchestrator no longer sends signed preflight requests",
+    "import_safety": "module import no longer loads credentials or starts phases"
+  },
+  "verification": {
+    "regression_tests": "2 passed",
+    "python_full_suite": "121 passed",
+    "compileall": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS",
+    "git_diff_check": "PASS",
+    "network_calls": 0
+  },
+  "external_gates": {
+    "binance_testnet": "NOT_RUN",
+    "manual_quarantine": true,
+    "orders_submitted": 0,
+    "livenode_started": false
+  },
+  "boundary": [
+    "This proves the local single-preflight contract only.",
+    "It does not clear HTTP 418 quarantine or prove Testnet recovery.",
+    "Request budget and 418 circuit-breaker behavior remain fail-closed and require separate local coverage before any recovery probe.",
+    "Paper/Shadow, venue lifecycle, attribution, and production remain unproven."
+  ],
+  "next_gate": "LOCAL_REQUEST_BUDGET_AND_418_CIRCUIT_BREAKER_CONTRACT"
+}

@@ -1,0 +1,29 @@
+{
+  "phase": "L9 Project Lattice NT rc4 Sandbox receipt with startup reconciliation",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "environment": "Environment.SANDBOX",
+  "strategy": "LatticeSandboxStrategy",
+  "instrument": "BTCUSDT.BINANCE",
+  "reconciliation_enabled": true,
+  "startup_reconciliation": {
+    "succeeded": true,
+    "received_orders": 0,
+    "received_fills": 0,
+    "received_positions": 0,
+    "open_orders": 0
+  },
+  "runtime": {
+    "controlled_duration_seconds": 20,
+    "book_deltas": 19,
+    "native_ready": true,
+    "computation_updates": 19,
+    "admission_updates": 19,
+    "admission_rejections": 0,
+    "orders_submitted": 0,
+    "errors": [],
+    "event_loop_stopped": true
+  },
+  "status": "PASS",
+  "evidence_boundary": "Project Lattice NT rc4 Sandbox receipt-only strategy passed startup reconciliation, native L2 receipt, PyO3/A&S computation, and unified admission observation with no order submission. This is local Sandbox evidence only; network reconnect, Testnet, venue calibration, profitability, and production remain unproven."
+}

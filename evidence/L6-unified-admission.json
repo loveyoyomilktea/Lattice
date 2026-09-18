@@ -1,0 +1,24 @@
+{
+  "phase": "L6 unified quote admission",
+  "project": "/root/nt-v2-market-maker",
+  "module": "crates/market-maker-rs/src/admission.rs",
+  "admission_order": [
+    "normal maker-only flags",
+    "projected gross/net exposure",
+    "positive net edge after fee/deviation/adverse selection"
+  ],
+  "contracts": {
+    "valid_maker_positive_edge_inside_risk": "PASS",
+    "non_positive_edge_rejected_before_execution": "PASS",
+    "risk_limit_rejected_before_execution": "PASS",
+    "non_maker_order_rejection": "IMPLEMENTED"
+  },
+  "execution_side_effects": 0,
+  "verification": {
+    "targeted_tests": 3,
+    "workspace_tests_passed": 33,
+    "cargo_clippy_deny_warnings": "PASS",
+    "cargo_fmt_check": "PASS"
+  },
+  "evidence_boundary": "The unified Rust admission gate is proven in isolation. It has not yet been wired into the NT native quote callback or any live execution path; Testnet and production remain unproven."
+}

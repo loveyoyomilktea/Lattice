@@ -1,0 +1,58 @@
+{
+  "project": "Project Lattice",
+  "gate": "L59_multivector_signal_overlay_research",
+  "status": "RESEARCH_RECEIPT",
+  "evidence_boundary": "Local deterministic Rust/PyO3 multi-vector signal-overlay comparison only; no execution, venue, profitability, or production evidence.",
+  "vector_count": 3,
+  "vectors": [
+    {
+      "name": "positive_flow",
+      "signal_ofi": 0.5454545454545454,
+      "signal_queue_pressure": 0.48333333333333334,
+      "reservation_delta": 0.0010287878787949012,
+      "spread_delta": 0.0,
+      "maker_semantics_preserved": true
+    },
+    {
+      "name": "negative_flow",
+      "signal_ofi": -0.5454545454545454,
+      "signal_queue_pressure": 0.01666666666666665,
+      "reservation_delta": -0.0005287878787925138,
+      "spread_delta": 0.0,
+      "maker_semantics_preserved": true
+    },
+    {
+      "name": "volatility_spread",
+      "signal_ofi": 0.5,
+      "signal_queue_pressure": 0.48333333333333334,
+      "reservation_delta": 0.0,
+      "spread_delta": 0.03782704987312324,
+      "maker_semantics_preserved": true
+    }
+  ],
+  "observations": {
+    "positive_direction_changes_reservation_upward": true,
+    "negative_direction_changes_reservation_downward": true,
+    "volatility_changes_spread": true,
+    "ofi_queue_vectors_leave_spread_unchanged": true,
+    "orders_submitted": 0,
+    "execution_client": false,
+    "default_weights_changed": false
+  },
+  "verification": {
+    "targeted_test": "PASS, 1 passed",
+    "standalone_receipt": "PASS, exit code 0",
+    "python_full_tests": "PASS, 54 passed",
+    "py_compile": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "limitations": [
+    "Three deterministic vectors are contract coverage, not statistical or venue performance evidence.",
+    "Signal overlay remains research-only and is not enabled in the default path.",
+    "No Testnet orders or fills were submitted.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

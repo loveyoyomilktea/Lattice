@@ -1,0 +1,13 @@
+{
+  "status": "PASS_LOCAL_NATIVE_QUOTE_BENCHMARK",
+  "iterations": 100000,
+  "errors": 0,
+  "post_only_results": 100000,
+  "reduce_only_results": 0,
+  "elapsed_seconds": 0.24929920001886785,
+  "iterations_per_second": 401124.4319774457,
+  "venue_connected": false,
+  "orders_submitted": 0,
+  "default_parameters_changed": false,
+  "production_readiness": "NOT_READY"
+}

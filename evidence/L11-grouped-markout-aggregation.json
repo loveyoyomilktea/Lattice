@@ -1,0 +1,9 @@
+{
+  "phase": "L11 grouped direction-aware markout aggregation",
+  "project": "/root/nt-v2-market-maker",
+  "scope": "Research-only accounting; no default behavior change",
+  "implementation": "summarize_markouts(samples) groups direction-aware mid markouts by instrument and returns count/mean",
+  "tests": {"grouped_buy_sell_samples": "PASS", "full_python_suite": "25 passed", "py_compile": "PASS", "cargo_test": "PASS", "clippy": "PASS", "fmt": "PASS"},
+  "gate_decision": "RESEARCH_ONLY",
+  "evidence_boundary": "Grouped aggregation is now executable and tested, but no sample is promoted to a production estimator. Existing six-sample Testnet markout conclusions remain unchanged: default behavior and production release are blocked pending larger, better-separated evidence."
+}

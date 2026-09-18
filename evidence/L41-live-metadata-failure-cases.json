@@ -1,0 +1,35 @@
+{
+  "project": "Project Lattice",
+  "gate": "L41_live_metadata_failure_cases",
+  "status": "PASS_LOCAL_PLUS_TESTNET_READ_ONLY",
+  "evidence_boundary": "Local metadata failure matrix plus real signed read-only Binance Futures TESTNET preflight; no LiveNode or order mutation.",
+  "local_failure_matrix": {
+    "duplicate_symbol_metadata": "rejected",
+    "missing_requested_symbol": "rejected",
+    "non_trading_status": "rejected",
+    "wrong_contract_type": "rejected",
+    "wrong_precision_type": "rejected"
+  },
+  "live_read_only": {
+    "status": "PASS",
+    "position_mode": "HEDGE",
+    "can_trade": true,
+    "remote_open_orders": 0,
+    "remote_nonzero_positions": 0,
+    "orders_submitted": 0,
+    "live_node_created": false
+  },
+  "verification": {
+    "python_tests": 33,
+    "rust_workspace_tests": "PASS",
+    "clippy": "PASS",
+    "fmt": "PASS",
+    "json": "PASS",
+    "diff_check": "PASS"
+  },
+  "limitations": [
+    "Verified symbols remain a mutable development fixture, not the final universe.",
+    "No Testnet order lifecycle or fill evidence.",
+    "Production readiness remains NOT_READY."
+  ]
+}

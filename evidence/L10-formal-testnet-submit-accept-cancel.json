@@ -1,0 +1,43 @@
+{
+  "phase": "L10.3 formal NT rc4 Binance Futures TESTNET maker lifecycle",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "nt_source_commit": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d",
+  "environment": "BINANCE_FUTURES_TESTNET",
+  "account_alias": "ACCOUNT-A",
+  "credential_source": "/etc/trading-prod/ACCOUNT-A/credentials.env",
+  "credential_values_logged": false,
+  "strategy": "FormalTestnetStrategy",
+  "instrument": "BTCUSDT-PERP.BINANCE",
+  "execution_config": {
+    "product_type": "USD_M",
+    "oms_type": "HEDGING",
+    "use_position_ids": true,
+    "use_ws_trading": true
+  },
+  "runtime": {
+    "controlled_duration_seconds": 40,
+    "quote_ticks": 92,
+    "submit_requests": 1,
+    "submitted": 1,
+    "accepted": 1,
+    "canceled": 1,
+    "filled": 0,
+    "rejected": 0,
+    "flatten_submitted": 0,
+    "flatten_filled": 0,
+    "position_closed": 0,
+    "normal_post_only": true,
+    "normal_reduce_only": false,
+    "callback_errors": 0,
+    "tracebacks": 0
+  },
+  "remote_terminal_readback": {
+    "open_orders": 0,
+    "nonzero_positions": 0,
+    "active_symbols": [],
+    "remote_terminal_clean": true
+  },
+  "status": "PASS_SUBMIT_ACCEPT_CANCEL_NO_FILL",
+  "evidence_boundary": "Formal NT rc4 ExecutionEngine Binance Futures TESTNET submit/accept/cancel path passed for one BTCUSDT-PERP maker order and remote terminal readback is clean. No fill occurred, so fill-after-stop flatten, maker economics, and Testnet fill evidence remain unproven."
+}

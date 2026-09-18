@@ -1,0 +1,34 @@
+{
+  "project": "Project Lattice",
+  "phase": "LOCAL_SIGNAL_QUOTE_TIMESTAMP_DOMAIN_AUDIT_BATCH_13",
+  "status": "PASS_LOCAL_TIMESTAMP_DOMAIN_HARDENING",
+  "network_access": "none",
+  "finding": {
+    "components": ["scripts/micro_alpha_cohort.py", "scripts/micro_alpha_shadow.py"],
+    "root_cause": "signal and quote timestamps shared one monotonicity field",
+    "impact": "valid interleaved event streams could be rejected after quote timestamps advanced beyond the next signal timestamp"
+  },
+  "fix": {
+    "changes": [
+      "separate signal timestamp state from quote timestamp state in FrozenShadowCohort",
+      "separate signal timestamp state from quote timestamp state in FutureMidShadowTracker"
+    ],
+    "regressions": [
+      "tests/test_micro_alpha_cohort_timestamp_domains.py",
+      "tests/test_micro_alpha_shadow_timestamp_domains.py"
+    ]
+  },
+  "verification": {
+    "targeted_tests": "6 passed",
+    "full_python": "114 passed",
+    "compileall": "PASS",
+    "evidence_integrity": "valid=true",
+    "shared_timestamp_scan": "PASS; no _last_ts_ns remains in micro_alpha cohort/shadow implementations"
+  },
+  "boundaries": [
+    "local shadow data-contract correctness only",
+    "no Testnet or production evidence",
+    "default quote impact remains false",
+    "Binance manual quarantine unchanged"
+  ]
+}

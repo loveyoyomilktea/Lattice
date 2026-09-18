@@ -1,0 +1,56 @@
+{
+  "project": "Project Lattice",
+  "gate": "L73_queue_proxy_statistics_contract",
+  "status": "PASS_NATIVE_TESTNET_L2_TRADE_RECEIPT_ONLY",
+  "environment": "Binance Futures TESTNET public market data",
+  "evidence_boundary": "Real NT rc4 L2+Trade receipt using the shared bounded queue-proxy statistics contract; proxy remains observation-only and is not promoted to default quote logic.",
+  "implementation": {
+    "pure_stats_function": "scripts/queue_proxy_stats.py::summarize_queue_proxy",
+    "contract": "finite values bounded to [-1,1]; count, positive, negative, zero, min, max",
+    "receipt_history_arrays": "omitted; only bounded aggregate statistics are emitted",
+    "default_quote_queue_weight": 0.0,
+    "queue_proxy_promoted": false
+  },
+  "runtime_summary": {
+    "runner": "scripts/nt_rc4_testnet_native_l2_receipt.py",
+    "status": "PASS_NATIVE_TESTNET_L2_TRADE_RECEIPT_ONLY",
+    "BTCUSDT-PERP.BINANCE": {
+      "trade_events": 30,
+      "queue_proxy_seen": 104,
+      "queue_proxy_final": 0.5000252581381721,
+      "queue_proxy_positive": 104,
+      "queue_proxy_negative": 0,
+      "queue_proxy_min": 0.48768230193141504,
+      "queue_proxy_max": 0.5159155604683694
+    },
+    "ETHUSDT-PERP.BINANCE": {
+      "trade_events": 6,
+      "queue_proxy_seen": 70,
+      "queue_proxy_final": 0.4996491503825664,
+      "queue_proxy_positive": 70,
+      "queue_proxy_negative": 0,
+      "queue_proxy_min": 0.4996491503825664,
+      "queue_proxy_max": 0.5131893345563143
+    },
+    "orders_submitted": 0,
+    "execution_client": false,
+    "callback_errors": 0,
+    "runner_exit_code": 0
+  },
+  "verification": {
+    "queue_stats_fail_closed_test": "PASS",
+    "python_full_tests": "PASS, 54 passed",
+    "py_compile": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "limitations": [
+    "own_ahead=0 remains a proxy, not venue queue-position estimation.",
+    "This bounded observation does not establish queue-model calibration or profitability.",
+    "No Testnet orders or fills were submitted.",
+    "BTC/ETH remain mutable development fixtures, not final universe or system limits.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

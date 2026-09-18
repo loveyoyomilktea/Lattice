@@ -1,0 +1,30 @@
+{
+  "project": "Project Lattice",
+  "gate": "TESTNET_READONLY_PREFLIGHT_AFTER_418_CLEARANCE_2026-09-16",
+  "status": "PASS_TESTNET_READONLY_RECEIPT_ONLY",
+  "environment": "Binance Futures TESTNET",
+  "scope": {
+    "operator_clearance": "explicitly authorized in current session",
+    "invocation": "scripts/nt_rc4_formal_testnet_multisymbol.py --preflight-only",
+    "request_budget": 8,
+    "retries": 0,
+    "orders_submitted": 0,
+    "livenode_started": false
+  },
+  "remote_preflight": {
+    "can_trade": true,
+    "position_mode": "HEDGE",
+    "hedge_mode": true,
+    "remote_open_orders": 0,
+    "remote_nonzero_positions": 0,
+    "runner_exit_code": 0,
+    "raw_log": "evidence/TESTNET-READONLY-PREFLIGHT-2026-09-16.log"
+  },
+  "boundary": [
+    "This proves one signed read-only Testnet preflight only.",
+    "No order lifecycle, maker fill, flatten, reconnect, attribution, profitability, or production evidence was collected.",
+    "Development fixture symbols remain mutable fixtures, not final universe or capacity.",
+    "Production remains NOT_READY."
+  ],
+  "next_gate": "RESTORE_QUARANTINE_AND_REQUIRE_NEW_EXPLICIT_CLEARANCE_BEFORE_ANY_FURTHER_TESTNET_REQUEST"
+}

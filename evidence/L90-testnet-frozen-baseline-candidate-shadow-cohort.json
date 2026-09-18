@@ -1,0 +1,44 @@
+{
+  "project": "Project Lattice",
+  "gate": "L90_testnet_frozen_baseline_candidate_shadow_cohort",
+  "status": "PARTIAL_COHORT_OBSERVATION_ONLY",
+  "runner": "scripts/nt_rc4_testnet_native_l2_receipt.py",
+  "environment": "Binance Futures TESTNET public L2+Trade data",
+  "symbols": ["BTCUSDT-PERP.BINANCE", "ETHUSDT-PERP.BINANCE"],
+  "horizons_ms": [1000, 5000, 15000],
+  "candidate_definition": "OBI + 0.25 * OFI",
+  "execution": {"execution_client": false, "credentials_used": false, "orders_submitted": 0, "default_quote_impact": false},
+  "runtime_data": {
+    "BTCUSDT-PERP.BINANCE": {"book_deltas": 106, "signals": 106, "quotes": 106, "trade_events": 34, "pending_signal_observations": 84},
+    "ETHUSDT-PERP.BINANCE": {"book_deltas": 38, "signals": 38, "quotes": 38, "trade_events": 29, "pending_signal_observations": 29}
+  },
+  "cohort": {
+    "paired_observations": 268,
+    "resolved_variant_labels": 536,
+    "pending_pair_count": 164,
+    "baseline_count": 268,
+    "candidate_count": 268,
+    "same_event_stream": true,
+    "by_variant": {
+      "baseline": {"count": 268, "mean_directional_markout_bps": 0.0},
+      "candidate": {"count": 268, "mean_directional_markout_bps": 0.0}
+    }
+  },
+  "integrity": {"callback_errors": 0, "signal_errors": 0, "quote_errors": 0, "crossed": 0, "non_passive": 0, "node_exit_code": 0},
+  "identifiability": {
+    "status": "NOT_IDENTIFIABLE_SAME_SIDE_AND_SAME_REFERENCE",
+    "reason": "Both variants used the same side, entry mid, future mid, and no execution decision; candidate signal value alone cannot change the measured markout.",
+    "expected_overlap": true,
+    "promotion_allowed": false
+  },
+  "limitations": [
+    "This proves same-stream paired label collection only; it does not prove candidate alpha or execution improvement.",
+    "The candidate did not alter side, quote, size, permission, or admission, so identical markout is expected.",
+    "164 pair observations remain pending at shutdown; the cohort is incomplete for all configured horizons.",
+    "No fills, maker execution deviation, flatten cost, fees, queue-position estimate, or realized net.",
+    "Current BTC/ETH symbols are mutable development fixtures, not final universe or system limits.",
+    "Production readiness remains NOT_READY."
+  ],
+  "next_gate": "L91_identifiable_shadow_quote_field_candidate",
+  "production_readiness": "NOT_READY"
+}

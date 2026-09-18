@@ -1,0 +1,29 @@
+{
+  "phase": "L11 adverse-selection research gate",
+  "project": "/root/nt-v2-market-maker",
+  "environment": "BINANCE_FUTURES_TESTNET",
+  "source": "evidence/L11-formal-markout-summary.json",
+  "sample_count": 5,
+  "horizon_quote_ticks": 100,
+  "observed_mean_mid_markout_bps": -1.17314910,
+  "observed_median_mid_markout_bps": -0.31670726,
+  "negative_markout_count": 3,
+  "positive_markout_count": 2,
+  "all_realized_round_trips_negative_after_fees": true,
+  "gate_decision": {
+    "production_release": "BLOCK",
+    "default_quote_parameter_change": "BLOCK",
+    "automatic_strategy_logic_change": "BLOCK",
+    "research_only_follow_up": "ALLOW",
+    "additional_controlled_samples": "ALLOW"
+  },
+  "required_next_evidence": [
+    "larger independently captured mid-price markout sample",
+    "separate maker-entry adverse selection from emergency taker-flatten cost",
+    "fee-aware net-edge distribution",
+    "instrument and volatility regime stratification",
+    "repeated evidence without changing default behavior"
+  ],
+  "status": "RESEARCH_GATE_BLOCKS_PRODUCTION",
+  "evidence_boundary": "The observed negative mean/median and five negative realized round trips block production approval and unproven default changes. They do not justify changing the default A&S/reservation-price behavior because the sample is small and the lifecycle uses emergency taker flatten, which conflates adverse selection with flatten execution cost."
+}

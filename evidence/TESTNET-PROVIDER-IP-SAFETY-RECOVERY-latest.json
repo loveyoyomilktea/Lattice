@@ -1,0 +1,15 @@
+{
+  "project": "Project Lattice",
+  "gate": "TESTNET_PROVIDER_IP_SAFETY_RECOVERY_RECEIPT",
+  "checked_epoch": 1789567683,
+  "status": "BLOCKED_FAIL_CLOSED",
+  "manual_blocked": true,
+  "cooldown_until": 1789484853,
+  "last_status": 418,
+  "guard_result": "blocked_before_network",
+  "reason": "Binance REST manual quarantine is active; explicit operator clearance required",
+  "network_requests": 0,
+  "orders_submitted": 0,
+  "production_readiness": "NOT_READY",
+  "next_gate": "explicit operator clearance followed by one bounded read-only recovery preflight"
+}

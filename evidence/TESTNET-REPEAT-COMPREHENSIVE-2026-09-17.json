@@ -1,0 +1,148 @@
+{
+  "project": "Project Lattice",
+  "gate": "TESTNET-REPEAT-COMPREHENSIVE-2026-09-17",
+  "status": "PARTIAL_COHORT_OBSERVATION_ONLY",
+  "environment": "Binance Futures TESTNET",
+  "configuration": {
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "SOLUSDT"
+    ],
+    "entry_timeout_quotes": 1000,
+    "flatten_delay_quotes": 100,
+    "reconnect_endpoint": "binance-futures-trading",
+    "reconnect_count": 1,
+    "request_budget": 20,
+    "retries": 0
+  },
+  "observed_states": {
+    "BTCUSDT": {
+      "quote_ticks": 702,
+      "observed_state": {
+        "entry": "filled_maker",
+        "actual_filled_quantity": 0.001,
+        "flatten": "reduce_only_taker",
+        "flatten_filled_quantity": 0.001,
+        "terminal": "flat",
+        "reconnect_mode": "binance-futures-trading",
+        "active_position_during_reconnect": false,
+        "fixture_conformance": true,
+        "errors": []
+      },
+      "normal_post_only": true,
+      "normal_reduce_only": false,
+      "flatten_reduce_only": [
+        true
+      ],
+      "entry_reference_mid": 76289.95,
+      "horizon_reference_mid": 76316.35,
+      "remote_readbacks": [],
+      "attribution": {
+        "count": 1,
+        "mean_mid_markout_bps": 3.4604820163086663,
+        "mean_entry_execution_deviation_bps": 2.1431394305548532,
+        "mean_flatten_execution_deviation_bps": -0.08517178822214783,
+        "total_fees": 0.04578753,
+        "total_realized_net": -0.03638753000000582
+      },
+      "errors": []
+    },
+    "ETHUSDT": {
+      "quote_ticks": 1006,
+      "observed_state": {
+        "entry": "timeout_canceled",
+        "actual_filled_quantity": 0.0,
+        "flatten": "none",
+        "flatten_filled_quantity": 0.0,
+        "terminal": "canceled",
+        "reconnect_mode": "binance-futures-trading",
+        "active_position_during_reconnect": false,
+        "fixture_conformance": true,
+        "errors": [
+          "entry_timeout"
+        ]
+      },
+      "normal_post_only": true,
+      "normal_reduce_only": false,
+      "flatten_reduce_only": [],
+      "entry_reference_mid": null,
+      "horizon_reference_mid": null,
+      "remote_readbacks": [],
+      "attribution": null,
+      "errors": [
+        "entry_timeout"
+      ]
+    },
+    "SOLUSDT": {
+      "quote_ticks": 797,
+      "observed_state": {
+        "entry": "filled_maker",
+        "actual_filled_quantity": 1.0,
+        "flatten": "reduce_only_taker",
+        "flatten_filled_quantity": 1.0,
+        "terminal": "flat",
+        "reconnect_mode": "binance-futures-trading",
+        "active_position_during_reconnect": false,
+        "fixture_conformance": true,
+        "errors": []
+      },
+      "normal_post_only": true,
+      "normal_reduce_only": false,
+      "flatten_reduce_only": [
+        true
+      ],
+      "entry_reference_mid": 99.81,
+      "horizon_reference_mid": 99.775,
+      "remote_readbacks": [],
+      "attribution": {
+        "count": 1,
+        "mean_mid_markout_bps": -3.5066626590518575,
+        "mean_entry_execution_deviation_bps": -5.009518084359999,
+        "mean_flatten_execution_deviation_bps": -8.519168128289447,
+        "total_fees": 0.05982799,
+        "total_realized_net": -0.1298279900000074
+      },
+      "errors": []
+    }
+  },
+  "cohort": {
+    "status": "PARTIAL_COHORT_OBSERVATION_ONLY",
+    "valid_attribution_samples": 2,
+    "configured_symbols": 3,
+    "fixture_conformance": false,
+    "profitability_claim": "NONE"
+  },
+  "termination": {
+    "runner_exit_code": 0,
+    "natural_shutdown": true,
+    "event_loop_stopped": true,
+    "cleanup": {
+      "phase": "L10.11 remote terminal cleanup",
+      "canceled_open_orders": 0,
+      "remaining_open_orders": 0,
+      "nonzero_positions": 0,
+      "remote_terminal_clean": true,
+      "request_budget": {
+        "configured": 20,
+        "used": 8,
+        "remaining": 12,
+        "categories": {
+          "public:GET:/fapi/v1/exchangeInfo": 1,
+          "signed:GET:/fapi/v1/openOrders": 3,
+          "signed:GET:/fapi/v1/positionSide/dual": 1,
+          "signed:GET:/fapi/v2/account": 1,
+          "signed:GET:/fapi/v2/positionRisk": 2
+        }
+      }
+    },
+    "remote_terminal_clean": true
+  },
+  "incident_signals": [],
+  "production": "NOT_READY",
+  "profitability_claim": "NONE",
+  "default_as_or_quote_change": "BLOCKED",
+  "raw_log": "evidence/TESTNET-REPEAT-COMPREHENSIVE-latest.log",
+  "preflight_log": "evidence/TESTNET-REPEAT-READONLY-PREFLIGHT-latest.log",
+  "boundary": "Controlled Testnet lifecycle observation only; 2/3 attribution samples is incomplete and not a strategy or production PASS"
+}

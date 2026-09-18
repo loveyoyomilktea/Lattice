@@ -1,0 +1,45 @@
+{
+  "project": "Project Lattice",
+  "gate": "L101_live_nt_testnet_receipt_only_subscription_control_plane_dynamic_update",
+  "status": "BLOCKED_ADAPTER_CAPABILITY",
+  "adapter": "NautilusTrader 2.0.0rc4 Binance Futures",
+  "verified_capabilities": {
+    "preloaded_subscribe_book_deltas": true,
+    "preloaded_unsubscribe_book_deltas": true,
+    "orderbook_snapshot_rebuild_on_reconnect": true,
+    "instrument_status_polling": true,
+    "instrument_catalogue_refresh_interval": true,
+    "strategy_level_unpreloaded_instrument_injection": "NOT_FOUND"
+  },
+  "source_evidence": [
+    "vendor/nautilus-trader/docs/integrations/binance.md:600-632",
+    "vendor/nautilus-trader/docs/integrations/binance.md:858-880",
+    "vendor/nautilus-trader/python/nautilus_trader/adapters/binance/__init__.pyi:83-122",
+    "vendor/nautilus-trader/crates/adapters/binance/src/futures/data.rs:1770-1813"
+  ],
+  "receipt": {
+    "runner": "scripts/nt_rc4_subscription_control.py",
+    "instrument": "BTCUSDT.BINANCE",
+    "book_deltas": 1,
+    "subscribe_calls": 1,
+    "unsubscribe_calls": 1,
+    "resubscribed": false,
+    "control_errors": [],
+    "execution_client": false,
+    "orders_submitted": 0,
+    "status": "PASS_PRELOADED_SUBSCRIPTION_UNSUBSCRIPTION_ONLY"
+  },
+  "interpretation": {
+    "preloaded_subscription_control": "PASS_RECEIPT_ONLY",
+    "live_nt_hot_add_unpreloaded_instrument": "BLOCKED_NOT_EXPOSED",
+    "catalogue_refresh": "adapter-supported, but not proven to create strategy runtime state or subscription ownership",
+    "production_readiness": "NOT_READY"
+  },
+  "limitations": [
+    "The receipt used deterministic BacktestEngine data, not a live WebSocket stream.",
+    "The existing subscription receipt unsubscribed after its first event, so the resubscribe branch was not exercised.",
+    "No custom adapter rewrite was attempted; capability boundary must be resolved before claiming live hot add/remove.",
+    "No credentials, signed endpoints, orders, fills, or remote account state were used."
+  ],
+  "next_gate": "L102 adapter-safe preloaded multi-instrument subscription lifecycle receipt, or an explicitly scoped design for strategy/runtime injection after catalogue refresh"
+}

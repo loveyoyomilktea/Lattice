@@ -1,0 +1,36 @@
+{
+  "project": "Project Lattice",
+  "phase": "LOCAL_LONG_RESTART_AND_NATIVE_TEST_ENTRYPOINT_BATCH_18",
+  "status": "PASS_LOCAL_LONG_RESTART_AND_NATIVE_BINDING_ENTRYPOINT",
+  "network_access": "none",
+  "completed": {
+    "supervised_paper_restart": {
+      "status": "PASS_LOCAL_SUPERVISED_PAPER_RESTART_RECEIPT_ONLY",
+      "restart_count": 50,
+      "iterations_per_run": 20000,
+      "completed_runs": 50,
+      "failed_runs": 0,
+      "latency_p50_seconds": 0.20191442407667663,
+      "latency_max_seconds": 0.30312941793818027,
+      "orders_submitted": 0,
+      "venue_connected": false,
+      "evidence": "evidence/LOCAL-SUPERVISED-PAPER-RESTART-50x20K-latest.json"
+    },
+    "native_binding_tests": "9 passed with PYTHONPATH unset",
+    "python_full": "118 passed with PYTHONPATH unset",
+    "compileall": "PASS",
+    "evidence_integrity": "valid=true"
+  },
+  "fix": {
+    "file": "tests/conftest.py",
+    "issue": "targeted native binding tests depended on implicit PYTHONPATH",
+    "change": "prepend exact target/release artifact directory for lattice_py import",
+    "artifact": "target/release/lattice_py.so"
+  },
+  "boundaries": [
+    "local Paper/restart and exact native binding test reproducibility",
+    "no Binance or venue evidence",
+    "production_readiness remains NOT_READY",
+    "Binance manual quarantine unchanged"
+  ]
+}

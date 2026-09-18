@@ -1,0 +1,16 @@
+{
+  "phase": "L5 NT event to Rust lifecycle mapping",
+  "project": "/root/nt-v2-market-maker",
+  "binding": "lattice-py",
+  "artifact": "target/release/lattice_py.so",
+  "artifact_sha256": "5a85fe2a340daffafe41a08c15fa96f8456ccd8eba49f5017e056e39d3e92447",
+  "upstream_lifecycle_core": "lattice-lifecycle::ManagedOrder",
+  "contracts": {
+    "normal_submitted_accepted_cancel_requested_canceled": "PASS",
+    "normal_submitted_accepted_partial_filled_filled": "PASS",
+    "python_import": "PASS"
+  },
+  "execution_side_effects": false,
+  "status": "PASS",
+  "evidence_boundary": "Python calls the exact release PyO3 artifact, which reuses the Rust lattice-lifecycle state machine. This proves mapping contract only; NT live event wiring, reconnect, remote reconciliation, Paper/Sandbox, Testnet, and production remain unproven."
+}

@@ -1,0 +1,28 @@
+{
+  "project": "Project Lattice",
+  "phase": "LOCAL_QUEUE_NUMERIC_BOUNDARY_HARDENING_BATCH_16",
+  "status": "PASS_LOCAL_QUEUE_INPUT_FAIL_CLOSED",
+  "network_access": "none",
+  "finding": {
+    "components": ["scripts/queue_context.py", "scripts/queue_proxy_stats.py"],
+    "issue": "boolean values were accepted as queue numeric inputs because bool subclasses int",
+    "risk": "invalid queue depth/trade quantity/proxy samples could pass finite and bounds validation"
+  },
+  "fix": {
+    "behavior": "reject bool before finite/bounds checks",
+    "regression": "tests/test_queue_numeric_boundary_bool_rejection.py"
+  },
+  "verification": {
+    "targeted": "10 passed",
+    "full_python": "117 passed",
+    "compileall": "PASS",
+    "evidence_integrity": "valid=true"
+  },
+  "boundaries": [
+    "local queue-context and queue-proxy input typing only",
+    "no venue/Testnet evidence",
+    "queue proxy remains observation-only",
+    "production_readiness remains NOT_READY",
+    "Binance manual quarantine unchanged"
+  ]
+}

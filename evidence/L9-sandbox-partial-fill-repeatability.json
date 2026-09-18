@@ -1,0 +1,16 @@
+{
+  "phase": "L9 Sandbox multi-order partial-fill tracking repeatability",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "environment": "Environment.SANDBOX",
+  "runs": 3,
+  "all_runs_passed": true,
+  "results": [
+    {"book_deltas": 19, "entry_filled_events": 15, "flatten_filled_events": 15, "entry_filled_quantity": 0.0009999999999999998, "flatten_filled_quantity": 0.0009999999999999998, "flatten_pending_quantity": 0.0, "position_closed": 1, "taker_fills": 30, "status": "PASS"},
+    {"book_deltas": 18, "entry_filled_events": 8, "flatten_filled_events": 8, "entry_filled_quantity": 0.001, "flatten_filled_quantity": 0.001, "flatten_pending_quantity": 0.0, "position_closed": 1, "taker_fills": 16, "status": "PASS"},
+    {"book_deltas": 18, "entry_filled_events": 17, "flatten_filled_events": 17, "entry_filled_quantity": 0.0010000000000000005, "flatten_filled_quantity": 0.0010000000000000005, "flatten_pending_quantity": 0.0, "position_closed": 1, "taker_fills": 34, "status": "PASS"}
+  ],
+  "fix_verified": "All flatten orders are tracked by client_order_id; cumulative flatten quantity equals cumulative entry quantity; tiny pending remainder is normalized to zero.",
+  "status": "PASS",
+  "evidence_boundary": "Three repeated local NT rc4 Sandbox runs prove stable multi-order partial-fill tracking and terminal PositionClosed. This is simulated Sandbox evidence only, not Testnet or production evidence."
+}

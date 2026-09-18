@@ -1,0 +1,50 @@
+{
+  "project": "Project Lattice",
+  "phase": "LOCAL_PARALLEL_REMEDIATION_BATCH_1",
+  "status": "PASS_LOCAL_PARTIAL_SCOPE",
+  "network_access": "none during remediation and soak run",
+  "completed": {
+    "rest_safety": "PASS_LOCAL_SAFETY_REMEDIATION_NO_NETWORK_RETRY",
+    "local_paper_soak": "PASS_LOCAL_PAPER_SOAK_RECEIPT_ONLY",
+    "runtime_universe_boundary": "EXISTING_LOCAL_ATOMIC_TESTS_PASS; live hot add/remove remains unproven",
+    "production_ops": "CHECKLIST_CREATED; operational execution not yet proven"
+  },
+  "soak": {
+    "status": "PASS_LOCAL_PAPER_SOAK_RECEIPT_ONLY",
+    "iterations": 10000,
+    "cases_processed": 20000,
+    "fills": 20000,
+    "flattened_quantity": 12500.0,
+    "realized_net": -875.1749460000714,
+    "elapsed_seconds": 0.09407751890830696,
+    "iterations_per_second": 106295.32024273027,
+    "max_rss_kb": 12160,
+    "venue_connected": false,
+    "orders_submitted": 0,
+    "production_readiness": "NOT_READY"
+  },
+  "artifacts": [
+    "scripts/binance_rest_safety.py",
+    "tests/test_binance_rest_safety.py",
+    "scripts/local_paper_soak.py",
+    "evidence/LOCAL-PAPER-SOAK-latest.json",
+    "docs/PRODUCTION-READINESS-CHECKLIST.md",
+    "evidence/binance-rest-cooldown.json"
+  ],
+  "quality": {
+    "python_full_tests": "97 passed",
+    "rust_workspace": "PASS",
+    "cargo_fmt": "PASS",
+    "cargo_clippy_deny_warnings": "PASS",
+    "py_compile": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "remaining": [
+    "long-duration Shadow/Paper supervisor and restart evidence",
+    "live runtime hot add/remove with draining/reconciliation",
+    "strategy stratified economics cohort",
+    "performance capacity receipt",
+    "production canary and operations execution"
+  ],
+  "safety": "Binance REST manual quarantine remains active; no TESTNET retries."
+}

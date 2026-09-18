@@ -1,0 +1,51 @@
+{
+  "project": "Project Lattice",
+  "gate": "L52_sandbox_maker_entry_flatten_lifecycle_gate",
+  "status": "PASS_LOCAL_SANDBOX",
+  "evidence_boundary": "Local NautilusTrader rc4 Environment.SANDBOX simulated lifecycle only; no real venue order, no credentials, no Binance Futures TESTNET execution.",
+  "runtime": {
+    "runner": "scripts/nt_rc4_lattice_sandbox_open_close.py",
+    "environment": "Environment.SANDBOX",
+    "execution": "SandboxExecutionClientFactory",
+    "node_exit_code": 0,
+    "bounded_timer_seconds": 20,
+    "external_sigterm_required": false
+  },
+  "lifecycle": {
+    "instrument": "BTCUSDT.BINANCE",
+    "book_deltas": 20,
+    "entry_submitted": 1,
+    "entry_filled_events": 1,
+    "entry_filled_quantity": "0.001",
+    "entry_liquidity": "MAKER",
+    "entry_post_only": true,
+    "entry_reduce_only": false,
+    "flatten_submitted": 1,
+    "flatten_filled_events": 1,
+    "flatten_filled_quantity": "0.001",
+    "flatten_liquidity": "TAKER",
+    "flatten_reduce_only": true,
+    "flatten_pending_quantity": "0.0",
+    "position_opened": 1,
+    "position_closed": 1,
+    "total_commission": 0.154448,
+    "errors": [],
+    "status": "PASS_LOCAL_SANDBOX"
+  },
+  "verification": {
+    "lifecycle_status_unit": "PASS, 1 passed",
+    "python_full_tests": "PASS, 54 passed",
+    "py_compile": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "limitations": [
+    "This run produced one complete maker entry fill, not a multi-event partial entry fill; partial-fill continuation remains unproven in this Sandbox run.",
+    "Flatten used the explicit reduce-only taker exception; entry maker execution and flatten cost must remain separately analyzed.",
+    "No profitability conclusion: one local simulated round trip is not a statistical sample.",
+    "BTCUSDT is a mutable development fixture, not the final universe or system limit.",
+    "Testnet order execution and production readiness remain NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

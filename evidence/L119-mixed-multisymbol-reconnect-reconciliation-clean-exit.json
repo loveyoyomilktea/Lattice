@@ -1,0 +1,81 @@
+{
+  "project": "Project Lattice",
+  "gate": "L119_mixed_multisymbol_repeat_with_runtime_reconciliation_boundary",
+  "status": "PASS_TESTNET_MIXED_MULTISYMBOL_RECONNECT_RECONCILIATION_CLEAN_EXIT",
+  "environment": "Binance Futures TESTNET",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "fixture_note": "mutable development fixture, not final universe",
+  "controls": {
+    "LATTICE_TESTNET_SYMBOLS": "BTCUSDT,ETHUSDT",
+    "LATTICE_TESTNET_NO_FILL_SYMBOLS": "ETHUSDT",
+    "LATTICE_TESTNET_ENTRY_TIMEOUT_QUOTES": "60",
+    "LATTICE_TESTNET_RECONNECT_AFTER_ENTRY": "1",
+    "LATTICE_TESTNET_RECONNECT_ENDPOINT": "market",
+    "LATTICE_TESTNET_RECONNECT_COUNT": "1"
+  },
+  "startup_reconciliation": {
+    "order_status_reports": 0,
+    "fill_reports": 0,
+    "position_reports": 0,
+    "reconciliation_succeeded": true
+  },
+  "runtime_reconciliation_boundary": {
+    "reconnect_requested": 1,
+    "endpoint": "binance-futures-market-streams",
+    "reconnect_succeeded": true,
+    "subscriptions_restored": true,
+    "order_book_snapshots_rebuilt": true
+  },
+  "states": {
+    "BTCUSDT": {
+      "quote_ticks": 42,
+      "maker_entry_fill_qty": "0.0009",
+      "maker_entry_fills": 1,
+      "flatten_qty": "0.0009",
+      "flatten_fills": 1,
+      "position_closed": true,
+      "normal_post_only": true,
+      "normal_reduce_only": false,
+      "flatten_reduce_only": true,
+      "realized_net_usdt": -0.04165689
+    },
+    "ETHUSDT": {
+      "quote_ticks": 62,
+      "entry_accepted": true,
+      "entry_timeout": true,
+      "canceled": 1,
+      "fills": 0,
+      "flatten_orders": 0,
+      "position_created": false
+    }
+  },
+  "lifecycle": "startup reconciliation -> BTC maker fill -> market-stream reconnect -> reconnect succeeded/subscriptions restored -> BTC actual-quantity reduce-only flatten -> ETH accepted post-only timeout cancel -> ShutdownSystem -> Event loop stopped",
+  "exit_code": 0,
+  "remote_terminal_clean": true,
+  "remote_remaining_open_orders": 0,
+  "remote_nonzero_positions": 0,
+  "shutdown_warning_absent": "Failed to send time event message: channel closed",
+  "safety": {
+    "orders_testnet_only": true,
+    "normal_orders_maker_only": true,
+    "flatten_exception_reduce_only_taker_only": true,
+    "production_connected": false,
+    "default_as_changed": false,
+    "default_queue_weight_changed": false
+  },
+  "quality": {
+    "multisymbol_tests": "31 passed",
+    "python_full_tests": "94 expected",
+    "py_compile": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "log": "/root/.hermes/cache/terminal-output/out-1789467578-668053-de90.log",
+  "limitations": [
+    "One mixed lifecycle observation with one reconnect",
+    "No profitability or production readiness conclusion",
+    "Observed realized net negative"
+  ]
+}

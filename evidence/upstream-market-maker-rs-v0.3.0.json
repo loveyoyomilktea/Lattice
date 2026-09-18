@@ -1,0 +1,17 @@
+{
+  "component": "GitHub market-maker-rs",
+  "repository": "https://github.com/joaquinbejar/market-maker-rs",
+  "tag": "v0.3.0",
+  "commit": "36899f3e910997400bc95c3a8f3606776c002fbe",
+  "vendor_path": "vendor/market-maker-rs",
+  "package_version": "0.3.0",
+  "edition": "2024",
+  "verification_command": "cargo test --manifest-path vendor/market-maker-rs/Cargo.toml",
+  "unit_tests_passed": 604,
+  "unit_tests_failed": 0,
+  "doc_tests_passed": 157,
+  "doc_tests_ignored": 11,
+  "doc_tests_failed": 0,
+  "integration_status": "VENDORED_AND_PINNED_NOT_YET_CONNECTED",
+  "evidence_boundary": "The upstream v0.3.0 source passes its own default unit and doctest suite. This does not prove compatibility with NT rc4, Project Lattice typed boundaries, Binance execution, Testnet, calibration, profitability, or production readiness."
+}

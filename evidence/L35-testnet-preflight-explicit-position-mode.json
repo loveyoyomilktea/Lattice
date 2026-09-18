@@ -1,0 +1,27 @@
+{
+  "project": "Project Lattice",
+  "gate": "L35_testnet_preflight_explicit_position_mode",
+  "status": "PASS_LOCAL",
+  "evidence_boundary": "Rust Testnet preflight policy only; no live account readback or order submission.",
+  "verified": {
+    "explicit_expected_mode": true,
+    "explicit_actual_mode": true,
+    "mode_mismatch_rejected": true,
+    "testnet_environment_required": true,
+    "can_trade_required": true,
+    "empty_orders_and_positions_required": true,
+    "metadata_required": true,
+    "tests": 3
+  },
+  "commands": {
+    "tests": "cargo test -p lattice-core",
+    "quality": "cargo clippy --workspace --all-targets -- -D warnings",
+    "format": "cargo fmt --all -- --check"
+  },
+  "limitations": [
+    "actual_position_mode is still supplied by the caller.",
+    "Python Binance dualSidePosition readback is not yet converted into this Rust enum.",
+    "No Testnet order was submitted by this gate.",
+    "Production readiness remains NOT_READY."
+  ]
+}

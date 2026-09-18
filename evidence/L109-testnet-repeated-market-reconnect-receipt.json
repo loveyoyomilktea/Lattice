@@ -1,0 +1,23 @@
+{
+  "project": "Project Lattice",
+  "gate": "L109_testnet_repeated_market_reconnect_receipt_only",
+  "status": "PASS_TESTNET_RECEIPT_ONLY",
+  "runner": "scripts/nt_rc4_l109_repeated_market_reconnect_receipt.py",
+  "environment": "Binance Futures TESTNET public market data via NT LiveNode/native BinanceDataClient",
+  "symbols": ["BTCUSDT-PERP.BINANCE", "ETHUSDT-PERP.BINANCE"],
+  "planned_thresholds": [20, 200, 300],
+  "reconnect_requests": 3,
+  "reconnect_log": [
+    {"request_index": 1, "trigger_instrument": "BTCUSDT-PERP.BINANCE", "trigger_events": 20, "planned_threshold": 20, "endpoint": "market"},
+    {"request_index": 2, "trigger_instrument": "BTCUSDT-PERP.BINANCE", "trigger_events": 200, "planned_threshold": 200, "endpoint": "market"},
+    {"request_index": 3, "trigger_instrument": "BTCUSDT-PERP.BINANCE", "trigger_events": 300, "planned_threshold": 300, "endpoint": "market"}
+  ],
+  "adapter_recovery_observed": ["Reconnect succeeded", "WebSocket reconnected, restoring subscriptions", "WebSocket reconnected, rebuilding order book snapshots"],
+  "events": {"BTCUSDT-PERP.BINANCE": 333, "ETHUSDT-PERP.BINANCE": 484},
+  "runtime_reconciliation": {"BTCUSDT-PERP.BINANCE": {"owned_open_orders": 0, "nonzero_positions": 0, "reconciled": true}, "ETHUSDT-PERP.BINANCE": {"owned_open_orders": 0, "nonzero_positions": 0, "reconciled": true}},
+  "execution": {"execution_client": false, "credentials_used": false, "orders_submitted": 0, "remote_state_changed": false},
+  "shutdown": {"self_shutdown": true, "node_exit_code": 0},
+  "validation": {"reconnect_planner_tests": "4 passed", "python_full_tests": "86 passed", "rust_quality": "PASS", "git_diff_check": "PASS"},
+  "evidence_boundary": "Three repeated Binance Futures TESTNET market-stream reconnects with preloaded multi-instrument public data; not trading-stream recovery, active-position recovery, fills, profitability, or production evidence.",
+  "limitations": ["Run was flat with no resting orders and no execution client.", "Does not prove repeated trading-stream or active-position recovery.", "BTCUSDT/ETHUSDT remain mutable development fixtures, not final universe or capacity limit.", "Production readiness remains NOT_READY."]
+}

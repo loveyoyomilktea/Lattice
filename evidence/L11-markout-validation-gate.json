@@ -1,0 +1,10 @@
+{
+  "phase": "L11 markout sample validation gate",
+  "project": "/root/nt-v2-market-maker",
+  "scope": "Research-only data-quality validation",
+  "implementation": "validate_markout_sample(sample)",
+  "checks": ["instrument is non-empty", "side is BUY or SELL", "entry_mid is positive finite", "horizon_mid is positive finite"],
+  "tests": {"valid_sample": "PASS", "zero_reference_rejected": "PASS", "invalid_side_rejected": "PASS", "full_python_suite": "26 passed", "py_compile": "PASS", "cargo_test": "PASS", "clippy": "PASS", "fmt": "PASS"},
+  "gate_decision": "RESEARCH_ONLY",
+  "evidence_boundary": "Invalid markout samples now fail closed before grouped aggregation. This improves evidence integrity only; it does not alter default quoting, execution, risk, or production gates."
+}

@@ -1,0 +1,51 @@
+{
+  "project": "Project Lattice",
+  "gate": "L84_testnet_two_market_reconnects_bounded_no_fill_cancel",
+  "status": "PASS_TESTNET_TWO_RECONNECTS_NO_FILL_CANCEL",
+  "runner": "scripts/nt_rc4_formal_testnet_multisymbol.py",
+  "environment": "Binance Futures TESTNET",
+  "fixture_symbols": ["BTCUSDT", "ETHUSDT"],
+  "parameters": {
+    "inside_spread": false,
+    "request_reconnect": true,
+    "reconnect_endpoint": "market",
+    "reconnect_count": 2,
+    "entry_timeout_quotes": 250,
+    "flatten_delay_quotes": 0,
+    "normal_entry": "LIMIT BUY, post_only=true, reduce_only=false",
+    "external_timeout_seconds": 150
+  },
+  "reconnect": {
+    "requested": 2,
+    "succeeded": 2,
+    "subscriptions_restored": 2,
+    "order_book_snapshots_rebuilt": 2,
+    "thresholds_reached": [20, 200]
+  },
+  "per_symbol": {
+    "BTCUSDT": {"quote_ticks": 252, "entry_submit": 1, "entry_accepted": 1, "fills": 0, "terminal_event": "canceled_after_entry_timeout", "flatten_orders": 0},
+    "ETHUSDT": {"quote_ticks": 329, "entry_submit": 1, "entry_accepted": 1, "fills": 0, "terminal_event": "canceled_after_entry_timeout", "flatten_orders": 0}
+  },
+  "termination": {
+    "runner_exit_code": 0,
+    "external_timeout_used": false,
+    "runner_cleanup": {"canceled_open_orders": 0, "remaining_open_orders": 0, "nonzero_positions": 0, "remote_terminal_clean": true},
+    "independent_signed_preflight": {"can_trade": true, "position_mode": "HEDGE", "hedge_mode": true, "remote_open_orders": 0, "remote_nonzero_positions": 0}
+  },
+  "quality_gates": {
+    "python_full_tests": "55 passed",
+    "rust_workspace_tests": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS",
+    "json_validation": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "limitations": [
+    "This proves two bounded market-stream reconnects and no-fill entry cancellation, not reconnect under active positions.",
+    "Trading-stream reconnect, repeated long-duration reconnects, and venue recovery under partial fills remain unproven beyond L82's one reconnect case.",
+    "No fill, markout, fee, realized-net, queue calibration, or profitability evidence in this no-fill run.",
+    "BTCUSDT and ETHUSDT remain mutable development fixtures, not final universe or capacity limit.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

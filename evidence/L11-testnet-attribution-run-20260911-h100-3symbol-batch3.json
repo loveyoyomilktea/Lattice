@@ -1,0 +1,16 @@
+{
+  "project": "Project Lattice",
+  "gate": "L11_testnet_attribution_h100_3symbol_batch3",
+  "evidence_level": "Binance Futures TESTNET",
+  "raw_log": "evidence/L11-testnet-attribution-run-20260911-h100-3symbol-batch3.log",
+  "fixture_symbols": ["BTCUSDT", "ETHUSDT", "SOLUSDT"],
+  "runtime": {"entry_timeout_quotes": 1000, "flatten_delay_quotes": 100, "normal_post_only": true, "normal_reduce_only": false, "flatten_reduce_only": true},
+  "preflight": {"remote_open_orders": 0, "remote_nonzero_positions": 0, "hedge_mode": true, "can_trade": true, "status": "PASS"},
+  "observations": {
+    "BTCUSDT": {"quote_ticks": 209, "mid_markout_bps": -1.7206644177377464, "entry_execution_deviation_bps": -0.0063493151931313715, "flatten_execution_deviation_bps": -0.20321305237509327, "fees": 0.04724311, "realized_net": -0.06234311000000582, "entry_liquidity": "MAKER", "flatten_liquidity": "TAKER", "errors": []},
+    "ETHUSDT": {"quote_ticks": 238, "mid_markout_bps": 14.814473221542736, "entry_execution_deviation_bps": 2.5555446672698663, "flatten_execution_deviation_bps": -1.1511718929877588, "fees": 0.01562866, "realized_net": 0.013271339999998728, "entry_liquidity": "MAKER", "flatten_liquidity": "TAKER", "errors": []},
+    "SOLUSDT": {"quote_ticks": 214, "mid_markout_bps": 2.4223632575946596, "entry_execution_deviation_bps": -0.48447265151838115, "flatten_execution_deviation_bps": -2.906131938390113, "fees": 0.06191999000000001, "realized_net": -0.06191999000001, "entry_liquidity": "MAKER", "flatten_liquidity": "TAKER", "errors": []}
+  },
+  "lifecycle": {"runner_exit_code": 0, "remote_terminal_clean": true, "remote_open_orders_after": 0, "remote_nonzero_positions_after": 0, "status": "PASS"},
+  "interpretation": {"status": "OBSERVATION_ONLY", "samples": 3, "horizon_quote_ticks": 100, "mean_mid_markout_bps": 5.172057353799883, "positive_markout_count": 2, "negative_markout_count": 1, "negative_net_count": 2, "total_realized_net": -0.11099176000001709, "default_quote_change": "BLOCKED", "production_release": "BLOCKED", "note": "Second complete 100-tick 3-symbol cohort using the fixed lifecycle runner; still too small for profitability or production conclusions."}
+}

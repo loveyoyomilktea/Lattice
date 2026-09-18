@@ -1,0 +1,14 @@
+{
+  "phase": "L11 formal mid-price markout sample summary",
+  "project": "/root/nt-v2-market-maker",
+  "environment": "BINANCE_FUTURES_TESTNET",
+  "horizon_quote_ticks": 100,
+  "samples": 7,
+  "mid_markout_bps": [0.17087710, -0.31670726, 1.38159012, -5.54606449, -1.55544095, 0.0, 0.12056610],
+  "summary": {"mean_bps": -0.82073991, "median_bps": 0.0, "positive_count": 3, "negative_count": 3, "zero_count": 1},
+  "realized_net_after_fees_usdt": [-0.04850201, -0.05815799, -0.11361484, -0.13417962, -0.07145081, -0.06533345, -0.05307460],
+  "mean_realized_net_after_fees_usdt": -0.07775905,
+  "all_realized_net_negative": true,
+  "status": "ADVERSE_SELECTION_SIGNAL_INSUFFICIENT_SAMPLE",
+  "evidence_boundary": "Seven formal entry-mid to horizon-mid observations show a negative mean of -0.8207 bps, zero median, and balanced positive/negative counts with one zero observation. Every realized round trip remained negative after taker flatten and fees. This remains a preliminary signal, not a stable estimator or profitability conclusion; the emergency flatten design and sample size remain insufficient for production decisions."
+}

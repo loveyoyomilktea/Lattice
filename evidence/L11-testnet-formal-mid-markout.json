@@ -1,0 +1,26 @@
+{
+  "phase": "L11 controlled Testnet formal mid-price markout observation",
+  "project": "/root/nt-v2-market-maker",
+  "environment": "BINANCE_FUTURES_TESTNET",
+  "instrument": "BTCUSDT-PERP.BINANCE",
+  "configuration": {"entry_quantity_target": "0.001", "inside_spread": true, "flatten_delay_quote_ticks": 100},
+  "runtime": {
+    "entry_fills": [{"qty": "0.0008", "price": "79004.10", "commission": "0.01264065"}, {"qty": "0.0002", "price": "79004.10", "commission": "0.00316016"}],
+    "entry_vwap": 79004.10,
+    "entry_reference_mid": 79004.15,
+    "horizon_reference_mid": 79005.50,
+    "flatten_fill": {"qty": "0.0010", "price": "79003.00", "commission": "0.03160120", "reduce_only": true},
+    "position_closed": true,
+    "callback_errors": 0,
+    "tracebacks": 0
+  },
+  "attribution": {
+    "mid_markout_bps": 0.17087710,
+    "gross_price_pnl_vs_entry": -0.00110,
+    "total_fees": 0.04740201,
+    "net_after_fees_vs_entry": -0.04850201
+  },
+  "remote_terminal_readback": {"remaining_open_orders": 0, "nonzero_positions": 0, "remote_terminal_clean": true},
+  "status": "FORMAL_MARKOUT_OBSERVATION_RECEIPT",
+  "evidence_boundary": "This run persisted an independent quote-mid reference at entry fill and at the 100-quote-tick flatten horizon. The mid-price markout was +0.1709 bps for the buy exposure, while the realized taker flatten and fees produced a negative realized round trip. This is one formal markout observation, not a profitability result, strategy approval, or production evidence."
+}

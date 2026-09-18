@@ -1,0 +1,115 @@
+{
+  "project": "Project Lattice",
+  "checkpoint": "2026-09-13 latest checkpoint before next session",
+  "repository_root": "/root/nt-v2-market-maker",
+  "overall_status": "IMPLEMENTATION_IN_PROGRESS",
+  "production_readiness": "NOT_READY",
+  "verified_quality": {
+    "python_tests": "86 passed",
+    "rust_workspace": "PASS",
+    "cargo_fmt": "PASS",
+    "cargo_clippy_deny_warnings": "PASS",
+    "json_validation": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "latest_completed_gates": {
+    "L89": "real TESTNET L2+Trade future-mid shadow labels; observation-only",
+    "L90": "same-stream baseline/candidate pairing; non-identifiable candidate, partial cohort",
+    "L91": "identifiable virtual reservation candidate; local research contract",
+    "L92": "same-stream identifiable reservation cohort; partial and no execution improvement proof",
+    "L93": "reservation-to-executable quote mapping; local research contract",
+    "L94": "explicit Paper fill model; candidate negative observation",
+    "L95": "multisymbol Paper partial-fill/actual-quantity flatten isolation",
+    "L96": "live TESTNET exchangeInfo metadata resolution; startup/runtime parse only",
+    "L97": "local RuntimeUniverse hot add/remove, draining, reconciliation, and atomic failure isolation",
+    "L98": "NT rc4 native L2 receipt-only runtime add/drain/reconcile/remove; zero orders",
+    "L99": "NT rc4 native L2 receipt-only metadata refresh and reconciliation failure injection; zero orders",
+    "L100": "live TESTNET public metadata + NT rc4 native L2 receipt-only control-plane validation; zero orders",
+    "L101": "adapter capability audit; preloaded subscription control PASS, unpreloaded runtime hot-add BLOCKED",
+    "L102": "adapter-safe preloaded multi-instrument subscription lifecycle; actual resubscribe PASS, zero orders",
+    "L103": "real TESTNET preloaded BTC/ETH subscription; unsubscribe/resubscribe PASS, zero orders",
+    "L104": "TESTNET refresh/status polling configured; zero-exposure reconciliation PASS, resubscribe BLOCKED",
+    "L105": "TESTNET resubscribe ordering fixed; serialized unsubscribe/resubscribe PASS, zero orders",
+    "L106": "TESTNET market-stream reconnect with preloaded multi-instrument runtime state; PASS receipt-only",
+    "L107": "verified historical TESTNET trading-stream reconnect with active positions and flatten; lifecycle-only",
+    "L108": "local bounded repeated reconnect trigger planner; thresholds and incomplete-budget classification verified",
+    "L109": "three repeated TESTNET market reconnects at thresholds 20/200/300; PASS receipt-only",
+    "L110": "TESTNET native L2 receipt ran, but trading-stream reconnect rejected as UnknownEndpoint without execution client; historical BLOCKED",
+    "L111": "signed read-only preflight PASS; native execution client connected; three trading-stream reconnects PASS; zero orders; receipt-only"
+  },
+  "latest_l96": {
+    "requested": ["BTCUSDT", "ETHUSDT"],
+    "selected": ["BTCUSDT", "ETHUSDT"],
+    "rejected": {},
+    "btc_tick": 0.1,
+    "btc_step": 0.0001,
+    "eth_tick": 0.01,
+    "eth_step": 0.001,
+    "orders_submitted": 0,
+    "execution_client": false,
+    "evidence": "evidence/L96-testnet-runtime-metadata-reload-atomic-state.json"
+  },
+  "next_session": {
+    "next_gate": "L97_runtime_universe_atomic_add_remove_draining_reconcile",
+    "first_step": "TDD tests for atomic runtime add/remove, unknown/duplicate handling, draining prerequisite, owned-order/position blocking, and terminal reconciliation.",
+    "required_boundaries": [
+      "distinguish startup metadata reload from runtime hot add/remove",
+      "new instrument gets independent runtime quote/signal state",
+      "removal requires draining, zero owned open orders, zero nonzero positions, and reconciliation",
+      "failed transaction leaves previous universe and state unchanged",
+      "do not treat current BTC/ETH fixtures as final universe"
+    ],
+    "testnet_requirement": "Only if runtime code is ready: fresh signed read-only preflight first, bounded run, independent remote readback afterward."
+  },
+  "research_boundaries": {
+    "micro_alpha": "RESEARCH_ONLY",
+    "queue_proxy": "SHADOW_ONLY; default weight 0",
+    "default_as_changed": false,
+    "candidate_enabled_by_default": false,
+    "profitability_proven": false,
+    "long_duration_stability": false,
+    "production_connected": false
+  },
+  "execution_safety": {
+    "order_enabled_experiments_historically_run": true,
+    "current_runner_stopped": true,
+    "last_known_remote_open_orders": 0,
+    "last_known_remote_nonzero_positions": 0,
+    "last_known_position_mode": "HEDGE",
+    "credentials_echoed": false
+  },
+  "evidence_index": {
+    "audit": "evidence/L87-full-system-audit-gap-matrix.json",
+    "micro_alpha_contract": "evidence/L88-micro-alpha-signal-catalog-shadow-contract.json",
+    "latest_paper": "evidence/L95-paper-multisymbol-lifecycle-executable-candidate.json",
+    "latest_runtime_metadata": "evidence/L96-testnet-runtime-metadata-reload-atomic-state.json",
+    "latest_runtime_universe": "evidence/L97-runtime-universe-atomic-add-remove-draining-reconcile.json",
+    "latest_runtime_receipt": "evidence/L98-nt-rc4-receipt-only-runtime-hot-add-remove.json",
+    "latest_l99_receipt": "evidence/L99-nt-rc4-receipt-only-dynamic-metadata-refresh-reconciliation-failure-injection.json",
+    "latest_l100_receipt": "evidence/L100-runtime-universe-control-plane-live-testnet-metadata-receipt-only.json",
+    "latest_l101_audit": "evidence/L101-live-nt-subscription-control-plane-capability.json",
+    "latest_l102_receipt": "evidence/L102-adapter-safe-preloaded-multisymbol-subscription-lifecycle.json",
+    "latest_l103_receipt": "evidence/L103-adapter-safe-live-testnet-preloaded-multisymbol-subscription.json",
+    "latest_l104_receipt": "evidence/L104-testnet-native-l2-refresh-status-runtime-reconciliation.json",
+    "latest_l105_receipt": "evidence/L105-testnet-resubscribe-ordering-receipt.json",
+    "latest_l106_receipt": "evidence/L106-testnet-market-reconnect-preloaded-multisymbol.json",
+    "latest_l107_receipt": "evidence/L107-testnet-trading-stream-active-position-reconnect-verified.json",
+    "latest_l108_receipt": "evidence/L108-reconnect-trigger-planner.json",
+    "latest_l109_receipt": "evidence/L109-testnet-repeated-market-reconnect-receipt.json",
+    "latest_l110_receipt": "evidence/L110-testnet-repeated-trading-stream-reconnect-receipt.json",
+    "latest_l111_receipt": "evidence/L111-signed-readonly-execution-client-capability.json",
+    "handoff": "evidence/PROJECT-LATTICE-HANDOFF-2026-09-13.json"
+  },
+  "working_tree_note": "Repository has no commits; files are untracked. Preserve project isolation and keep credentials/secrets out of evidence.",
+  "next_session": {
+    "next_gate": "L112_bounded_order_enabled_testnet_lifecycle_only_after_fresh_preflight",
+    "required_boundaries": [
+      "preserve L110 UnknownEndpoint as a blocked historical result",
+      "perform signed read-only preflight before any execution-client Testnet run",
+      "preserve L111 as capability/reconnect receipt-only, not order lifecycle evidence",
+      "before any order-enabled run, perform a fresh signed read-only preflight and fail closed on residual state",
+      "L112 must use bounded normal post-only maker-only lifecycle and explicit cleanup/readback",
+      "do not treat L110/L111 receipts as active-position recovery, profitability, or production evidence"
+    ]
+  }
+}

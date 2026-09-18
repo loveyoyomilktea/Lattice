@@ -1,0 +1,24 @@
+{
+  "phase": "L6 NT native quote admission observation",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "instrument": "BTCUSDT.BINANCE",
+  "upstream_market_maker_rs": {
+    "tag": "v0.3.0",
+    "commit": "36899f3e910997400bc95c3a8f3606776c002fbe"
+  },
+  "runtime": {
+    "book_deltas": 201,
+    "native_snapshot_ready": true,
+    "crossed_book_count": 0,
+    "computation_updates": 96,
+    "computation_errors": 0,
+    "admission_updates": 96,
+    "admission_rejections": 0,
+    "admission_last_error": null,
+    "execution_client": false,
+    "orders_submitted": 0
+  },
+  "status": "PASS",
+  "evidence_boundary": "NT rc4 authoritative local L2 -> PyO3 release artifact -> pinned market-maker-rs v0.3.0 A&S -> unified Rust admission observation is proven. Receipt-only mode was used; no execution client, credentials, order, Testnet, calibration, profitability, or production evidence is implied."
+}

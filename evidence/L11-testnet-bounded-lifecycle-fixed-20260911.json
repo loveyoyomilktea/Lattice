@@ -1,0 +1,74 @@
+{
+  "project": "Project Lattice",
+  "gate": "L11_bounded_entry_lifecycle_fixed",
+  "evidence_level": "Binance Futures TESTNET",
+  "raw_log": "evidence/L11-testnet-bounded-lifecycle-fixed-20260911.log",
+  "fixture_symbols": ["BTCUSDT", "ETHUSDT", "SOLUSDT"],
+  "runtime": {
+    "entry_timeout_quotes": 20,
+    "flatten_delay_quotes": 5,
+    "normal_post_only": true,
+    "normal_reduce_only": false,
+    "flatten_market": true,
+    "flatten_reduce_only": true
+  },
+  "preflight": {
+    "remote_open_orders": 0,
+    "remote_nonzero_positions": 0,
+    "hedge_mode": true,
+    "can_trade": true,
+    "status": "PASS"
+  },
+  "observations": {
+    "BTCUSDT": {
+      "quote_ticks": 17,
+      "mid_markout_bps": -12.949164210516587,
+      "entry_execution_deviation_bps": -0.00635074262445841,
+      "flatten_execution_deviation_bps": -5.595899731651172,
+      "fees": 0.04718016,
+      "realized_net": -0.19308015999999417,
+      "entry_liquidity": "MAKER",
+      "flatten_liquidity": "TAKER",
+      "errors": []
+    },
+    "ETHUSDT": {
+      "quote_ticks": 42,
+      "mid_markout_bps": -0.6720688198478508,
+      "entry_execution_deviation_bps": -0.19201966281417066,
+      "flatten_execution_deviation_bps": -0.864146559254354,
+      "fees": 0.0156217,
+      "realized_net": -0.019121699999994544,
+      "entry_liquidity": "MAKER",
+      "flatten_liquidity": "TAKER",
+      "errors": []
+    },
+    "SOLUSDT": {
+      "quote_ticks": 31,
+      "mid_markout_bps": -0.9698850686198648,
+      "entry_execution_deviation_bps": -1.454827602929108,
+      "flatten_execution_deviation_bps": -2.4249478636214836,
+      "fees": 0.061846,
+      "realized_net": -0.08184600000001023,
+      "entry_liquidity": "MAKER",
+      "flatten_liquidity": "TAKER",
+      "errors": []
+    }
+  },
+  "lifecycle": {
+    "all_positions_flattened": true,
+    "runner_exit_code": 0,
+    "remote_terminal_clean": true,
+    "remote_open_orders_after": 0,
+    "remote_nonzero_positions_after": 0,
+    "status": "PASS"
+  },
+  "interpretation": {
+    "status": "LIFECYCLE_PASS_OBSERVATION_ONLY",
+    "attribution_samples": 3,
+    "mean_mid_markout_bps": -4.8637060329947674,
+    "total_realized_net": -0.29404785999999894,
+    "default_quote_change": "BLOCKED",
+    "production_release": "BLOCKED",
+    "note": "This validates lifecycle safety after the filled-position terminal predicate fix. It is not a profitability or production gate."
+  }
+}

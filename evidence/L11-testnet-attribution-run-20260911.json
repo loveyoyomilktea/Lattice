@@ -1,0 +1,78 @@
+{
+  "project": "Project Lattice",
+  "gate": "L11_testnet_attribution_wiring",
+  "evidence_level": "Binance Futures TESTNET",
+  "environment": "Binance Futures USD-M TESTNET",
+  "runtime": {
+    "nt_version": "2.0.0rc4",
+    "nt_source_commit": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d",
+    "python": "3.12.3",
+    "runner": "scripts/nt_rc4_formal_testnet_multisymbol.py",
+    "fixture_symbols": ["BTCUSDT", "ETHUSDT"],
+    "inside_spread": true,
+    "flatten_delay_quotes": 25,
+    "normal_order_semantics": {
+      "post_only": true,
+      "reduce_only": false
+    },
+    "flatten_semantics": {
+      "market": true,
+      "reduce_only": true
+    }
+  },
+  "preflight": {
+    "remote_open_orders": 0,
+    "remote_nonzero_positions": 0,
+    "hedge_mode": true,
+    "can_trade": true,
+    "status": "PASS"
+  },
+  "observations": {
+    "BTCUSDT": {
+      "quote_ticks": 135,
+      "entry_reference_mid": 77918.25,
+      "horizon_reference_mid": 77897.1,
+      "mid_markout_bps": -2.714383344081031,
+      "entry_execution_deviation_bps": -0.006416981901276066,
+      "flatten_execution_deviation_bps": -2.7215390560125656,
+      "fees": 0.046734,
+      "realized_net": -0.08903400000000292,
+      "entry_liquidity": "MAKER",
+      "flatten_liquidity": "TAKER",
+      "errors": []
+    },
+    "ETHUSDT": {
+      "quote_ticks": 167,
+      "entry_reference_mid": 2508.13,
+      "horizon_reference_mid": 2508.16,
+      "mid_markout_bps": 0.11961102494585743,
+      "entry_execution_deviation_bps": -0.43857375813904115,
+      "flatten_execution_deviation_bps": -0.5581781066593546,
+      "fees": 0.015048120000000002,
+      "realized_net": -0.015048120000000002,
+      "entry_liquidity": "MAKER",
+      "flatten_liquidity": "TAKER",
+      "errors": []
+    }
+  },
+  "remote_terminal_cleanup": {
+    "canceled_open_orders": 0,
+    "remaining_open_orders": 0,
+    "nonzero_positions": 0,
+    "remote_terminal_clean": true,
+    "status": "PASS"
+  },
+  "process_exit": {
+    "code": 124,
+    "meaning": "external timeout after strategy had stopped and cleanup output was emitted; remote terminal state was independently rechecked clean"
+  },
+  "interpretation": {
+    "status": "OBSERVATION_ONLY",
+    "samples": 2,
+    "realized_net_negative_count": 2,
+    "default_quote_change": "BLOCKED",
+    "production_release": "BLOCKED",
+    "note": "This is a small research receipt, not a profitability, toxicity calibration, or production PASS."
+  },
+  "raw_log": "evidence/L11-testnet-attribution-run-20260911.log"
+}

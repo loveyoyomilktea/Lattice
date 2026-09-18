@@ -1,0 +1,20 @@
+{
+  "project": "Project Lattice",
+  "gate": "L125_testnet_mixed_reconnect_after_no_fill_fixture_fix",
+  "status": "BLOCKED_TESTNET_SIGNED_PREFLIGHT_HTTP418",
+  "environment": "Binance Futures TESTNET",
+  "stage": "runner internal preflight openOrders",
+  "http_status": 418,
+  "orders_submitted": 0,
+  "fills": 0,
+  "positions_created": 0,
+  "livenode_started": false,
+  "cleanup": "not run because no order-enabled session started and REST quarantine was re-enabled",
+  "quarantine": "manual_blocked=true; no retry or bypass",
+  "fixture_fix": "local no-fill price fix passed local tests but was not exercised remotely",
+  "logs": [
+    "evidence/L125-preflight.log",
+    "evidence/L125-mixed-reconnect-run.log",
+    "evidence/L125-postflight.log"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "project": "Project Lattice",
+  "gate": "L114_isolate_live_node_residual_event_shutdown_path_without_new_order_submission",
+  "status": "BLOCKED_PARTIAL_SHUTDOWN_PATH",
+  "environment": "Binance Futures TESTNET",
+  "investigation": {
+    "no_order_control": {
+      "runner": "scripts/nt_rc4_l111_execution_capability_receipt.py",
+      "status": "PASS_TESTNET_RECEIPT_ONLY",
+      "exit_code": 0,
+      "observed": "shutdown_system from timer callback completed residual wait, client disconnect, and Event loop stopped"
+    },
+    "order_path_attempt": {
+      "fresh_preflight": "PASS",
+      "entry": "post-only BUY accepted; no fill during bounded observation",
+      "supervisor_action": "stopped after bounded observation",
+      "remote_cleanup": "one open order canceled; zero positions; zero remaining open orders"
+    }
+  },
+  "root_cause_found": {
+    "event_path_issue": "timer callback registered request_lifecycle_shutdown directly; NT invokes callbacks with TimeEvent, so the callback attempted TimeEvent.shutdown_system and raised AttributeError repeatedly",
+    "evidence": "AttributeError: 'nautilus_trader.common.TimeEvent' object has no attribute 'shutdown_system'",
+    "minimal_fix": "bind the Strategy in a wrapper callback accepting the TimeEvent before calling shutdown_system",
+    "local_regression": "6 passed"
+  },
+  "remaining_blocker": "A post-fix order-enabled lifecycle with autonomous clean exit was not completed in this attempt because the maker entry did not fill and the runner's existing quote-count cancellation path did not trigger before supervisor cleanup.",
+  "safety": {
+    "orders_submitted_in_final_attempt": 1,
+    "fills": 0,
+    "positions_created": 0,
+    "final_remote_open_orders": 0,
+    "final_remote_nonzero_positions": 0,
+    "remote_terminal_clean": true
+  },
+  "boundaries": [
+    "No-order native receipt exit is proven.",
+    "The callback binding defect is proven and locally fixed.",
+    "Order-enabled clean autonomous exit after a fill remains unproven.",
+    "No A&S, queue weight, quote, or production configuration was changed.",
+    "Production readiness remains NOT_READY."
+  ],
+  "next_gate": "L115_post_fix_order_lifecycle_clean_exit_with_bounded_no_fill_cancel_or_fill"
+}

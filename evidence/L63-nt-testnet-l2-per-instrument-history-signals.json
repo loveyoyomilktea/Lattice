@@ -1,0 +1,88 @@
+{
+  "project": "Project Lattice",
+  "gate": "L63_nt_testnet_l2_per_instrument_history_signals",
+  "status": "PASS_NATIVE_TESTNET_L2_RECEIPT_ONLY",
+  "environment": "Binance Futures TESTNET public market data",
+  "evidence_boundary": "Real NT rc4 native BinanceDataClient L2 receipt-only run with per-instrument previous L2 levels and mid-price history; no ExecutionClient, no credentials, no order mutation.",
+  "runtime": {
+    "runner": "scripts/nt_rc4_testnet_native_l2_receipt.py",
+    "callback": "on_book_deltas",
+    "logical_sequence": "independent monotonic u64 per instrument",
+    "venue_sequence": "retained separately as raw adapter/readback metadata",
+    "execution_client": false,
+    "credentials_used": false,
+    "orders_submitted": 0,
+    "node_exit_code": 0
+  },
+  "receipt": {
+    "BTCUSDT-PERP.BINANCE": {
+      "deltas": 103,
+      "ready": 103,
+      "signals": 103,
+      "quotes": 103,
+      "quantized": 103,
+      "admissions": 103,
+      "logical_signal_sequence": 103,
+      "normalized_ofi": -0.00004923981304021635,
+      "queue_pressure": 0.0,
+      "realized_volatility": 0.0,
+      "crossed": 0,
+      "signal_errors": 0,
+      "quote_errors": 0,
+      "non_passive": 0,
+      "admission_rejections": 0,
+      "last_venue_sequence": 427233220481
+    },
+    "ETHUSDT-PERP.BINANCE": {
+      "deltas": 108,
+      "ready": 108,
+      "signals": 108,
+      "quotes": 108,
+      "quantized": 108,
+      "admissions": 108,
+      "logical_signal_sequence": 108,
+      "normalized_ofi": -0.000007403920904915843,
+      "queue_pressure": 0.0,
+      "realized_volatility": 0.000006926067469376803,
+      "crossed": 0,
+      "signal_errors": 0,
+      "quote_errors": 0,
+      "non_passive": 0,
+      "admission_rejections": 0,
+      "last_venue_sequence": 427233226612
+    },
+    "signal_state_ready": true,
+    "callback_errors": 0
+  },
+  "changes": {
+    "per_instrument_previous_levels": true,
+    "per_instrument_mid_history": true,
+    "queue_state": "not supplied; queue pressure remains explicit zero",
+    "logical_sequence_used_for_native_quote_boundary": true,
+    "raw_venue_sequence_not_round_tripped_through_f64": true,
+    "large_internal_history_omitted_from_receipt": true
+  },
+  "verification": {
+    "formal_l2_receipt": "PASS_NATIVE_TESTNET_L2_RECEIPT_ONLY",
+    "python_full_tests": "PASS, 54 passed",
+    "py_compile": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "historical_failures_resolved": [
+    "Standalone runner path initialization is repository-root safe.",
+    "on_stop None signal-state serialization now fails closed without masking callback state.",
+    "build_signal_snapshot argument count corrected to the 12-argument binding contract.",
+    "quote sequence audit now uses exact per-instrument logical sequence instead of venue nanosecond sequence through f64."
+  ],
+  "limitations": [
+    "This proves bounded L2 signal-history processing and quote admission, not execution lifecycle or profitability.",
+    "Queue pressure remains zero because no trade/queue state is supplied in this runner.",
+    "A single bounded run is not long-run stability evidence.",
+    "BTC/ETH remain mutable development fixtures, not final universe or system limits.",
+    "No Testnet orders or fills were submitted.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

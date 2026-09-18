@@ -1,0 +1,1 @@
+{"BINANCE-LATTICE-TESTNET-001:/fapi/v1/openOrders": {"stored_at": 1789707023.0181801, "value": [{"symbol": "BTCUSDT"}]}, "BINANCE-LATTICE-TESTNET-001:/fapi/v2/positionRisk": {"stored_at": 1789707023.032323, "value": [{"positionAmt": "0.001", "symbol": "BTCUSDT"}, {"positionAmt": "0", "symbol": "ETHUSDT"}]}}

@@ -1,0 +1,31 @@
+{
+  "phase": "L3 NT rc4 native L2 to PyO3 upstream A&S receipt",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "nt_source_commit": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d",
+  "upstream_market_maker_rs": {
+    "tag": "v0.3.0",
+    "commit": "36899f3e910997400bc95c3a8f3606776c002fbe"
+  },
+  "py_extension": {
+    "crate": "lattice-py",
+    "artifact": "target/release/lattice_py.so",
+    "sha256": "a571695dbdc4c304d88514faf29399a577f44e982491c024d2be3f9ac3453f82",
+    "python_import": "PASS"
+  },
+  "strategy": "NativeL2ReceiptStrategy",
+  "instrument": "BTCUSDT.BINANCE",
+  "book_deltas": 201,
+  "snapshot_seen": true,
+  "native_snapshot_ready": true,
+  "crossed_book_count": 0,
+  "computation_updates": 96,
+  "computation_errors": 0,
+  "computation_last_error": null,
+  "execution_client": false,
+  "orders_submitted": 0,
+  "computation_binding": "NT_NATIVE_L2_TO_PYO3_TO_MARKET_MAKER_RS_V0_3_0",
+  "status": "PASS",
+  "runtime_command": "PYTHONPATH=target/release /root/nt-v2-market-maker/.venv-nt-rc4/bin/python scripts/nt_rc4_l2_receipt.py",
+  "evidence_boundary": "The runtime path NT rc4 authoritative L2 -> Python Strategy callback -> exact release PyO3 artifact -> pinned GitHub market-maker-rs v0.3.0 A&S is proven for the fixture. No live credentials, no live execution client, and no order side effect were used. This is receipt-only evidence, not Paper/Sandbox, Testnet, profitability, calibration, or production evidence."
+}

@@ -1,0 +1,16 @@
+{
+  "phase": "L9 Project Lattice Sandbox open-close repeatability",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "environment": "Environment.SANDBOX",
+  "runs": 2,
+  "all_runs_passed": true,
+  "per_run": [
+    {"book_deltas": 18, "entry_submitted": 1, "entry_filled": 1, "flatten_submitted": 1, "flatten_filled": 1, "position_opened": 1, "position_closed": 1, "flatten_reduce_only": true, "errors": [], "status": "PASS"},
+    {"book_deltas": 19, "entry_submitted": 1, "entry_filled": 1, "flatten_submitted": 1, "flatten_filled": 1, "position_opened": 1, "position_closed": 1, "flatten_reduce_only": true, "errors": [], "status": "PASS"}
+  ],
+  "credentials": false,
+  "real_orders": false,
+  "status": "PASS",
+  "evidence_boundary": "Two repeated Project Lattice NT rc4 Sandbox simulated open/close runs passed, including reduce-only flatten and PositionClosed. This is simulated Sandbox evidence only; no Testnet, venue calibration, profitability, or production evidence is implied."
+}

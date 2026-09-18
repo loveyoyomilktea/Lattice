@@ -1,0 +1,35 @@
+{
+  "project": "Project Lattice",
+  "gate": "L68_queue_context_fail_closed_validation",
+  "status": "PASS_LOCAL_NATIVE_RESEARCH_CONTRACT",
+  "evidence_boundary": "Local queue-context validation and Rust/PyO3 contract regression only; no execution, venue, or production evidence.",
+  "covered_invalid_inputs": {
+    "invalid_aggressor_side": "rejected",
+    "zero_same_side_depth": "rejected",
+    "own_ahead_exceeds_same_side_depth": "rejected",
+    "nonfinite_trade_quantity": "rejected"
+  },
+  "verified_behavior": {
+    "valid_buy_quote_sell_aggressor": {"same_side_trade": true, "queue_pressure": 0.48333333333333334},
+    "valid_buy_quote_buy_aggressor": {"same_side_trade": false, "queue_pressure": 0.3166666666666667},
+    "valid_sell_quote_buy_aggressor": {"same_side_trade": true, "queue_pressure": 0.34545454545454546},
+    "default_testnet_queue_weight_changed": false,
+    "orders_submitted": 0,
+    "execution_client": false
+  },
+  "verification": {
+    "targeted_fail_closed_test": "PASS, 1 passed",
+    "python_full_tests": "PASS, 54 passed",
+    "py_compile": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "limitations": [
+    "Queue context remains research/local logic and is not promoted into default quote reservation or spread.",
+    "own_ahead=0 proxy in the Testnet receipt is not venue queue-position estimation.",
+    "No Testnet orders or fills were submitted.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

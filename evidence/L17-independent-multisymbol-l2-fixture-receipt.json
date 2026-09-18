@@ -1,0 +1,27 @@
+{
+  "project": "Project Lattice",
+  "gate": "L17_independent_multisymbol_l2_fixture_receipt",
+  "status": "PASS_SYNTHETIC_MULTISYMBOL_RECEIPT_ONLY",
+  "evidence_level": "local NT rc4 BacktestEngine synthetic transformed L2 fixture",
+  "runner": "/root/nt-v2-market-maker/scripts/nt_rc4_l2_multisymbol_receipt.py",
+  "symbols": ["BTCUSDT", "ETHUSDT"],
+  "fixture": {
+    "source": "BTC depth snapshot/update CSV",
+    "transformation": "ETH InstrumentId remap plus price scale 0.05 and size scale 0.5",
+    "venue_data_quality": "NOT_PROVEN",
+    "final_universe": "NOT_PROVEN"
+  },
+  "per_instrument": {
+    "BTCUSDT.BINANCE": {"book_deltas": 201, "native_ready": true, "crossed": 0, "signal_updates": 96, "signal_errors": 0, "quote_updates": 63, "quote_errors": 33, "quantized_updates": 63, "non_passive": 0, "admission_updates": 63, "admission_rejections": 0, "first_mid": 20425.15},
+    "ETHUSDT.BINANCE": {"book_deltas": 201, "native_ready": true, "crossed": 0, "signal_updates": 96, "signal_errors": 0, "quote_updates": 92, "quote_errors": 4, "quantized_updates": 92, "non_passive": 0, "admission_updates": 92, "admission_rejections": 0, "first_mid": 1021.255}
+  },
+  "execution": {"execution_client": false, "orders_submitted": 0, "venue_contact": false},
+  "verification": {"runner_exit_code": 0, "callback_errors": 0, "python_tests": "44 passed", "cargo_test_workspace": "PASS", "cargo_clippy_deny_warnings": "PASS", "cargo_fmt_check": "PASS", "json_validation": "PASS"},
+  "interpretation": {
+    "proved": "One NT Strategy routes two InstrumentIds into independent book, sequence, signal, A&S/overlay, quantization, passivity, and admission state; different price scales are handled without cross-symbol state contamination.",
+    "expected_edge_rejections": "BTC 33 and ETH 4; preserved as fail-closed InsufficientExpectedEdge observations.",
+    "not_proved": "Real multi-symbol Binance data, dynamic universe hot reload, scaling capacity, Testnet execution, fills, markout, profitability, reconnect, or production readiness."
+  },
+  "production_readiness": "NOT_READY",
+  "default_quote_change": "BLOCKED"
+}

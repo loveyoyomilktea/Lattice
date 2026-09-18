@@ -1,0 +1,32 @@
+{
+  "phase": "L10.9 formal Testnet runner Rust FlattenTracker integration",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "environment": "BINANCE_FUTURES_TESTNET",
+  "account_alias": "ACCOUNT-A",
+  "credential_values_logged": false,
+  "runner": "scripts/nt_rc4_formal_testnet_lifecycle.py",
+  "rust_artifact": "target/release/lattice_py.so",
+  "rust_artifact_sha256": "7092f98b76e91ed4eee32cdee9d0efadd05985f53e060ddfb5fd42b94ce164a8",
+  "local_tracker_tests": {
+    "multiple_partial_entry_and_flatten_fills": "PASS",
+    "overflatten_rejected": "PASS"
+  },
+  "formal_testnet_run": {
+    "instrument": "BTCUSDT-PERP.BINANCE",
+    "normal_order": {"submitted": 1, "accepted": 1, "filled": 1, "post_only": true, "reduce_only": false, "liquidity_side": "MAKER", "quantity": 0.0010, "price": 79001.20},
+    "flatten_order": {"submitted": 1, "accepted": 1, "filled": 1, "reduce_only": true, "liquidity_side": "TAKER", "quantity": 0.0010, "price": 79000.00},
+    "position_closed": 1,
+    "callback_errors": 0,
+    "tracebacks": 0
+  },
+  "remote_terminal_readback": {
+    "canceled_open_orders": 0,
+    "remaining_open_orders": 0,
+    "nonzero_positions": 0,
+    "remote_terminal_clean": true
+  },
+  "process_exit": "timeout_after_cleanup_residual_shutdown_wait",
+  "status": "PARTIAL_PASS",
+  "evidence_boundary": "The formal NT rc4 Testnet runner now invokes the exact release Rust/PyO3 FlattenTracker, supports repeated entry fills with per-fill reduce-only remainder tracking, and completed one fresh real maker fill plus reduce-only flatten with PositionClosed and clean remote readback. Fresh real multi-partial-fill continuation, reconnect soak, and multi-symbol evidence remain pending. The process was externally time-limited after remote cleanup; this is not a clean process-exit proof."
+}

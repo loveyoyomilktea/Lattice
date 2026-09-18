@@ -1,0 +1,20 @@
+{
+  "phase": "L10.10 multi-symbol active-position trading reconnect bounded soak",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "environment": "BINANCE_FUTURES_TESTNET",
+  "account_alias": "ACCOUNT-A",
+  "configured_symbols": ["BTCUSDT", "ETHUSDT"],
+  "fixture_boundary": "Mutable development Testnet fixture only; not final universe or system limit.",
+  "reconnect": {"endpoint": "binance-futures-trading", "requested_after_first_entry_fill": true, "accepted": true, "observed": "WS trading API reconnected"},
+  "runtime": {
+    "BTCUSDT": {"entry_fill_events": 1, "entry_quantity": "0.0100", "entry_liquidity_side": "MAKER", "flatten_fill_events": 1, "flatten_quantity": "0.0100", "flatten_reduce_only": true, "position_closed": true},
+    "ETHUSDT": {"entry_fill_events": 0, "flatten_fill_events": 0, "canceled_by_cleanup": true},
+    "callback_errors": 0,
+    "tracebacks": 0
+  },
+  "remote_terminal_readback": {"canceled_open_orders": 1, "remaining_open_orders": 0, "nonzero_positions": 0, "remote_terminal_clean": true},
+  "process_exit": "external_bounded_timeout_after_cleanup",
+  "status": "PASS_WITH_PARTIAL_SYMBOL_COVERAGE",
+  "evidence_boundary": "A two-symbol formal Testnet session requested trading-socket reconnect immediately after a real BTCUSDT active entry fill, observed the WS trading API reconnect, and completed exact reduce-only BTC flatten. ETHUSDT remained unfilled and was safely canceled. Multi-symbol reconnect with every configured symbol active, repeated reconnect soak, execution continuity under multiple positions, and production readiness remain unproven."
+}

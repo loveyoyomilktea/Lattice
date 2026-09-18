@@ -1,0 +1,36 @@
+{
+  "project": "Project Lattice",
+  "gate": "L65_trade_side_relative_to_passive_quote_contract",
+  "status": "PASS_LOCAL_RESEARCH_CONTRACT",
+  "evidence_boundary": "Local explicit trade-side mapping contract only; no queue-pressure promotion, no execution, no venue, and no production evidence.",
+  "contract": {
+    "description": "Map aggressor side relative to the passive quote side, not as an absolute same/opposite label.",
+    "BUY_quote_SELL_aggressor": "same_side_queue_clearing=true",
+    "BUY_quote_BUY_aggressor": "same_side_queue_clearing=false",
+    "SELL_quote_BUY_aggressor": "same_side_queue_clearing=true",
+    "SELL_quote_SELL_aggressor": "same_side_queue_clearing=false",
+    "invalid_side": "fail_closed ValueError"
+  },
+  "implementation": "scripts/nt_rc4_testnet_native_l2_receipt.py::trade_side_for_quote",
+  "verification": {
+    "targeted_mapping_test": "PASS, 1 passed",
+    "python_full_tests": "PASS, 54 passed",
+    "py_compile": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "runtime_boundary": {
+    "default_quote_path_changed": false,
+    "queue_pressure_auto_mapping": false,
+    "orders_submitted": 0,
+    "execution_client": false
+  },
+  "limitations": [
+    "The mapping is not yet wired into live queue-state construction because own-ahead, same-side depth, and opposite-side depth semantics need a separate explicit runtime contract.",
+    "No Testnet order or fill evidence.",
+    "No profitability or production readiness conclusion.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

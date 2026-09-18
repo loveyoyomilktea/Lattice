@@ -1,0 +1,19 @@
+{
+  "project": "Project Lattice",
+  "gate": "L104_testnet_native_l2_refresh_status_polling_runtime_reconciliation",
+  "status": "BLOCKED",
+  "runner": "scripts/nt_rc4_l104_refresh_reconciliation_receipt.py",
+  "environment": "Binance Futures TESTNET public market data via NT LiveNode/native BinanceDataClient",
+  "adapter_config": {"instrument_refresh_interval_secs": 5, "instrument_status_poll_secs": 5},
+  "events": {"BTCUSDT-PERP.BINANCE": 1, "ETHUSDT-PERP.BINANCE": 187},
+  "runtime_reconciliation": {"BTCUSDT-PERP.BINANCE": {"owned_open_orders": 0, "nonzero_positions": 0, "reconciled": true}, "ETHUSDT-PERP.BINANCE": {"owned_open_orders": 0, "nonzero_positions": 0, "reconciled": true}},
+  "subscription_control": {"subscribe_calls": 3, "unsubscribe_calls": 1, "resubscribe_calls": 1, "final_registry": {"BTCUSDT-PERP.BINANCE": false, "ETHUSDT-PERP.BINANCE": true}},
+  "errors": ["registry resubscribe"],
+  "shutdown": {"self_shutdown": true, "node_exit_code": 0},
+  "execution": {"execution_client": false, "credentials_used": false, "orders_submitted": 0, "remote_state_changed": false},
+  "interpretation": {"metadata_refresh_configuration": "accepted and ran through adapter refresh task", "status_polling_configuration": "accepted and ran through adapter task", "runtime_zero_exposure_reconciliation": "PASS_RECEIPT_ONLY", "unsubscribe": "PASS_RECEIPT_ONLY", "resubscribe": "BLOCKED_TIMING_OR_ADAPTER_STATE", "production_readiness": "NOT_READY"},
+  "root_observation": "After BTC unsubscribe, the attempted NT resubscribe did not reach a successful registry state; the receipt records the failure instead of masking it.",
+  "evidence_boundary": "TESTNET public market-data/control-plane receipt only; no signed account, execution, fill, or production evidence.",
+  "limitations": ["No order or account state was changed.", "The exact NT subscribe exception was not retained by the current runner; next gate must preserve exception text and command timing.", "BTCUSDT/ETHUSDT remain mutable development fixtures."],
+  "next_gate": "L105 diagnose and fix preloaded unsubscribe/resubscribe ordering, preserving exact NT exception and command acknowledgment"
+}

@@ -1,0 +1,19 @@
+{
+  "phase": "L3 NT rc4 native L2 receipt",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "nt_source_commit": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d",
+  "strategy": "NativeL2ReceiptStrategy",
+  "instrument": "BTCUSDT.BINANCE",
+  "data": "NT vendor Binance BTCUSDT depth snapshot + update fixture",
+  "book_deltas": 201,
+  "snapshot_seen": true,
+  "native_snapshot_ready": true,
+  "crossed_book_count": 0,
+  "last_sequence": 2098041696700,
+  "execution_client": false,
+  "orders_submitted": 0,
+  "status": "PASS",
+  "runtime_command": "/root/nt-v2-market-maker/.venv-nt-rc4/bin/python scripts/nt_rc4_l2_receipt.py",
+  "evidence_boundary": "NT rc4 BacktestEngine -> Strategy.on_book_deltas -> authoritative NT L2 book receipt is proven. No live credentials, no live execution client, and no order side effect were used. Rust/PyO3 computation binding, Paper/Sandbox, Testnet, and production remain unproven."
+}

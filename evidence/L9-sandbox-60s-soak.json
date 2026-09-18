@@ -1,0 +1,32 @@
+{
+  "phase": "L9 Project Lattice NT rc4 Sandbox 60-second soak",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "environment": "Environment.SANDBOX",
+  "strategy": "LatticeSandboxStrategy",
+  "instrument": "BTCUSDT.BINANCE",
+  "reconciliation_enabled": true,
+  "duration_seconds": 60,
+  "runtime": {
+    "book_deltas": 58,
+    "native_ready": true,
+    "computation_updates": 58,
+    "admission_updates": 58,
+    "admission_rejections": 0,
+    "orders_submitted": 0,
+    "tracebacks": 0,
+    "error_lines": 0,
+    "warning_lines": 2330,
+    "nontrading_metadata_warnings": 2330,
+    "startup_reconciliation_succeeded": true,
+    "received_orders": 0,
+    "received_fills": 0,
+    "received_positions": 0,
+    "all_engine_clients_disconnected": true,
+    "event_loop_stopped": true
+  },
+  "process_timeout_exit": 124,
+  "status": "PASS_WITH_CLASSIFIED_WARNINGS",
+  "warning_classification": "NT Binance Spot metadata skipped historical symbols marked not trading; no runtime errors or callback failures observed.",
+  "evidence_boundary": "60-second local NT rc4 Sandbox receipt-only soak with startup reconciliation passed and maintained native L2/computation/admission flow without orders. Classified metadata warnings remain. This is not a Testnet, venue calibration, profitability, or production result."
+}

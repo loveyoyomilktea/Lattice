@@ -1,0 +1,147 @@
+{
+  "project": "Project Lattice",
+  "phase": "MAINLINE_INTEGRATED_LOCAL_STRATEGY_RECEIPT",
+  "status": "PASS_LOCAL_INTEGRATED_PATH_WITH_SHADOW_RESEARCH",
+  "path_contract": "L2/Quote/Trade -> signal/fair-value -> unified PyO3 quote -> post-only maker -> partial/full fill -> reduce-only flatten -> terminal state",
+  "local_lifecycle": {
+    "unified": {
+      "phase": "L56 quote-consistent multi-instrument unified partial/full lifecycle",
+      "symbols": [
+        "BTCUSDT.BINANCE",
+        "ETHUSDT.BINANCE"
+      ],
+      "states": {
+        "BTCUSDT.BINANCE": {
+          "price_precision": 2,
+          "quantity_precision": 6,
+          "book_deltas": 202,
+          "submit_requests": 1,
+          "accepted": 1,
+          "partial_fills": 1,
+          "final_fills": 1,
+          "filled_quantity": 0.002,
+          "emergency_submitted": 1,
+          "emergency_filled": 1,
+          "position_opened": true,
+          "position_closed": true,
+          "maker_fills": 2,
+          "emergency_reduce_only_seen": true,
+          "errors": 0
+        },
+        "ETHUSDT.BINANCE": {
+          "price_precision": 2,
+          "quantity_precision": 5,
+          "book_deltas": 202,
+          "submit_requests": 1,
+          "accepted": 1,
+          "partial_fills": 1,
+          "final_fills": 1,
+          "filled_quantity": 0.002,
+          "emergency_submitted": 1,
+          "emergency_filled": 1,
+          "position_opened": true,
+          "position_closed": true,
+          "maker_fills": 2,
+          "emergency_reduce_only_seen": true,
+          "errors": 0
+        }
+      },
+      "execution": "local_backtest_only",
+      "orders_submitted_to_venue": 0,
+      "status": "PASS",
+      "evidence_boundary": "Two independent NT Strategy instances using unified Rust/PyO3 quote planning with synthetic fill prices derived from the same quote plan; local fixture only, not venue evidence."
+    },
+    "partial": {
+      "phase": "L23 deterministic multi-instrument local partial/full lifecycle",
+      "symbols": [
+        "BTCUSDT.BINANCE",
+        "ETHUSDT.BINANCE"
+      ],
+      "states": {
+        "BTCUSDT.BINANCE": {
+          "book_deltas": 201,
+          "submit_requests": 1,
+          "accepted": 1,
+          "partial_fills": 1,
+          "final_fills": 1,
+          "filled_quantity": 0.002,
+          "emergency_submitted": 1,
+          "emergency_filled": 1,
+          "position_opened": true,
+          "position_closed": true,
+          "maker_fills": 2,
+          "emergency_reduce_only_seen": true,
+          "errors": 0
+        },
+        "ETHUSDT.BINANCE": {
+          "book_deltas": 201,
+          "submit_requests": 1,
+          "accepted": 1,
+          "partial_fills": 1,
+          "final_fills": 1,
+          "filled_quantity": 0.002,
+          "emergency_submitted": 1,
+          "emergency_filled": 1,
+          "position_opened": true,
+          "position_closed": true,
+          "maker_fills": 2,
+          "emergency_reduce_only_seen": true,
+          "errors": 0
+        }
+      },
+      "execution": "local_backtest_only",
+      "orders_submitted_to_venue": 0,
+      "status": "PASS",
+      "evidence_boundary": "Two independent NT Strategy instances in one deterministic BacktestEngine; synthetic local fixture, not venue evidence."
+    },
+    "maker": {
+      "phase": "L4 local deterministic maker lifecycle",
+      "instrument": "BTCUSDT.BINANCE",
+      "book_deltas": 201,
+      "submit_requests": 1,
+      "submitted": 1,
+      "accepted": 1,
+      "canceled": 1,
+      "filled": 0,
+      "rejected": 0,
+      "post_only_seen": true,
+      "reduce_only_seen": false,
+      "nt_event_sequence": [
+        "submitted",
+        "accepted",
+        "cancel_requested",
+        "canceled"
+      ],
+      "rust_replayed_state": "canceled",
+      "status": "PASS",
+      "evidence_boundary": "Local NT rc4 BacktestEngine maker-only submit/accepted/cancel lifecycle; no live credentials, no Testnet, no fill or profitability claim."
+    }
+  },
+  "shadow": {
+    "paired_observations": 4000,
+    "by_variant": {
+      "baseline": {
+        "count": 4000,
+        "mean_directional_markout_bps": 0.999601325586637
+      },
+      "candidate": {
+        "count": 4000,
+        "mean_directional_markout_bps": 0.999601325586637
+      }
+    },
+    "mean_candidate_reservation_delta": 0.0033300000000017036,
+    "candidate_reservation_delta_count": 4000,
+    "promotion_status": "RESEARCH_ONLY",
+    "affects_default_quote": false
+  },
+  "shadow_pending": 0,
+  "orders_submitted_to_venue": 0,
+  "venue_connected": false,
+  "default_quote_impact": false,
+  "evidence_boundary": "Integrated local NT Backtest/Paper/Shadow receipt only; no venue/Testnet/production claim",
+  "logs": [
+    "evidence/mainline-unified.log",
+    "evidence/mainline-partial.log",
+    "evidence/mainline-maker.log"
+  ]
+}

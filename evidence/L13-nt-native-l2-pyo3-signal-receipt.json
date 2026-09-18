@@ -1,0 +1,40 @@
+{
+  "project": "Project Lattice",
+  "gate": "L13_nt_native_l2_to_pyo3_signal_receipt",
+  "status": "PASS_RECEIPT_ONLY",
+  "evidence_level": "local NT rc4 BacktestEngine native L2 receipt",
+  "runner": "/root/nt-v2-market-maker/scripts/nt_rc4_l2_receipt.py",
+  "runtime": {
+    "python": "/root/nt-v2-market-maker/.venv-nt-rc4/bin/python",
+    "nautilus_trader": "2.0.0rc4",
+    "nt_source_commit": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d",
+    "pyo3_artifact": "/root/nt-v2-market-maker/target/release/lattice_py.so"
+  },
+  "receipt": {
+    "instrument": "BTCUSDT.BINANCE",
+    "book_deltas": 201,
+    "snapshot_seen": true,
+    "native_snapshot_ready": true,
+    "crossed_book_count": 0,
+    "signal_updates": 96,
+    "signal_errors": 0,
+    "admission_updates": 96,
+    "admission_rejections": 0,
+    "callback_errors": 0,
+    "orders_submitted": 0
+  },
+  "verification": {
+    "native_runner_exit_code": 0,
+    "python_tests": "43 passed",
+    "py_compile": "PASS",
+    "cargo_fmt_check": "PASS"
+  },
+  "execution": {
+    "execution_client": false,
+    "credentials_used": false,
+    "venue_contact": false,
+    "orders_submitted": 0
+  },
+  "boundary": "Proves NT rc4 BacktestEngine -> Strategy.on_book_deltas -> authoritative native L2 book -> loaded lattice_py release artifact -> Rust signal snapshot and admission path. Does not prove live venue execution, Testnet behavior, fills, markout, profitability, reconnect, or production readiness.",
+  "production_readiness": "NOT_READY"
+}

@@ -1,0 +1,84 @@
+{
+  "project": "Project Lattice",
+  "gate": "L11_testnet_attribution_h100_3symbol",
+  "evidence_level": "Binance Futures TESTNET",
+  "raw_log": "evidence/L11-testnet-attribution-run-20260911-h100-3symbol.log",
+  "fixture_symbols": ["BTCUSDT", "ETHUSDT", "SOLUSDT"],
+  "runtime": {
+    "nt_version": "2.0.0rc4",
+    "nt_source_commit": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d",
+    "flatten_delay_quotes": 100,
+    "normal_post_only": true,
+    "normal_reduce_only": false,
+    "flatten_market": true,
+    "flatten_reduce_only": true
+  },
+  "preflight": {
+    "remote_open_orders": 0,
+    "remote_nonzero_positions": 0,
+    "hedge_mode": true,
+    "can_trade": true,
+    "status": "PASS"
+  },
+  "observations": {
+    "BTCUSDT": {
+      "quote_ticks": 193,
+      "entry_reference_mid": 77854.55,
+      "horizon_reference_mid": 77862.05,
+      "mid_markout_bps": 0.9633348339949303,
+      "entry_execution_deviation_bps": -0.006422232227006692,
+      "flatten_execution_deviation_bps": -7.018823675976773,
+      "fees": 0.046693860000000004,
+      "realized_net": -0.09379386000000584,
+      "entry_liquidity": "MAKER",
+      "flatten_liquidity": "TAKER",
+      "errors": []
+    },
+    "ETHUSDT": {
+      "quote_ticks": 822,
+      "entry_reference_mid": 2520.77,
+      "horizon_reference_mid": 2518.98,
+      "mid_markout_bps": -7.1010048516919975,
+      "entry_execution_deviation_bps": -0.19835209083011104,
+      "flatten_execution_deviation_bps": -25.010123145083256,
+      "fees": 0.01509216,
+      "realized_net": -0.09549215999999963,
+      "entry_liquidity": "MAKER",
+      "flatten_liquidity": "TAKER",
+      "errors": []
+    },
+    "SOLUSDT": {
+      "quote_ticks": 218,
+      "entry_reference_mid": 102.23,
+      "horizon_reference_mid": 102.32,
+      "mid_markout_bps": 8.803677981022126,
+      "entry_execution_deviation_bps": -5.8691186540156774,
+      "flatten_execution_deviation_bps": -1.9546520719308076,
+      "fees": 0.061354,
+      "realized_net": 0.06864599999999545,
+      "entry_liquidity": "MAKER",
+      "flatten_liquidity": "TAKER",
+      "errors": []
+    }
+  },
+  "shutdown": {
+    "runner_exit_code": 0,
+    "remote_terminal_clean": true,
+    "remote_open_orders_after_cleanup": 0,
+    "remote_nonzero_positions_after_cleanup": 0,
+    "status": "PASS"
+  },
+  "interpretation": {
+    "status": "OBSERVATION_ONLY",
+    "samples": 3,
+    "horizon_quote_ticks": 100,
+    "mean_mid_markout_bps": 0.8886693211083531,
+    "positive_markout_count": 2,
+    "negative_markout_count": 1,
+    "realized_net_negative_count": 2,
+    "total_realized_net": -0.12064002000001002,
+    "default_quote_change": "BLOCKED",
+    "production_release": "BLOCKED",
+    "note": "Three-symbol 100-quote-tick development fixture receipt; comparable horizon only, still insufficient for strategy change or production."
+  }
+}

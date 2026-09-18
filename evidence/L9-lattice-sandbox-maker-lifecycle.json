@@ -1,0 +1,26 @@
+{
+  "phase": "L9 Project Lattice NT rc4 Sandbox maker order lifecycle",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "environment": "Environment.SANDBOX",
+  "strategy": "SandboxMakerStrategy",
+  "instrument": "BTCUSDT.BINANCE",
+  "simulated_execution_client": true,
+  "credentials": false,
+  "runtime": {
+    "controlled_duration_seconds": 20,
+    "book_deltas": 19,
+    "submit_requests": 1,
+    "submitted": 1,
+    "accepted": 1,
+    "canceled": 1,
+    "filled": 0,
+    "rejected": 0,
+    "post_only": true,
+    "reduce_only": false,
+    "errors": [],
+    "event_loop_stopped": true
+  },
+  "status": "PASS",
+  "evidence_boundary": "Project Lattice NT rc4 Sandbox simulated maker submit/accept/cancel lifecycle is proven. No real credentials or venue order was used; partial-fill economics, reconnect, Testnet, venue calibration, and production readiness remain unproven."
+}

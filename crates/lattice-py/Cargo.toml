@@ -1,0 +1,19 @@
+[package]
+name = "lattice-py"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "lattice_py"
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+lattice-adapter = { path = "../lattice-adapter" }
+lattice-core = { path = "../market-maker-rs" }
+lattice-lifecycle = { path = "../lattice-lifecycle" }
+pyo3 = { version = "0.29", features = ["extension-module"] }
+
+[lints]
+workspace = true

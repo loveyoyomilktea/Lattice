@@ -1,0 +1,69 @@
+{
+  "project": "Project Lattice",
+  "gate": "L113_clean_runner_termination_and_repeated_bounded_testnet_lifecycle",
+  "status": "BLOCKED_PARTIAL_TESTNET_LIFECYCLE",
+  "environment": "Binance Futures TESTNET",
+  "runner": "scripts/nt_rc4_formal_testnet_lifecycle.py",
+  "root_cause_investigation": {
+    "previous_failure": "self.stop() stopped only the strategy; LiveNode remained in residual-event wait",
+    "minimal_fix": "replaced self.stop() with request_lifecycle_shutdown(self) calling shutdown_system",
+    "local_regression": "PASS",
+    "local_regression_count": 5
+  },
+  "fresh_preflight_attempt_1": {
+    "result": "FAIL_CLOSED_BEFORE_ORDER_SUBMISSION",
+    "remote_open_orders": 1,
+    "remote_nonzero_positions": 0,
+    "cleanup": "one stale BTCUSDT LONG BUY LIMIT canceled; remote terminal clean"
+  },
+  "testnet_attempt_2": {
+    "fresh_preflight": "PASS after explicit cleanup and independent readback",
+    "entry": {
+      "symbol": "BTCUSDT",
+      "quantity_submitted": "0.003",
+      "quantity_filled": "0.0009",
+      "order_type": "LIMIT",
+      "post_only": true,
+      "reduce_only": false,
+      "status": "MAKER_FILLED",
+      "fill_price": "76850.20",
+      "commission": "0.01383303 USDT"
+    },
+    "flatten": {
+      "side": "SELL",
+      "quantity": "0.0009",
+      "order_type": "MARKET",
+      "post_only": false,
+      "reduce_only": true,
+      "status": "TAKER_FILLED",
+      "fill_price": "76850.10",
+      "commission": "0.02766603 USDT"
+    },
+    "position_closed_event": true,
+    "strategy_errors": [],
+    "quote_ticks": 609,
+    "realized_pnl": "-0.04158906 USDT"
+  },
+  "termination": {
+    "shutdown_system_called": true,
+    "node_reached_residual_event_wait": true,
+    "clean_process_exit_within_observed_window": false,
+    "process_stopped_by_supervisor_after_lifecycle": true,
+    "reason": "LiveNode remained running after lifecycle completion; supervisor kill used only after position/order completion"
+  },
+  "independent_final_remote_readback": {
+    "canceled_open_orders": 0,
+    "remaining_open_orders": 0,
+    "nonzero_positions": 0,
+    "remote_terminal_clean": true
+  },
+  "evidence_boundary": "Repeated real TESTNET maker-entry and explicit reduce-only taker-flatten lifecycle, including partial maker fill and final remote cleanup. Clean autonomous runner termination remains unproven.",
+  "limitations": [
+    "BTCUSDT is a mutable development fixture, not final universe or capacity evidence.",
+    "Two observed lifecycle attempts are not profitability evidence.",
+    "The second attempt used supervisor termination after position closure because LiveNode did not exit autonomously.",
+    "No default A&S, queue weight, candidate, or production configuration changed.",
+    "Production readiness remains NOT_READY."
+  ],
+  "next_gate": "L114_isolate_live_node_residual_event_shutdown_path_without_new_order_submission"
+}

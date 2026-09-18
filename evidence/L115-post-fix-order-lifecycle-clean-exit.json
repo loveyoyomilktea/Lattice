@@ -1,0 +1,74 @@
+{
+  "project": "Project Lattice",
+  "gate": "L115_post_fix_order_lifecycle_clean_exit_with_bounded_no_fill_cancel_or_fill",
+  "status": "PARTIAL_PASS_TESTNET_CLEAN_EXIT_WITH_SHUTDOWN_WARNINGS",
+  "environment": "Binance Futures TESTNET",
+  "runner": "scripts/nt_rc4_formal_testnet_lifecycle.py",
+  "preflight": {
+    "fresh_signed_readonly": true,
+    "can_trade": true,
+    "position_mode": "HEDGE",
+    "open_orders": 0,
+    "nonzero_positions": 0
+  },
+  "local_fix": {
+    "change": "added wall-clock entry timeout timer and corrected TimeEvent callback binding",
+    "targeted_tests": "7 passed",
+    "git_diff_check": "PASS"
+  },
+  "testnet_lifecycle": {
+    "quote_ticks": 422,
+    "entry": {
+      "order_type": "LIMIT",
+      "side": "BUY",
+      "quantity": "0.003",
+      "post_only": true,
+      "reduce_only": false,
+      "submitted": 1,
+      "accepted": 1,
+      "filled": 1,
+      "liquidity_side": "MAKER",
+      "fill_price": "76942.40",
+      "commission": "0.04616544 USDT"
+    },
+    "flatten": {
+      "order_type": "MARKET",
+      "side": "SELL",
+      "quantity": "0.003",
+      "post_only": false,
+      "reduce_only": true,
+      "submitted": 1,
+      "accepted": 1,
+      "filled": 1,
+      "liquidity_side": "TAKER",
+      "fill_price": "76940.70",
+      "commission": "0.09232884 USDT"
+    },
+    "position_closed": 1,
+    "realized_pnl": "-0.14359428 USDT",
+    "strategy_errors": [],
+    "node_shutdown_command_observed": true,
+    "node_event_loop_stopped": true,
+    "runner_exit_code": 0,
+    "autonomous_clean_exit": true
+  },
+  "independent_remote_readback": {
+    "open_orders_before_cleanup": 0,
+    "nonzero_positions_before_cleanup": 0,
+    "canceled_open_orders": 0,
+    "remaining_open_orders": 0,
+    "remote_terminal_clean": true
+  },
+  "shutdown_warnings": [
+    "After Event loop stopped, runner emitted repeated 'Failed to send time event message: channel closed' messages while the process was finalizing. Process still exited 0; warning is retained and not treated as clean-warning-free PASS."
+  ],
+  "evidence_boundary": "Real TESTNET post-only maker entry, maker fill, explicit reduce-only taker flatten, PositionClosed, autonomous LiveNode shutdown, exit code 0, and independent remote cleanup readback.",
+  "limitations": [
+    "Single BTCUSDT development fixture; not final universe or capacity evidence.",
+    "One round trip; negative realized result is not a profitability conclusion.",
+    "Shutdown warning after event loop stop remains unresolved.",
+    "No A&S, queue weight, candidate, or production configuration changed.",
+    "Production readiness remains NOT_READY."
+  ],
+  "next_gate": "L116_eliminate_post_event_loop_channel_closed_shutdown_warning_and_repeat_no_fill_cancel"
+}

@@ -1,0 +1,23 @@
+{
+  "phase": "L9 NT rc4 Sandbox runtime baseline",
+  "project": "/root/nt-v2-market-maker",
+  "source": "/root/nt-v2-market-maker/vendor/nautilus-trader/examples/live/sandbox/exec_tester.py",
+  "environment": "Environment.SANDBOX",
+  "execution": "SandboxExecutionClientFactory with SandboxExecutionClientConfig",
+  "credentials": false,
+  "real_orders": false,
+  "controlled_duration_seconds": 20,
+  "process_timeout_exit": 124,
+  "runtime_observations": {
+    "OrderFilled": 2,
+    "OrderCanceled": 2,
+    "PositionClosed": 2,
+    "Traceback": 0,
+    "ERROR": 0,
+    "Stopped": 6,
+    "graceful_engine_disconnect": true,
+    "event_loop_stopped": true
+  },
+  "status": "PASS",
+  "evidence_boundary": "Official NT rc4 Sandbox execution runtime baseline passed with simulated execution and no credentials/real orders. This does not prove Project Lattice strategy integration, L2-driven quoting, Paper/Sandbox economics, Testnet, or production readiness."
+}

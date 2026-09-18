@@ -1,0 +1,21 @@
+{
+  "phase": "L11 independent attribution aggregation",
+  "project": "/root/nt-v2-market-maker",
+  "scope": "Research-only accounting helper; no default behavior change",
+  "implementation": {
+    "mid_markout": "entry-mid to horizon-mid, direction-aware",
+    "entry_execution_deviation": "entry execution price versus entry mid",
+    "flatten_execution_deviation": "flatten execution price versus horizon mid",
+    "realized_net": "direction-aware execution-price PnL minus entry and flatten fees"
+  },
+  "tests": {
+    "targeted_attribution": "PASS",
+    "full_python_suite": "32 passed",
+    "py_compile": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "gate_decision": "RESEARCH_ONLY",
+  "evidence_boundary": "The helper now rejects incomplete, non-finite, non-positive price/quantity, or negative-fee attribution samples and returns separate markout, entry execution deviation, flatten execution deviation, total fees, and realized-net fields. It is not wired into default quoting or admission, and it does not establish venue calibration, profitability, or production readiness."
+}

@@ -1,0 +1,22 @@
+{
+  "phase": "L6 adverse-selection markout observation",
+  "project": "/root/nt-v2-market-maker",
+  "module": "crates/market-maker-rs/src/markout.rs",
+  "unit": "basis points",
+  "semantics": {
+    "buy_fill_lower_reference": "positive adverse selection",
+    "sell_fill_higher_reference": "positive adverse selection",
+    "favorable_move": "zero adverse selection",
+    "invalid_or_non_finite_prices": "fail-closed"
+  },
+  "separation": "Markout/adverse selection remains separate from execution price deviation and captured spread.",
+  "verification": {
+    "targeted_tests": 4,
+    "workspace_tests_passed": 30,
+    "cargo_clippy_deny_warnings": "PASS",
+    "cargo_fmt_check": "PASS"
+  },
+  "execution_side_effects": 0,
+  "status": "PASS",
+  "evidence_boundary": "Pure Rust markout calculation is proven. This is not venue-calibrated adverse selection, real maker economics, Testnet evidence, or production evidence."
+}

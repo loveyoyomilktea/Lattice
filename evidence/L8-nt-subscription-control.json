@@ -1,0 +1,17 @@
+{
+  "phase": "L8 NT preloaded instrument subscription control",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "instrument": "BTCUSDT.BINANCE",
+  "preloaded_instrument": true,
+  "book_deltas": 1,
+  "subscribe_calls": 1,
+  "unsubscribe_calls": 1,
+  "resubscribed": false,
+  "control_errors": [],
+  "execution_client": false,
+  "orders_submitted": 0,
+  "status": "PASS",
+  "runtime_command": "/root/nt-v2-market-maker/.venv-nt-rc4/bin/python scripts/nt_rc4_subscription_control.py",
+  "evidence_boundary": "Credential-free local NT rc4 control-plane subscribe/unsubscribe receipt for one preloaded instrument. This does not prove multi-instrument live hot add/remove, unpreloaded provider/cache injection, Testnet, or production capability."
+}

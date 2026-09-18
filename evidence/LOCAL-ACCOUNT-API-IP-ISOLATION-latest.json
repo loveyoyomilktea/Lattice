@@ -1,0 +1,16 @@
+{
+  "project": "Project Lattice",
+  "gate": "LOCAL_ACCOUNT_API_IP_NETWORK_ISOLATION",
+  "status": "PASS_LOCAL_ACCOUNT_ISOLATION_RECEIPT_ONLY",
+  "verification": {
+    "isolated": true,
+    "account_namespace_distinct": true,
+    "credential_path_distinct": true,
+    "venue_url_distinct": true
+  },
+  "credential_values": "not_read_or_emitted",
+  "venue_connected": false,
+  "orders_submitted": 0,
+  "production_readiness": "NOT_READY",
+  "error": null
+}

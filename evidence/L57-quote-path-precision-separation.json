@@ -1,0 +1,71 @@
+{
+  "project": "Project Lattice",
+  "gate": "L57_quote_path_precision_separation",
+  "status": "PASS_LOCAL_BACKTEST",
+  "evidence_boundary": "Isolated deterministic NT rc4 BacktestEngine quote-consistent fixture; precision contract and lifecycle only, not venue/Testnet/production evidence.",
+  "runtime": {
+    "runner": "scripts/nt_rc4_local_multisymbol_unified_quote_fixture.py",
+    "runner_exit_code": 0,
+    "orders_submitted_to_venue": 0,
+    "default_as_parameters_changed": false
+  },
+  "precision_contract": {
+    "price_precision_source": "instrument price precision / explicit price precision map",
+    "quantity_precision_source": "instrument size precision / strategy quantity precision",
+    "price_and_quantity_not_mixed": true,
+    "formatting": "Decimal-backed explicit formatting"
+  },
+  "states": {
+    "BTCUSDT.BINANCE": {
+      "price_precision": 2,
+      "quantity_precision": 6,
+      "book_deltas": 202,
+      "submit_requests": 1,
+      "accepted": 1,
+      "partial_fills": 1,
+      "final_fills": 1,
+      "filled_quantity": "0.002",
+      "maker_fills": 2,
+      "emergency_submitted": 1,
+      "emergency_filled": 1,
+      "emergency_reduce_only_seen": true,
+      "position_opened": true,
+      "position_closed": true,
+      "errors": 0
+    },
+    "ETHUSDT.BINANCE": {
+      "price_precision": 2,
+      "quantity_precision": 5,
+      "book_deltas": 202,
+      "submit_requests": 1,
+      "accepted": 1,
+      "partial_fills": 1,
+      "final_fills": 1,
+      "filled_quantity": "0.002",
+      "maker_fills": 2,
+      "emergency_submitted": 1,
+      "emergency_filled": 1,
+      "emergency_reduce_only_seen": true,
+      "position_opened": true,
+      "position_closed": true,
+      "errors": 0
+    }
+  },
+  "verification": {
+    "precision_targeted_test": "PASS, 1 passed",
+    "python_full_tests": "PASS, 54 passed",
+    "py_compile": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "historical_finding_resolved": "L56 initially hard-coded two-decimal Price formatting and used quantity precision for price construction; L57 makes both precision sources explicit and independent.",
+  "limitations": [
+    "Synthetic fills remain local fixture evidence, not venue-side execution evidence.",
+    "No Testnet order or fill was submitted.",
+    "No profitability, markout cohort, or production readiness conclusion.",
+    "BTC/ETH remain mutable development fixtures, not final universe or system limits.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

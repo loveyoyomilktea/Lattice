@@ -1,0 +1,17 @@
+{
+  "phase": "L5 remote reconciliation core",
+  "project": "/root/nt-v2-market-maker",
+  "module": "crates/lattice-lifecycle/src/remote.rs",
+  "contracts": {
+    "owned_order_detection": "PASS",
+    "foreign_order_isolation": "PASS",
+    "flat_position_ready": "PASS",
+    "nonzero_position_keeps_closed": "PASS",
+    "invalid_order_status_fail_closed": "PASS",
+    "non_finite_position_fail_closed": "IMPLEMENTED"
+  },
+  "network_calls": 0,
+  "remote_mutations": 0,
+  "status": "PASS",
+  "evidence_boundary": "Pure Rust reconciliation of supplied remote snapshots is proven. No network read, remote mutation, reconnect, Testnet account, or production reconciliation was performed."
+}

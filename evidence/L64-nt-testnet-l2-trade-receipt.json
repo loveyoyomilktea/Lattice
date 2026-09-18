@@ -1,0 +1,82 @@
+{
+  "project": "Project Lattice",
+  "gate": "L64_nt_testnet_l2_trade_receipt_per_instrument",
+  "status": "PASS_NATIVE_TESTNET_L2_TRADE_RECEIPT_ONLY",
+  "environment": "Binance Futures TESTNET public market data",
+  "evidence_boundary": "Real NT rc4 native BinanceDataClient L2 and Trade receipt-only run; per-instrument trade counts are recorded, but trade direction is not promoted into queue pressure without an explicit mapping contract. No ExecutionClient, credentials, or order mutation.",
+  "runtime": {
+    "runner": "scripts/nt_rc4_testnet_native_l2_receipt.py",
+    "callbacks": ["on_book_deltas", "on_trade"],
+    "orders_submitted": 0,
+    "execution_client": false,
+    "credentials_used": false,
+    "node_exit_code": 0
+  },
+  "receipt": {
+    "BTCUSDT-PERP.BINANCE": {
+      "book_deltas": 104,
+      "l2_ready": 104,
+      "trade_events": 24,
+      "signal_updates": 104,
+      "quote_updates": 104,
+      "quantized": 104,
+      "admissions": 104,
+      "logical_signal_sequence": 104,
+      "normalized_ofi": -0.000006826460009134454,
+      "queue_pressure": 0.0,
+      "realized_volatility": 0.0000009314462182868141,
+      "crossed": 0,
+      "signal_errors": 0,
+      "quote_errors": 0,
+      "non_passive": 0,
+      "admission_rejections": 0,
+      "last_venue_sequence": 427243797212
+    },
+    "ETHUSDT-PERP.BINANCE": {
+      "book_deltas": 64,
+      "l2_ready": 64,
+      "trade_events": 23,
+      "signal_updates": 64,
+      "quote_updates": 64,
+      "quantized": 64,
+      "admissions": 64,
+      "logical_signal_sequence": 64,
+      "normalized_ofi": 0.0,
+      "queue_pressure": 0.0,
+      "realized_volatility": 0.0,
+      "crossed": 0,
+      "signal_errors": 0,
+      "quote_errors": 0,
+      "non_passive": 0,
+      "admission_rejections": 0,
+      "last_venue_sequence": 427243794611
+    }
+  },
+  "verified_invariants": {
+    "every_configured_instrument_has_l2": true,
+    "every_configured_instrument_has_trade_events": true,
+    "trade_counts_are_keyed_per_instrument": true,
+    "signal_state_ready": true,
+    "l2_trade_signal_quote_counts_valid": true,
+    "queue_pressure_mapping_not_promoted": true,
+    "callback_errors": 0,
+    "signal_errors": 0,
+    "quote_errors": 0,
+    "non_passive": 0
+  },
+  "verification": {
+    "python_full_tests": "PASS, 54 passed",
+    "py_compile": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "limitations": [
+    "Trade events are receipt-count evidence only; trade aggressor-side to queue-pressure mapping remains unimplemented.",
+    "This proves bounded L2+Trade transport and decision processing, not execution lifecycle, profitability, or long-run stability.",
+    "No Testnet orders or fills were submitted.",
+    "BTC/ETH remain mutable development fixtures, not final universe or system limits.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

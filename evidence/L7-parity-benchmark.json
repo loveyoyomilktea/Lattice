@@ -1,0 +1,30 @@
+{
+  "phase": "L7 parity and in-process benchmark",
+  "project": "/root/nt-v2-market-maker",
+  "upstream": {
+    "repository": "https://github.com/joaquinbejar/market-maker-rs",
+    "tag": "v0.3.0",
+    "commit": "36899f3e910997400bc95c3a8f3606776c002fbe"
+  },
+  "parity": {
+    "scope": "pinned upstream A&S direct call vs lattice-adapter output",
+    "vectors": 3,
+    "result": "PASS",
+    "tolerance": 1e-12
+  },
+  "benchmark": {
+    "path": "lattice-adapter -> market-maker-rs v0.3.0 A&S",
+    "iterations": 10000,
+    "elapsed_ns": 24028324,
+    "mean_ns_per_iteration": 2402.8324,
+    "checksum": 2090000,
+    "evidence_boundary": "in_process_calculation_only"
+  },
+  "verification": {
+    "cargo_test_workspace_passed": 34,
+    "cargo_clippy_deny_warnings": "PASS",
+    "cargo_fmt_check": "PASS"
+  },
+  "status": "PASS",
+  "evidence_boundary": "Parity and benchmark cover the pinned upstream A&S adapter only. The benchmark is not NT event-to-decision latency, venue latency, queue latency, or production performance evidence."
+}

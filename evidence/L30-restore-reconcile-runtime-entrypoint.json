@@ -1,0 +1,25 @@
+{
+  "project": "Project Lattice",
+  "gate": "L30_restore_reconcile_runtime_entrypoint",
+  "status": "PASS_LOCAL",
+  "evidence_boundary": "Local restore/reconciliation entrypoint only; no NT restart wiring, Testnet, or production evidence.",
+  "entrypoint": "lattice_lifecycle::persistence::restore_and_reconcile",
+  "verified": {
+    "persisted_owned_orders_restored": true,
+    "remote_reconciliation_invoked": true,
+    "foreign_remote_order_keeps_ready_closed": true,
+    "malformed_snapshot_fails_before_restore_result": true,
+    "tests": 13
+  },
+  "commands": {
+    "tests": "cargo test -p lattice-lifecycle",
+    "quality": "cargo clippy --workspace --all-targets -- -D warnings",
+    "format": "cargo fmt --all -- --check"
+  },
+  "limitations": [
+    "No NT restart/service wiring yet.",
+    "Combined clean remote-state case remains to be added as a dedicated integration test.",
+    "No Testnet execution or production evidence.",
+    "Production readiness remains NOT_READY."
+  ]
+}

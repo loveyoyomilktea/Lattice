@@ -1,0 +1,36 @@
+{
+  "project": "Project Lattice",
+  "gate": "LOCAL-BINANCE-GLOBAL-GOVERNOR-REMEDIATION-2026-09-18",
+  "status": "LOCAL_PARTIAL_PASS_TESTNET_BLOCKED",
+  "network_access": "no Binance request during remediation validation",
+  "implemented": [
+    "cross-process persisted request-weight ledger with flock",
+    "global quarantine propagation",
+    "endpoint weight accounting",
+    "shared readback single-flight cache primitive",
+    "runner-owned cleanup receipt avoids unconditional supervisor readback"
+  ],
+  "tests": {
+    "python": "144 passed",
+    "rust": "cargo test --workspace passed",
+    "fmt": "passed",
+    "clippy": "passed",
+    "compileall": "passed",
+    "local_8_process_stress": {
+      "workers": 8,
+      "attempts": 160,
+      "allowed": 20,
+      "blocked": 140,
+      "ledger_used_weight": 20,
+      "network_calls": 0
+    }
+  },
+  "remaining_gates": [
+    "official Binance endpoint-weight review",
+    "full lifecycle cleanup lease/owner takeover contract",
+    "Testnet receipt after local gates",
+    "production isolation, watchdog, least privilege, rollback and canary"
+  ],
+  "production_readiness": "NOT_READY",
+  "testnet_quarantine": "ACTIVE"
+}

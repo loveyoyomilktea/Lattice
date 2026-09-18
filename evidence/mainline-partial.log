@@ -1,0 +1,253 @@
+[1m2026-09-15T15:57:32.133485784Z[0m [36m[INFO] LATTICE-L23-MULTI.BacktestEngine: =================================================================[0m
+[1m2026-09-15T15:57:32.133502812Z[0m [36m[INFO] LATTICE-L23-MULTI.BacktestEngine:  NAUTILUS TRADER - Automated Algorithmic Trading Platform[0m
+[1m2026-09-15T15:57:32.133503563Z[0m [36m[INFO] LATTICE-L23-MULTI.BacktestEngine:  by Nautech Systems Pty Ltd.[0m
+[1m2026-09-15T15:57:32.133503998Z[0m [36m[INFO] LATTICE-L23-MULTI.BacktestEngine:  Copyright (C) 2015-2026. All rights reserved.[0m
+[1m2026-09-15T15:57:32.133504439Z[0m [36m[INFO] LATTICE-L23-MULTI.BacktestEngine: =================================================================[0m
+[1m2026-09-15T15:57:32.133504827Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⣀⡤⠤⠤⠤⠤⠤⠤⠤⢤⡀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-09-15T15:57:32.133511328Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: ⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠤⠖⠚⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⠁⠀⠀⠀⠀⠀⠀[0m
+[1m2026-09-15T15:57:32.133511660Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: ⠀⠀⠀⠀⠀⠀⢀⣠⠖⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⡴⠚⠁⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-09-15T15:57:32.133512016Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: ⠀⠀⠀⠀⢀⡴⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡞⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-09-15T15:57:32.133512384Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: ⠀⠀⠀⣠⠏⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠤⠖⠒⠒⠒⠒⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-09-15T15:57:32.133513185Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: ⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⢀⡖⠋⣠⢴⢪⠞⣩⢟⡭⠵⢤⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-09-15T15:57:32.133513437Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: ⠀⠀⣦⡙⠦⣄⡀⠀⢀⣠⠴⠋⢠⡐⣇⢸⡘⢦⡇⣏⡴⣋⡭⠖⠮⢥⡀⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-09-15T15:57:32.133513844Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: ⠀⠀⢸⡉⠓⠦⠭⠭⠭⠴⣺⠃⠸⣷⢬⣓⣛⠒⠩⣌⢡⡷⢒⣫⠭⣝⡛⠆⠀⠀⠀⠀⠀⠀[0m
+[1m2026-09-15T15:57:32.133514091Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: ⠀⠀⠀⠙⠦⢤⣀⣠⠤⠞⣡⠞⡆⠺⣭⣭⡷⢇⣷⡻⠡⠾⣛⣒⠦⢤⡙⡆⠀⠀⠀⠀⠀⠀[0m
+[1m2026-09-15T15:57:32.133514417Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: ⠀⠀⠀⠈⠳⣖⠒⠒⠒⠋⠁⣠⠇⡼⢦⠀⣌⡉⢥⣄⣛⡻⢥⡈⠉⢳⡙⠇⠀⠀⠀⠀⠀⠀[0m
+[1m2026-09-15T15:57:32.133514717Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: ⠀⠀⠀⠀⠀⠈⠙⣒⣒⣒⣋⡥⠞⠁⣸⠃⡇⠙⢦⢹⠀⠙⡆⢳⢀⡴⠃⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-09-15T15:57:32.133514939Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: ⠀⠀⠀⠀⠀⠀⠀⠈⠙⠒⠦⠤⠴⣚⣡⠞⠁⣠⠏⡼⢀⣠⠇⠞⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-09-15T15:57:32.133515161Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠉⠉⠉⠑⠚⠋⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-09-15T15:57:32.133515497Z[0m [36m[INFO] LATTICE-L23-MULTI.BacktestEngine: =================================================================[0m
+[1m2026-09-15T15:57:32.133516190Z[0m [36m[INFO] LATTICE-L23-MULTI.BacktestEngine:  SYSTEM SPECIFICATION[0m
+[1m2026-09-15T15:57:32.133516783Z[0m [36m[INFO] LATTICE-L23-MULTI.BacktestEngine: =================================================================[0m
+[1m2026-09-15T15:57:32.133518023Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: CPU architecture: Intel(R) Xeon(R) Platinum[0m
+[1m2026-09-15T15:57:32.133519394Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: CPU(s): 4 @ 2499 MHz[0m
+[1m2026-09-15T15:57:32.133520266Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: OS: kernel-6.8.0-63-generic Linux (Ubuntu 24.04)[0m
+[1m2026-09-15T15:57:32.133580333Z[0m [36m[INFO] LATTICE-L23-MULTI.BacktestEngine: =================================================================[0m
+[1m2026-09-15T15:57:32.133581138Z[0m [36m[INFO] LATTICE-L23-MULTI.BacktestEngine:  MEMORY USAGE[0m
+[1m2026-09-15T15:57:32.133581451Z[0m [36m[INFO] LATTICE-L23-MULTI.BacktestEngine: =================================================================[0m
+[1m2026-09-15T15:57:32.133583722Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: RAM-Total: 7.10 GiB[0m
+[1m2026-09-15T15:57:32.133584589Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: RAM-Used: 1.51 GiB (21.33%)[0m
+[1m2026-09-15T15:57:32.133585517Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: RAM-Avail: 5.59 GiB (78.67%)[0m
+[1m2026-09-15T15:57:32.133586322Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: Swap-Total: 5.00 GiB[0m
+[1m2026-09-15T15:57:32.133588162Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: Swap-Used: 0.00 GiB (0.00%)[0m
+[1m2026-09-15T15:57:32.133590774Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: Swap-Avail: 5.00 GiB (100.00%)[0m
+[1m2026-09-15T15:57:32.133591376Z[0m [36m[INFO] LATTICE-L23-MULTI.BacktestEngine: =================================================================[0m
+[1m2026-09-15T15:57:32.133591828Z[0m [36m[INFO] LATTICE-L23-MULTI.BacktestEngine:  IDENTIFIERS[0m
+[1m2026-09-15T15:57:32.133592061Z[0m [36m[INFO] LATTICE-L23-MULTI.BacktestEngine: =================================================================[0m
+[1m2026-09-15T15:57:32.133593018Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: trader_id: LATTICE-L23-MULTI[0m
+[1m2026-09-15T15:57:32.133594035Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: machine_id: iZ6weda1fbybmqi491frhhZ[0m
+[1m2026-09-15T15:57:32.133595714Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: instance_id: 0e92ab32-4128-4e41-8054-dd1c99058d3e[0m
+[1m2026-09-15T15:57:32.133596742Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: PID: 693926[0m
+[1m2026-09-15T15:57:32.133597385Z[0m [36m[INFO] LATTICE-L23-MULTI.BacktestEngine: =================================================================[0m
+[1m2026-09-15T15:57:32.133597935Z[0m [36m[INFO] LATTICE-L23-MULTI.BacktestEngine:  VERSIONING[0m
+[1m2026-09-15T15:57:32.133598200Z[0m [36m[INFO] LATTICE-L23-MULTI.BacktestEngine: =================================================================[0m
+[1m2026-09-15T15:57:32.133611907Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: nautilus_trader: 2.0.0rc4[0m
+[1m2026-09-15T15:57:32.133612844Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: nautilus_core: 0.63.0[0m
+[1m2026-09-15T15:57:32.133619563Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: python: 3.12.3[0m
+[1m2026-09-15T15:57:32.133624834Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: git_commit: a04002511106[0m
+[1m2026-09-15T15:57:32.133625283Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: rustc: 1.98.0 (88d9e12ae 2026-08-18)[0m
+[1m2026-09-15T15:57:32.133625754Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: target: x86_64-unknown-linux-gnu[0m
+[1m2026-09-15T15:57:32.133626046Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: profile: release[0m
+[1m2026-09-15T15:57:32.133626396Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: panic: abort[0m
+[1m2026-09-15T15:57:32.133626704Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: precision: high (128-bit, 16 dp)[0m
+[1m2026-09-15T15:57:32.133626969Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: allocator: mimalloc 0.1.52[0m
+[1m2026-09-15T15:57:32.133627224Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: libc_runtime: glibc 2.39[0m
+[1m2026-09-15T15:57:32.133627502Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: cargo_lock: 40f0bfd3[0m
+[1m2026-09-15T15:57:32.133627827Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: libc_crate: 0.2.189[0m
+[1m2026-09-15T15:57:32.133628048Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: rust_decimal: 1.42.1[0m
+[1m2026-09-15T15:57:32.133628468Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: rustls: 0.23.43[0m
+[1m2026-09-15T15:57:32.133628743Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: aws_lc_rs: 1.18.0[0m
+[1m2026-09-15T15:57:32.133629074Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: tokio: 1.53.1[0m
+[1m2026-09-15T15:57:32.133629413Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: pyo3: 0.29.2[0m
+[1m2026-09-15T15:57:32.133629783Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: pyo3_async_runtimes: 0.29.0[0m
+[1m2026-09-15T15:57:32.133633700Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: numpy: 2.5.3[0m
+[1m2026-09-15T15:57:32.133636962Z[0m [INFO] LATTICE-L23-MULTI.BacktestEngine: pandas: 3.0.5[0m
+[1m2026-09-15T15:57:32.133990891Z[0m [36m[INFO] LATTICE-L23-MULTI.BacktestEngine: =================================================================[0m
+[1m2026-09-15T15:57:32.133999034Z[0m [INFO] LATTICE-L23-MULTI.nautilus_system::kernel: Building system kernel[0m
+[1m2026-09-15T15:57:32.134305479Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Adding exchange BINANCE to engine[0m
+[1m2026-09-15T15:57:32.134840710Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::exchange: Added instrument BTCUSDT.BINANCE and created matching engine[0m
+[1m2026-09-15T15:57:32.134902340Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Added instrument BTCUSDT.BINANCE to exchange BINANCE[0m
+[1m2026-09-15T15:57:32.134909073Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::exchange: Added instrument ETHUSDT.BINANCE and created matching engine[0m
+[1m2026-09-15T15:57:32.134910919Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Added instrument ETHUSDT.BINANCE to exchange BINANCE[0m
+[1m2026-09-15T15:57:32.135560337Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Added 408 data elements to BacktestEngine (408 total)[0m
+[1m2026-09-15T15:57:32.135710968Z[0m [INFO] LATTICE-L23-MULTI.LocalPartialFillStrategy-000: Ready[0m
+[1m2026-09-15T15:57:32.135740509Z[0m [INFO] LATTICE-L23-MULTI.nautilus_system::python::registration: Registered Python strategy LocalPartialFillStrategy-000 with trader LATTICE-L23-MULTI[0m
+[1m2026-09-15T15:57:32.135753172Z[0m [INFO] LATTICE-L23-MULTI.LocalPartialFillStrategy-001: Ready[0m
+[1m2026-09-15T15:57:32.135759465Z[0m [INFO] LATTICE-L23-MULTI.nautilus_system::python::registration: Registered Python strategy LocalPartialFillStrategy-001 with trader LATTICE-L23-MULTI[0m
+[1m2026-09-15T15:57:32.135803906Z[0m [INFO] LATTICE-L23-MULTI.nautilus_portfolio::portfolio: Updated AccountState(account_id=BINANCE-001, account_type=CASH, base_currency=None, is_reported=true, balances=[AccountBalance(total=1000000.00000000 USDT, locked=0.00000000 USDT, free=1000000.00000000 USDT)], margins=[], event_id=8dbffc51-7022-4053-9443-4f39e8a8e7b4)[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_system::kernel: Starting[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::execution_client: Backtest execution client started[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_execution::engine: Started[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_risk::engine: Started[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_system::kernel: Initializing trader[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_system::kernel: Started[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_system::kernel: Starting trader...[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_execution::order_emulator::emulator: Started[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_system::trader: Starting[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.LocalPartialFillStrategy-000: Starting[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: Starting LocalPartialFillStrategy-000[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_common::actor::data_actor: [CMD]--> Subscribe(BookDeltas(SubscribeBookDeltas { instrument_id: "BTCUSDT.BINANCE", book_type: L2_MBP, client_id: None, venue: Some("BINANCE"), command_id: UUID4(3cdc8813-66b0-4c23-9398-0157bed28d00), ts_init: UnixNanos(1667346579146000000), depth: None, managed: true, correlation_id: None, params: None }))[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_common::actor::data_actor: [CMD]--> Subscribe(Trades(SubscribeTrades { instrument_id: "BTCUSDT.BINANCE", client_id: None, venue: Some("BINANCE"), command_id: UUID4(7e720a03-da2c-431a-850a-79f63b9279c6), ts_init: UnixNanos(1667346579146000000), correlation_id: None, params: None }))[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.LocalPartialFillStrategy-000: Running[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.LocalPartialFillStrategy-001: Starting[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: Starting LocalPartialFillStrategy-001[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_common::actor::data_actor: [CMD]--> Subscribe(BookDeltas(SubscribeBookDeltas { instrument_id: "ETHUSDT.BINANCE", book_type: L2_MBP, client_id: None, venue: Some("BINANCE"), command_id: UUID4(0122bbc6-3711-4e17-be1f-b476c3920a6e), ts_init: UnixNanos(1667346579146000000), depth: None, managed: true, correlation_id: None, params: None }))[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_common::actor::data_actor: [CMD]--> Subscribe(Trades(SubscribeTrades { instrument_id: "ETHUSDT.BINANCE", client_id: None, venue: Some("BINANCE"), command_id: UUID4(7acf10de-d4f9-493a-96b0-ff501fe234aa), ts_init: UnixNanos(1667346579146000000), correlation_id: None, params: None }))[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.LocalPartialFillStrategy-001: Running[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_system::trader: Running[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_system::kernel: Trader started[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [94m[INFO] LATTICE-L23-MULTI.nautilus_data::client: Subscribed BTCUSDT.BINANCE order book deltas[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [94m[INFO] LATTICE-L23-MULTI.nautilus_data::client: Subscribed BTCUSDT.BINANCE trades[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [94m[INFO] LATTICE-L23-MULTI.nautilus_data::client: Subscribed ETHUSDT.BINANCE order book deltas[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [94m[INFO] LATTICE-L23-MULTI.nautilus_data::client: Subscribed ETHUSDT.BINANCE trades[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: =================================================================[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine:  BACKTEST PRE-RUN[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: =================================================================[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: =================================================================[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine:  SimulatedVenue BINANCE (CASH)[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: -----------------------------------------------------------------[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Balances starting:[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine:   1000000.00000000 USDT[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: -----------------------------------------------------------------[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: =================================================================[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine:  BACKTEST RUN[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: =================================================================[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Run config ID:  None[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Run ID:         c9a3adbf-25c6-42bf-a9a6-ff7a4ebf7996[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Backtest start: 2022-11-01T23:49:39.146000000Z[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Data elements:  408[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: -----------------------------------------------------------------[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-000 <--[EVT] OrderInitialized(instrument_id=BTCUSDT.BINANCE, client_order_id=O-20221101-234939-MULTI-000-1, side=BUY, type=LIMIT, quantity=0.002000, time_in_force=GTC, post_only=true, reduce_only=false, quote_quantity=false, price=20377.00, emulation_trigger=None, trigger_instrument_id=None, contingency_type=None, order_list_id=None, linked_order_ids=[None], parent_order_id=None, exec_algorithm_id=None, exec_algorithm_params=None, exec_spawn_id=None, tags=None)[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-000 [CMD]--> SubmitOrder[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [94m[INFO] LATTICE-L23-MULTI.nautilus_execution::engine: Submit LimitOrder(BUY 0.002000 BTCUSDT.BINANCE LIMIT @ 20377.00 GTC, status=INITIALIZED, client_order_id=O-20221101-234939-MULTI-000-1, venue_order_id=None, position_id=None, exec_algorithm_id=None, exec_spawn_id=None, tags=None)[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-000 <--[EVT] OrderSubmitted(instrument_id=BTCUSDT.BINANCE, client_order_id=O-20221101-234939-MULTI-000-1, account_id=BINANCE-001, ts_event=1667346579146000000)[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_portfolio::manager: BTCUSDT.BINANCE balance_locked=40.75400000 USDT[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_portfolio::portfolio: Updated AccountState(account_id=BINANCE-001, account_type=CASH, base_currency=None, is_reported=false, balances=[AccountBalance(total=1000000.00000000 USDT, locked=40.75400000 USDT, free=999959.24600000 USDT)], margins=[], event_id=b37c95a8-6044-473c-ba51-04a776c92bde)[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-000 <--[EVT] OrderAccepted(instrument_id=BTCUSDT.BINANCE, client_order_id=O-20221101-234939-MULTI-000-1, venue_order_id=BINANCE-1-1, account_id=BINANCE-001, ts_event=1667346579146000000)[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-001 <--[EVT] OrderInitialized(instrument_id=ETHUSDT.BINANCE, client_order_id=O-20221101-234939-MULTI-001-1, side=BUY, type=LIMIT, quantity=0.00200, time_in_force=GTC, post_only=true, reduce_only=false, quote_quantity=false, price=10188.50, emulation_trigger=None, trigger_instrument_id=None, contingency_type=None, order_list_id=None, linked_order_ids=[None], parent_order_id=None, exec_algorithm_id=None, exec_algorithm_params=None, exec_spawn_id=None, tags=None)[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-001 [CMD]--> SubmitOrder[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [94m[INFO] LATTICE-L23-MULTI.nautilus_execution::engine: Submit LimitOrder(BUY 0.00200 ETHUSDT.BINANCE LIMIT @ 10188.50 GTC, status=INITIALIZED, client_order_id=O-20221101-234939-MULTI-001-1, venue_order_id=None, position_id=None, exec_algorithm_id=None, exec_spawn_id=None, tags=None)[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-001 <--[EVT] OrderSubmitted(instrument_id=ETHUSDT.BINANCE, client_order_id=O-20221101-234939-MULTI-001-1, account_id=BINANCE-001, ts_event=1667346579146000000)[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_portfolio::manager: ETHUSDT.BINANCE balance_locked=20.37700000 USDT[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_portfolio::portfolio: Updated AccountState(account_id=BINANCE-001, account_type=CASH, base_currency=None, is_reported=false, balances=[AccountBalance(total=1000000.00000000 USDT, locked=61.13100000 USDT, free=999938.86900000 USDT)], margins=[], event_id=f19c99d8-1f1f-44d8-ad38-66e6e18891b6)[0m
+[1m2022-11-01T23:49:39.146000000Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-001 <--[EVT] OrderAccepted(instrument_id=ETHUSDT.BINANCE, client_order_id=O-20221101-234939-MULTI-001-1, venue_order_id=BINANCE-2-1, account_id=BINANCE-001, ts_event=1667346579146000000)[0m
+[1m2022-11-01T23:59:59.939000001Z[0m [INFO] LATTICE-L23-MULTI.nautilus_portfolio::manager: BTCUSDT.BINANCE balance_locked=40.75400000 USDT[0m
+[1m2022-11-01T23:59:59.939000001Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-000 <--[EVT] OrderFilled(instrument_id=BTCUSDT.BINANCE, client_order_id=O-20221101-234939-MULTI-000-1, venue_order_id=BINANCE-1-1, account_id=BINANCE-001, trade_id=T-3ad1eb44d74ca779-001, position_id=BTCUSDT.BINANCE-LocalPartialFillStrategy-000, order_side=BUY, order_type=LIMIT, last_qty=0.001000, last_px=20_377.00 USDT, commission=0.02037700 USDT, liquidity_side=MAKER, ts_event=1667347199939000001)[0m
+[1m2022-11-01T23:59:59.939000001Z[0m [INFO] LATTICE-L23-MULTI.nautilus_portfolio::portfolio: BTCUSDT.BINANCE net_position=0.001[0m
+[1m2022-11-01T23:59:59.939000001Z[0m [INFO] LATTICE-L23-MULTI.nautilus_portfolio::portfolio: Updated AccountState(account_id=BINANCE-001, account_type=CASH, base_currency=None, is_reported=false, balances=[AccountBalance(total=999979.60262300 USDT, locked=61.13100000 USDT, free=999918.47162300 USDT), AccountBalance(total=0.00100000 BTC, locked=0.00000000 BTC, free=0.00100000 BTC)], margins=[], event_id=be70502e-9704-4dc3-a2ee-70959cdf59c6)[0m
+[1m2022-11-01T23:59:59.939000001Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-000 <--[EVT] PositionOpened(PositionOpened { trader_id: "LATTICE-L23-MULTI", strategy_id: "LocalPartialFillStrategy-000", instrument_id: "BTCUSDT.BINANCE", position_id: "BTCUSDT.BINANCE-LocalPartialFillStrategy-000", account_id: "BINANCE-001", opening_order_id: "O-20221101-234939-MULTI-000-1", entry: Buy, side: Long, signed_qty: 0.001, quantity: Quantity(0.001000), last_qty: Quantity(0.001000), last_px: Price(20377.00), currency: Currency(code='USDT', precision=8, iso4217=0, name='Tether', currency_type=CRYPTO), avg_px_open: 20377.0, realized_pnl: Some(Money(-0.02037700, USDT)), event_id: UUID4(7a9ed620-f4de-40bc-9209-e01816644337), ts_event: UnixNanos(1667347199939000001), ts_init: UnixNanos(1667347199939000001) })[0m
+[1m2022-11-01T23:59:59.939000001Z[0m [INFO] LATTICE-L23-MULTI.nautilus_portfolio::manager: ETHUSDT.BINANCE balance_locked=20.37700000 USDT[0m
+[1m2022-11-01T23:59:59.939000001Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-001 <--[EVT] OrderFilled(instrument_id=ETHUSDT.BINANCE, client_order_id=O-20221101-234939-MULTI-001-1, venue_order_id=BINANCE-2-1, account_id=BINANCE-001, trade_id=T-0d3cbb4240401170-001, position_id=ETHUSDT.BINANCE-LocalPartialFillStrategy-001, order_side=BUY, order_type=LIMIT, last_qty=0.00100, last_px=10_188.50 USDT, commission=0.00101885 USDT, liquidity_side=MAKER, ts_event=1667347199939000001)[0m
+[1m2022-11-01T23:59:59.939000001Z[0m [INFO] LATTICE-L23-MULTI.nautilus_portfolio::portfolio: ETHUSDT.BINANCE net_position=0.001[0m
+[1m2022-11-01T23:59:59.939000001Z[0m [INFO] LATTICE-L23-MULTI.nautilus_portfolio::portfolio: Updated AccountState(account_id=BINANCE-001, account_type=CASH, base_currency=None, is_reported=false, balances=[AccountBalance(total=999969.41310415 USDT, locked=61.13100000 USDT, free=999908.28210415 USDT), AccountBalance(total=0.00100000 BTC, locked=0.00000000 BTC, free=0.00100000 BTC), AccountBalance(total=0.00100000 ETH, locked=0.00000000 ETH, free=0.00100000 ETH)], margins=[], event_id=c2efd4cf-97da-4e21-a45b-e2d2bb125a52)[0m
+[1m2022-11-01T23:59:59.939000001Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-001 <--[EVT] PositionOpened(PositionOpened { trader_id: "LATTICE-L23-MULTI", strategy_id: "LocalPartialFillStrategy-001", instrument_id: "ETHUSDT.BINANCE", position_id: "ETHUSDT.BINANCE-LocalPartialFillStrategy-001", account_id: "BINANCE-001", opening_order_id: "O-20221101-234939-MULTI-001-1", entry: Buy, side: Long, signed_qty: 0.001, quantity: Quantity(0.00100), last_qty: Quantity(0.00100), last_px: Price(10188.50), currency: Currency(code='USDT', precision=8, iso4217=0, name='Tether', currency_type=CRYPTO), avg_px_open: 10188.5, realized_pnl: Some(Money(-0.00101885, USDT)), event_id: UUID4(c657f77a-ce52-496e-94a0-1a39cb4e9d7f), ts_event: UnixNanos(1667347199939000001), ts_init: UnixNanos(1667347199939000001) })[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-000 <--[EVT] OrderFilled(instrument_id=BTCUSDT.BINANCE, client_order_id=O-20221101-234939-MULTI-000-1, venue_order_id=BINANCE-1-1, account_id=BINANCE-001, trade_id=T-c043c3b3b4c61d7e-002, position_id=BTCUSDT.BINANCE-LocalPartialFillStrategy-000, order_side=BUY, order_type=LIMIT, last_qty=0.001000, last_px=20_377.00 USDT, commission=0.02037700 USDT, liquidity_side=MAKER, ts_event=1667347199939000002)[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-000 <--[EVT] OrderInitialized(instrument_id=BTCUSDT.BINANCE, client_order_id=O-20221101-235959-MULTI-000-2, side=SELL, type=MARKET, quantity=0.002000, time_in_force=GTC, post_only=false, reduce_only=true, quote_quantity=false, price=None, emulation_trigger=None, trigger_instrument_id=None, contingency_type=None, order_list_id=None, linked_order_ids=[None], parent_order_id=None, exec_algorithm_id=None, exec_algorithm_params=None, exec_spawn_id=None, tags=None)[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-000 [CMD]--> SubmitOrder[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [INFO] LATTICE-L23-MULTI.nautilus_portfolio::portfolio: BTCUSDT.BINANCE net_position=0.002[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [INFO] LATTICE-L23-MULTI.nautilus_portfolio::portfolio: Updated AccountState(account_id=BINANCE-001, account_type=CASH, base_currency=None, is_reported=false, balances=[AccountBalance(total=999949.01572715 USDT, locked=20.37700000 USDT, free=999928.63872715 USDT), AccountBalance(total=0.00200000 BTC, locked=0.00000000 BTC, free=0.00200000 BTC), AccountBalance(total=0.00100000 ETH, locked=0.00000000 ETH, free=0.00100000 ETH)], margins=[], event_id=a6a1d075-d327-46b6-877a-0b3ac37a9b56)[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-000 <--[EVT] PositionChanged(PositionChanged { trader_id: "LATTICE-L23-MULTI", strategy_id: "LocalPartialFillStrategy-000", instrument_id: "BTCUSDT.BINANCE", position_id: "BTCUSDT.BINANCE-LocalPartialFillStrategy-000", account_id: "BINANCE-001", opening_order_id: "O-20221101-234939-MULTI-000-1", entry: Buy, side: Long, signed_qty: 0.002, quantity: Quantity(0.002000), peak_quantity: Quantity(0.002000), last_qty: Quantity(0.001000), last_px: Price(20377.00), currency: Currency(code='USDT', precision=8, iso4217=0, name='Tether', currency_type=CRYPTO), avg_px_open: 20377.0, avg_px_close: None, realized_return: 0.0, realized_pnl: Some(Money(-0.04075400, USDT)), unrealized_pnl: Money(0.00000000, USDT), event_id: UUID4(c0d51eae-6fbc-4049-af48-6b58f6cf4ea9), ts_opened: UnixNanos(1667347199939000001), ts_event: UnixNanos(1667347199939000002), ts_init: UnixNanos(1667347199939000002) })[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [94m[INFO] LATTICE-L23-MULTI.nautilus_execution::engine: Submit MarketOrder(SELL 0.002000 BTCUSDT.BINANCE @ MARKET GTC, status=INITIALIZED, client_order_id=O-20221101-235959-MULTI-000-2, venue_order_id=None, position_id=None, exec_algorithm_id=None, exec_spawn_id=None, tags=None)[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-000 <--[EVT] OrderSubmitted(instrument_id=BTCUSDT.BINANCE, client_order_id=O-20221101-235959-MULTI-000-2, account_id=BINANCE-001, ts_event=1667347199939000002)[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-000 <--[EVT] OrderFilled(instrument_id=BTCUSDT.BINANCE, client_order_id=O-20221101-235959-MULTI-000-2, venue_order_id=BINANCE-1-2, account_id=BINANCE-001, trade_id=T-c043c3b3b4c61d7e-003, position_id=BTCUSDT.BINANCE-LocalPartialFillStrategy-000, order_side=SELL, order_type=MARKET, last_qty=0.002000, last_px=20_472.10 USDT, commission=0.04094420 USDT, liquidity_side=TAKER, ts_event=1667347199939000002)[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [INFO] LATTICE-L23-MULTI.nautilus_portfolio::portfolio: BTCUSDT.BINANCE net_position=0[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [INFO] LATTICE-L23-MULTI.nautilus_portfolio::portfolio: Updated AccountState(account_id=BINANCE-001, account_type=CASH, base_currency=None, is_reported=false, balances=[AccountBalance(total=999989.91898295 USDT, locked=20.37700000 USDT, free=999969.54198295 USDT), AccountBalance(total=0.00000000 BTC, locked=0.00000000 BTC, free=0.00000000 BTC), AccountBalance(total=0.00100000 ETH, locked=0.00000000 ETH, free=0.00100000 ETH)], margins=[], event_id=975fed23-2b05-40d2-aba4-a40f89b75554)[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-000 <--[EVT] PositionClosed(PositionClosed { trader_id: "LATTICE-L23-MULTI", strategy_id: "LocalPartialFillStrategy-000", instrument_id: "BTCUSDT.BINANCE", position_id: "BTCUSDT.BINANCE-LocalPartialFillStrategy-000", account_id: "BINANCE-001", opening_order_id: "O-20221101-234939-MULTI-000-1", closing_order_id: Some("O-20221101-235959-MULTI-000-2"), entry: Buy, side: Flat, signed_qty: 0.0, quantity: Quantity(0.000000), peak_quantity: Quantity(0.002000), last_qty: Quantity(0.002000), last_px: Price(20472.10), currency: Currency(code='USDT', precision=8, iso4217=0, name='Tether', currency_type=CRYPTO), avg_px_open: 20377.0, avg_px_close: Some(20472.1), realized_return: 0.004667026549541078, realized_pnl: Some(Money(0.10850180, USDT)), unrealized_pnl: Money(0.00000000, USDT), duration: 1, event_id: UUID4(02add7b9-138c-443b-8f96-9898f5424235), ts_opened: UnixNanos(1667347199939000001), ts_closed: Some(UnixNanos(1667347199939000002)), ts_event: UnixNanos(1667347199939000002), ts_init: UnixNanos(1667347199939000002) })[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-001 <--[EVT] OrderFilled(instrument_id=ETHUSDT.BINANCE, client_order_id=O-20221101-234939-MULTI-001-1, venue_order_id=BINANCE-2-1, account_id=BINANCE-001, trade_id=T-82ee4818bda897df-002, position_id=ETHUSDT.BINANCE-LocalPartialFillStrategy-001, order_side=BUY, order_type=LIMIT, last_qty=0.00100, last_px=10_188.50 USDT, commission=0.00101885 USDT, liquidity_side=MAKER, ts_event=1667347199939000002)[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-001 <--[EVT] OrderInitialized(instrument_id=ETHUSDT.BINANCE, client_order_id=O-20221101-235959-MULTI-001-2, side=SELL, type=MARKET, quantity=0.00200, time_in_force=GTC, post_only=false, reduce_only=true, quote_quantity=false, price=None, emulation_trigger=None, trigger_instrument_id=None, contingency_type=None, order_list_id=None, linked_order_ids=[None], parent_order_id=None, exec_algorithm_id=None, exec_algorithm_params=None, exec_spawn_id=None, tags=None)[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-001 [CMD]--> SubmitOrder[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [INFO] LATTICE-L23-MULTI.nautilus_portfolio::portfolio: ETHUSDT.BINANCE net_position=0.002[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [INFO] LATTICE-L23-MULTI.nautilus_portfolio::portfolio: Updated AccountState(account_id=BINANCE-001, account_type=CASH, base_currency=None, is_reported=false, balances=[AccountBalance(total=999979.72946410 USDT, locked=0.00000000 USDT, free=999979.72946410 USDT), AccountBalance(total=0.00000000 BTC, locked=0.00000000 BTC, free=0.00000000 BTC), AccountBalance(total=0.00200000 ETH, locked=0.00000000 ETH, free=0.00200000 ETH)], margins=[], event_id=e4068fd0-f57f-44e3-94a4-2a440602f2f3)[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-001 <--[EVT] PositionChanged(PositionChanged { trader_id: "LATTICE-L23-MULTI", strategy_id: "LocalPartialFillStrategy-001", instrument_id: "ETHUSDT.BINANCE", position_id: "ETHUSDT.BINANCE-LocalPartialFillStrategy-001", account_id: "BINANCE-001", opening_order_id: "O-20221101-234939-MULTI-001-1", entry: Buy, side: Long, signed_qty: 0.002, quantity: Quantity(0.00200), peak_quantity: Quantity(0.00200), last_qty: Quantity(0.00100), last_px: Price(10188.50), currency: Currency(code='USDT', precision=8, iso4217=0, name='Tether', currency_type=CRYPTO), avg_px_open: 10188.5, avg_px_close: None, realized_return: 0.0, realized_pnl: Some(Money(-0.00203770, USDT)), unrealized_pnl: Money(0.00000000, USDT), event_id: UUID4(3d20f170-76c3-49f5-b400-80e708e95ea1), ts_opened: UnixNanos(1667347199939000001), ts_event: UnixNanos(1667347199939000002), ts_init: UnixNanos(1667347199939000002) })[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [94m[INFO] LATTICE-L23-MULTI.nautilus_execution::engine: Submit MarketOrder(SELL 0.00200 ETHUSDT.BINANCE @ MARKET GTC, status=INITIALIZED, client_order_id=O-20221101-235959-MULTI-001-2, venue_order_id=None, position_id=None, exec_algorithm_id=None, exec_spawn_id=None, tags=None)[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-001 <--[EVT] OrderSubmitted(instrument_id=ETHUSDT.BINANCE, client_order_id=O-20221101-235959-MULTI-001-2, account_id=BINANCE-001, ts_event=1667347199939000002)[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-001 <--[EVT] OrderFilled(instrument_id=ETHUSDT.BINANCE, client_order_id=O-20221101-235959-MULTI-001-2, venue_order_id=BINANCE-2-2, account_id=BINANCE-001, trade_id=T-82ee4818bda897df-003, position_id=ETHUSDT.BINANCE-LocalPartialFillStrategy-001, order_side=SELL, order_type=MARKET, last_qty=0.00200, last_px=10_236.05 USDT, commission=0.00204721 USDT, liquidity_side=TAKER, ts_event=1667347199939000002)[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [INFO] LATTICE-L23-MULTI.nautilus_portfolio::portfolio: ETHUSDT.BINANCE net_position=0[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [INFO] LATTICE-L23-MULTI.nautilus_portfolio::portfolio: Updated AccountState(account_id=BINANCE-001, account_type=CASH, base_currency=None, is_reported=false, balances=[AccountBalance(total=1000000.19951689 USDT, locked=0.00000000 USDT, free=1000000.19951689 USDT), AccountBalance(total=0.00000000 BTC, locked=0.00000000 BTC, free=0.00000000 BTC), AccountBalance(total=0.00000000 ETH, locked=0.00000000 ETH, free=0.00000000 ETH)], margins=[], event_id=fa32816a-3b3b-4c82-a21c-fefb1a63d7da)[0m
+[1m2022-11-01T23:59:59.939000002Z[0m [INFO] LATTICE-L23-MULTI.nautilus_trading::strategy: LocalPartialFillStrategy-001 <--[EVT] PositionClosed(PositionClosed { trader_id: "LATTICE-L23-MULTI", strategy_id: "LocalPartialFillStrategy-001", instrument_id: "ETHUSDT.BINANCE", position_id: "ETHUSDT.BINANCE-LocalPartialFillStrategy-001", account_id: "BINANCE-001", opening_order_id: "O-20221101-234939-MULTI-001-1", closing_order_id: Some("O-20221101-235959-MULTI-001-2"), entry: Buy, side: Flat, signed_qty: 0.0, quantity: Quantity(0.00000), peak_quantity: Quantity(0.00200), last_qty: Quantity(0.00200), last_px: Price(10236.05), currency: Currency(code='USDT', precision=8, iso4217=0, name='Tether', currency_type=CRYPTO), avg_px_open: 10188.5, avg_px_close: Some(10236.05), realized_return: 0.004667026549541078, realized_pnl: Some(Money(0.09101509, USDT)), unrealized_pnl: Money(0.00000000, USDT), duration: 1, event_id: UUID4(c2ae5b32-c384-443d-9f9c-283382f1c58d), ts_opened: UnixNanos(1667347199939000001), ts_closed: Some(UnixNanos(1667347199939000002)), ts_event: UnixNanos(1667347199939000002), ts_init: UnixNanos(1667347199939000002) })[0m
+[1m2022-11-01T23:59:59.939000003Z[0m [INFO] LATTICE-L23-MULTI.nautilus_system::kernel: Stopping trader...[0m
+[1m2022-11-01T23:59:59.939000003Z[0m [INFO] LATTICE-L23-MULTI.nautilus_system::trader: Stopping[0m
+[1m2022-11-01T23:59:59.939000003Z[0m [INFO] LATTICE-L23-MULTI.LocalPartialFillStrategy-000: Stopping[0m
+[1m2022-11-01T23:59:59.939000003Z[0m [INFO] LATTICE-L23-MULTI.LocalPartialFillStrategy-000: Stopped[0m
+[1m2022-11-01T23:59:59.939000003Z[0m [INFO] LATTICE-L23-MULTI.LocalPartialFillStrategy-001: Stopping[0m
+[1m2022-11-01T23:59:59.939000003Z[0m [INFO] LATTICE-L23-MULTI.LocalPartialFillStrategy-001: Stopped[0m
+[1m2022-11-01T23:59:59.939000003Z[0m [INFO] LATTICE-L23-MULTI.nautilus_system::trader: Stopped[0m
+[1m2022-11-01T23:59:59.939000003Z[0m [INFO] LATTICE-L23-MULTI.nautilus_risk::engine: Stopped[0m
+[1m2022-11-01T23:59:59.939000003Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::execution_client: Backtest execution client stopped[0m
+[1m2022-11-01T23:59:59.939000003Z[0m [INFO] LATTICE-L23-MULTI.nautilus_execution::engine: Stopped[0m
+[1m2026-09-15T15:57:32.138940669Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: =================================================================[0m
+[1m2026-09-15T15:57:32.138945523Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine:  BACKTEST POST-RUN[0m
+[1m2026-09-15T15:57:32.138945968Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: =================================================================[0m
+[1m2026-09-15T15:57:32.138946174Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Run config ID:  None[0m
+[1m2026-09-15T15:57:32.138946696Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Run ID:         c9a3adbf-25c6-42bf-a9a6-ff7a4ebf7996[0m
+[1m2026-09-15T15:57:32.138947183Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Run started:    2026-09-15T15:57:32.135767196Z[0m
+[1m2026-09-15T15:57:32.138947670Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Run finished:   2026-09-15T15:57:32.138922782Z[0m
+[1m2026-09-15T15:57:32.138948215Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Elapsed time:   0 days 00:00:00.003155[0m
+[1m2026-09-15T15:57:32.138948595Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Backtest start: 2022-11-01T23:49:39.146000000Z[0m
+[1m2026-09-15T15:57:32.138949327Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Backtest end:   2022-11-01T23:59:59.939000003Z[0m
+[1m2026-09-15T15:57:32.138949688Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Backtest range: 0 days 00:10:20.793000[0m
+[1m2026-09-15T15:57:32.138950056Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Iterations: 408[0m
+[1m2026-09-15T15:57:32.138950533Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Total events: 12[0m
+[1m2026-09-15T15:57:32.138950822Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Total orders: 4[0m
+[1m2026-09-15T15:57:32.138951177Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Total positions: 2[0m
+[1m2026-09-15T15:57:32.138975114Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: =================================================================[0m
+[1m2026-09-15T15:57:32.138975416Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine:  PORTFOLIO PERFORMANCE[0m
+[1m2026-09-15T15:57:32.138975868Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: =================================================================[0m
+[1m2026-09-15T15:57:32.138976224Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine:  PnL Statistics (USDT)[0m
+[1m2026-09-15T15:57:32.138976912Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: -----------------------------------------------------------------[0m
+[1m2026-09-15T15:57:32.139008136Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Avg Loser:                      NaN[0m
+[1m2026-09-15T15:57:32.139017500Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Avg Winner:                     0.10[0m
+[1m2026-09-15T15:57:32.139017740Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Expectancy:                     0.10[0m
+[1m2026-09-15T15:57:32.139017927Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Max Loser:                      NaN[0m
+[1m2026-09-15T15:57:32.139018108Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Max Winner:                     0.11[0m
+[1m2026-09-15T15:57:32.139018328Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Min Loser:                      NaN[0m
+[1m2026-09-15T15:57:32.139018489Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Min Winner:                     0.09[0m
+[1m2026-09-15T15:57:32.139018648Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: PnL (total):                    0.20[0m
+[1m2026-09-15T15:57:32.139018866Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: PnL% (total):                   0.00[0m
+[1m2026-09-15T15:57:32.139019006Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Win Rate:                       1.00[0m
+[1m2026-09-15T15:57:32.139019254Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: -----------------------------------------------------------------[0m
+[1m2026-09-15T15:57:32.139019616Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine:  PnL Statistics (BTC)[0m
+[1m2026-09-15T15:57:32.139019843Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: -----------------------------------------------------------------[0m
+[1m2026-09-15T15:57:32.139021509Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: PnL (total):                    0.00[0m
+[1m2026-09-15T15:57:32.139021659Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: PnL% (total):                   0.00[0m
+[1m2026-09-15T15:57:32.139021857Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: -----------------------------------------------------------------[0m
+[1m2026-09-15T15:57:32.139022405Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine:  PnL Statistics (ETH)[0m
+[1m2026-09-15T15:57:32.139022609Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: -----------------------------------------------------------------[0m
+[1m2026-09-15T15:57:32.139023895Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: PnL (total):                    0.00[0m
+[1m2026-09-15T15:57:32.139024033Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: PnL% (total):                   0.00[0m
+[1m2026-09-15T15:57:32.139024837Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: -----------------------------------------------------------------[0m
+[1m2026-09-15T15:57:32.139025061Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine:  Returns Statistics[0m
+[1m2026-09-15T15:57:32.139025209Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: -----------------------------------------------------------------[0m
+[1m2026-09-15T15:57:32.139033743Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Average (Return):               0.01[0m
+[1m2026-09-15T15:57:32.139033974Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Average Loss (Return):          NaN[0m
+[1m2026-09-15T15:57:32.139034102Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Average Win (Return):           0.01[0m
+[1m2026-09-15T15:57:32.139034307Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Profit Factor:                  NaN[0m
+[1m2026-09-15T15:57:32.139034453Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Returns Kurtosis:               NaN[0m
+[1m2026-09-15T15:57:32.139034723Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Returns Skewness:               NaN[0m
+[1m2026-09-15T15:57:32.139035232Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Returns Volatility (252 days):  NaN[0m
+[1m2026-09-15T15:57:32.139035374Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Risk Return Ratio:              NaN[0m
+[1m2026-09-15T15:57:32.139035506Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Sharpe Ratio (252 days):        NaN[0m
+[1m2026-09-15T15:57:32.139035683Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Sortino Ratio (252 days):       NaN[0m
+[1m2026-09-15T15:57:32.139035853Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Tail Ratio:                     NaN[0m
+[1m2026-09-15T15:57:32.139036167Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: -----------------------------------------------------------------[0m
+[1m2026-09-15T15:57:32.139036404Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine:  General Statistics[0m
+[1m2026-09-15T15:57:32.139036571Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: -----------------------------------------------------------------[0m
+[1m2026-09-15T15:57:32.139039672Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: Long Ratio:                     1[0m
+[1m2026-09-15T15:57:32.139039942Z[0m [36m[INFO] LATTICE-L23-MULTI.nautilus_backtest::engine: -----------------------------------------------------------------[0m
+[1m2026-09-15T15:57:32.139115570Z[0m [INFO] LATTICE-L23-MULTI.nautilus_system::kernel: Disposing[0m
+[1m2026-09-15T15:57:32.139117013Z[0m [INFO] LATTICE-L23-MULTI.nautilus_system::trader: Disposing[0m
+[1m2026-09-15T15:57:32.139118583Z[0m [INFO] LATTICE-L23-MULTI.LocalPartialFillStrategy-000: Disposing[0m
+[1m2026-09-15T15:57:32.139125410Z[0m [INFO] LATTICE-L23-MULTI.LocalPartialFillStrategy-000: Disposed[0m
+[1m2026-09-15T15:57:32.139137031Z[0m [INFO] LATTICE-L23-MULTI.LocalPartialFillStrategy-001: Disposing[0m
+[1m2026-09-15T15:57:32.139140097Z[0m [INFO] LATTICE-L23-MULTI.LocalPartialFillStrategy-001: Disposed[0m
+[1m2026-09-15T15:57:32.139141840Z[0m [INFO] LATTICE-L23-MULTI.nautilus_system::trader: Disposed[0m
+[1m2026-09-15T15:57:32.139142556Z[0m [INFO] LATTICE-L23-MULTI.nautilus_backtest::execution_client: Backtest execution client stopped[0m
+[1m2026-09-15T15:57:32.139143180Z[0m [INFO] LATTICE-L23-MULTI.nautilus_execution::engine: Stopped[0m
+[1m2026-09-15T15:57:32.139143452Z[0m [INFO] LATTICE-L23-MULTI.nautilus_risk::engine: Stopped[0m
+[1m2026-09-15T15:57:32.139143672Z[0m [INFO] LATTICE-L23-MULTI.nautilus_execution::order_emulator::emulator: Stopped[0m
+[1m2026-09-15T15:57:32.139147356Z[0m [INFO] LATTICE-L23-MULTI.nautilus_execution::engine: Disposed[0m
+[1m2026-09-15T15:57:32.139148036Z[0m [INFO] LATTICE-L23-MULTI.nautilus_risk::engine: Disposed[0m
+[1m2026-09-15T15:57:32.139149604Z[0m [INFO] LATTICE-L23-MULTI.nautilus_execution::order_emulator::emulator: Disposed[0m
+[1m2026-09-15T15:57:32.139191224Z[0m [INFO] LATTICE-L23-MULTI.nautilus_common::cache: Reset cache[0m
+[1m2026-09-15T15:57:32.139199659Z[0m [INFO] LATTICE-L23-MULTI.nautilus_system::kernel: Disposed[0m
+{'phase': 'L23 deterministic multi-instrument local partial/full lifecycle', 'symbols': ['BTCUSDT.BINANCE', 'ETHUSDT.BINANCE'], 'states': {'BTCUSDT.BINANCE': {'book_deltas': 201, 'submit_requests': 1, 'accepted': 1, 'partial_fills': 1, 'final_fills': 1, 'filled_quantity': 0.002, 'emergency_submitted': 1, 'emergency_filled': 1, 'position_opened': True, 'position_closed': True, 'maker_fills': 2, 'emergency_reduce_only_seen': True, 'errors': 0}, 'ETHUSDT.BINANCE': {'book_deltas': 201, 'submit_requests': 1, 'accepted': 1, 'partial_fills': 1, 'final_fills': 1, 'filled_quantity': 0.002, 'emergency_submitted': 1, 'emergency_filled': 1, 'position_opened': True, 'position_closed': True, 'maker_fills': 2, 'emergency_reduce_only_seen': True, 'errors': 0}}, 'execution': 'local_backtest_only', 'orders_submitted_to_venue': 0, 'status': 'PASS', 'evidence_boundary': 'Two independent NT Strategy instances in one deterministic BacktestEngine; synthetic local fixture, not venue evidence.'}

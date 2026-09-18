@@ -1,0 +1,31 @@
+{
+  "project": "Project Lattice",
+  "gate": "L37_pyo3_testnet_preflight_binding",
+  "status": "PASS_RELEASE_NATIVE",
+  "evidence_boundary": "Release PyO3 binding and local preflight policy only; no live credentialed preflight or order submission.",
+  "verified": {
+    "release_artifact": "target/release/lattice_py.so",
+    "native_module_rebuilt": true,
+    "hedge_hedge_allowed": true,
+    "hedge_netting_rejected": true,
+    "invalid_mode_rejected": true,
+    "python_tests": 30,
+    "rust_workspace_tests": "PASS",
+    "clippy": "PASS",
+    "fmt": "PASS"
+  },
+  "commands": {
+    "native_build": "cargo build -p lattice-py --release",
+    "native_import_probe": "PYTHONPATH=target/release:$PWD .venv-nt-rc4/bin/python native probe",
+    "python_tests": "PYTHONPATH=target/release:$PWD .venv-nt-rc4/bin/python -m pytest tests/test_lattice_py_binding.py tests/test_nt_rc4_formal_testnet_multisymbol.py -q",
+    "rust_tests": "cargo test --workspace",
+    "quality": "cargo clippy --workspace --all-targets -- -D warnings",
+    "format": "cargo fmt --all -- --check"
+  },
+  "limitations": [
+    "Live Python Binance position-mode readback is not yet connected to a credential-free/native preflight orchestrator.",
+    "No live credentialed preflight was executed in this gate.",
+    "No Testnet order was submitted.",
+    "Production readiness remains NOT_READY."
+  ]
+}

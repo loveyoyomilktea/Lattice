@@ -1,0 +1,34 @@
+{
+  "project": "Project Lattice",
+  "gate": "L94_paper_replay_executable_baseline_candidate_cohort",
+  "status": "PASS_PAPER_RESEARCH_NEGATIVE_OBSERVATION",
+  "runner": "scripts/paper_executable_cohort.py",
+  "environment": "Local deterministic Paper/Replay fixture",
+  "cases": 2,
+  "instruments": ["BTC", "ETH"],
+  "candidate_definition": "reservation shift +0.05; executable bid/ask = quantized reservation +/- 0.5 half-spread",
+  "fill_model": "passive BUY fills only when aggressor_side=SELL and trade_price <= quantized quote bid; flatten marked at horizon_mid",
+  "fee_model": {"maker_fee_rate": 0.0002, "flatten_fee_rate": 0.0004},
+  "results": {
+    "baseline": {"cases": 2, "fills": 0, "maker_fee": 0.0, "flatten_fee": 0.0, "mean_adverse_selection_bps": null, "realized_net": 0.0},
+    "candidate": {"cases": 2, "fills": 2, "maker_fee": 0.059816, "flatten_fee": 0.11952000000000002, "mean_adverse_selection_bps": 10.54041736218306, "realized_net": -0.4593359999999869}
+  },
+  "execution_safety": {"default_quote_impact": false, "orders_submitted_to_venue": 0},
+  "interpretation": {
+    "execution_difference_identified": true,
+    "candidate_improvement": false,
+    "promotion_status": "RESEARCH_ONLY_NEGATIVE_OBSERVATION",
+    "note": "Candidate increased synthetic maker fills but adverse selection and fees produced negative realized net. No default promotion."
+  },
+  "quality_gates": {"targeted_tests": "2 passed", "python_full_tests": "67 passed", "py_compile": "PASS", "rust_workspace": "PASS", "cargo_fmt": "PASS", "cargo_clippy_deny_warnings": "PASS", "json_validation": "PASS", "git_diff_check": "PASS"},
+  "limitations": [
+    "Synthetic Paper/Replay fixture only; no historical venue L1/L2 queue data.",
+    "Two cases are insufficient for parameter selection or profitability evidence.",
+    "Baseline no-fill versus candidate fill depends on synthetic trade-price construction.",
+    "Candidate remains research-only; default A&S and queue weight are unchanged.",
+    "Current vectors are not the final universe or system limit.",
+    "Production readiness remains NOT_READY."
+  ],
+  "next_gate": "L95_paper_multisymbol_lifecycle_with_executable_candidate_isolation",
+  "production_readiness": "NOT_READY"
+}

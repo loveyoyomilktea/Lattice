@@ -1,0 +1,125 @@
+{
+  "project": "Project Lattice",
+  "repository_root": "/root/nt-v2-market-maker",
+  "saved_at": "2026-09-12 session checkpoint",
+  "overall_status": "IMPLEMENTATION_IN_PROGRESS",
+  "production_readiness": "NOT_READY",
+  "architecture": {
+    "nt": "NautilusTrader v2.0.0rc4 native Data/Execution/LiveNode boundary",
+    "project": "Rust market-maker core + PyO3 + lifecycle/reconciliation",
+    "strategy_baseline": "A&S core; current-state microprice/OBI contribution; volatility primarily spread; inventory controls center/size/exposure",
+    "execution_policy": "normal post-only maker-only; explicit reduce-only emergency flatten exception"
+  },
+  "signal_six_step_progress": [
+    {
+      "step": 1,
+      "name": "v2 Composite Maker semantics",
+      "status": "PASS_LOCAL",
+      "note": "A&S, fair-value, inventory, spread, grid/risk separation defined"
+    },
+    {
+      "step": 2,
+      "name": "external strategy mapping",
+      "status": "PARTIAL",
+      "note": "A&S/OBI/OFI/volatility/queue ideas mapped; GLFT/VPIN/full queue dynamics remain research"
+    },
+    {
+      "step": 3,
+      "name": "signal foundation",
+      "status": "PASS_LOCAL_NATIVE",
+      "note": "L2 snapshot, microprice, multi-level OBI, normalized OFI, volatility, bounded queue pressure, freshness/sequence gates"
+    },
+    {
+      "step": 4,
+      "name": "unified Quote Planner",
+      "status": "PASS_LOCAL_NATIVE",
+      "note": "unified signal->quote PyO3 boundary forwards OBI/OFI/queue/volatility; formal NT on_quote wiring pending"
+    },
+    {
+      "step": 5,
+      "name": "portfolio risk arbitration",
+      "status": "PASS_LOCAL",
+      "note": "projected gross/net, pending exposure, inventory, admission, lifecycle and reconciliation gates"
+    },
+    {
+      "step": 6,
+      "name": "real Binance L1/L2 A/B and portfolio validation",
+      "status": "RESEARCH_NOT_READY",
+      "note": "read-only/native receipts and lifecycle observations exist; comparative signal A/B and profitability unproven"
+    }
+  ],
+  "latest_verified": [
+    [
+      "L38_live_python_to_native_preflight_path",
+      "PASS_LOCAL_NATIVE, mocked signed Binance snapshot maps dualSidePosition to explicit HEDGE and routes all preflight fields through rebuilt release PyO3 gate; no orders"
+    ],
+    [
+      "L39_signed_testnet_preflight_native_mode",
+      "PASS_TESTNET_READ_ONLY, formal runner signed preflight returned HEDGE, can_trade=true, open_orders=0, nonzero_positions=0; no LiveNode/orders"
+    ],
+    [
+      "L40_live_metadata_to_native_preflight",
+      "PASS_TESTNET_READ_ONLY, live exchangeInfo symbol metadata is validated and passed into rebuilt native PyO3 preflight; signed remote state clean, HEDGE, no orders"
+    ],
+    [
+      "L41_live_metadata_failure_cases",
+      "PASS_LOCAL, duplicate/missing/non-TRADING/wrong-contract/wrong-precision metadata cases fail closed before native preflight acceptance; live signed preflight remains clean"
+    ],
+    [
+      "L42_runtime_fixture_to_live_metadata_scope",
+      "PASS_LOCAL_PLUS_TESTNET_READ_ONLY, preflight receives the runtime-resolved symbol tuple for metadata validation; mocked SOL fixture path verified and live default preflight remains clean"
+    ],
+    [
+      "L43_live_nondefault_symbol_preflight_scope",
+      "PASS_TESTNET_READ_ONLY, explicit SOLUSDT runtime fixture now drives both public metadata/depth companion and signed native preflight; HEDGE and remote terminal clean"
+    ],
+    [
+      "L44_unified_signal_to_quote_native_boundary",
+      "PASS_LOCAL_NATIVE, one native call builds a freshness/sequence-validated signal snapshot and produces a passive QuotePlan with signal sequence audit fields; orders disabled"
+    ],
+    [
+      "L45_unified_signal_forwarding",
+      "PASS_LOCAL_NATIVE, unified boundary forwards OBI/OFI/queue pressure/realized volatility into existing overlay with auditable fields; default A&S parameters and execution unchanged"
+    ],
+    [
+      "L46_signal_overlay_sensitivity_parity",
+      "PASS_LOCAL_NATIVE, nonzero OFI/queue inputs measurably shift reservation versus zero-weight baseline while spread remains unchanged when volatility weight is zero; default behavior unchanged"
+    ],
+    [
+      "L47_normalized_ofi_contract",
+      "PASS_LOCAL_NATIVE, normalized OFI is depth-normalized and clamped to [-1,1], directional, and used by SignalSnapshot; existing raw compute_ofi retained as diagnostic primitive"
+    ]
+  ],
+  "quality": {
+    "python_full_tests": "52 passed at latest signal checkpoint",
+    "rust_workspace_tests": "PASS",
+    "clippy_deny_warnings": "PASS",
+    "cargo_fmt_check": "PASS",
+    "json_validation": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "testnet_boundary": {
+    "latest_readonly": "SOLUSDT explicit fixture preflight PASS; HEDGE; can_trade=true; open_orders=0; nonzero_positions=0",
+    "orders_submitted": 0,
+    "production_connected": false,
+    "new_signal_attribution_started": false
+  },
+  "next_authorized_work": [
+    "Exact Python/Rust contribution parity for normalized OFI, queue pressure, and realized volatility",
+    "Formal NT on_quote receipt-only wiring using unified boundary",
+    "Keep Testnet execution disabled until receipt-only and Paper/Sandbox gates pass",
+    "Do not alter default A&S/quote parameters from small observations"
+  ],
+  "evidence_files": [
+    "L39-signed-testnet-preflight-native-mode.json",
+    "L40-live-metadata-to-native-preflight.json",
+    "L41-live-metadata-failure-cases.json",
+    "L42-runtime-fixture-live-metadata-scope.json",
+    "L43-live-nondefault-symbol-preflight-scope.json",
+    "L44-unified-signal-to-quote-native-boundary.json",
+    "L45-unified-signal-forwarding.json",
+    "L46-signal-overlay-sensitivity-parity.json",
+    "L47-normalized-ofi-contract.json"
+  ],
+  "working_tree_note": "Repository has no commits yet; files remain untracked. git diff --check is clean."
+}

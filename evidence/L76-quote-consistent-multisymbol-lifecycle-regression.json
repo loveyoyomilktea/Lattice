@@ -1,0 +1,35 @@
+{
+  "project": "Project Lattice",
+  "gate": "L76_quote_consistent_multisymbol_lifecycle_regression_after_runtime_state",
+  "status": "PASS_LOCAL_BACKTEST",
+  "evidence_boundary": "Local NT rc4 Backtest fixture only; synthetic L2/fill inputs and quote-derived fills. No venue or production evidence.",
+  "runner": "scripts/nt_rc4_local_multisymbol_unified_quote_fixture.py",
+  "resolved_case": {
+    "symbols": ["BTCUSDT.BINANCE", "ETHUSDT.BINANCE"],
+    "data_elements": 410,
+    "backtest_range": "2022-11-01T23:49:39.146Z to 2022-11-01T23:59:59.939Z",
+    "strategies": 2,
+    "orders": 4,
+    "positions": 2
+  },
+  "lifecycle": {
+    "BTCUSDT.BINANCE": {"book_deltas": 202, "accepted": 1, "partial_fills": 1, "final_fills": 1, "filled_quantity": 0.002, "position_opened": true, "position_closed": true, "emergency_reduce_only_seen": true, "errors": 0},
+    "ETHUSDT.BINANCE": {"book_deltas": 202, "accepted": 1, "partial_fills": 1, "final_fills": 1, "filled_quantity": 0.002, "position_opened": true, "position_closed": true, "emergency_reduce_only_seen": true, "errors": 0}
+  },
+  "verification": {
+    "runner_exit_code": 0,
+    "status_from_runner": "PASS",
+    "orders_submitted_to_real_venue": 0,
+    "python_full_tests": "55 passed",
+    "rust_workspace_tests": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "limitations": [
+    "This is a deterministic local Backtest fixture, not Binance TESTNET or production evidence.",
+    "Quotes and fill prices are synthetic and quote-consistent; no historical venue L1/L2 queue model is implied.",
+    "Small two-symbol fixture is not the final universe or system limit.",
+    "No profitability promotion, parameter tuning, or production approval follows from this regression."
+  ],
+  "production_readiness": "NOT_READY"
+}

@@ -1,0 +1,43 @@
+{
+  "project": "Project Lattice",
+  "gate": "L39_signed_testnet_preflight_native_mode",
+  "status": "PASS_TESTNET_READ_ONLY",
+  "evidence_boundary": "Real Binance Futures TESTNET signed read-only preflight through the formal runner; no LiveNode, ExecutionClient, or order mutation.",
+  "runtime": {
+    "runner": "scripts/nt_rc4_formal_testnet_multisymbol.py",
+    "mode": "--preflight-only",
+    "credentials_file": "/etc/trading-prod/ACCOUNT-A/credentials.env",
+    "credentials_revealed": false,
+    "credentials_file_mode": "0600"
+  },
+  "remote_readback": {
+    "status": "PASS",
+    "can_trade": true,
+    "position_mode": "HEDGE",
+    "hedge_mode": true,
+    "remote_open_orders": 0,
+    "remote_nonzero_positions": 0,
+    "live_node_created": false,
+    "orders_submitted": 0
+  },
+  "public_metadata_companion": {
+    "status": "PASS_PUBLIC_REST_ONLY",
+    "credentials_used": false,
+    "symbols": ["BTCUSDT", "ETHUSDT"],
+    "metadata_and_depth_valid": true,
+    "execution_client": false,
+    "orders_submitted": 0,
+    "evidence_boundary": "Public REST exchangeInfo/depth only; not native WebSocket, execution, fill, or production evidence."
+  },
+  "commands": {
+    "help": "./.venv-nt-rc4/bin/python scripts/nt_rc4_formal_testnet_multisymbol.py --help",
+    "signed_preflight": "./.venv-nt-rc4/bin/python scripts/nt_rc4_formal_testnet_multisymbol.py --preflight-only",
+    "public_metadata": "./.venv-nt-rc4/bin/python scripts/binance_testnet_public_l2_preflight.py"
+  },
+  "limitations": [
+    "This is read-only preflight, not order lifecycle or fill evidence.",
+    "Native call receives metadata_valid=true in the runner; live metadata remains independently evidenced by the public companion probe.",
+    "No Testnet order was submitted.",
+    "Production readiness remains NOT_READY."
+  ]
+}

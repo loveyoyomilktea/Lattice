@@ -1,0 +1,70 @@
+{
+  "project": "Project Lattice",
+  "gate": "L70_explicit_queue_weight_research_comparison",
+  "status": "RESEARCH_RECEIPT",
+  "evidence_boundary": "Local deterministic Rust/PyO3 queue-weight comparison using validated queue context; no execution, venue, profitability, or production evidence.",
+  "input": {
+    "instrument": "BTCUSDT.BINANCE",
+    "quote_side": "BUY",
+    "own_ahead": 2.0,
+    "bid_size": 10.0,
+    "ask_size": 5.0,
+    "trade_qty": 1.0,
+    "same_side_trade": true,
+    "queue_pressure": 0.48333333333333334
+  },
+  "comparison": {
+    "default": {
+      "weights": {"obi": 0.0, "ofi": 0.0, "queue": 0.0, "volatility_spread": 0.0},
+      "reservation_price": 100.75,
+      "spread": 1.9102035960864987,
+      "bid_price": 99.79,
+      "ask_price": 101.71000000000001,
+      "bid_post_only": 1.0,
+      "ask_post_only": 1.0,
+      "reduce_only": 0.0
+    },
+    "zero_weight_control": {
+      "reservation_price": 100.75,
+      "spread": 1.9102035960864987,
+      "bid_price": 99.79,
+      "ask_price": 101.71000000000001
+    },
+    "explicit_queue_weight": {
+      "weights": {"obi": 0.0, "ofi": 0.0, "queue": 0.001, "volatility_spread": 0.0},
+      "reservation_price": 100.75048333333334,
+      "spread": 1.9102035960864987,
+      "bid_price": 99.79,
+      "ask_price": 101.71000000000001,
+      "bid_post_only": 1.0,
+      "ask_post_only": 1.0,
+      "reduce_only": 0.0
+    }
+  },
+  "verified_invariants": {
+    "default_equals_zero_weight_control": true,
+    "explicit_queue_weight_changes_reservation": true,
+    "explicit_queue_weight_changes_spread": false,
+    "prices_unchanged_after_tick_quantization": true,
+    "maker_only_semantics_preserved": true,
+    "default_queue_weight_promoted": false,
+    "orders_submitted": 0,
+    "execution_client": false
+  },
+  "verification": {
+    "targeted_test": "PASS, 1 passed",
+    "python_full_tests": "PASS, 54 passed",
+    "py_compile": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "limitations": [
+    "This is a deterministic research comparison, not venue signal-quality or profitability evidence.",
+    "own_ahead remains a proxy input and is not venue queue-position estimation.",
+    "Queue weight remains disabled in the default path.",
+    "No Testnet orders or fills were submitted.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

@@ -1,0 +1,47 @@
+{
+  "project": "Project Lattice",
+  "gate": "L49_nt_rc4_formal_on_quote_unified_boundary_receipt_only",
+  "status": "PASS_RECEIPT_ONLY",
+  "environment": "Binance Futures TESTNET public market data",
+  "evidence_boundary": "Real NT rc4 LiveNode on_quote QuoteTick callbacks invoke the unified Rust/PyO3 signal-to-quote boundary; no credentials, no ExecutionClient, no order mutation.",
+  "runtime": {
+    "runner": "scripts/nt_rc4_quote_receipt.py",
+    "nt_version": "2.0.0rc4",
+    "nt_source_commit": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d",
+    "execution_client": false,
+    "credentials_used": false,
+    "orders_submitted": 0,
+    "node_exit_code": 0
+  },
+  "receipt": {
+    "callback": "on_quote",
+    "symbols": ["BTCUSDT-PERP.BINANCE", "ETHUSDT-PERP.BINANCE"],
+    "BTCUSDT-PERP.BINANCE": {"quote_updates": 36, "signal_updates": 36, "quote_errors": 0, "signal_errors": 0, "non_passive": 0},
+    "ETHUSDT-PERP.BINANCE": {"quote_updates": 144, "signal_updates": 144, "quote_errors": 0, "signal_errors": 0, "non_passive": 0},
+    "callback_errors": 0,
+    "quantization": "pass",
+    "passivity": "pass",
+    "sequence_audit": "per-instrument monotonic u64 logical sequence; nanosecond event timestamp kept as separate input",
+    "status_function": "PASS_RECEIPT_ONLY"
+  },
+  "quality_verification": {
+    "targeted_and_full_python_tests": "54 passed",
+    "py_compile": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "historical_failures_preserved": [
+    "Initial runner call omitted volatility_spread_weight; fail-closed.",
+    "Corrected argument mapping then exposed zero min_edge; fail-closed.",
+    "Corrected min_edge then exposed f64 nanosecond sequence precision loss; replaced timestamp identity with exact per-instrument logical sequence."
+  ],
+  "limitations": [
+    "QuoteTick receipt is not L2 synchronization or execution lifecycle evidence.",
+    "No orders or fills were submitted; no maker behavior or profitability is proven.",
+    "The configured BTC/ETH symbols are mutable development fixtures, not the final universe or a system limit.",
+    "Paper/Sandbox promotion and controlled order-enabled Testnet remain pending.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

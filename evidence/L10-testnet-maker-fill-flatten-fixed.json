@@ -1,0 +1,33 @@
+{
+  "phase": "L10.4 formal NT rc4 Binance Futures TESTNET maker fill and flatten after terminal-race fix",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "nt_source_commit": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d",
+  "environment": "BINANCE_FUTURES_TESTNET",
+  "account_alias": "ACCOUNT-A",
+  "credential_values_logged": false,
+  "strategy": "FormalTestnetStrategy",
+  "instrument": "BTCUSDT-PERP.BINANCE",
+  "execution_config": {"product_type": "USD_M", "oms_type": "HEDGING", "use_position_ids": true, "use_ws_trading": true},
+  "runtime": {
+    "controlled_duration_seconds": 90,
+    "quote_ticks": 700,
+    "normal_submit_requests": 1,
+    "submitted": 2,
+    "accepted": 2,
+    "filled": 2,
+    "rejected": 0,
+    "canceled": 0,
+    "normal_maker_fill": {"quantity": 0.0010, "price": 78639.20, "commission": 0.01572784, "liquidity_side": "MAKER", "position_side": "LONG"},
+    "flatten_fill": {"quantity": 0.0010, "price": 78639.10, "commission": 0.03145564, "liquidity_side": "TAKER", "reduce_only": true, "position_side": "LONG"},
+    "flatten_submitted": 1,
+    "flatten_filled": 1,
+    "position_closed": 1,
+    "callback_errors": 0,
+    "tracebacks": 0,
+    "expired_cancel_race": 0
+  },
+  "remote_terminal_readback": {"open_orders": 0, "nonzero_positions": 0, "remote_terminal_clean": true},
+  "status": "PASS",
+  "evidence_boundary": "Real formal NT rc4 ExecutionEngine Binance Futures TESTNET maker fill and reduce-only flatten passed for 0.0010 BTC LONG, including PositionClosed and clean remote readback. This does not prove multi-symbol execution, reconnect soak, venue calibration, profitability, or production readiness."
+}

@@ -1,0 +1,57 @@
+{
+  "status": "PASS_LOCAL_UNIVERSE_RISK_INTEGRATION",
+  "startup_metadata_reload": {
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT"
+    ],
+    "result": [
+      true,
+      "refreshed"
+    ]
+  },
+  "runtime_hot_update": {
+    "drain": [
+      true,
+      "applied"
+    ],
+    "remove": [
+      true,
+      "applied"
+    ],
+    "final_symbols": [
+      "ETHUSDT"
+    ]
+  },
+  "venue_drain": {
+    "exercised": false,
+    "status": "NOT_PROVEN",
+    "reason": "no venue or live subscription used"
+  },
+  "risk": {
+    "hedged_allowed": [
+      "allowed",
+      2.0,
+      0.0
+    ],
+    "gross_blocked": [
+      "grossnotionalexceeded",
+      0.0,
+      0.0
+    ]
+  },
+  "reconciliation": {
+    "blocked": [
+      false,
+      "orders_remain"
+    ],
+    "clean": [
+      true,
+      "terminal_clean"
+    ]
+  },
+  "venue_connected": false,
+  "orders_submitted": 0,
+  "production_readiness": "NOT_READY",
+  "evidence_boundary": "local RuntimeUniverse plus native Rust/PyO3 portfolio risk only; no NT LiveNode reconfiguration, venue drain, orders, Testnet, or production evidence"
+}

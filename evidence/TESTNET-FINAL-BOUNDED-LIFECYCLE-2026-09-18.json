@@ -1,0 +1,159 @@
+{
+  "gate": "TESTNET-FINAL-BOUNDED-LIFECYCLE-2026-09-18",
+  "status": "PASS_TESTNET_RECEIPT_ONLY",
+  "environment": "Binance Futures TESTNET",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT"
+  ],
+  "cohort": {
+    "status": "ATTRIBUTION_OBSERVATION_COHORT",
+    "valid_attribution_samples": 3,
+    "configured_symbols": 3,
+    "fixture_conformance": true,
+    "profitability_claim": "NONE"
+  },
+  "states": {
+    "BTCUSDT": {
+      "quote_ticks": 18,
+      "observed_state": {
+        "entry": "filled_maker",
+        "actual_filled_quantity": 0.001,
+        "flatten": "reduce_only_taker",
+        "flatten_filled_quantity": 0.001,
+        "terminal": "flat",
+        "reconnect_mode": "binance-futures-market-streams",
+        "active_position_during_reconnect": false,
+        "fixture_conformance": true,
+        "errors": []
+      },
+      "normal_post_only": true,
+      "normal_reduce_only": false,
+      "flatten_reduce_only": [
+        true
+      ],
+      "entry_reference_mid": 77411.25,
+      "horizon_reference_mid": 77399.65,
+      "remote_readbacks": [],
+      "attribution": {
+        "count": 1,
+        "mean_mid_markout_bps": -1.4984902065275811,
+        "mean_entry_execution_deviation_bps": -0.006459009509387649,
+        "mean_flatten_execution_deviation_bps": -1.5051747650014153,
+        "total_fees": 0.04643743,
+        "total_realized_net": -0.06963743000001164
+      },
+      "errors": []
+    },
+    "ETHUSDT": {
+      "quote_ticks": 27,
+      "observed_state": {
+        "entry": "filled_maker",
+        "actual_filled_quantity": 0.01,
+        "flatten": "reduce_only_taker",
+        "flatten_filled_quantity": 0.01,
+        "terminal": "flat",
+        "reconnect_mode": "binance-futures-market-streams",
+        "active_position_during_reconnect": false,
+        "fixture_conformance": true,
+        "errors": []
+      },
+      "normal_post_only": true,
+      "normal_reduce_only": false,
+      "flatten_reduce_only": [
+        true
+      ],
+      "entry_reference_mid": 2476.665,
+      "horizon_reference_mid": 2476.635,
+      "remote_readbacks": [],
+      "attribution": {
+        "count": 1,
+        "mean_mid_markout_bps": -0.12113063333048814,
+        "mean_entry_execution_deviation_bps": 0.4239572166603808,
+        "mean_flatten_execution_deviation_bps": -0.18169815091877795,
+        "total_fees": 0.014859899999999999,
+        "total_realized_net": -0.01665989999999836
+      },
+      "errors": []
+    },
+    "SOLUSDT": {
+      "quote_ticks": 30,
+      "observed_state": {
+        "entry": "filled_maker",
+        "actual_filled_quantity": 1.0,
+        "flatten": "reduce_only_taker",
+        "flatten_filled_quantity": 1.0,
+        "terminal": "flat",
+        "reconnect_mode": "binance-futures-market-streams",
+        "active_position_during_reconnect": false,
+        "fixture_conformance": true,
+        "errors": []
+      },
+      "normal_post_only": true,
+      "normal_reduce_only": false,
+      "flatten_reduce_only": [
+        true
+      ],
+      "entry_reference_mid": 105.11,
+      "horizon_reference_mid": 105.085,
+      "remote_readbacks": [],
+      "attribution": {
+        "count": 1,
+        "mean_mid_markout_bps": -2.37846066026122,
+        "mean_entry_execution_deviation_bps": -1.9027685282081648,
+        "mean_flatten_execution_deviation_bps": -0.47580530047061453,
+        "total_fees": 0.06305,
+        "total_realized_net": -0.07305000000000511
+      },
+      "errors": []
+    }
+  },
+  "runner_cleanup": {
+    "phase": "L10.11 remote terminal cleanup",
+    "cleanup_authorized": true,
+    "lease_valid": true,
+    "remote_terminal_clean": true,
+    "lifecycle_id": "b9b702f834f4",
+    "owner_token": "e5a2080f380b",
+    "canceled_open_orders": 0,
+    "remaining_open_orders": 0,
+    "foreign_open_orders": 0,
+    "nonzero_positions": 0,
+    "request_budget": {
+      "configured": 20,
+      "used": 8,
+      "remaining": 12,
+      "categories": {
+        "public:GET:/fapi/v1/exchangeInfo": 1,
+        "signed:GET:/fapi/v1/openOrders": 3,
+        "signed:GET:/fapi/v1/positionSide/dual": 1,
+        "signed:GET:/fapi/v2/account": 1,
+        "signed:GET:/fapi/v2/positionRisk": 2
+      }
+    }
+  },
+  "independent_remote_readback": {
+    "canceled_open_orders": 0,
+    "cleanup_authorized": true,
+    "foreign_open_orders": 0,
+    "lease_valid": true,
+    "lifecycle_id": "b9b702f834f4",
+    "nonzero_positions": 0,
+    "owner_token": "e5a2080f380b",
+    "remaining_open_orders": 0,
+    "remote_terminal_clean": true,
+    "request_budget": {
+      "categories": {
+        "signed:GET:/fapi/v1/openOrders": 2,
+        "signed:GET:/fapi/v2/positionRisk": 1
+      },
+      "configured": 20,
+      "remaining": 17,
+      "used": 3
+    }
+  },
+  "orders_submitted": "observed_in_raw_log",
+  "production_readiness": "NOT_READY",
+  "evidence_boundary": "One bounded Testnet lifecycle only; not production, not profitability promotion, not long-duration stability."
+}

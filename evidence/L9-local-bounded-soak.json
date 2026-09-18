@@ -1,0 +1,20 @@
+{
+  "phase": "L9 local bounded lifecycle soak",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4 local BacktestEngine",
+  "runs": {
+    "maker_cancel_lifecycle": 3,
+    "partial_full_fill_and_emergency_flatten": 3,
+    "total": 6
+  },
+  "maker_cancel_result": {
+    "all_runs_passed": true,
+    "per_run": {"book_deltas": 201, "submitted": 1, "accepted": 1, "canceled": 1, "filled": 0, "rejected": 0, "rust_replayed_state": "canceled"}
+  },
+  "fill_flatten_result": {
+    "all_runs_passed": true,
+    "per_run": {"book_deltas": 201, "submitted": 1, "accepted": 1, "partial_fills": 1, "final_fills": 1, "filled_quantity": 0.002, "maker_fills": 2, "emergency_submitted": 1, "emergency_filled": 1, "position_closed": true, "emergency_reduce_only": true}
+  },
+  "status": "PASS",
+  "evidence_boundary": "Six repeated local NT rc4 Backtest lifecycle runs are stable across maker cancel and deterministic fill/flatten paths. This is local bounded soak evidence only; no Paper/Sandbox venue, network reconnect, Binance Testnet, venue calibration, profitability, or production evidence is implied."
+}

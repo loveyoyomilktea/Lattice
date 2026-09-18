@@ -1,0 +1,47 @@
+{
+  "project": "Project Lattice",
+  "gate": "L50_bounded_sandbox_maker_lifecycle_shutdown",
+  "status": "PASS_LOCAL_SANDBOX",
+  "evidence_boundary": "Local NautilusTrader rc4 Environment.SANDBOX simulated maker lifecycle; no real venue order, no credentials, no Testnet execution.",
+  "runtime": {
+    "runner": "scripts/nt_rc4_lattice_sandbox_order.py",
+    "environment": "Environment.SANDBOX",
+    "execution": "SandboxExecutionClientFactory",
+    "node_exit_code": 0,
+    "external_sigterm_required": false,
+    "bounded_timer_seconds": 20
+  },
+  "lifecycle": {
+    "instrument": "BTCUSDT.BINANCE",
+    "book_deltas": 20,
+    "submit_requests": 1,
+    "submitted": 1,
+    "accepted": 1,
+    "canceled": 1,
+    "filled": 0,
+    "rejected": 0,
+    "post_only": true,
+    "reduce_only": false,
+    "errors": []
+  },
+  "verification": {
+    "shutdown_seam_targeted_test": "PASS, 1 passed",
+    "python_full_tests": "PASS, 54 passed",
+    "py_compile": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "change": {
+    "file": "scripts/nt_rc4_lattice_sandbox_order.py",
+    "summary": "Added explicit request_sandbox_shutdown seam and bounded LiveNode shutdown timer; normal maker order semantics unchanged."
+  },
+  "limitations": [
+    "This Sandbox run proves simulated submit/accept/cancel lifecycle only.",
+    "The lifecycle used the existing direct bid price and is not yet a unified signal-to-quote Sandbox execution run.",
+    "No fills, fees, markout, or profitability evidence.",
+    "BTCUSDT is a development fixture, not the final universe or a system limit.",
+    "Testnet order execution and production readiness remain NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

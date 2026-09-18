@@ -1,0 +1,37 @@
+{
+  "project": "Project Lattice",
+  "phase": "LOCAL_PARALLEL_REMEDIATION_BATCH_6",
+  "status": "PASS_LOCAL_BACKPRESSURE_SCOPE",
+  "network_access": "none",
+  "completed": {
+    "backpressure_benchmark": {
+      "status": "PASS_LOCAL_BACKPRESSURE_RECEIPT_ONLY",
+      "symbols": 27,
+      "events_per_symbol": 10000,
+      "queue_size": 64,
+      "submitted_events": 270000,
+      "processed_events": 270000,
+      "dropped_events": 0,
+      "max_queue_depth": 27,
+      "events_per_second": 132862.3252996635,
+      "venue_connected": false,
+      "orders_submitted": 0,
+      "evidence": "evidence/LOCAL-BACKPRESSURE-BENCHMARK-27x10K-latest.json"
+    },
+    "python_full_tests": "104 passed",
+    "rust_quality": "PASS"
+  },
+  "boundaries": [
+    "local bounded queue only",
+    "not NT event-loop/backpressure proof",
+    "not venue/network capacity",
+    "not production readiness"
+  ],
+  "remaining": [
+    "NT event-loop stress",
+    "real long-duration shadow/testnet",
+    "venue rate-limit capacity",
+    "production canary"
+  ],
+  "safety": "Binance manual quarantine remains active; no TESTNET request performed."
+}

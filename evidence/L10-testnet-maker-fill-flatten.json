@@ -1,0 +1,50 @@
+{
+  "phase": "L10.4 formal NT rc4 Binance Futures TESTNET maker fill and flatten",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "nt_source_commit": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d",
+  "environment": "BINANCE_FUTURES_TESTNET",
+  "account_alias": "ACCOUNT-A",
+  "credential_source": "/etc/trading-prod/ACCOUNT-A/credentials.env",
+  "credential_values_logged": false,
+  "strategy": "FormalTestnetStrategy",
+  "instrument": "BTCUSDT-PERP.BINANCE",
+  "execution_config": {
+    "product_type": "USD_M",
+    "oms_type": "HEDGING",
+    "use_position_ids": true,
+    "use_ws_trading": true
+  },
+  "runtime": {
+    "controlled_duration_seconds": 90,
+    "quote_ticks": 484,
+    "normal_submit_requests": 1,
+    "total_submitted_events": 2,
+    "total_accepted_events": 2,
+    "normal_maker_fills": 1,
+    "normal_filled_quantity": 0.0002,
+    "normal_fill_price": 78648.60,
+    "normal_commission": 0.00314594,
+    "normal_liquidity_side": "MAKER",
+    "flatten_submitted": 1,
+    "flatten_filled": 1,
+    "flatten_quantity": 0.0002,
+    "flatten_price": 78647.80,
+    "flatten_commission": 0.00629182,
+    "flatten_liquidity_side": "TAKER",
+    "flatten_reduce_only": true,
+    "position_closed": 1,
+    "callback_errors": 0,
+    "tracebacks": 0,
+    "rejected": 0,
+    "canceled_events": 0
+  },
+  "remote_terminal_readback": {
+    "open_orders": 0,
+    "nonzero_positions": 0,
+    "remote_terminal_clean": true
+  },
+  "classified_warning": "One stop/cancel race warning: Cannot cancel order: state is Expired. No remote order or position remained, but terminal-state handling requires follow-up hardening.",
+  "status": "PASS_WITH_CLASSIFIED_TERMINAL_RACE",
+  "evidence_boundary": "Real formal NT rc4 ExecutionEngine Binance Futures TESTNET maker fill and reduce-only flatten were observed, with PositionClosed and clean remote terminal readback. This is genuine Testnet lifecycle evidence for the observed 0.0002 BTC fill, not a claim of complete multi-fill, reconnect, venue calibration, profitability, or production readiness."
+}

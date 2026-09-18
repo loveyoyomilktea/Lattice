@@ -1,0 +1,34 @@
+{
+  "phase": "L4 deterministic local partial/full fill plus economics observation",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "instrument": "BTCUSDT.BINANCE",
+  "fixture": "NT vendor Binance depth fixture plus two deterministic maker fills and one adverse markout trade",
+  "order": {
+    "side": "BUY",
+    "quantity": "0.002000",
+    "post_only": true,
+    "reduce_only": false
+  },
+  "events": {
+    "book_deltas": 201,
+    "submit_requests": 1,
+    "submitted": 1,
+    "accepted": 1,
+    "partial_fills": 1,
+    "final_fills": 1,
+    "filled_quantity": 0.002,
+    "maker_fills": 2,
+    "rejected": 0,
+    "position_opened": true,
+    "position_closed": false
+  },
+  "economics_observation": {
+    "total_commission": 0.040754,
+    "markout_bps": [0.0, 0.0, -3.4352456200618344],
+    "liquidity_side": "MAKER"
+  },
+  "status": "PARTIAL_PASS_LOCAL_BACKTEST",
+  "runtime_command": "/root/nt-v2-market-maker/.venv-nt-rc4/bin/python scripts/nt_rc4_local_partial_fill.py",
+  "evidence_boundary": "Local NT rc4 BacktestEngine proves deterministic partial/full maker event handling, commission observation, position-open event, and a local markout observation. The fixture is synthetic/local; this is not venue calibration, real Testnet maker economics, profitability, or production evidence. Position close and shutdown cleanup remain separate gates."
+}

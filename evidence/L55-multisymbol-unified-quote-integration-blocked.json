@@ -1,0 +1,37 @@
+{
+  "project": "Project Lattice",
+  "gate": "L55_multisymbol_backtest_unified_quote_integration",
+  "status": "BLOCKED",
+  "evidence_boundary": "Local deterministic Backtest integration attempt only; no Testnet orders and no production implication.",
+  "attempt": {
+    "target": "scripts/nt_rc4_local_partial_fill.py shared by multisymbol runner",
+    "intended_change": "Replace legacy direct best-bid entry with lattice_py.compute_signal_quote_plan output",
+    "failure": "InsufficientExpectedEdge caused by quote-plan price differing from the old synthetic fill fixture price; entry was not accepted and no lifecycle events occurred.",
+    "observed": {
+      "single_runner_exit_code": 1,
+      "multisymbol_runner_exit_code": 1,
+      "btc_submit_requests": 1,
+      "btc_accepted": 0,
+      "eth_submit_requests": 1,
+      "eth_accepted": 0,
+      "filled": false,
+      "positions_opened": false
+    }
+  },
+  "root_cause": "The deterministic TradeTick fixture is hard-coded at the original best bid, while the unified A&S quote plan intentionally produces a different passive bid after fee/edge-aware spread calculation. The fixture and promoted quote path are not price-consistent.",
+  "safety_action": "Reverted the unverified shared Strategy integration; preserved the previously verified L54 direct-bid deterministic lifecycle. No parameter relaxation or synthetic fill fabrication was performed.",
+  "recovery_verification": {
+    "multisymbol_runner_exit_code": 0,
+    "recovered_status": "PASS",
+    "btc_and_eth_each_partial_final_flatten": true,
+    "python_full_tests": "54 passed",
+    "py_compile": "PASS"
+  },
+  "next_work": "Build a separate quote-consistent deterministic fixture/runner whose synthetic fill events are derived from the actual unified quote plan, then verify maker partial/final fill and exact reduce-only flatten without changing default A&S parameters.",
+  "limitations": [
+    "L55 does not prove unified quote integration for the multisymbol Backtest path.",
+    "L54 remains the valid multisymbol direct-bid local Backtest evidence.",
+    "Testnet execution and production readiness remain NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

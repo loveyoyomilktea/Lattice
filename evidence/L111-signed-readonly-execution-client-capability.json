@@ -1,0 +1,52 @@
+{
+  "project": "Project Lattice",
+  "gate": "L111_signed_readonly_preflight_then_execution_client_capability_resolution",
+  "status": "PASS_TESTNET_RECEIPT_ONLY",
+  "runner": "scripts/nt_rc4_l111_execution_capability_receipt.py",
+  "environment": "Binance Futures TESTNET",
+  "configured_fixture_scope": ["BTCUSDT", "ETHUSDT"],
+  "preflight": {
+    "status": "PASS",
+    "can_trade": true,
+    "position_mode": "HEDGE",
+    "remote_open_orders": 0,
+    "remote_nonzero_positions": 0,
+    "metadata_valid": true
+  },
+  "native_node": {
+    "data_client_started": true,
+    "execution_client_started": true,
+    "execution_client_connected": true,
+    "startup_reconciliation": {"order_status_reports": 0, "fill_reports": 0, "position_reports": 0},
+    "l2_events": {"BTCUSDT-PERP.BINANCE": 616, "ETHUSDT-PERP.BINANCE": 155},
+    "trading_stream_reconnect_requests": 3,
+    "trading_stream_reconnect_accepted": 3,
+    "reconnect_endpoint": "binance-futures-trading",
+    "reconnect_triggers": [20, 200, 300],
+    "reconnect_errors": [],
+    "node_exit_code": 0
+  },
+  "safety": {
+    "credentials_used": true,
+    "orders_submitted": 0,
+    "fills_observed": 0,
+    "positions_created": 0,
+    "default_as_parameters_changed": false,
+    "default_queue_weight_changed": false
+  },
+  "post_run_independent_remote_readback": {
+    "remote_open_orders": 0,
+    "remote_nonzero_positions": 0,
+    "position_mode": "HEDGE",
+    "can_trade": true,
+    "metadata_valid": true,
+    "remote_terminal_clean": true
+  },
+  "evidence_boundary": "Native NT rc4 execution-client startup, startup reconciliation, public L2 processing, and bounded trading-stream reconnect capability. No order submit/ack/reject/cancel/fill lifecycle was exercised.",
+  "limitations": [
+    "BTCUSDT and ETHUSDT are mutable development fixtures, not final universe or capacity limit.",
+    "This is not active-position recovery or execution profitability evidence.",
+    "No order-enabled Testnet experiment was started.",
+    "Production readiness remains NOT_READY."
+  ]
+}

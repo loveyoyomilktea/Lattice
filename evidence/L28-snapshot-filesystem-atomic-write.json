@@ -1,0 +1,45 @@
+{
+  "project": "Project Lattice",
+  "gate": "L28_snapshot_filesystem_atomic_write",
+  "status": "PASS_LOCAL",
+  "evidence_boundary": "Local filesystem persistence only; Testnet execution disabled and production not proven.",
+  "implementation": {
+    "module": "crates/lattice-lifecycle/src/persistence.rs",
+    "format": "LATTICE1 encoded snapshot",
+    "write_protocol": [
+      "same-directory .tmp file",
+      "create_new",
+      "complete payload write",
+      "file sync_all",
+      "atomic rename",
+      "parent directory sync_all"
+    ],
+    "read_protocol": "read committed target only; orphan .tmp is never adopted",
+    "restore_entrypoint": "restore_owned_snapshot_file(owner_token, path)"
+  },
+  "verified_cases": [
+    "atomic snapshot write round-trips",
+    "temporary file removed after commit",
+    "orphan temporary file is not adopted",
+    "malformed/nonfinite codec validation remains covered",
+    "complete file batch is decoded before ownership restoration is returned"
+  ],
+  "commands": {
+    "format": "cargo fmt --all -- --check",
+    "tests": "cargo test -p lattice-lifecycle",
+    "quality": "cargo clippy --workspace --all-targets -- -D warnings"
+  },
+  "results": {
+    "lifecycle_tests": 11,
+    "failed_tests": 0,
+    "clippy": "PASS",
+    "fmt": "PASS"
+  },
+  "limitations": [
+    "No crash injection at the exact rename/fsync boundary was performed.",
+    "No runtime NT restore/reconciliation call-path integration yet.",
+    "No Testnet or production evidence.",
+    "The helper is not yet called by an NT runtime restart/reconciliation service."
+  ],
+  "production_readiness": "NOT_READY"
+}

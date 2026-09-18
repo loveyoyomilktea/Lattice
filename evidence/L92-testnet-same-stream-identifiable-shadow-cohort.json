@@ -1,0 +1,44 @@
+{
+  "project": "Project Lattice",
+  "gate": "L92_testnet_same_stream_identifiable_shadow_cohort",
+  "status": "PARTIAL_COHORT_OBSERVATION_ONLY",
+  "runner": "scripts/nt_rc4_testnet_native_l2_receipt.py",
+  "environment": "Binance Futures TESTNET public L2+Trade data",
+  "symbols": ["BTCUSDT-PERP.BINANCE", "ETHUSDT-PERP.BINANCE"],
+  "horizons_ms": [1000, 5000, 15000],
+  "candidate_definition": "baseline reservation + 0.025 * OFI; signal value OBI + 0.25 * OFI",
+  "execution": {"execution_client": false, "credentials_used": false, "orders_submitted": 0, "default_quote_impact": false},
+  "cohort": {
+    "paired_observations": 405,
+    "resolved_variant_labels": 810,
+    "pending_pair_count": 216,
+    "baseline_count": 405,
+    "candidate_count": 405,
+    "same_event_stream": true,
+    "mean_candidate_reservation_delta": 0.0,
+    "candidate_reservation_delta_count": 405,
+    "by_variant": {
+      "baseline": {"count": 405, "mean_directional_markout_bps": 0.02561822076138156},
+      "candidate": {"count": 405, "mean_directional_markout_bps": 0.02561822076138156}
+    }
+  },
+  "integrity": {"callback_errors": 0, "signal_errors": 0, "quote_errors": 0, "crossed": 0, "non_passive": 0, "node_exit_code": 0},
+  "interpretation": {
+    "identifiable_at_field_contract": true,
+    "execution_outcome_identifiable": false,
+    "reason": "The candidate reservation field was defined and paired, but executable bid/ask and future-mid path were unchanged; identical markout is not an alpha result.",
+    "promotion_status": "RESEARCH_ONLY",
+    "default_a_s_changed": false,
+    "queue_weight_changed": false
+  },
+  "limitations": [
+    "216 paired observations remain pending at shutdown; all configured horizons are incomplete.",
+    "No orders, fills, maker execution deviation, flatten cost, fees, queue position, or realized net.",
+    "The current candidate is identifiable at the reservation-field contract but not yet identifiable as an execution improvement because executable quotes were intentionally unchanged.",
+    "No signal promotion or default behavior change is authorized.",
+    "Current BTC/ETH symbols are mutable development fixtures, not final universe or system limits.",
+    "Production readiness remains NOT_READY."
+  ],
+  "next_gate": "L93_identifiable_shadow_executable_quote_variant_or_paper_replay",
+  "production_readiness": "NOT_READY"
+}

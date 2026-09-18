@@ -1,0 +1,12 @@
+{
+  "phase": "L11 controlled Testnet delayed-flatten markout observation",
+  "project": "/root/nt-v2-market-maker",
+  "environment": "BINANCE_FUTURES_TESTNET",
+  "instrument": "BTCUSDT-PERP.BINANCE",
+  "configuration": {"entry_quantity": "0.001", "inside_spread": true, "flatten_delay_quote_ticks": 50},
+  "runtime": {"entry_fill": {"qty": "0.0010", "price": "79158.90", "liquidity_side": "MAKER", "commission": "0.01583178"}, "flatten_fill": {"qty": "0.0010", "price": "79176.90", "liquidity_side": "TAKER", "reduce_only": true, "commission": "0.03167076"}, "position_closed": true, "quote_ticks_at_stop": 107, "callback_errors": 0, "tracebacks": 0},
+  "attribution": {"price_move_bps_entry_to_flatten": 2.27390729, "gross_price_pnl": 0.018, "total_fees": 0.04750254, "net_after_fees": -0.02950254},
+  "remote_terminal_readback": {"remaining_open_orders": 0, "nonzero_positions": 0, "remote_terminal_clean": true},
+  "status": "MARKOUT_OBSERVATION_RECEIPT",
+  "evidence_boundary": "A delayed-flatten Testnet observation held the filled BTC exposure for 50 quote ticks before reduce-only flatten. The observed entry-to-flatten price move was favorable by approximately 2.27 bps, but fees exceeded the gross price movement. This is not a formal mid-price markout because no independent reference-price snapshot was persisted at the horizon; it is a controlled lifecycle price-movement observation, not a profitability result."
+}

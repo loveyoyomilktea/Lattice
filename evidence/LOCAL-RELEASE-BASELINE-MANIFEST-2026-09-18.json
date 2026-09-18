@@ -1,0 +1,41 @@
+{
+  "project": "Project Lattice",
+  "release_baseline": "staged-auditable-baseline-2026-09-18",
+  "commit_status": "BLOCKED_MISSING_GIT_IDENTITY",
+  "commit_required_action": "configure repository-local git user.name and user.email before commit",
+  "production_readiness": "NOT_READY",
+  "environment": "development-and-testnet-receipts-only",
+  "tracked_scope": ["Cargo.toml", "Cargo.lock", "README.md", "crates/", "scripts/", "tests/", "docs/", "evidence/", ".hermes/plans/"],
+  "excluded_scope": {"vendor": "external pinned source trees; ignored and recorded by revision", "target": "build output", "credentials": "not tracked"},
+  "pinned_dependencies": {
+    "market-maker-rs": "36899f3e910997400bc95c3a8f3606776c002fbe",
+    "nautilus-trader": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d"
+  },
+  "verification": {
+    "python_pytest": "162 passed",
+    "rust_tests": "passed",
+    "rust_fmt": "passed",
+    "rust_clippy": "passed",
+    "compileall": "passed",
+    "evidence_integrity": "valid=true",
+    "testnet_final_receipt": "PASS_TESTNET_RECEIPT_ONLY",
+    "testnet_remote_terminal_clean": true,
+    "testnet_quarantine_restored": true
+  },
+  "sha256": {
+    "Cargo.toml": "6e6503ca2f2dfd26cca8dc496294d740b770429459a0c261846a4e20b3b85354",
+    "Cargo.lock": "ff9c3dfae4fe86af8412e046252d658bc19df6e851788a6acbd1abaeb67204b1",
+    "README.md": "a7580e658097b30fbb74eb8fa94f068be157559a502dea975d881960ffe615e8",
+    "scripts/binance_rest_safety.py": "33777809a88db5002de3eb948cd261da978e23042edbfbbc9f5d804d22561be8",
+    "scripts/nt_rc4_formal_testnet_multisymbol.py": "f04a745a53d3047bffe79b83f9b6409a07d54efc412b536c6a856a72fd791ee0",
+    "evidence/TESTNET-FINAL-BOUNDED-LIFECYCLE-2026-09-18.json": "322ee0ef1ccd213807e92462f1fe95e373f24d0f30e6befbaa8ea0c300002825"
+  },
+  "external_blockers": [
+    "production/Testnet/account/IAM/egress isolation readback",
+    "provider-side least-privilege API permission verification",
+    "remote watchdog, alerting, production metrics",
+    "deployment and rollback rehearsal",
+    "production read-only canary",
+    "committed release baseline itself is created by the following commit"
+  ]
+}

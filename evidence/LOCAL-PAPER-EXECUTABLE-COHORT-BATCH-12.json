@@ -1,0 +1,53 @@
+{
+  "project": "Project Lattice",
+  "phase": "LOCAL_PAPER_EXECUTABLE_COHORT_BATCH_12",
+  "status": "PASS_LOCAL_RESEARCH_COHORT_OBSERVATION",
+  "paper_cases": 10000,
+  "paper": {
+    "status": "PAPER_RESEARCH_ONLY",
+    "default_quote_impact": false,
+    "fill_model": "passive BUY fills only when aggressor_side=SELL and trade_price <= quantized quote bid; flatten marked at horizon_mid",
+    "fee_model": {
+      "maker_fee_rate": 0.0002,
+      "flatten_fee_rate": 0.0004
+    },
+    "baseline": {
+      "cases": 10000,
+      "fills": 0,
+      "maker_fee": 0.0,
+      "flatten_fee": 0.0,
+      "realized_net": 0.0,
+      "mean_adverse_selection_bps": null
+    },
+    "candidate": {
+      "cases": 10000,
+      "fills": 4000,
+      "maker_fee": 79.67197799999967,
+      "flatten_fee": 160.14395600000046,
+      "realized_net": 1760.1840659999673,
+      "mean_adverse_selection_bps": 0.0
+    }
+  },
+  "shadow_summary": {
+    "paired_observations": 20000,
+    "by_variant": {
+      "baseline": {
+        "count": 20000,
+        "mean_directional_markout_bps": 0.999700069927203
+      },
+      "candidate": {
+        "count": 20000,
+        "mean_directional_markout_bps": 0.999700069927203
+      }
+    },
+    "mean_candidate_reservation_delta": 0.009997999999995642,
+    "candidate_reservation_delta_count": 20000,
+    "promotion_status": "RESEARCH_ONLY",
+    "affects_default_quote": false
+  },
+  "shadow_pending": 0,
+  "default_quote_impact": false,
+  "orders_submitted": 0,
+  "venue_connected": false,
+  "evidence_boundary": "local Paper/Shadow paired observation only; not Testnet execution, profitability, or promotion evidence"
+}

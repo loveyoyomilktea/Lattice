@@ -1,0 +1,22 @@
+{
+  "project": "Project Lattice",
+  "gate": "L103_adapter_safe_live_testnet_preloaded_multisymbol_subscription_receipt",
+  "status": "PASS_TESTNET_RECEIPT_ONLY",
+  "runner": "scripts/nt_rc4_l103_live_subscription_receipt.py",
+  "environment": "Binance Futures TESTNET public market data via NT LiveNode/native BinanceDataClient",
+  "symbols": ["BTCUSDT-PERP.BINANCE", "ETHUSDT-PERP.BINANCE"],
+  "events": {"BTCUSDT-PERP.BINANCE": 150, "ETHUSDT-PERP.BINANCE": 85},
+  "subscription_control": {"initial_subscribe_calls": 2, "unsubscribe_calls": 1, "resubscribe_calls": 1, "total_subscribe_calls": 3, "final_registry": {"BTCUSDT-PERP.BINANCE": true, "ETHUSDT-PERP.BINANCE": true}},
+  "errors": [],
+  "shutdown": {"bounded_duration_secs": 20, "self_shutdown": true, "node_exit_code": 0},
+  "execution": {"execution_client": false, "credentials_used": false, "orders_submitted": 0, "remote_state_changed": false},
+  "validation": {"subscription_registry_tests": "3 passed", "python_full_tests": "80 passed", "rust_quality": "PASS"},
+  "evidence_boundary": "Real Binance Futures TESTNET public market data + NT LiveNode native preloaded subscription lifecycle only; not unpreloaded hot-add, fills, profitability, or production evidence.",
+  "limitations": [
+    "Both instruments were preloaded; adapter-level unpreloaded runtime injection remains unavailable/not proven.",
+    "No signed account preflight was required because no execution client or order path was created.",
+    "BTCUSDT and ETHUSDT are mutable development fixtures, not final universe or capacity limit.",
+    "Production readiness remains NOT_READY."
+  ],
+  "next_gate": "L104 TESTNET native L2 receipt with instrument refresh/status polling configuration and runtime-state reconciliation, still zero orders"
+}

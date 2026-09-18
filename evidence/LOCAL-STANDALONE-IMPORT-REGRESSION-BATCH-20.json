@@ -1,0 +1,23 @@
+{
+  "project": "Project Lattice",
+  "phase": "LOCAL_STANDALONE_IMPORT_REGRESSION_BATCH_20",
+  "status": "PASS_LOCAL_STANDALONE_IMPORT_POLICY_GATE",
+  "network_access": "none",
+  "change": {
+    "test": "tests/test_standalone_project_import_paths.py",
+    "policy": "every script using from scripts... must initialize repository root before project-local imports"
+  },
+  "verification": {
+    "standalone_policy_test": "1 passed",
+    "python_full": "119 passed with PYTHONPATH unset",
+    "compileall": "PASS",
+    "evidence_integrity": "valid=true"
+  },
+  "boundaries": [
+    "static/import-path correctness only",
+    "no network or Binance requests",
+    "no execution evidence",
+    "production_readiness remains NOT_READY",
+    "manual quarantine unchanged"
+  ]
+}

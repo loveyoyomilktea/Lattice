@@ -1,0 +1,40 @@
+{
+  "project": "Project Lattice",
+  "gate": "L40_live_metadata_to_native_preflight",
+  "status": "PASS_TESTNET_READ_ONLY",
+  "evidence_boundary": "Real public exchangeInfo plus signed Binance Futures TESTNET account readback routed through release native PyO3 preflight; no LiveNode or order mutation.",
+  "live_result": {
+    "runner": "scripts/nt_rc4_formal_testnet_multisymbol.py",
+    "mode": "--preflight-only",
+    "status": "PASS",
+    "position_mode": "HEDGE",
+    "can_trade": true,
+    "remote_open_orders": 0,
+    "remote_nonzero_positions": 0,
+    "orders_submitted": 0,
+    "live_node_created": false,
+    "metadata_validated_before_native_gate": true,
+    "native_gate_received_live_metadata_result": true
+  },
+  "metadata_policy": {
+    "symbols": ["BTCUSDT", "ETHUSDT"],
+    "status": "TRADING",
+    "contract_type": "PERPETUAL",
+    "quote_asset": "USDT",
+    "price_precision_type": "int",
+    "quantity_precision_type": "int"
+  },
+  "commands": {
+    "preflight": "./.venv-nt-rc4/bin/python scripts/nt_rc4_formal_testnet_multisymbol.py --preflight-only",
+    "python_tests": "PYTHONPATH=target/release:$PWD .venv-nt-rc4/bin/python -m pytest tests/test_lattice_py_binding.py tests/test_nt_rc4_formal_testnet_multisymbol.py -q",
+    "rust_tests": "cargo test --workspace",
+    "quality": "cargo clippy --workspace --all-targets -- -D warnings",
+    "format": "cargo fmt --all -- --check"
+  },
+  "limitations": [
+    "The verified symbol set is a mutable development fixture, not the final universe.",
+    "This is read-only preflight, not order lifecycle/fill evidence.",
+    "No Testnet order was submitted.",
+    "Production readiness remains NOT_READY."
+  ]
+}

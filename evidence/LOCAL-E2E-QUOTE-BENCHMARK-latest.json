@@ -1,0 +1,18 @@
+{
+  "receipt_version": 1,
+  "receipt_type": "local_multi_instrument_quote_callback",
+  "status": "PASS_LOCAL_E2E_QUOTE_BENCHMARK",
+  "symbols": 10,
+  "iterations": 10000,
+  "calls": 100000,
+  "errors": 0,
+  "post_only_results": 100000,
+  "p50_seconds": 2.7990899980068207e-06,
+  "p95_seconds": 5.422160029411316e-06,
+  "p99_seconds": 8.282018825411797e-06,
+  "mean_seconds": 3.617000242229551e-06,
+  "venue_connected": false,
+  "orders_submitted": 0,
+  "production_readiness": "NOT_READY",
+  "evidence_boundary": "Local multi-instrument Python-to-native callback timing only; not venue latency or production capacity."
+}

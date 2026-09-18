@@ -1,0 +1,59 @@
+{
+  "project": "Project Lattice",
+  "gate": "L51_sandbox_unified_signal_quote_maker_lifecycle",
+  "status": "PASS_LOCAL_SANDBOX",
+  "evidence_boundary": "Local NautilusTrader rc4 Environment.SANDBOX simulated maker lifecycle using the unified Rust/PyO3 signal-to-quote boundary; no real venue order, no credentials, no Binance Testnet execution.",
+  "runtime": {
+    "runner": "scripts/nt_rc4_lattice_sandbox_order.py",
+    "environment": "Environment.SANDBOX",
+    "execution": "SandboxExecutionClientFactory",
+    "node_exit_code": 0,
+    "bounded_timer_seconds": 20,
+    "external_sigterm_required": false
+  },
+  "unified_quote_boundary": {
+    "adapter": "compute_sandbox_quote",
+    "native_function": "lattice_py.compute_signal_quote_plan",
+    "updates": 1,
+    "quote_errors": 0,
+    "sequence": 1,
+    "tick_size": 0.01,
+    "min_edge": 0.001,
+    "signal_overlay_weights": {"obi": 0.0, "ofi": 0.0, "queue": 0.0, "volatility_spread": 0.0}
+  },
+  "lifecycle": {
+    "instrument": "BTCUSDT.BINANCE",
+    "book_deltas": 20,
+    "submit_requests": 1,
+    "submitted": 1,
+    "accepted": 1,
+    "canceled": 1,
+    "filled": 0,
+    "rejected": 0,
+    "post_only": true,
+    "reduce_only": false,
+    "errors": [],
+    "status": "PASS"
+  },
+  "verification": {
+    "targeted_unified_quote_test": "PASS, 1 passed",
+    "sandbox_runner": "PASS, exit code 0",
+    "python_full_tests": "PASS, 54 passed",
+    "py_compile": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "historical_debugging": [
+    "Initial adapter omitted volatility_spread_weight; targeted test caught TypeError.",
+    "Corrected argument count then targeted test caught invalid parameter mapping; min_edge and maker fee/tick ordering were made explicit.",
+    "Final targeted adapter test and real Sandbox lifecycle both passed."
+  ],
+  "limitations": [
+    "Sandbox simulated lifecycle has zero fills; no fees, markout, adverse selection, or realized net evidence.",
+    "Signal overlay weights are explicitly zero, so this proves boundary wiring and baseline preservation, not signal improvement.",
+    "BTCUSDT is a mutable development fixture, not final universe or system limit.",
+    "Testnet order execution and production readiness remain NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

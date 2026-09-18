@@ -1,0 +1,493 @@
+{
+  "project": "Project Lattice",
+  "repository_root": "/root/nt-v2-market-maker",
+  "saved_at": "2026-09-13 latest checkpoint before next session",
+  "overall_status": "IMPLEMENTATION_IN_PROGRESS",
+  "production_readiness": "NOT_READY",
+  "execution_safety": {
+    "testnet_orders_enabled": "historically_enabled_only_for_bounded_experiments; currently_stopped",
+    "last_receipt_orders_submitted": 2,
+    "last_order_enabled_experiment": "L86_testnet_trading_stream_reconnect_active_position_flatten",
+    "last_experiment_remote_terminal_clean": true,
+    "production_connected": false,
+    "default_queue_weight_promoted": false,
+    "default_as_parameters_changed": false
+  },
+  "architecture": {
+    "nt": "NautilusTrader v2.0.0rc4 native Data/Execution/LiveNode boundary",
+    "project": "Rust lattice-core + PyO3 + lifecycle/reconciliation",
+    "strategy_baseline": "A&S core; current microprice/OBI fair-value contribution; volatility primarily spread; inventory controls reservation/exposure",
+    "execution_policy": "normal post-only maker-only; explicit reduce-only taker emergency flatten exception"
+  },
+  "completed_recent_gates": [
+    {
+      "gate": "L48_python_rust_signal_contribution_parity",
+      "status": "PASS_LOCAL_NATIVE",
+      "evidence": "evidence/L48-python-rust-signal-contribution-parity.json"
+    },
+    {
+      "gate": "L49_nt_rc4_formal_on_quote_unified_boundary_receipt_only",
+      "status": "PASS_RECEIPT_ONLY",
+      "evidence": "evidence/L49-nt-rc4-formal-on-quote-unified-boundary-receipt-only.json",
+      "note": "Real Binance Futures TESTNET QuoteTick on_quote; BTC/ETH updates; no execution client/orders."
+    },
+    {
+      "gate": "L50_bounded_sandbox_maker_lifecycle_shutdown",
+      "status": "PASS_LOCAL_SANDBOX",
+      "evidence": "evidence/L50-bounded-sandbox-maker-lifecycle-shutdown.json"
+    },
+    {
+      "gate": "L51_sandbox_unified_signal_quote_maker_lifecycle",
+      "status": "PASS_LOCAL_SANDBOX",
+      "evidence": "evidence/L51-sandbox-unified-signal-quote-maker-lifecycle.json"
+    },
+    {
+      "gate": "L52_sandbox_maker_entry_flatten_lifecycle_gate",
+      "status": "PASS_LOCAL_SANDBOX",
+      "evidence": "evidence/L52-sandbox-maker-entry-flatten-lifecycle.json",
+      "note": "One complete maker fill plus reduce-only flatten; not a partial-entry sample."
+    },
+    {
+      "gate": "L53_deterministic_partial_full_maker_fill_flatten",
+      "status": "PASS_LOCAL_BACKTEST",
+      "evidence": "evidence/L53-deterministic-partial-full-maker-fill-flatten.json"
+    },
+    {
+      "gate": "L54_multisymbol_deterministic_partial_full_maker_fill_flatten",
+      "status": "PASS_LOCAL_BACKTEST",
+      "evidence": "evidence/L54-multisymbol-deterministic-partial-full-maker-fill-flatten.json"
+    },
+    {
+      "gate": "L55_multisymbol_backtest_unified_quote_integration",
+      "status": "BLOCKED",
+      "evidence": "evidence/L55-multisymbol-unified-quote-integration-blocked.json",
+      "root_cause": "Legacy synthetic fill fixture used original best-bid prices and lacked initial ask side; unified fee-aware quote path generated a different passive bid.",
+      "safety_action": "Unverified shared integration was reverted; L54 legacy receipt preserved."
+    },
+    {
+      "gate": "L56_quote_consistent_multisymbol_unified_partial_full_lifecycle",
+      "status": "PASS_LOCAL_BACKTEST",
+      "evidence": "evidence/L56-quote-consistent-multisymbol-unified-partial-full-lifecycle.json",
+      "note": "Isolated fixture derives synthetic fill prices from actual unified quote plan."
+    },
+    {
+      "gate": "L57_quote_path_precision_separation",
+      "status": "PASS_LOCAL_BACKTEST",
+      "evidence": "evidence/L57-quote-path-precision-separation.json"
+    },
+    {
+      "gate": "L58_signal_overlay_research_receipt",
+      "status": "RESEARCH_RECEIPT",
+      "evidence": "evidence/L58-signal-overlay-research-receipt.json"
+    },
+    {
+      "gate": "L59_multivector_signal_overlay_research",
+      "status": "RESEARCH_RECEIPT",
+      "evidence": "evidence/L59-multivector-signal-overlay-research.json"
+    },
+    {
+      "gate": "L60_multisymbol_signal_state_isolation",
+      "status": "PASS_LOCAL_NATIVE",
+      "evidence": "evidence/L60-multisymbol-signal-state-isolation.json"
+    },
+    {
+      "gate": "L61_nt_rc4_multisymbol_on_quote_signal_state_isolation",
+      "status": "PASS_RECEIPT_ONLY",
+      "evidence": "evidence/L61-nt-rc4-multisymbol-on-quote-signal-state.json"
+    },
+    {
+      "gate": "L62_nt_rc4_multisymbol_l2_signal_state_isolation",
+      "status": "PASS_NATIVE_TESTNET_L2_RECEIPT_ONLY",
+      "evidence": "evidence/L62-nt-rc4-multisymbol-l2-signal-state-isolation.json"
+    },
+    {
+      "gate": "L63_nt_testnet_l2_per_instrument_history_signals",
+      "status": "PASS_NATIVE_TESTNET_L2_RECEIPT_ONLY",
+      "evidence": "evidence/L63-nt-testnet-l2-per-instrument-history-signals.json"
+    },
+    {
+      "gate": "L64_nt_testnet_l2_trade_receipt_per_instrument",
+      "status": "PASS_NATIVE_TESTNET_L2_TRADE_RECEIPT_ONLY",
+      "evidence": "evidence/L64-nt-testnet-l2-trade-receipt.json"
+    },
+    {
+      "gate": "L65_trade_side_relative_to_passive_quote_contract",
+      "status": "PASS_LOCAL_RESEARCH_CONTRACT",
+      "evidence": "evidence/L65-trade-side-relative-quote-contract.json"
+    },
+    {
+      "gate": "L66_queue_context_pyo3_contract",
+      "status": "PASS_LOCAL_NATIVE_RESEARCH_CONTRACT",
+      "evidence": "evidence/L66-queue-context-pyo3-contract.json"
+    },
+    {
+      "gate": "L67_nt_testnet_queue_context_proxy_receipt",
+      "status": "PASS_NATIVE_TESTNET_L2_TRADE_RECEIPT_ONLY",
+      "evidence": "evidence/L67-nt-testnet-queue-context-proxy-receipt.json"
+    },
+    {
+      "gate": "L68_queue_context_fail_closed_validation",
+      "status": "PASS_LOCAL_NATIVE_RESEARCH_CONTRACT",
+      "evidence": "evidence/L68-queue-context-fail-closed-validation.json"
+    },
+    {
+      "gate": "L69_queue_proxy_default_path_separation",
+      "status": "PASS_NATIVE_TESTNET_L2_TRADE_RECEIPT_ONLY",
+      "evidence": "evidence/L69-queue-proxy-default-path-separation.json"
+    },
+    {
+      "gate": "L70_explicit_queue_weight_research_comparison",
+      "status": "RESEARCH_RECEIPT",
+      "evidence": "evidence/L70-explicit-queue-weight-research-comparison.json"
+    },
+    {
+      "gate": "L71_testnet_queue_proxy_direction_distribution",
+      "status": "PASS_NATIVE_TESTNET_L2_TRADE_RECEIPT_ONLY",
+      "evidence": "evidence/L71-testnet-queue-proxy-direction-distribution.json"
+    },
+    {
+      "gate": "L72_queue_direction_overlay_research",
+      "status": "PASS_LOCAL_RESEARCH_CONTRACT",
+      "evidence": "evidence/L72-queue-direction-overlay-research.json"
+    },
+    {
+      "gate": "L73_queue_proxy_statistics_contract",
+      "status": "PASS_NATIVE_TESTNET_L2_TRADE_RECEIPT_ONLY",
+      "evidence": "evidence/L73-queue-proxy-statistics-contract.json"
+    },
+    {
+      "gate": "L74_per_instrument_runtime_quote_state_queue_context_integration",
+      "status": "PASS_NATIVE_TESTNET_L2_TRADE_RECEIPT_ONLY",
+      "evidence": "evidence/L74-per-instrument-runtime-quote-state-queue-context.json",
+      "note": "Independent per-instrument runtime state populated by real TESTNET L2+Trade receipt; no orders."
+    },
+    {
+      "gate": "L75_per_instrument_runtime_quote_state_quote_tick_integration",
+      "status": "PASS_NATIVE_TESTNET_QUOTETICK_RECEIPT_ONLY",
+      "evidence": "evidence/L75-per-instrument-runtime-quote-state-quote-tick.json",
+      "note": "Same ownership state populated by real TESTNET QuoteTick path; no orders."
+    },
+    {
+      "gate": "L76_quote_consistent_multisymbol_lifecycle_regression_after_runtime_state",
+      "status": "PASS_LOCAL_BACKTEST",
+      "evidence": "evidence/L76-quote-consistent-multisymbol-lifecycle-regression.json",
+      "note": "Two independent strategies retained partial/full maker lifecycle and explicit reduce-only emergency flatten."
+    },
+    {
+      "gate": "L77_testnet_public_rest_l2_metadata_preflight",
+      "status": "PASS_PUBLIC_REST_ONLY",
+      "evidence": "evidence/L77-testnet-public-rest-l2-metadata-preflight.json",
+      "note": "BTCUSDT and ETHUSDT metadata/depth snapshots valid; no credentials or execution."
+    },
+    {
+      "gate": "L78_signed_readonly_testnet_account_preflight",
+      "status": "PASS_SIGNED_READ_ONLY_PREFLIGHT",
+      "evidence": "evidence/L78-signed-readonly-testnet-account-preflight.json",
+      "note": "HEDGE mode, canTrade true, zero remote open orders and positions; no order-enabled run started."
+    },
+    {
+      "gate": "L79_testnet_post_only_entry_timeout_cancel_multisymbol",
+      "status": "PASS_TESTNET_MAKER_LIFECYCLE_NO_FILL",
+      "evidence": "evidence/L79-testnet-post-only-entry-timeout-cancel-multisymbol.json",
+      "note": "Both fixture symbols submitted and accepted post-only entries, then canceled after bounded timeout; independent remote state clean."
+    },
+    {
+      "gate": "L80_testnet_partial_entry_terminal_finalize_and_flatten",
+      "status": "PASS_TESTNET_MAKER_FILL_REDUCE_ONLY_FLATTEN",
+      "evidence": "evidence/L80-testnet-partial-entry-terminal-finalize-and-flatten.json",
+      "note": "Both symbols filled as makers and flattened via explicit reduce-only takers; runner self-shutdown and independent remote state clean."
+    },
+    {
+      "gate": "L81_testnet_full_fill_flatten_after_partial_entry_terminal_fix",
+      "status": "PASS_TESTNET_MAKER_FILL_REDUCE_ONLY_FLATTEN",
+      "evidence": "evidence/L81-testnet-full-fill-flatten-after-terminal-fix.json",
+      "note": "Post-fix live full-fill lifecycle self-shutdown verified; partial-entry finalize semantics remain backed by native local regression."
+    },
+    {
+      "gate": "L82_testnet_reconnect_after_entry_partial_fill_flatten",
+      "status": "PASS_TESTNET_RECONNECT_PARTIAL_FILL_FLATTEN",
+      "evidence": "evidence/L82-testnet-reconnect-after-entry-partial-fill-flatten.json",
+      "note": "One market-stream reconnect restored subscriptions; ETH partial entry finalized and flattened; remote state clean."
+    },
+    {
+      "gate": "L83_testnet_repeated_market_reconnect_attempt",
+      "status": "PARTIAL_TESTNET_RECONNECT_OBSERVATION",
+      "evidence": "evidence/L83-testnet-repeated-market-reconnect-attempt.json",
+      "note": "Requested two reconnects but only one triggered due to the second 200-QuoteTick threshold; lifecycle and remote cleanup passed."
+    },
+    {
+      "gate": "L84_testnet_two_market_reconnects_bounded_no_fill_cancel",
+      "status": "PASS_TESTNET_TWO_RECONNECTS_NO_FILL_CANCEL",
+      "evidence": "evidence/L84-testnet-two-market-reconnects-bounded-no-fill-cancel.json",
+      "note": "Both reconnect thresholds reached successfully; both entries canceled after bounded timeout; remote state clean."
+    },
+    {
+      "gate": "L85_testnet_two_market_reconnects_with_active_positions",
+      "status": "PASS_TESTNET_ACTIVE_POSITION_TWO_RECONNECTS_FLATTEN",
+      "evidence": "evidence/L85-testnet-active-position-two-reconnects-flatten.json",
+      "note": "Two market reconnects succeeded while positions were active; both positions later flattened and remote state was clean."
+    },
+    {
+      "gate": "L86_testnet_trading_stream_reconnect_active_position_flatten",
+      "status": "PASS_TESTNET_TRADING_STREAM_RECONNECT_FLATTEN",
+      "evidence": "evidence/L86-testnet-trading-stream-reconnect-active-position-flatten.json",
+      "note": "Trading WS reconnected while active positions existed; both reduce-only flatten orders completed and remote state was clean."
+    },
+    {
+      "gate": "L87_full_system_audit_gap_matrix",
+      "status": "PASS_AUDIT_BASELINE_WITH_PRODUCTION_BLOCKERS",
+      "evidence": "evidence/L87-full-system-audit-gap-matrix.json",
+      "note": "Full component audit completed; next gate is micro-alpha signal contract and shadow attribution schema."
+    },
+    {
+      "gate": "L88_micro_alpha_signal_catalog_shadow_observation_contract",
+      "status": "PASS_LOCAL_RESEARCH_CONTRACT",
+      "evidence": "evidence/L88-micro-alpha-signal-catalog-shadow-contract.json",
+      "note": "Signal evidence statuses and future-mid shadow label validation are defined; default quote impact remains false."
+    },
+    {
+      "gate": "L89_testnet_l2_micro_alpha_shadow_future_mid_cohort",
+      "status": "PASS_NATIVE_TESTNET_L2_SHADOW_OBSERVATION_ONLY",
+      "evidence": "evidence/L89-testnet-l2-micro-alpha-shadow-future-mid-cohort.json",
+      "note": "Real L2+Trade callback path produced per-instrument 1s/5s/15s future-mid labels; incomplete and not alpha-proven."
+    },
+    {
+      "gate": "L90_testnet_frozen_baseline_candidate_shadow_cohort",
+      "status": "PARTIAL_COHORT_OBSERVATION_ONLY",
+      "evidence": "evidence/L90-testnet-frozen-baseline-candidate-shadow-cohort.json",
+      "note": "Same-stream paired labels collected, but candidate did not change execution decision; result is not identifiable and cannot be promoted."
+    },
+    {
+      "gate": "L91_identifiable_shadow_quote_field_candidate",
+      "status": "PASS_LOCAL_IDENTIFIABLE_RESEARCH_CONTRACT",
+      "evidence": "evidence/L91-identifiable-shadow-quote-field-candidate.json",
+      "note": "Candidate changes virtual reservation_price only while preserving executable maker quote semantics; no default impact."
+    },
+    {
+      "gate": "L92_testnet_same_stream_identifiable_shadow_cohort",
+      "status": "PARTIAL_COHORT_OBSERVATION_ONLY",
+      "evidence": "evidence/L92-testnet-same-stream-identifiable-shadow-cohort.json",
+      "note": "405 paired baseline/candidate labels collected on the same L2 stream; reservation-field contract is paired, but executable outcome is not yet identifiable."
+    },
+    {
+      "gate": "L93_identifiable_executable_quote_shadow",
+      "status": "PASS_LOCAL_EXECUTABLE_QUOTE_RESEARCH_CONTRACT",
+      "evidence": "evidence/L93-identifiable-executable-quote-shadow.json",
+      "note": "Reservation center now maps to executable shadow bid/ask with tick/passivity checks; default path remains unchanged."
+    },
+    {
+      "gate": "L94_paper_replay_executable_baseline_candidate_cohort",
+      "status": "PASS_PAPER_RESEARCH_NEGATIVE_OBSERVATION",
+      "evidence": "evidence/L94-paper-replay-executable-baseline-candidate-cohort.json",
+      "note": "Explicit Paper fill model identified candidate fill/cost differences; candidate was negative and remains research-only."
+    },
+    {
+      "gate": "L95_paper_multisymbol_lifecycle_with_executable_candidate_isolation",
+      "status": "PASS_PAPER_LIFECYCLE_RESEARCH_OBSERVATION",
+      "evidence": "evidence/L95-paper-multisymbol-lifecycle-executable-candidate.json",
+      "note": "Two independent instrument states handled candidate partial fills and actual-quantity flatten; candidate remains research-only."
+    },
+    {
+      "gate": "L96_testnet_runtime_metadata_reload_and_atomic_state",
+      "status": "PASS_PUBLIC_REST_RUNTIME_RESOLUTION",
+      "evidence": "evidence/L96-testnet-runtime-metadata-reload-atomic-state.json",
+      "note": "Live TESTNET exchangeInfo resolved requested fixtures with venue filters; runtime hot add/remove remains unproven."
+    },
+    {
+      "gate": "L111_signed_readonly_preflight_then_execution_client_capability_resolution",
+      "status": "PASS_TESTNET_RECEIPT_ONLY",
+      "evidence": "evidence/L111-signed-readonly-execution-client-capability.json",
+      "note": "Fresh signed preflight passed; native rc4 execution client connected and startup reconciliation reported zero orders/fills/positions; three trading-stream reconnects succeeded; no orders submitted."
+    },
+    {
+      "gate": "L116_eliminate_post_event_loop_channel_closed_shutdown_warning_and_repeat_no_fill_cancel",
+      "status": "PASS_TESTNET_REPEATED_NO_FILL_CANCEL_CLEAN_EXIT",
+      "evidence": "evidence/L116-repeated-no-fill-cancel-clean-exit.json",
+      "note": "Two explicit no-fill fixtures completed Accepted -> Canceled -> clean shutdown; remote state independently clean; no channel-closed warning."
+    },
+    {
+      "gate": "L117_repeat_bounded_testnet_fill_flatten_clean_exit_after_timer_cancellation",
+      "status": "PASS_TESTNET_REPEATED_FILL_FLATTEN_CLEAN_EXIT",
+      "evidence": "evidence/L117-repeated-fill-flatten-clean-exit.json",
+      "note": "Two bounded TESTNET maker fill/reduce-only flatten runs exited cleanly; one full and one partial entry; remote state independently clean."
+    },
+    {
+      "gate": "L118_repeat_bounded_partial_fill_flatten_and_no_fill_mixed_lifecycle",
+      "status": "PASS_TESTNET_MIXED_MULTISYMBOL_FILL_FLATTEN_AND_NO_FILL_CLEAN_EXIT",
+      "evidence": "evidence/L118-mixed-multisymbol-fill-no-fill-clean-exit.json",
+      "note": "BTC maker fill/actual-quantity reduce-only flatten and ETH accepted post-only timeout cancel completed concurrently; remote state clean."
+    },
+    {
+      "gate": "L119_mixed_multisymbol_repeat_with_runtime_reconciliation_boundary",
+      "status": "PASS_TESTNET_MIXED_MULTISYMBOL_RECONNECT_RECONCILIATION_CLEAN_EXIT",
+      "evidence": "evidence/L119-mixed-multisymbol-reconnect-reconciliation-clean-exit.json",
+      "note": "BTC maker fill/actual-quantity flatten survived one market-stream reconnect with restored subscriptions; ETH resumed after reconnect and timed out/canceled; startup and remote reconciliation clean."
+    },
+    {
+      "gate": "L120_repeat_mixed_multisymbol_reconnect_reconciliation_clean_exit",
+      "status": "PASS_TESTNET_REPEATED_MIXED_MULTISYMBOL_RECONNECT_RECONCILIATION_CLEAN_EXIT",
+      "evidence": "evidence/L120-repeated-mixed-multisymbol-reconnect-clean-exit.json",
+      "note": "Second independent mixed multisymbol run repeated startup reconciliation, one market reconnect with restored subscriptions/order-book rebuild, BTC maker actual-quantity flatten, ETH no-fill cancel, and remote clean exit."
+    },
+    {
+      "gate": "L121_mixed_multisymbol_reconnect_after_entry_and_remote_state_recheck",
+      "status": "PASS_TESTNET_MIXED_RECONNECT_REMOTE_READBACK_CLEAN_EXIT",
+      "evidence": "evidence/L121-mixed-reconnect-remote-readback-clean-exit.json",
+      "note": "Entry Accepted events triggered independent signed openOrders/positionRisk readbacks; mixed BTC fill/flatten and ETH no-fill cancel survived one market reconnect and exited remotely clean."
+    },
+    {
+      "gate": "L122_repeat_mixed_reconnect_remote_readback_clean_exit",
+      "status": "BLOCKED_TESTNET_SIGNED_PREFLIGHT_HTTP_418",
+      "evidence": "evidence/L122-blocked-testnet-http418-preflight.json",
+      "note": "Two fresh order-enabled attempts failed closed at signed REST preflight with HTTP 418; no LiveNode started, no orders/fills/positions created."
+    }
+  ],
+  "current_code_state": {
+    "new_files": [
+      "scripts/signal_state_store.py",
+      "scripts/queue_context.py",
+      "scripts/queue_proxy_stats.py",
+      "scripts/nt_rc4_multisymbol_signal_state_receipt.py",
+      "scripts/nt_rc4_signal_overlay_receipt.py",
+      "scripts/nt_rc4_queue_context_receipt.py",
+      "scripts/nt_rc4_local_multisymbol_unified_quote_fixture.py",
+      "scripts/runtime_quote_state.py",
+      "scripts/micro_alpha_signals.py",
+      "scripts/micro_alpha_shadow.py",
+      "scripts/micro_alpha_identifiable.py",
+      "scripts/micro_alpha_cohort.py",
+      "scripts/micro_alpha_executable.py",
+      "scripts/paper_executable_cohort.py",
+      "scripts/paper_multisymbol_lifecycle.py",
+      "scripts/runtime_universe.py",
+      "scripts/subscription_control.py",
+      "scripts/reconnect_control.py",
+      "scripts/reconnect_planner.py",
+      "scripts/nt_rc4_l102_preloaded_subscription_receipt.py",
+      "scripts/nt_rc4_l103_live_subscription_receipt.py",
+      "scripts/nt_rc4_l104_refresh_reconciliation_receipt.py",
+      "scripts/nt_rc4_l105_resubscribe_ordering_receipt.py",
+      "scripts/nt_rc4_l106_reconnect_receipt.py",
+      "scripts/nt_rc4_l109_repeated_market_reconnect_receipt.py",
+      "scripts/nt_rc4_l110_repeated_trading_reconnect_receipt.py",
+      "scripts/nt_rc4_l111_execution_capability_receipt.py"
+    ],
+    "modified_runtime": [
+      "scripts/nt_rc4_quote_receipt.py",
+      "scripts/nt_rc4_testnet_native_l2_receipt.py",
+      "scripts/nt_rc4_lattice_sandbox_order.py",
+      "scripts/nt_rc4_lattice_sandbox_open_close.py"
+    ],
+    "modified_tests": [
+      "tests/test_lattice_signals_binding.py",
+      "tests/test_micro_alpha_signals.py",
+      "tests/test_micro_alpha_shadow.py",
+      "tests/test_micro_alpha_cohort.py",
+      "tests/test_micro_alpha_identifiable.py",
+      "tests/test_micro_alpha_executable.py",
+      "tests/test_paper_executable_cohort.py",
+      "tests/test_paper_multisymbol_lifecycle.py",
+      "tests/test_runtime_universe.py",
+      "tests/test_subscription_control.py",
+      "tests/test_reconnect_control.py",
+      "tests/test_reconnect_planner.py"
+    ]
+  },
+  "latest_verified_testnet_l2_trade_receipt": {
+    "runner": "scripts/nt_rc4_testnet_native_l2_receipt.py",
+    "status": "PASS_NATIVE_TESTNET_L2_TRADE_RECEIPT_ONLY",
+    "BTCUSDT-PERP.BINANCE": {
+      "book_deltas": 104,
+      "trade_events": 30,
+      "signal_updates": 104,
+      "quote_updates": 104,
+      "queue_proxy_seen": 104,
+      "queue_proxy_final": 0.5000252581381721,
+      "queue_proxy_positive": 104,
+      "queue_proxy_negative": 0,
+      "queue_proxy_min": 0.48768230193141504,
+      "queue_proxy_max": 0.5159155604683694
+    },
+    "ETHUSDT-PERP.BINANCE": {
+      "book_deltas": 70,
+      "trade_events": 6,
+      "signal_updates": 70,
+      "quote_updates": 70,
+      "queue_proxy_seen": 70,
+      "queue_proxy_final": 0.4996491503825664,
+      "queue_proxy_positive": 70,
+      "queue_proxy_negative": 0,
+      "queue_proxy_min": 0.4996491503825664,
+      "queue_proxy_max": 0.5131893345563143
+    },
+    "orders_submitted": 0,
+    "execution_client": false,
+    "credentials_used": false,
+    "callback_errors": 0,
+    "signal_errors": 0,
+    "quote_errors": 0,
+    "non_passive": 0,
+    "default_quote_queue_weight": 0.0,
+    "queue_proxy_promoted": false,
+    "node_exit_code": 0,
+    "evidence": "evidence/L86-testnet-trading-stream-reconnect-active-position-flatten.json"
+  },
+  "quality_baseline": {
+    "python_full_tests": "96 passed (latest local verification)",
+    "py_compile": "PASS (latest protected REST scripts)",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS",
+    "native_artifact": "target/release/lattice_py loaded with project interpreter"
+  },
+  "next_authorized_work": [
+    "Do not alter default A&S or queue weights from current observations.",
+    "Continue queue proxy research only if needed; require broader stratified samples before promotion.",
+    "L97-L100 runtime universe atomic add/remove, metadata refresh, and live metadata receipt-only gates are complete.",
+    "L101 adapter audit blocked unpreloaded runtime injection; L102-L103 preloaded subscription lifecycle passed, including real TESTNET resubscribe.",
+    "L104 had a resubscribe race and remains historical BLOCKED; L105 fixed ordering and passed.",
+    "L106 single market reconnect passed; L107 historical active-position trading-stream reconnect and flatten was verified; L108 trigger planner passed; L109 three repeated market reconnects passed.",
+    "L110 repeated trading-stream reconnect receipt-only was attempted with data client only; node rejected binance-futures-trading as UnknownEndpoint, so it is BLOCKED and not active-position evidence.",
+    "L111 signed read-only preflight passed; native execution client connected and three trading-stream reconnects succeeded with zero orders; receipt-only, not active-position recovery or execution lifecycle evidence.",
+    "L96 startup metadata resolution is proven against live TESTNET exchangeInfo; runtime hot add/remove is not proven.",
+    "L89-L92 shadow labels and paired cohorts remain incomplete/observation-only; L94-L95 candidate lifecycle remains research-only and must not be promoted.",
+    "Keep receipt-only, local Backtest/Sandbox, Testnet execution, and production evidence separate.",
+    "Before any order-enabled Testnet run, rerun signed read-only preflight, verify Hedge Mode/metadata/open orders/positions, and fail closed on residual state.",
+    "No production approval from current evidence.",
+    "L116 passed with two no-fill/cancel runs; next is repeat bounded Testnet fill/flatten clean exit after timer cancellation.",
+    "L117 passed with repeated full/partial maker fill and actual-quantity reduce-only flatten; next is mixed partial-fill/no-fill lifecycle repetition.",
+    "L118 passed with mixed multisymbol fill/flatten and no-fill cancellation; next is repeated mixed lifecycle with runtime reconciliation boundary.",
+    "L119 passed with one mixed multisymbol market reconnect and startup reconciliation; next is repeated mixed reconnect/reconciliation clean exit.",
+    "L120 passed with two mixed multisymbol reconnect/reconciliation clean exits; next is reconnect-after-entry plus independent remote state recheck.",
+    "L121 passed with point-in-time signed remote readback after entry acceptance; next is repeated mixed reconnect with remote readback.",
+    "L122 is BLOCKED by Binance TESTNET signed REST HTTP 418; retry only after cooldown with fresh preflight, no bypass or order submission.",
+    "Adopted higher-throughput workflow: batch related acceptance criteria into one bounded TESTNET phase; avoid repeated same-lifecycle micro-gates; during Binance IP quarantine do not retry; parallelize local safety/reconciliation/readback/evidence work first.",
+    "Local parallel remediation batch 1 completed: REST safety PASS, 10k-iteration Paper soak receipt PASS, production checklist created; no Binance network calls during batch.",
+    "Local parallel remediation batch 2 completed: supervised Paper restart receipt passed for 3 independent child runs; no Binance network calls.",
+    "Local parallel remediation batch 3 completed: production config/canary/kill-switch guard PASS locally; production operations remain unproven.",
+    "Local parallel remediation batch 4 completed: 100k native quote CPU benchmark PASS with post-only invariants; no venue/network claim.",
+    "Local parallel remediation batch 5 completed: 270k multi-instrument Python-to-PyO3 quote callbacks PASS with p50/p95/p99 receipt; no venue/network claim.",
+    "Local parallel remediation batch 6 completed: bounded 27-symbol local queue stress processed 270k events with zero drops; no NT/venue capacity claim.",
+    "Local parallel remediation batch 7 completed: evidence/handoff integrity checker validates 57 evidence files and guards production status; no network calls.",
+    "Local parallel remediation batch 8 completed: runtime universe + native risk integration PASS locally; no live hot-universe or production claim."
+  ],
+  "important_boundaries": [
+    "BTC/ETH and all current symbol lists are mutable development fixtures, not final universe or system limits.",
+    "L2/Trade receipt proves bounded data and decision processing only, not execution lifecycle or profitability.",
+    "queue proxy uses own_ahead=0 and is not venue queue-position estimation.",
+    "queue proxy is observation-only and not part of default reservation/spread/size logic.",
+    "Existing negative/partial Testnet incidents remain historical evidence and are not erased by later passes.",
+    "No current evidence proves positive realized net after fees or production readiness."
+  ],
+  "working_tree_note": "Repository has no commits yet; files are untracked. Preserve isolation from retired project paths.",
+  "latest_checkpoint": "evidence/PROJECT-LATTICE-CHECKPOINT-2026-09-13-latest.json",
+  "saved_progress": {
+    "latest_gate": "L122_repeat_mixed_reconnect_remote_readback_clean_exit",
+    "latest_status": "BLOCKED_TESTNET_SIGNED_PREFLIGHT_HTTP_418",
+    "latest_evidence": "evidence/L122-blocked-testnet-http418-preflight.json",
+    "next_gate": "L122_retry_after_testnet_http418_cooldown",
+    "saved_at": "2026-09-15 session",
+    "workflow_policy": "BATCHED_PHASE_GATES_NO_REPEATED_TESTNET_MICRO_GATES",
+    "local_parallel_batch": "evidence/LOCAL-PARALLEL-REMEDIATION-BATCH-8.json"
+  }
+}

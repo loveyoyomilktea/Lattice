@@ -1,0 +1,16 @@
+{
+  "receipt_version": 1,
+  "receipt_type": "local_quote_callback",
+  "status": "PASS_LOCAL_NATIVE_QUOTE_BENCHMARK",
+  "iterations": 10000,
+  "errors": 0,
+  "post_only_results": 10000,
+  "reduce_only_results": 0,
+  "elapsed_seconds": 0.03409462398849428,
+  "iterations_per_second": 293301.3721862615,
+  "venue_connected": false,
+  "orders_submitted": 0,
+  "default_parameters_changed": false,
+  "production_readiness": "NOT_READY",
+  "evidence_boundary": "Local Python-to-native quote callback only; no event-loop, venue latency, or production capacity evidence."
+}

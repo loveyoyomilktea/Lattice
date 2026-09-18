@@ -1,0 +1,18 @@
+{
+  "project": "Project Lattice",
+  "gate": "L21_binance_testnet_native_l2_quote_plan_receipt",
+  "status": "PASS_NATIVE_TESTNET_L2_QUOTE_PLAN_RECEIPT_ONLY",
+  "evidence_level": "NT rc4 LiveNode native BinanceDataClient TESTNET receipt-only",
+  "runner": "/root/nt-v2-market-maker/scripts/nt_rc4_testnet_native_l2_receipt.py",
+  "symbols": ["BTCUSDT-PERP.BINANCE", "ETHUSDT-PERP.BINANCE"],
+  "runtime": {"nautilus_trader": "2.0.0rc4", "nt_source_commit": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d", "environment": "SANDBOX", "binance_environment": "TESTNET", "product_type": "USD_M"},
+  "per_instrument": {
+    "BTCUSDT-PERP.BINANCE": {"book_deltas": 125, "native_ready": 125, "signal_updates": 125, "signal_errors": 0, "quote_updates": 125, "quote_errors": 0, "quantized_updates": 125, "non_passive": 0, "admission_updates": 125, "admission_rejections": 0, "crossed": 0, "last_sequence": 426443488081},
+    "ETHUSDT-PERP.BINANCE": {"book_deltas": 85, "native_ready": 85, "signal_updates": 85, "signal_errors": 0, "quote_updates": 85, "quote_errors": 0, "quantized_updates": 85, "non_passive": 0, "admission_updates": 85, "admission_rejections": 0, "crossed": 0, "last_sequence": 426443467755}
+  },
+  "execution": {"credentials_used": false, "execution_client": false, "orders_submitted": 0, "venue_orders": false},
+  "verification": {"runner_exit_code": 0, "py_compile": "PASS", "python_tests": "44 passed", "json_validation": "PASS"},
+  "boundary": "Proves real Binance Futures TESTNET public L2 -> NT native book -> Rust/PyO3 signal -> A&S/overlay quote plan -> per-symbol tick quantization -> L1 passivity -> admission. Does not prove execution, fills, markout, profitability, reconnect, scaling, or production readiness.",
+  "production_readiness": "NOT_READY",
+  "default_quote_change": "BLOCKED"
+}

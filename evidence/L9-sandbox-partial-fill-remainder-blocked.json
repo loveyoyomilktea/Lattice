@@ -1,0 +1,27 @@
+{
+  "phase": "L9 Sandbox partial-fill remainder accounting",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "environment": "Environment.SANDBOX",
+  "strategy": "SandboxOpenCloseStrategy",
+  "instrument": "BTCUSDT.BINANCE",
+  "status": "BLOCKED",
+  "runtime": {
+    "book_deltas": 19,
+    "entry_submitted": 1,
+    "entry_filled_events": 2,
+    "entry_filled_quantity": 0.001,
+    "flatten_submitted": 2,
+    "flatten_filled_events": 1,
+    "flatten_filled_quantity": 0.00022,
+    "flatten_pending_quantity": 0.00078,
+    "position_opened": 1,
+    "position_closed": 1,
+    "maker_fills": 0,
+    "taker_fills": 4,
+    "total_commission": 0.15733196,
+    "errors": []
+  },
+  "blocker": "Sandbox PositionClosed arrived while strategy accounting still showed uncovered flatten remainder and inconsistent fill aggregation; partial-fill continuation and event ordering are not yet safe to promote.",
+  "evidence_boundary": "Sandbox lifecycle defect evidence only. No Testnet or production claim."
+}

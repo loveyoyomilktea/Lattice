@@ -1,0 +1,28 @@
+{
+  "project": "Project Lattice",
+  "phase": "LOCAL_NUMERIC_BOUNDARY_HARDENING_BATCH_15",
+  "status": "PASS_LOCAL_FAIL_CLOSED_NUMERIC_TYPES",
+  "network_access": "none",
+  "finding": {
+    "components": ["scripts/signal_state_store.py", "scripts/runtime_quote_state.py"],
+    "issue": "Python bool values were accepted as numeric signal or queue-context fields",
+    "risk": "invalid typed state could pass finite/non-negative checks and enter runtime state"
+  },
+  "fix": {
+    "behavior": "explicitly reject bool before numeric validation",
+    "regression": "tests/test_numeric_boundary_bool_rejection.py"
+  },
+  "verification": {
+    "targeted": "10 passed",
+    "full_python": "116 passed",
+    "compileall": "PASS",
+    "evidence_integrity": "valid=true"
+  },
+  "boundaries": [
+    "local signal and quote-state typing only",
+    "no venue or Testnet evidence",
+    "default quote impact unchanged",
+    "production_readiness remains NOT_READY",
+    "Binance manual quarantine unchanged"
+  ]
+}

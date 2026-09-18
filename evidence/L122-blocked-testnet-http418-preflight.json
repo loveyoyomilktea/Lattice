@@ -1,0 +1,49 @@
+{
+  "project": "Project Lattice",
+  "gate": "L122_repeat_mixed_reconnect_remote_readback_clean_exit",
+  "status": "BLOCKED_TESTNET_SIGNED_PREFLIGHT_HTTP_418",
+  "environment": "Binance Futures TESTNET",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "fixture_note": "no order-enabled run started",
+  "attempts": [
+    {
+      "attempt": 1,
+      "stage": "signed preflight positionRisk",
+      "http_status": 418,
+      "exception": "urllib.error.HTTPError: HTTP Error 418: I'm a teapot",
+      "orders_submitted": 0,
+      "fills": 0,
+      "positions_created": 0
+    },
+    {
+      "attempt": 2,
+      "stage": "signed preflight openOrders after 30s cooldown",
+      "http_status": 418,
+      "exception": "urllib.error.HTTPError: HTTP Error 418: I'm a teapot",
+      "orders_submitted": 0,
+      "fills": 0,
+      "positions_created": 0
+    }
+  ],
+  "safety": {
+    "fail_closed": true,
+    "livenode_started": false,
+    "credentials_used_for_readonly_preflight": true,
+    "orders_submitted": 0,
+    "remote_state_changed_by_run": false,
+    "production_connected": false
+  },
+  "cleanup": {
+    "runner_process_remaining": false,
+    "remote_cleanup_not_run_because_no_order_enabled_session_started": true
+  },
+  "quality": {
+    "existing_python_suite_last_verified": "94 passed",
+    "rust_workspace_last_verified": "PASS",
+    "code_change_for_l122": false
+  },
+  "limitation": "External Binance TESTNET signed REST HTTP 418 rate-limit/service rejection prevents fresh preflight; no lifecycle evidence collected."
+}

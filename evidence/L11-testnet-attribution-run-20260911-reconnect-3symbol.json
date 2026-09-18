@@ -1,0 +1,90 @@
+{
+  "project": "Project Lattice",
+  "gate": "L11_testnet_attribution_reconnect_3symbol",
+  "evidence_level": "Binance Futures TESTNET",
+  "raw_log": "evidence/L11-testnet-attribution-run-20260911-reconnect-3symbol.log",
+  "fixture_symbols": ["BTCUSDT", "ETHUSDT", "SOLUSDT"],
+  "runtime": {
+    "nt_version": "2.0.0rc4",
+    "nt_source_commit": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d",
+    "flatten_delay_quotes": 25,
+    "reconnect_after_entry": true,
+    "reconnect_endpoint": "binance-futures-trading",
+    "reconnect_count": 1,
+    "normal_post_only": true,
+    "normal_reduce_only": false,
+    "flatten_market": true,
+    "flatten_reduce_only": true
+  },
+  "preflight": {
+    "remote_open_orders": 0,
+    "remote_nonzero_positions": 0,
+    "hedge_mode": true,
+    "can_trade": true,
+    "status": "PASS"
+  },
+  "reconnect_receipt": {
+    "log_reconnect_markers": 2,
+    "log_reconnected_markers": 1,
+    "status": "OBSERVED"
+  },
+  "observations": {
+    "BTCUSDT": {
+      "quote_ticks": 137,
+      "entry_reference_mid": 77701.45,
+      "horizon_reference_mid": 77622.2,
+      "mid_markout_bps": -10.199294865153739,
+      "entry_execution_deviation_bps": -0.006434886350629285,
+      "flatten_execution_deviation_bps": -2.860006544519105,
+      "fees": 0.04658028,
+      "realized_net": -0.1479802799999942,
+      "entry_liquidity": "MAKER",
+      "flatten_liquidity": "TAKER",
+      "errors": []
+    },
+    "ETHUSDT": {
+      "quote_ticks": 113,
+      "entry_reference_mid": 2513.06,
+      "horizon_reference_mid": 2510.185,
+      "mid_markout_bps": -11.440236206059545,
+      "entry_execution_deviation_bps": -0.19896062966951505,
+      "flatten_execution_deviation_bps": -17.588345082135234,
+      "fees": 0.0150491,
+      "realized_net": -0.08744910000000237,
+      "entry_liquidity": "MAKER",
+      "flatten_liquidity": "TAKER",
+      "errors": []
+    },
+    "SOLUSDT": {
+      "quote_ticks": 84,
+      "entry_reference_mid": 101.71,
+      "horizon_reference_mid": 101.665,
+      "mid_markout_bps": -4.424343722346623,
+      "entry_execution_deviation_bps": -0.983187493854184,
+      "flatten_execution_deviation_bps": -5.409924752865472,
+      "fees": 0.06098399,
+      "realized_net": -0.1509839900000034,
+      "entry_liquidity": "MAKER",
+      "flatten_liquidity": "TAKER",
+      "errors": []
+    }
+  },
+  "shutdown": {
+    "runner_exit_code": 0,
+    "remote_terminal_clean": true,
+    "remote_open_orders_after_cleanup": 0,
+    "remote_nonzero_positions_after_cleanup": 0,
+    "status": "PASS"
+  },
+  "interpretation": {
+    "status": "OBSERVATION_ONLY",
+    "samples": 3,
+    "mean_mid_markout_bps": -8.687958264519969,
+    "negative_markout_count": 3,
+    "realized_net_negative_count": 3,
+    "total_realized_net": -0.38641337,
+    "default_quote_change": "BLOCKED",
+    "production_release": "BLOCKED",
+    "note": "Reconnect-after-entry receipt on mutable development fixtures; not a profitability, toxicity calibration, or production PASS."
+  }
+}

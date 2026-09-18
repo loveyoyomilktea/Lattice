@@ -1,0 +1,12 @@
+{
+  "phase": "L11 controlled Testnet formal mid-price markout observation",
+  "project": "/root/nt-v2-market-maker",
+  "environment": "BINANCE_FUTURES_TESTNET",
+  "instrument": "BTCUSDT-PERP.BINANCE",
+  "configuration": {"entry_quantity_target": "0.001", "inside_spread": true, "flatten_delay_quote_ticks": 100},
+  "runtime": {"entry_fills": [{"qty": "0.0008", "price": "78434.30", "commission": "0.01254948"}, {"qty": "0.0002", "price": "78434.30", "commission": "0.00313737"}], "entry_vwap": 78434.30, "entry_reference_mid": 78434.35, "horizon_reference_mid": 78422.15, "flatten_fill": {"qty": "0.0010", "price": "78409.90", "commission": "0.03136396", "liquidity_side": "TAKER", "reduce_only": true}, "position_closed": true, "callback_errors": 0, "tracebacks": 0},
+  "attribution": {"mid_markout_bps": -1.55544095, "gross_price_pnl_vs_entry": -0.0244, "total_fees": 0.04705081, "net_after_fees_vs_entry": -0.07145081},
+  "remote_terminal_readback": {"remaining_open_orders": 0, "nonzero_positions": 0, "remote_terminal_clean": true},
+  "status": "FORMAL_MARKOUT_OBSERVATION_RECEIPT",
+  "evidence_boundary": "This fifth formal markout observation persisted independent entry and horizon quote-mid references over 100 quote ticks. The observed mid-price markout was -1.5554 bps and the realized round trip was negative after flatten and fees. Five observations remain insufficient for a stable toxicity estimate, profitability conclusion, strategy approval, or production readiness."
+}

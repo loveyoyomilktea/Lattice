@@ -1,0 +1,21 @@
+{
+  "phase": "L10.10/L10.11 repeated multi-symbol active-position trading reconnect soak",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "environment": "BINANCE_FUTURES_TESTNET",
+  "account_alias": "ACCOUNT-A",
+  "configured_symbols": ["BTCUSDT", "ETHUSDT"],
+  "fixture_boundary": "Mutable development Testnet fixture only; not final universe or system limit.",
+  "configuration": {"inside_spread": true, "reconnect_after_first_entry": true, "reconnect_endpoint": "binance-futures-trading", "reconnect_count": 3, "quantities": {"BTCUSDT": "0.001", "ETHUSDT": "0.01"}},
+  "reconnect_runtime": {"requests": 3, "accepted": 3, "observed_reconnections": 3, "endpoint": "binance-futures-trading"},
+  "runtime": {
+    "BTCUSDT": {"entry_fill_events": 1, "entry_quantity": "0.0010", "entry_liquidity_side": "MAKER", "flatten_fill_events": 1, "flatten_quantity": "0.0010", "flatten_reduce_only": true, "position_closed": true},
+    "ETHUSDT": {"entry_fill_events": 1, "entry_quantity": "0.010", "entry_liquidity_side": "MAKER", "flatten_fill_events": 1, "flatten_quantity": "0.010", "flatten_reduce_only": true, "position_closed": true},
+    "callback_errors": 0,
+    "tracebacks": 0
+  },
+  "remote_terminal_readback": {"canceled_open_orders": 0, "remaining_open_orders": 0, "nonzero_positions": 0, "remote_terminal_clean": true},
+  "process_exit": "external_bounded_timeout_after_cleanup",
+  "status": "PASS_WITH_CLEANUP_TIMEOUT",
+  "evidence_boundary": "Both configured development fixture symbols completed maker entry and exact reduce-only flatten in one formal Testnet session, with three accepted same-session trading WebSocket reconnects and no callback errors or tracebacks. Remote state was clean. The process was externally time-limited after cleanup, so this is bounded reconnect soak evidence, not long-duration production soak, final universe validation, profitability, or production readiness."
+}

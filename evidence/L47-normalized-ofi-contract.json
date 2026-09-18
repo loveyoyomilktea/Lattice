@@ -1,0 +1,29 @@
+{
+  "project": "Project Lattice",
+  "gate": "L47_normalized_ofi_contract",
+  "status": "PASS_LOCAL_NATIVE",
+  "evidence_boundary": "Local normalized signal contract and release PyO3 verification only; formal NT strategy on_quote and Testnet strategy execution remain unproven.",
+  "contract": {
+    "normalized_ofi": "total best-level OFI divided by cumulative current top depth, clamped to [-1,1]",
+    "raw_ofi": "retained as diagnostic quantity-unit primitive",
+    "signal_snapshot": "uses normalized OFI",
+    "queue_pressure": "bounded [-1,1]",
+    "realized_volatility": "event-window nonnegative value"
+  },
+  "verification": {
+    "normalized_ofi_directional_bounded_test": "PASS",
+    "python_tests": "52 passed",
+    "rust_workspace_tests": "PASS",
+    "release_pyo3_rebuild": "PASS",
+    "clippy": "PASS",
+    "fmt": "PASS",
+    "orders_submitted": 0
+  },
+  "limitations": [
+    "OFI normalization is a local unit contract, not venue-calibrated.",
+    "Exact cross-language contribution parity remains next gate.",
+    "Formal NT on_quote wiring remains pending.",
+    "No Testnet order execution.",
+    "Production readiness remains NOT_READY."
+  ]
+}

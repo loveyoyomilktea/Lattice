@@ -1,0 +1,62 @@
+{
+  "project": "Project Lattice",
+  "gate": "L16_nt_rc4_multi_instrument_native_l2_receipt",
+  "status": "PASS_MULTI_INSTRUMENT_RECEIPT_ONLY",
+  "evidence_level": "local NT rc4 BacktestEngine native L2 receipt-only",
+  "runner": "/root/nt-v2-market-maker/scripts/nt_rc4_l2_multisymbol_receipt.py",
+  "symbols": ["BTCUSDT", "ETHUSDT"],
+  "fixture_source": "BTC depth snapshot/update CSV replayed under separate InstrumentId identities",
+  "per_instrument": {
+    "BTCUSDT.BINANCE": {
+      "book_deltas": 201,
+      "snapshot_seen": true,
+      "native_ready": true,
+      "crossed": 0,
+      "signal_updates": 96,
+      "signal_errors": 0,
+      "quote_updates": 63,
+      "quote_errors": 33,
+      "quantized_updates": 63,
+      "non_passive": 0,
+      "admission_updates": 63,
+      "admission_rejections": 0,
+      "last_error": null
+    },
+    "ETHUSDT.BINANCE": {
+      "book_deltas": 201,
+      "snapshot_seen": true,
+      "native_ready": true,
+      "crossed": 0,
+      "signal_updates": 96,
+      "signal_errors": 0,
+      "quote_updates": 63,
+      "quote_errors": 33,
+      "quantized_updates": 63,
+      "non_passive": 0,
+      "admission_updates": 63,
+      "admission_rejections": 0,
+      "last_error": null
+    }
+  },
+  "execution": {
+    "execution_client": false,
+    "orders_submitted": 0,
+    "venue_contact": false
+  },
+  "verification": {
+    "runner_exit_code": 0,
+    "callback_errors": 0,
+    "python_tests": "44 passed",
+    "cargo_test_workspace": "PASS",
+    "cargo_clippy_deny_warnings": "PASS",
+    "cargo_fmt_check": "PASS",
+    "loaded_pyo3_artifact": "/root/nt-v2-market-maker/target/release/lattice_py.so"
+  },
+  "interpretation": {
+    "proved": "Independent per-InstrumentId native book, signal history, sequence, quote, quantization, passivity, and admission counters in one NT Strategy instance.",
+    "expected_edge_rejections": "33 per fixture instrument; preserved as fail-closed InsufficientExpectedEdge observations.",
+    "not_proved": "Real ETH venue data quality, final universe, scaling limits, Testnet execution, fills, markout, profitability, reconnect, or production readiness."
+  },
+  "production_readiness": "NOT_READY",
+  "default_quote_change": "BLOCKED"
+}

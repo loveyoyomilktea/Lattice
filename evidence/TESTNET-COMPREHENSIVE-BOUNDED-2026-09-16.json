@@ -1,0 +1,99 @@
+{
+  "project": "Project Lattice",
+  "gate": "TESTNET_COMPREHENSIVE_BOUNDED_PHASE_2026-09-16",
+  "status": "PARTIAL_COHORT_OBSERVATION_ONLY",
+  "environment": "Binance Futures TESTNET",
+  "authorization": "explicitly authorized in current session",
+  "configuration": {
+    "symbols": ["BTCUSDT", "ETHUSDT", "SOLUSDT"],
+    "fixture_class": "mutable development fixture; not final universe or capacity",
+    "entry_quantities": {"BTCUSDT": "0.001", "ETHUSDT": "0.01", "SOLUSDT": "1"},
+    "entry_timeout_quotes": 1000,
+    "flatten_delay_quotes": 100,
+    "reconnect_endpoint": "trading",
+    "reconnect_count": 1,
+    "request_budget": 20,
+    "external_hard_timeout_seconds": 600,
+    "retries": 0
+  },
+  "preflight_and_startup": {
+    "fresh_signed_preflight": "PASS",
+    "can_trade": true,
+    "position_mode": "HEDGE",
+    "startup_reconciliation_orders": 0,
+    "startup_reconciliation_fills": 0,
+    "startup_reconciliation_positions": 0,
+    "data_client_connected": true,
+    "execution_client_connected": true,
+    "livenode_started": true
+  },
+  "observed_states": {
+    "BTCUSDT": {
+      "entry": "FILLED_MAKER",
+      "entry_price": 75761.70,
+      "entry_quantity": "0.0010",
+      "entry_liquidity": "MAKER",
+      "flatten": "FILLED_REDUCE_ONLY_TAKER",
+      "flatten_price": 75740.20,
+      "terminal": "FLAT",
+      "fees": 0.04544842,
+      "entry_execution_deviation_bps": 1.4191241165952375,
+      "flatten_execution_deviation_bps": -1.4191241165952375,
+      "adverse_selection_markout_bps": 0.0,
+      "realized_net": -0.06694842000000001,
+      "errors": []
+    },
+    "ETHUSDT": {
+      "entry": "FILLED_MAKER",
+      "entry_price": 2399.01,
+      "entry_quantity": "0.010",
+      "entry_liquidity": "MAKER",
+      "flatten": "FILLED_REDUCE_ONLY_TAKER",
+      "flatten_price": 2398.19,
+      "terminal": "FLAT",
+      "fees": 0.01439078,
+      "entry_execution_deviation_bps": -0.5418608334638846,
+      "flatten_execution_deviation_bps": -2.855505184721778,
+      "adverse_selection_markout_bps": -1.1045624682172472,
+      "realized_net": -0.022590780000001635,
+      "errors": []
+    },
+    "SOLUSDT": {
+      "entry": "NO_FILL",
+      "terminal": "CANCELED",
+      "entry_quantity": "0",
+      "flatten": "NOT_APPLICABLE",
+      "attribution": "NOT_APPLICABLE",
+      "errors": ["entry_timeout"]
+    }
+  },
+  "reconnect": {
+    "endpoint": "binance-futures-trading",
+    "requested": 1,
+    "succeeded": 1,
+    "active_position_present_during_reconnect": true
+  },
+  "termination": {
+    "runner_exit_code": 0,
+    "natural_shutdown": true,
+    "runner_cleanup": {"canceled_open_orders": 0, "remaining_open_orders": 0, "nonzero_positions": 0},
+    "independent_remote_readback": {"open_orders": 0, "nonzero_positions": 0, "remote_state_nonempty": false},
+    "raw_log": "evidence/TESTNET-COMPREHENSIVE-BOUNDED-2026-09-16.log",
+    "independent_readback_receipt": "evidence/TESTNET-COMPREHENSIVE-INDEPENDENT-READBACK-2026-09-16.json"
+  },
+  "classification": {
+    "valid_attribution_samples": 2,
+    "configured_symbols": 3,
+    "fixture_conformance": false,
+    "reason": "BTC/ETH filled and flattened; SOL observed no-fill/cancel, so mixed cohort is incomplete",
+    "profitability_claim": "NONE",
+    "default_as_or_quote_change": "BLOCKED",
+    "production": "NOT_READY"
+  },
+  "boundary": [
+    "This is controlled Testnet lifecycle and reconciliation evidence, not production evidence.",
+    "The two round trips were fee-negative observations; they do not support strategy promotion.",
+    "A clean remote terminal state does not upgrade the incomplete cohort to PASS.",
+    "No conclusion is made about final universe, capacity, long-duration stability, or production readiness."
+  ]
+}

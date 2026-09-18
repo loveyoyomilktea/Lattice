@@ -1,0 +1,54 @@
+{
+  "project": "Project Lattice",
+  "gate": "L75_per_instrument_runtime_quote_state_quote_tick_integration",
+  "status": "PASS_NATIVE_TESTNET_QUOTETICK_RECEIPT_ONLY",
+  "evidence_boundary": "Real NT rc4 Binance Futures TESTNET QuoteTick receipt; per-instrument runtime signal/quote state only. No credentials, ExecutionClient, orders, fills, profitability, or production evidence.",
+  "implementation": {
+    "runner": "scripts/nt_rc4_quote_receipt.py",
+    "state_store": "scripts/runtime_quote_state.py::RuntimeQuoteStateStore",
+    "default_quote_parameters_changed": false,
+    "default_quote_queue_weight": 0.0,
+    "queue_proxy_promoted": false,
+    "queue_context": "null by design for QuoteTick-only path; populated by L2+Trade path L74"
+  },
+  "verification": {
+    "py_compile": "PASS",
+    "testnet_node_exit_code": 0,
+    "status_from_runner": "PASS_RECEIPT_ONLY",
+    "orders_submitted": 0,
+    "execution_client": false,
+    "credentials_used": false,
+    "callback_errors": 0,
+    "BTCUSDT-PERP.BINANCE": {
+      "quote_ticks": 44,
+      "signals": 44,
+      "quotes": 44,
+      "signal_errors": 0,
+      "quote_errors": 0,
+      "non_passive": 0,
+      "last_signal_sequence": 44,
+      "last_quote_sequence": 44,
+      "active_order_id": null,
+      "pending_order_id": null
+    },
+    "ETHUSDT-PERP.BINANCE": {
+      "quote_ticks": 47,
+      "signals": 47,
+      "quotes": 47,
+      "signal_errors": 0,
+      "quote_errors": 0,
+      "non_passive": 0,
+      "last_signal_sequence": 47,
+      "last_quote_sequence": 47,
+      "active_order_id": null,
+      "pending_order_id": null
+    }
+  },
+  "limitations": [
+    "QuoteTick is L1 input and does not prove L2 synchronization or queue-position estimation.",
+    "No order lifecycle, reconciliation, fill, markout, fee, realized-net, or production evidence.",
+    "Current BTC/ETH symbols are mutable development fixtures, not final universe or capacity limit.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

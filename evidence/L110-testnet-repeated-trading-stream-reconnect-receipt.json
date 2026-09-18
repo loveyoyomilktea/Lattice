@@ -1,0 +1,51 @@
+{
+  "project": "Project Lattice",
+  "gate": "L110_testnet_repeated_trading_stream_reconnect_receipt_only",
+  "status": "BLOCKED_TESTNET_CAPABILITY_BOUNDARY",
+  "runner": "scripts/nt_rc4_l110_repeated_trading_reconnect_receipt.py",
+  "environment": "Binance Futures TESTNET public market data via NT rc4 native LiveNode/BinanceDataClient",
+  "configuration": {
+    "symbols": ["BTCUSDT-PERP.BINANCE", "ETHUSDT-PERP.BINANCE"],
+    "reconnect_endpoint": "binance-futures-trading",
+    "requested_reconnects": 3,
+    "trigger_events": [20, 200, 300],
+    "duration_seconds": 45
+  },
+  "observed": {
+    "events": {"BTCUSDT-PERP.BINANCE": 236, "ETHUSDT-PERP.BINANCE": 304},
+    "reconnect_requests_recorded_by_runner": 2,
+    "reconnect_requests_accepted_by_node": 0,
+    "request_log": [
+      {"request_index": 1, "trigger_instrument": "BTCUSDT-PERP.BINANCE", "trigger_events": 20, "runner_recorded": true},
+      {"request_index": 2, "trigger_instrument": "BTCUSDT-PERP.BINANCE", "trigger_events": 200, "runner_recorded": true}
+    ],
+    "exact_node_rejection": "Rejected socket reconnect request for client BINANCE endpoint binance-futures-trading: UnknownEndpoint",
+    "rejection_count_in_log": 2,
+    "runtime_reconciliation": {
+      "BTCUSDT-PERP.BINANCE": {"owned_open_orders": 0, "nonzero_positions": 0, "reconciled": true},
+      "ETHUSDT-PERP.BINANCE": {"owned_open_orders": 0, "nonzero_positions": 0, "reconciled": true}
+    },
+    "final_registry": {"BTCUSDT-PERP.BINANCE": true, "ETHUSDT-PERP.BINANCE": true},
+    "node_exit_code": 0
+  },
+  "execution": {
+    "execution_client": false,
+    "credentials_used": false,
+    "orders_submitted": 0,
+    "remote_account_state_changed": false
+  },
+  "interpretation": {
+    "native_l2_data_receipt": "PASS_RECEIPT_ONLY",
+    "zero_exposure_reconciliation": "PASS_RECEIPT_ONLY",
+    "repeated_trading_stream_reconnect": "BLOCKED_UNKNOWN_ENDPOINT_WITH_DATA_CLIENT_ONLY",
+    "production_readiness": "NOT_READY"
+  },
+  "root_observation": "NT LiveNode with only BinanceDataClient accepts market data and L2 subscriptions, but rejects binance-futures-trading reconnect because no execution/trading-stream client is registered. This is a capability boundary, not a data-stream failure.",
+  "evidence_boundary": "Credential-free public TESTNET control-plane receipt only. It does not prove trading-stream recovery, active-position recovery, execution lifecycle, profitability, or production readiness.",
+  "limitations": [
+    "No execution client was registered by design; no signed account calls or orders were used.",
+    "The runner did not reach the 300-event trigger because the first two requests were rejected by the node endpoint registry.",
+    "BTCUSDT and ETHUSDT are mutable development fixtures, not final universe or system limits."
+  ],
+  "next_gate": "L111_signed_readonly_preflight_then_bounded_repeated_trading_stream_reconnect_with_execution_client_or_explicit_adapter_capability_resolution"
+}

@@ -1,0 +1,107 @@
+{
+  "project": "Project Lattice",
+  "gate": "L124_testnet_mixed_reconnect_remote_readback_clean_exit",
+  "status": "PASS_TESTNET_MULTISYMBOL_RECONNECT_FILL_FLATTEN_CLEAN_EXIT_PARTIAL_FIXTURE",
+  "environment": "Binance Futures TESTNET",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "fixture_note": "mutable development fixture; ETH no-fill expectation was not realized, so this is not a mixed fill/no-fill cohort",
+  "controls": {
+    "LATTICE_TESTNET_NO_FILL_SYMBOLS": "ETHUSDT",
+    "LATTICE_TESTNET_ENTRY_TIMEOUT_QUOTES": "60",
+    "LATTICE_TESTNET_RECONNECT_AFTER_ENTRY": "1",
+    "LATTICE_TESTNET_RECONNECT_ENDPOINT": "market",
+    "LATTICE_TESTNET_RECONNECT_COUNT": "1",
+    "LATTICE_TESTNET_INSIDE_SPREAD": "1"
+  },
+  "runner_receipt": {
+    "phase": "L10.11 formal NT rc4 Binance Futures TESTNET multisymbol",
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT"
+    ],
+    "states": {
+      "BTCUSDT": {
+        "quote_ticks": 44,
+        "normal_post_only": true,
+        "normal_reduce_only": false,
+        "flatten_reduce_only": [
+          true
+        ],
+        "entry_reference_mid": 75920.75,
+        "horizon_reference_mid": 75888.8,
+        "remote_readbacks": [
+          {
+            "open_orders": 1,
+            "nonzero_positions": 0,
+            "remote_state_nonempty": true
+          }
+        ],
+        "attribution": {
+          "count": 1,
+          "mean_mid_markout_bps": -4.20833566580903,
+          "mean_entry_execution_deviation_bps": -0.0329290740673663,
+          "mean_flatten_execution_deviation_bps": -1.0805283520093991,
+          "total_fees": 0.04553634,
+          "total_realized_net": -0.08543633999999418
+        },
+        "errors": []
+      },
+      "ETHUSDT": {
+        "quote_ticks": 19,
+        "normal_post_only": true,
+        "normal_reduce_only": false,
+        "flatten_reduce_only": [
+          true
+        ],
+        "entry_reference_mid": 2408.055,
+        "horizon_reference_mid": 2404.225,
+        "remote_readbacks": [
+          {
+            "open_orders": 2,
+            "nonzero_positions": 0,
+            "remote_state_nonempty": true
+          }
+        ],
+        "attribution": {
+          "count": 1,
+          "mean_mid_markout_bps": -15.904952337051801,
+          "mean_entry_execution_deviation_bps": -24.85408348231113,
+          "mean_flatten_execution_deviation_bps": -9.129761149641606,
+          "total_fees": 0.01441226,
+          "total_realized_net": -0.014812259999999636
+        },
+        "errors": []
+      }
+    }
+  },
+  "cleanup": {
+    "phase": "L10.11 remote terminal cleanup",
+    "canceled_open_orders": 0,
+    "remaining_open_orders": 0,
+    "nonzero_positions": 0,
+    "remote_terminal_clean": true
+  },
+  "preflight_exit": 0,
+  "postflight_exit": 0,
+  "orders_submitted": 4,
+  "live_node_started": true,
+  "remote_terminal_clean": true,
+  "remote_remaining_open_orders": 0,
+  "remote_nonzero_positions": 0,
+  "safety": {
+    "normal_orders_maker_only": true,
+    "flatten_orders_reduce_only": true,
+    "production_connected": false,
+    "default_as_changed": false,
+    "default_queue_weight_changed": false
+  },
+  "evidence_boundary": "TESTNET lifecycle/reconnect/readback evidence; not profitability or production readiness",
+  "logs": [
+    "evidence/L124-preflight.log",
+    "evidence/L124-mixed-reconnect-run.log",
+    "evidence/L124-postflight.log"
+  ]
+}

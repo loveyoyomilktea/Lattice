@@ -1,0 +1,16 @@
+{
+  "phase": "L8 universe removal reconciliation PyO3 binding",
+  "project": "/root/nt-v2-market-maker",
+  "artifact": "target/release/lattice_py.so",
+  "artifact_sha256": "46891d82f2caca041b49df5ea648dfadf0e64bd1762a60b9f30035108d8a70d5",
+  "contracts": {
+    "active_remove": "must_drain_before_removal",
+    "draining_with_owned_orders": "owned_orders_remain",
+    "draining_with_nonzero_position": "nonzero_position_remains",
+    "draining_fully_reconciled": "removed"
+  },
+  "network_calls": 0,
+  "remote_mutations": 0,
+  "status": "PASS",
+  "evidence_boundary": "Python can invoke Rust removal safety through the release PyO3 artifact. This is supplied-snapshot contract evidence only; no remote account read, cancellation, NT hot removal, Testnet, or production evidence is implied."
+}

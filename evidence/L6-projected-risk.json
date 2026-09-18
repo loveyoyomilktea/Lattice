@@ -1,0 +1,19 @@
+{
+  "phase": "L6 projected portfolio exposure",
+  "project": "/root/nt-v2-market-maker",
+  "module": "crates/market-maker-rs/src/risk.rs",
+  "formula": "current_position + pending_buy - pending_sell + candidate_signed_quantity",
+  "checks": {
+    "gross_notional": "PASS",
+    "net_notional": "PASS",
+    "pending_orders_included": "PASS",
+    "candidate_order_included": "PASS",
+    "invalid_mark_fail_closed": "PASS",
+    "invalid_quantity_fail_closed": "IMPLEMENTED",
+    "invalid_limit_fail_closed": "IMPLEMENTED"
+  },
+  "network_calls": 0,
+  "execution_side_effects": 0,
+  "status": "PASS",
+  "evidence_boundary": "Pure Rust projected exposure checks are proven with deterministic tests. No NT execution, venue metadata, remote account state, Testnet, calibration, or production evidence is implied."
+}

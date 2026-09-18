@@ -1,0 +1,21 @@
+{
+  "status": "PASS_LOCAL_RESTART_RECONCILIATION_SUPERVISOR_GATE",
+  "returncode": 0,
+  "tests_passed": 24,
+  "tests_failed": 0,
+  "elapsed_seconds": 0.509796614991501,
+  "scenarios": {
+    "atomic_snapshot_round_trip": true,
+    "orphan_tmp_not_adopted": true,
+    "malformed_batch_rejected_without_partial_restore": true,
+    "foreign_state_keeps_reconciliation_closed": true,
+    "nonzero_position_keeps_reconciliation_closed": true,
+    "mode_mismatch_fails_closed": true,
+    "disconnect_or_sequence_failure_closes_gate": true,
+    "universe_remove_requires_draining_and_reconciliation": true
+  },
+  "venue_connected": false,
+  "orders_submitted": 0,
+  "production_readiness": "NOT_READY",
+  "evidence_boundary": "local Rust lifecycle/reconciliation tests only; not NT LiveNode, venue, Testnet, or production evidence"
+}

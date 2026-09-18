@@ -1,0 +1,28 @@
+{
+  "project": "Project Lattice",
+  "gate": "L44_unified_signal_to_quote_native_boundary",
+  "status": "PASS_LOCAL_NATIVE",
+  "evidence_boundary": "Local release PyO3 signal-to-quote boundary only; no NT strategy order path, Testnet order, profitability, or production evidence.",
+  "implemented": [
+    "compute_signal_quote_plan combines signal snapshot construction and quote-plan invocation",
+    "freshness and sequence validation happen before quote-plan result",
+    "microprice is derived from the authoritative top level",
+    "signal_sequence and signal_obi are returned for audit",
+    "passive quote and existing A&S baseline semantics remain unchanged"
+  ],
+  "verification": {
+    "native_release_artifact": "target/release/lattice_py.so",
+    "unified_boundary_test": "PASS",
+    "python_full_tests": "51 passed",
+    "rust_workspace_tests": "PASS",
+    "clippy": "PASS",
+    "fmt": "PASS",
+    "orders_submitted": 0
+  },
+  "limitations": [
+    "This first slice currently forwards computed OBI into the existing overlay; OFI and queue values are not yet forwarded into the quote overlay.",
+    "Not yet wired into the formal NT strategy on_quote path.",
+    "No Testnet order execution.",
+    "Production readiness remains NOT_READY."
+  ]
+}

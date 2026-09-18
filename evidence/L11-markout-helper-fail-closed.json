@@ -1,0 +1,10 @@
+{
+  "phase": "L11 markout helper input fail-closed gate",
+  "project": "/root/nt-v2-market-maker",
+  "scope": "Research-only accounting",
+  "change": "mid_markout_bps and execution_price_deviation_bps now reject zero, negative, NaN, and infinite references with ValueError",
+  "regression_found": "Invalid zero references previously raised ZeroDivisionError",
+  "tests": {"focused_suite": "13 passed", "full_python_suite": "27 passed", "py_compile": "PASS", "cargo_test": "PASS", "clippy": "PASS", "fmt": "PASS"},
+  "gate_decision": "RESEARCH_ONLY",
+  "evidence_boundary": "This is a data-quality and failure-mode correction only. It does not change default quoting, execution, risk limits, or production status."
+}

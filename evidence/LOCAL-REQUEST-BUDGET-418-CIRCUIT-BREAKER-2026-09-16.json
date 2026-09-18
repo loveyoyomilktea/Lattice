@@ -1,0 +1,34 @@
+{
+  "project": "Project Lattice",
+  "gate": "LOCAL_REQUEST_BUDGET_AND_418_CIRCUIT_BREAKER_2026-09-16",
+  "status": "PASS_LOCAL_SAFETY_REMEDIATION_NO_NETWORK",
+  "changes": {
+    "file": "scripts/binance_rest_safety.py",
+    "request_budget": "added finite process-local RequestBudget; safe_urlopen consumes before network and fails closed when exhausted",
+    "phase_configuration": "overnight bounded child phases explicitly receive LATTICE_BINANCE_REQUEST_BUDGET=20",
+    "circuit_breaker": "HTTP 418/429 persists cooldown and follow-up safe_urlopen is blocked before urllib network call"
+  },
+  "verification": {
+    "rest_safety_tests": "5 passed",
+    "python_full_suite": "123 passed",
+    "compileall": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS",
+    "git_diff_check": "PASS",
+    "network_calls": 0,
+    "evidence_integrity": "valid=true"
+  },
+  "external_gates": {
+    "binance_testnet": "NOT_RUN",
+    "manual_quarantine": true,
+    "orders_submitted": 0,
+    "livenode_started": false
+  },
+  "boundary": [
+    "The budget is a local bounded-process receipt, not venue-side rate-limit proof.",
+    "The default limit is 20 unless an explicit phase overrides it; the overnight phase now sets 20 explicitly.",
+    "No quarantine clearance, Testnet recovery, Paper/Shadow soak, venue lifecycle, attribution, or production claim is made."
+  ],
+  "next_gate": "LOCAL_REQUEST_BUDGET_INTEGRATION_AND_RECOVERY_RUNNER_AUDIT"
+}

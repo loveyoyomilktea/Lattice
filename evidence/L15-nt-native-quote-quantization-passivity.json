@@ -1,0 +1,45 @@
+{
+  "project": "Project Lattice",
+  "gate": "L15_nt_native_quote_quantization_passivity",
+  "status": "PASS_SINGLE_INSTRUMENT_RECEIPT_ONLY",
+  "evidence_level": "local NT rc4 BacktestEngine native L2 receipt-only",
+  "runner": "/root/nt-v2-market-maker/scripts/nt_rc4_l2_receipt.py",
+  "receipt": {
+    "configured_instrument": "BTCUSDT.BINANCE",
+    "book_deltas": 201,
+    "native_snapshot_ready": true,
+    "crossed_book_count": 0,
+    "signal_updates": 96,
+    "quote_plan_updates": 63,
+    "expected_edge_rejections": 33,
+    "quantized_quote_updates": 63,
+    "non_passive_quote_count": 0,
+    "admission_updates": 63,
+    "admission_rejections": 0,
+    "callback_errors": 0,
+    "orders_submitted": 0
+  },
+  "verification": {
+    "runner_exit_code": 0,
+    "python_tests": "44 passed",
+    "cargo_workspace_and_clippy_fmt": "PASS in preceding L14 verification"
+  },
+  "constraints": {
+    "post_overlay_quantization": "PASS; tick_size=0.01 receipt assertion",
+    "l1_passivity": "PASS; bid below current ask and ask above current bid",
+    "normal_order_semantics": "post_only=true, reduce_only=false",
+    "expected_edge_gate": "33 observations remain fail-closed as InsufficientExpectedEdge"
+  },
+  "multi_instrument": {
+    "status": "NOT_PROVEN",
+    "reason": "This runner configured and exercised one BTCUSDT instrument only; no claim is made for multi-symbol state isolation or scaling."
+  },
+  "execution": {
+    "execution_client": false,
+    "venue_contact": false,
+    "orders_submitted": 0
+  },
+  "boundary": "Proves single-instrument native L2 -> signal -> A&S/overlay -> final tick quantization -> L1 passivity -> admission receipt. Does not prove multi-instrument isolation, live/Testnet execution, fills, markout, profitability, reconnect, or production readiness.",
+  "production_readiness": "NOT_READY",
+  "default_quote_change": "BLOCKED"
+}

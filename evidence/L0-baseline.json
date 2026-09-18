@@ -1,0 +1,14 @@
+{
+  "phase": "L0 project governance and baseline",
+  "project": "Project Lattice",
+  "provenance_file": "docs/provenance.json",
+  "baseline_script": "scripts/verify_baseline.sh",
+  "provenance": "PASS",
+  "cargo_test_workspace": "PASS",
+  "cargo_fmt_check": "PASS",
+  "tests_passed": 1,
+  "tests_failed": 0,
+  "execution_enabled": false,
+  "credentials_used": false,
+  "evidence_boundary": "Only the new project's pure Rust baseline and provenance validation are proven. NT integration, execution, fills, Testnet, calibration, profitability, and production readiness remain unproven."
+}

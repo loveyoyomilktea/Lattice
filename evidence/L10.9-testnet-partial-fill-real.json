@@ -1,0 +1,46 @@
+{
+  "phase": "L10.9 real Testnet partial-fill continuation",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "environment": "BINANCE_FUTURES_TESTNET",
+  "account_alias": "ACCOUNT-A",
+  "credential_values_logged": false,
+  "runner": "scripts/nt_rc4_formal_testnet_lifecycle.py",
+  "configuration": {
+    "instrument": "BTCUSDT-PERP.BINANCE",
+    "entry_quantity": 0.010,
+    "entry_price_mode": "best_bid",
+    "normal_post_only": true,
+    "normal_reduce_only": false,
+    "flatten_reduce_only": true
+  },
+  "real_execution": {
+    "entry_order": {
+      "submitted": 1,
+      "accepted": 1,
+      "fill_events": 1,
+      "first_fill_quantity": 0.0010,
+      "remaining_entry_quantity": 0.0090,
+      "liquidity_side": "MAKER"
+    },
+    "flatten_order": {
+      "submitted": 1,
+      "accepted": 1,
+      "fill_events": 2,
+      "fill_quantities": [0.0007, 0.0003],
+      "total_flattened": 0.0010,
+      "liquidity_side": "TAKER"
+    },
+    "position_closed": 1,
+    "callback_errors": 0,
+    "tracebacks": 0,
+    "overflatten": false
+  },
+  "remote_terminal_readback": {
+    "open_orders": 0,
+    "nonzero_positions": 0,
+    "remote_terminal_clean": true
+  },
+  "status": "PARTIAL_PASS",
+  "evidence_boundary": "Fresh real Testnet evidence now proves one partial entry fill (0.001 of a 0.010 maker order), Rust tracker-driven reduce-only flatten for exactly the filled exposure, and a split flatten execution of 0.0007 + 0.0003 without overflattening. The remaining 0.009 entry quantity did not fill during the bounded run and was cleaned up; repeated entry partial-fill continuation to full target remains pending. This does not prove reconnect soak, multi-symbol execution, profitability, or production readiness."
+}

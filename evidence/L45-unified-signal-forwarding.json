@@ -1,0 +1,29 @@
+{
+  "project": "Project Lattice",
+  "gate": "L45_unified_signal_forwarding",
+  "status": "PASS_LOCAL_NATIVE",
+  "evidence_boundary": "Release PyO3 unified signal-to-quote boundary only; not yet formal NT strategy on_quote, Testnet order, profitability, or production evidence.",
+  "forwarded_fields": [
+    "signal_obi",
+    "signal_ofi",
+    "signal_queue_pressure",
+    "signal_realized_volatility"
+  ],
+  "verified": {
+    "single_native_boundary": true,
+    "freshness_sequence_validation_before_quote": true,
+    "passive_quantization_preserved": true,
+    "default_AS_parameters_changed": false,
+    "orders_submitted": 0,
+    "python_tests": 51,
+    "rust_workspace_tests": "PASS",
+    "clippy": "PASS",
+    "fmt": "PASS"
+  },
+  "limitations": [
+    "OFI/queue sensitivity with nonzero overlay weights needs a dedicated parity test.",
+    "Formal NT strategy on_quote wiring remains pending.",
+    "No Testnet order execution.",
+    "Production readiness remains NOT_READY."
+  ]
+}

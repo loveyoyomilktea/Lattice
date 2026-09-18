@@ -1,0 +1,46 @@
+{
+  "project": "Project Lattice",
+  "phase": "LOCAL_PARALLEL_REMEDIATION_BATCH_9",
+  "status": "PASS_LOCAL_PAPER_SOAK_AND_STANDALONE_ENTRYPOINT",
+  "network_access": "none",
+  "completed": {
+    "standalone_local_paper_soak": {
+      "status": "PASS",
+      "regression": "tests/test_standalone_local_paper_soak.py",
+      "command": ".venv-nt-rc4/bin/python scripts/local_paper_soak.py --iterations 1",
+      "result": "repository-root invocation succeeds with PYTHONPATH removed"
+    },
+    "paper_soak_100k": {
+      "status": "PASS_LOCAL_PAPER_SOAK_RECEIPT_ONLY",
+      "iterations": 100000,
+      "cases_processed": 200000,
+      "fills": 200000,
+      "flattened_quantity": 125000.0,
+      "orders_submitted": 0,
+      "venue_connected": false,
+      "max_rss_kb": 13184,
+      "iterations_per_second": 133980.58640241978,
+      "realized_net": -8751.749967002126,
+      "evidence": "evidence/LOCAL-PAPER-SOAK-latest.json"
+    },
+    "supervised_restart_5x10k": {
+      "status": "PASS_LOCAL_SUPERVISED_PAPER_RESTART_RECEIPT_ONLY",
+      "restart_count": 5,
+      "completed_runs": 5,
+      "failed_runs": 0,
+      "orders_submitted": 0,
+      "venue_connected": false,
+      "evidence": "evidence/LOCAL-SUPERVISED-PAPER-RESTART-5x10K-latest.json"
+    },
+    "python_regression": "108 passed; compileall PASS",
+    "rust_quality": "cargo test --workspace PASS; cargo fmt --all -- --check PASS; cargo clippy --workspace --all-targets -- -D warnings PASS"
+  },
+  "boundaries": [
+    "local deterministic Paper/Shadow only",
+    "no Binance or other network access",
+    "not NT LiveNode evidence",
+    "not venue execution, profitability, Testnet, or production evidence",
+    "production_readiness remains NOT_READY"
+  ],
+  "safety": "Normal runtime and emergency order policies unchanged; default A&S and queue weights unchanged."
+}

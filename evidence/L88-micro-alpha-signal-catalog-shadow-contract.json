@@ -1,0 +1,38 @@
+{
+  "project": "Project Lattice",
+  "gate": "L88_micro_alpha_signal_catalog_shadow_observation_contract",
+  "status": "PASS_LOCAL_RESEARCH_CONTRACT",
+  "evidence_boundary": "Local deterministic micro-alpha metadata and shadow-label validation only; no default quote change, execution, venue, profitability, or production evidence.",
+  "implementation": {
+    "module": "scripts/micro_alpha_signals.py",
+    "catalog": "microprice, obi, ofi, signed_trade_flow, volatility, inventory, queue_proxy",
+    "observation_validator": "validate_shadow_observation",
+    "default_quote_impact": false,
+    "queue_proxy_status": "SHADOW_ONLY",
+    "prediction_boundary": "current-state estimation and future-mid labeling are separated; no future-direction order signal enabled"
+  },
+  "signal_status": {
+    "microprice": {"status": "WIRED", "role": "reservation"},
+    "obi": {"status": "WIRED", "role": "reservation"},
+    "ofi": {"status": "WIRED", "role": "research_overlay"},
+    "signed_trade_flow": {"status": "WIRED", "role": "research_overlay"},
+    "volatility": {"status": "WIRED", "role": "spread"},
+    "inventory": {"status": "WIRED", "role": "risk"},
+    "queue_proxy": {"status": "SHADOW_ONLY", "role": "research_overlay"}
+  },
+  "validation": {
+    "targeted_tests": "2 passed",
+    "python_full_tests": "57 passed",
+    "py_compile": "PASS",
+    "covered": ["unknown signal rejection", "finite signal values", "valid sequence/timestamp", "positive horizon", "positive finite mids", "directional future-mid markout"],
+    "markout_vector": {"entry_mid": 100.0, "horizon_mid": 99.5, "directional_markout_bps": -50.0}
+  },
+  "limitations": [
+    "This is a contract and label validator, not evidence that a signal improves execution or profitability.",
+    "No real future-mid shadow cohort has been collected through this new contract yet.",
+    "No default A&S, quote, queue weight, or risk behavior was changed.",
+    "Current symbols remain mutable development fixtures, not final universe or system limits.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

@@ -1,0 +1,27 @@
+{
+  "phase": "L10.10 controlled same-session Binance Futures TESTNET execution/trading reconnect",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "environment": "BINANCE_FUTURES_TESTNET",
+  "account_alias": "ACCOUNT-A",
+  "instrument": "BTCUSDT-PERP.BINANCE",
+  "runner": "scripts/nt_rc4_formal_testnet_multisymbol.py",
+  "reconnect_request": {
+    "enabled_by": "LATTICE_TESTNET_REQUEST_RECONNECT=1",
+    "client_id": "BINANCE",
+    "endpoint": "binance-futures-trading",
+    "request_result": "accepted",
+    "observed": ["Requested socket reconnect", "WS trading API reconnected"]
+  },
+  "runtime": {
+    "quote_ticks_after_reconnect": 469,
+    "entry_orders_submitted": 1,
+    "entry_fills": 0,
+    "orders_canceled_by_cleanup": 1,
+    "callback_errors": 0,
+    "tracebacks": 0
+  },
+  "remote_terminal_readback": {"remaining_open_orders": 0, "nonzero_positions": 0, "remote_terminal_clean": true},
+  "status": "PASS_WITHOUT_FILL",
+  "evidence_boundary": "A same-session Binance Futures TESTNET execution/trading WebSocket reconnect was explicitly requested through the exact Binance adapter endpoint and observed as WS trading API reconnected. The order was not filled and was safely canceled. This proves trading socket reconnect control only; it does not prove active-position execution continuity, fill-event continuity, multi-symbol reconnect, profitability, or production readiness."
+}

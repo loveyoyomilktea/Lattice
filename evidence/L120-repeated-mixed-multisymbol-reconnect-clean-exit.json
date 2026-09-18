@@ -1,0 +1,91 @@
+{
+  "project": "Project Lattice",
+  "gate": "L120_repeat_mixed_multisymbol_reconnect_reconciliation_clean_exit",
+  "status": "PASS_TESTNET_REPEATED_MIXED_MULTISYMBOL_RECONNECT_RECONCILIATION_CLEAN_EXIT",
+  "environment": "Binance Futures TESTNET",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "fixture_note": "mutable development fixture, not final universe",
+  "controls": {
+    "LATTICE_TESTNET_SYMBOLS": "BTCUSDT,ETHUSDT",
+    "LATTICE_TESTNET_NO_FILL_SYMBOLS": "ETHUSDT",
+    "LATTICE_TESTNET_ENTRY_TIMEOUT_QUOTES": "60",
+    "LATTICE_TESTNET_RECONNECT_AFTER_ENTRY": "1",
+    "LATTICE_TESTNET_RECONNECT_ENDPOINT": "market",
+    "LATTICE_TESTNET_RECONNECT_COUNT": "1"
+  },
+  "runs": [
+    {
+      "run": 1,
+      "log": "/root/.hermes/cache/terminal-output/out-1789467578-668053-de90.log",
+      "startup_reconciliation": {
+        "order_status_reports": 0,
+        "fill_reports": 0,
+        "position_reports": 0,
+        "succeeded": true
+      },
+      "reconnect_requested": 1,
+      "reconnect_succeeded": true,
+      "subscriptions_restored": true,
+      "order_book_snapshots_rebuilt": true,
+      "btc_entry_fill_qty": "0.0009",
+      "btc_flatten_qty": "0.0009",
+      "eth_entry_timeout": true,
+      "eth_fills": 0,
+      "exit_code": 0,
+      "remote_terminal_clean": true,
+      "remote_remaining_open_orders": 0,
+      "remote_nonzero_positions": 0,
+      "realized_net_usdt": -0.04165689
+    },
+    {
+      "run": 2,
+      "log": "/root/.hermes/cache/terminal-output/out-1789467863-668053-2690.log",
+      "startup_reconciliation": {
+        "order_status_reports": 0,
+        "fill_reports": 0,
+        "position_reports": 0,
+        "succeeded": true
+      },
+      "reconnect_requested": 1,
+      "reconnect_succeeded": true,
+      "subscriptions_restored": true,
+      "order_book_snapshots_rebuilt": true,
+      "btc_entry_fill_qty": "0.001",
+      "btc_flatten_qty": "0.001",
+      "eth_entry_timeout": true,
+      "eth_fills": 0,
+      "exit_code": 0,
+      "remote_terminal_clean": true,
+      "remote_remaining_open_orders": 0,
+      "remote_nonzero_positions": 0,
+      "realized_net_usdt": -0.06294018
+    }
+  ],
+  "common_contract": "mixed BTC maker fill/actual-quantity reduce-only flatten + ETH accepted post-only timeout cancel; both survived one market-stream reconnect and cleanly shut down",
+  "shutdown_warning_absent": "Failed to send time event message: channel closed",
+  "safety": {
+    "orders_testnet_only": true,
+    "normal_orders_maker_only": true,
+    "flatten_exception_reduce_only_taker_only": true,
+    "production_connected": false,
+    "default_as_changed": false,
+    "default_queue_weight_changed": false
+  },
+  "quality": {
+    "python_full_tests": "94 passed",
+    "multisymbol_tests": "31 passed",
+    "py_compile": "PASS",
+    "git_diff_check": "PASS",
+    "rust_workspace": "PASS",
+    "cargo_fmt": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "limitations": [
+    "Two bounded lifecycle observations, not profitability evidence",
+    "Both observed realized net values negative",
+    "Not production readiness evidence"
+  ]
+}

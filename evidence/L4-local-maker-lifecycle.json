@@ -1,0 +1,20 @@
+{
+  "phase": "L4 deterministic local maker lifecycle slice",
+  "project": "/root/nt-v2-market-maker",
+  "framework": "NautilusTrader 2.0.0rc4",
+  "nt_source_commit": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d",
+  "instrument": "BTCUSDT.BINANCE",
+  "fixture": "NT vendor Binance BTCUSDT depth snapshot + update fixture",
+  "book_deltas": 201,
+  "submit_requests": 1,
+  "submitted": 1,
+  "accepted": 1,
+  "canceled": 1,
+  "filled": 0,
+  "rejected": 0,
+  "post_only_seen": true,
+  "reduce_only_seen": false,
+  "status": "PASS",
+  "runtime_command": "/root/nt-v2-market-maker/.venv-nt-rc4/bin/python scripts/nt_rc4_local_maker_lifecycle.py",
+  "evidence_boundary": "Local NT rc4 BacktestEngine maker-only submit/accepted/cancel event chain is proven. This is local Backtest evidence only; no partial fill, fee/inventory/markout economics, Testnet, or production claim."
+}

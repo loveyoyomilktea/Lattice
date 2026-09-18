@@ -1,0 +1,33 @@
+{
+  "project": "Project Lattice",
+  "gate": "L48_python_rust_signal_contribution_parity",
+  "status": "PASS_LOCAL_NATIVE",
+  "evidence_boundary": "Exact local Python reference versus Rust implementation through rebuilt release PyO3 binding; no NT on_quote execution and no Testnet orders.",
+  "contract": {
+    "normalized_ofi": "price-and-size best-level event OFI divided by current best-level total depth, clamped to [-1,1]",
+    "queue_pressure": "0.5 queue clearance plus 0.5 signed recent-flow ratio, clamped to [-1,1]",
+    "realized_volatility": "square root of mean squared consecutive log returns, without annualization"
+  },
+  "verification": {
+    "parity_vectors": 1,
+    "normalized_ofi_absolute_tolerance": 1e-15,
+    "queue_pressure_absolute_tolerance": 1e-15,
+    "realized_volatility_absolute_tolerance": 1e-15,
+    "targeted_test": "PASS, 1 passed",
+    "python_full_tests": "PASS, 53 passed",
+    "rust_workspace_tests": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS",
+    "orders_submitted": 0
+  },
+  "changed_files": [
+    "tests/test_lattice_signals_binding.py"
+  ],
+  "limitations": [
+    "Parity currently covers a representative deterministic vector; broader property/vector coverage remains useful.",
+    "Formal NT strategy on_quote wiring remains pending.",
+    "This does not prove venue-side signal quality, profitability, execution safety, or production readiness.",
+    "No Testnet order execution."
+  ],
+  "production_readiness": "NOT_READY"
+}

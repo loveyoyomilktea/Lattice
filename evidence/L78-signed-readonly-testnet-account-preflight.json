@@ -1,0 +1,36 @@
+{
+  "project": "Project Lattice",
+  "gate": "L78_signed_readonly_testnet_account_preflight",
+  "status": "PASS_SIGNED_READ_ONLY_PREFLIGHT",
+  "runner": "scripts/nt_rc4_formal_testnet_multisymbol.py --preflight-only",
+  "environment": "Binance Futures TESTNET",
+  "configured_fixture_scope": ["BTCUSDT", "ETHUSDT"],
+  "safety": {
+    "help_path_verified": true,
+    "preflight_only_path": true,
+    "live_node_created": false,
+    "execution_client_started": false,
+    "orders_submitted": 0,
+    "credentials_echoed": false
+  },
+  "remote_readback": {
+    "can_trade": true,
+    "position_mode": "HEDGE",
+    "hedge_mode": true,
+    "remote_open_orders": 0,
+    "remote_nonzero_positions": 0
+  },
+  "verification": {
+    "runner_exit_code": 0,
+    "status_from_runner": "PASS",
+    "json_valid": true
+  },
+  "limitations": [
+    "This proves only signed read-only account and execution preconditions.",
+    "No order was submitted; no submit/ack/reject/cancel/fill/reconciliation lifecycle was exercised.",
+    "Position mode is verified as HEDGE for a future order-enabled path; no order-enabled run was started.",
+    "BTCUSDT and ETHUSDT remain mutable development fixtures, not final universe or capacity limit.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

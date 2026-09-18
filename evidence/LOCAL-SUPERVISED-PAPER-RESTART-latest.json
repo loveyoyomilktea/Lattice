@@ -1,0 +1,56 @@
+{
+  "status": "PASS_LOCAL_SUPERVISED_PAPER_RESTART_RECEIPT_ONLY",
+  "metrics": {
+    "completed_runs": 3,
+    "failed_runs": 0,
+    "latency_min_seconds": 0.05689551797695458,
+    "latency_p50_seconds": 0.05732642998918891,
+    "latency_max_seconds": 0.06060968106612563
+  },
+  "runs": [
+    {
+      "run": 1,
+      "returncode": 0,
+      "stdout_present": true,
+      "stderr_present": false,
+      "elapsed_seconds": 0.06060968106612563,
+      "receipt_valid": true,
+      "status": "PASS_LOCAL_PAPER_SOAK_RECEIPT_ONLY",
+      "iterations": 2000,
+      "cases_processed": 4000,
+      "orders_submitted": 0,
+      "venue_connected": false
+    },
+    {
+      "run": 2,
+      "returncode": 0,
+      "stdout_present": true,
+      "stderr_present": false,
+      "elapsed_seconds": 0.05732642998918891,
+      "receipt_valid": true,
+      "status": "PASS_LOCAL_PAPER_SOAK_RECEIPT_ONLY",
+      "iterations": 2000,
+      "cases_processed": 4000,
+      "orders_submitted": 0,
+      "venue_connected": false
+    },
+    {
+      "run": 3,
+      "returncode": 0,
+      "stdout_present": true,
+      "stderr_present": false,
+      "elapsed_seconds": 0.05689551797695458,
+      "receipt_valid": true,
+      "status": "PASS_LOCAL_PAPER_SOAK_RECEIPT_ONLY",
+      "iterations": 2000,
+      "cases_processed": 4000,
+      "orders_submitted": 0,
+      "venue_connected": false
+    }
+  ],
+  "restart_count": 3,
+  "elapsed_seconds": 0.17554271686822176,
+  "venue_connected": false,
+  "orders_submitted": 0,
+  "production_readiness": "NOT_READY"
+}

@@ -1,0 +1,52 @@
+{
+  "project": "Project Lattice",
+  "gate": "L60_multisymbol_signal_state_isolation",
+  "status": "PASS_LOCAL_NATIVE",
+  "evidence_boundary": "Local per-instrument signal state store with deterministic interleaving only; no execution or venue evidence.",
+  "runtime": {
+    "runner": "scripts/nt_rc4_multisymbol_signal_state_receipt.py",
+    "standalone_from_repository_root": true,
+    "interleaved_updates": 4,
+    "orders_submitted": 0,
+    "execution_client": false
+  },
+  "states": {
+    "BTCUSDT-PERP.BINANCE": {
+      "sequence": 2,
+      "ofi": 0.75,
+      "queue_pressure": 0.3,
+      "realized_volatility": 0.015
+    },
+    "ETHUSDT-PERP.BINANCE": {
+      "sequence": 2,
+      "ofi": -0.25,
+      "queue_pressure": -0.1,
+      "realized_volatility": 0.02
+    }
+  },
+  "verified_invariants": {
+    "states_are_independent": true,
+    "per_instrument_sequence_monotonic": true,
+    "cross_instrument_values_not_overwritten": true,
+    "all_configured_instruments_ready": true,
+    "duplicate_sequence_rejected": true,
+    "unknown_instrument_rejected": true,
+    "nonfinite_signal_rejected": true
+  },
+  "verification": {
+    "targeted_state_test": "PASS, 1 passed",
+    "standalone_receipt": "PASS, exit code 0",
+    "python_full_tests": "PASS, 54 passed",
+    "py_compile": "PASS",
+    "cargo_test_workspace": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "limitations": [
+    "This proves local state isolation, not live NT multi-instrument callback integration.",
+    "No venue signal quality, execution, profitability, or production evidence.",
+    "BTC/ETH remain mutable development fixtures, not final universe or system limits.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

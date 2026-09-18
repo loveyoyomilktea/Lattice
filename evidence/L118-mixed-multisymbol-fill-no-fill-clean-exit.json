@@ -1,0 +1,68 @@
+{
+  "project": "Project Lattice",
+  "gate": "L118_repeat_bounded_partial_fill_flatten_and_no_fill_mixed_lifecycle",
+  "status": "PASS_TESTNET_MIXED_MULTISYMBOL_FILL_FLATTEN_AND_NO_FILL_CLEAN_EXIT",
+  "environment": "Binance Futures TESTNET",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "fixture_note": "mutable development fixture, not final universe",
+  "explicit_fixture_controls": {
+    "LATTICE_TESTNET_SYMBOLS": "BTCUSDT,ETHUSDT",
+    "LATTICE_TESTNET_NO_FILL_SYMBOLS": "ETHUSDT",
+    "LATTICE_TESTNET_ENTRY_TIMEOUT_QUOTES": "60"
+  },
+  "states": {
+    "BTCUSDT": {
+      "quote_ticks": 53,
+      "maker_entry_qty": "0.001",
+      "maker_entry_fills": 1,
+      "flatten_qty": "0.001",
+      "flatten_fills": 1,
+      "position_closed": true,
+      "normal_post_only": true,
+      "normal_reduce_only": false,
+      "flatten_reduce_only": true,
+      "realized_net_usdt": -0.04838538,
+      "remote_position_flat": true
+    },
+    "ETHUSDT": {
+      "quote_ticks": 62,
+      "entry_submitted": 1,
+      "entry_accepted": 1,
+      "entry_timeout": true,
+      "canceled": 1,
+      "fills": 0,
+      "flatten_orders": 0,
+      "position_created": false,
+      "remote_position_flat": true
+    }
+  },
+  "lifecycle": "BTC maker fill -> actual-quantity reduce-only flatten; ETH accepted post-only -> bounded cancel; both terminal -> ShutdownSystem -> residual events -> Event loop stopped",
+  "exit_code": 0,
+  "remote_terminal_clean": true,
+  "remote_remaining_open_orders": 0,
+  "remote_nonzero_positions": 0,
+  "shutdown_warning_absent": "Failed to send time event message: channel closed",
+  "safety": {
+    "orders_testnet_only": true,
+    "normal_orders_maker_only": true,
+    "flatten_exception_reduce_only_taker_only": true,
+    "production_connected": false,
+    "default_as_changed": false,
+    "default_queue_weight_changed": false
+  },
+  "quality": {
+    "multisymbol_targeted_tests": "31 passed",
+    "python_full_tests": "94 passed expected after new test",
+    "py_compile": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "log": "/root/.hermes/cache/terminal-output/out-1789467220-668053-c550.log",
+  "limitations": [
+    "One mixed lifecycle observation, not profitability evidence",
+    "BTC observation realized net negative; no strategy promotion",
+    "Not production readiness evidence"
+  ]
+}

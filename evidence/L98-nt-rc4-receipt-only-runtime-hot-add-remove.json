@@ -1,0 +1,32 @@
+{
+  "project": "Project Lattice",
+  "gate": "L98_nt_rc4_receipt_only_runtime_hot_add_remove",
+  "status": "PASS_RECEIPT_ONLY",
+  "runner": "scripts/nt_rc4_runtime_universe_receipt.py",
+  "environment": "NT 2.0.0rc4 BacktestEngine native L2 callback receipt; no ExecutionClient",
+  "fixture_symbols": ["BTCUSDT.BINANCE", "ETHUSDT.BINANCE"],
+  "event_counts": {"BTCUSDT.BINANCE": 201, "ETHUSDT.BINANCE": 201},
+  "operations": [
+    {"op": "add", "instrument": "ETHUSDT", "result": [true, "applied"]},
+    {"op": "drain", "instrument": "BTCUSDT", "result": [true, "applied"]},
+    {"op": "reconcile", "instrument": "BTCUSDT", "result": "terminal_clean"},
+    {"op": "remove", "instrument": "BTCUSDT", "result": [true, "applied"]}
+  ],
+  "final_symbols": ["ETHUSDT"],
+  "control_errors": [],
+  "execution": {"execution_client": false, "orders_submitted": 0, "remote_state_changed": false},
+  "validation": {
+    "runtime_unit_tests": "6 passed",
+    "native_l2_receipt": "PASS",
+    "python_full_tests": "75 passed",
+    "rust_quality": "PASS"
+  },
+  "evidence_boundary": "Native NT rc4 L2 callback plus runtime control-plane receipt only; not Binance live hot-update, fill, queue, profitability, or production evidence.",
+  "limitations": [
+    "The event source is the existing deterministic L2 fixture through NT BacktestEngine, not a live venue stream.",
+    "The control-plane hot update is exercised in-process; no running LiveNode subscription reconfiguration was attempted.",
+    "BTCUSDT/ETHUSDT are mutable development fixtures, not the final production universe or capacity limit.",
+    "Production readiness remains NOT_READY."
+  ],
+  "next_gate": "L99 receipt-only dynamic-universe metadata refresh and control-plane reconciliation failure injection"
+}

@@ -1,0 +1,32 @@
+{
+  "receipt_version": 1,
+  "receipt_type": "local_request_plan_budget",
+  "status": "PASS_LOCAL_REQUEST_PLAN_BUDGET",
+  "request_plan": [
+    "public:GET:/fapi/v1/exchangeInfo",
+    "public:GET:/fapi/v1/depth",
+    "signed:GET:/fapi/v2/account",
+    "signed:GET:/fapi/v2/positionRisk",
+    "signed:GET:/fapi/v1/openOrders"
+  ],
+  "planned_requests": 5,
+  "consumed_requests": 5,
+  "budget": {
+    "configured": 5,
+    "used": 5,
+    "remaining": 0,
+    "categories": {
+      "public:GET:/fapi/v1/depth": 1,
+      "public:GET:/fapi/v1/exchangeInfo": 1,
+      "signed:GET:/fapi/v1/openOrders": 1,
+      "signed:GET:/fapi/v2/account": 1,
+      "signed:GET:/fapi/v2/positionRisk": 1
+    }
+  },
+  "budget_exhaustion_observed": false,
+  "network_calls": 0,
+  "venue_connected": false,
+  "orders_submitted": 0,
+  "production_readiness": "NOT_READY",
+  "evidence_boundary": "Local request-plan accounting and finite in-process budget only; no network, venue latency, or production capacity evidence."
+}

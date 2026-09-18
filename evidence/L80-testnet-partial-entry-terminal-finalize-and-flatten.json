@@ -1,0 +1,84 @@
+{
+  "project": "Project Lattice",
+  "gate": "L80_testnet_partial_entry_terminal_finalize_and_flatten",
+  "status": "PASS_TESTNET_MAKER_FILL_REDUCE_ONLY_FLATTEN",
+  "runner": "scripts/nt_rc4_formal_testnet_multisymbol.py",
+  "environment": "Binance Futures TESTNET",
+  "fixture_symbols": ["BTCUSDT", "ETHUSDT"],
+  "parameters": {
+    "inside_spread": true,
+    "entry_timeout_quotes": 150,
+    "flatten_delay_quotes": 0,
+    "normal_entry": "LIMIT BUY, post_only=true, reduce_only=false",
+    "emergency_flatten": "MARKET SELL, post_only=false, reduce_only=true",
+    "quantities": {"BTCUSDT": "0.001", "ETHUSDT": "0.01"},
+    "external_timeout_seconds": 120
+  },
+  "per_symbol": {
+    "BTCUSDT": {
+      "quote_ticks": 6,
+      "entry_submit": 1,
+      "entry_accepted": 1,
+      "entry_fills": 1,
+      "entry_filled_quantity": 0.001,
+      "entry_liquidity": "MAKER",
+      "entry_price": 76753.40,
+      "entry_fee": 0.01535068,
+      "flatten_submit": 1,
+      "flatten_accepted": 1,
+      "flatten_fills": 1,
+      "flatten_filled_quantity": 0.001,
+      "flatten_liquidity": "TAKER",
+      "flatten_price": 76737.30,
+      "flatten_fee": 0.03069492,
+      "position_closed": true,
+      "realized_net": -0.06214560,
+      "entry_finalize_fix_exercised": false
+    },
+    "ETHUSDT": {
+      "quote_ticks": 5,
+      "entry_submit": 1,
+      "entry_accepted": 1,
+      "entry_fills": 1,
+      "entry_filled_quantity": 0.010,
+      "entry_liquidity": "MAKER",
+      "entry_price": 2479.99,
+      "entry_fee": 0.00495998,
+      "flatten_submit": 1,
+      "flatten_accepted": 1,
+      "flatten_fills": 1,
+      "flatten_filled_quantity": 0.010,
+      "flatten_liquidity": "TAKER",
+      "flatten_price": 2479.80,
+      "flatten_fee": 0.00991920,
+      "position_closed": true,
+      "realized_net": -0.01677918,
+      "entry_finalize_fix_exercised": false
+    }
+  },
+  "termination": {
+    "runner_shutdown_reason": "all configured testnet positions flat",
+    "runner_exit_code": 0,
+    "external_timeout_used": false,
+    "runner_cleanup": {"canceled_open_orders": 0, "remaining_open_orders": 0, "nonzero_positions": 0, "remote_terminal_clean": true},
+    "independent_signed_preflight": {"can_trade": true, "position_mode": "HEDGE", "hedge_mode": true, "remote_open_orders": 0, "remote_nonzero_positions": 0}
+  },
+  "local_fix_verification": {
+    "red_reproduction": "partial entry 0.0008 against target 0.001 stayed non-flat after complete flatten",
+    "rust_regression": "PASS",
+    "native_release_rebuild_and_import": "PASS",
+    "python_full_tests": "55 passed",
+    "cargo_workspace_tests": "PASS",
+    "cargo_fmt_check": "PASS",
+    "cargo_clippy_deny_warnings": "PASS"
+  },
+  "limitations": [
+    "Each symbol has only one completed round trip; this is lifecycle and attribution observation, not strategy profitability evidence.",
+    "Realized net is negative in both observations and must not be used to tune default A&S from this sample.",
+    "No queue-position calibration, horizon markout cohort, or production equivalence is established.",
+    "The earlier L79 external-timeout incident remains historical evidence and is not erased; L80 verifies the targeted partial-entry termination fix on a full-fill run.",
+    "BTCUSDT and ETHUSDT remain mutable development fixtures, not final universe or capacity limit.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

@@ -1,0 +1,45 @@
+{
+  "project": "Project Lattice",
+  "gate": "L89_testnet_l2_micro_alpha_shadow_future_mid_cohort",
+  "status": "PASS_NATIVE_TESTNET_L2_SHADOW_OBSERVATION_ONLY",
+  "runner": "scripts/nt_rc4_testnet_native_l2_receipt.py",
+  "environment": "Binance Futures TESTNET public L2+Trade data",
+  "symbols": ["BTCUSDT-PERP.BINANCE", "ETHUSDT-PERP.BINANCE"],
+  "horizons_ms": [1000, 5000, 15000],
+  "execution": {"execution_client": false, "credentials_used": false, "orders_submitted": 0, "default_quote_impact": false},
+  "runtime_data": {
+    "BTCUSDT-PERP.BINANCE": {"book_deltas": 108, "signals": 108, "quotes": 108, "trade_events": 30, "queue_proxy_seen": 107, "pending_signal_observations": 81},
+    "ETHUSDT-PERP.BINANCE": {"book_deltas": 87, "signals": 87, "quotes": 87, "trade_events": 33, "queue_proxy_seen": 85, "pending_signal_observations": 67}
+  },
+  "shadow_labels": {
+    "resolved_label_count": 355,
+    "pending_observation_count": 148,
+    "BTCUSDT-PERP.BINANCE": {
+      "1000ms": {"count": 98, "mean_directional_markout_bps": 0.0},
+      "5000ms": {"count": 80, "mean_directional_markout_bps": 0.0},
+      "15000ms": {"count": 27, "mean_directional_markout_bps": 0.0}
+    },
+    "ETHUSDT-PERP.BINANCE": {
+      "1000ms": {"count": 75, "mean_directional_markout_bps": -0.06910085215380532},
+      "5000ms": {"count": 55, "mean_directional_markout_bps": -0.31802096729876317},
+      "15000ms": {"count": 20, "mean_directional_markout_bps": -0.6478204889419249}
+    }
+  },
+  "integrity": {"callback_errors": 0, "signal_errors": 0, "quote_errors": 0, "crossed": 0, "non_passive": 0, "node_exit_code": 0},
+  "interpretation": {
+    "evidence_class": "SHADOW_ONLY",
+    "alpha_conclusion": "NOT_IDENTIFIED_OR_PROVEN",
+    "default_a_s_changed": false,
+    "queue_weight_changed": false,
+    "note": "BTC labels were zero in this short window; ETH labels were negative. Both are insufficient for signal promotion or parameter tuning."
+  },
+  "limitations": [
+    "This is a short live shadow window, not a fill or profitability cohort.",
+    "148 signal observations remain pending at shutdown, so the label cohort is incomplete.",
+    "Future-mid labels are not maker fill outcomes and do not estimate queue position.",
+    "No fees, maker execution deviation, flatten cost, or realized net are present because no orders were submitted.",
+    "Current BTC/ETH symbols are mutable development fixtures, not final universe or system limits.",
+    "Production readiness remains NOT_READY."
+  ],
+  "production_readiness": "NOT_READY"
+}

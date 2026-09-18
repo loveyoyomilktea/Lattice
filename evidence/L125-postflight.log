@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/root/nt-v2-market-maker/scripts/nt_rc4_formal_testnet_multisymbol.py", line 799, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/root/nt-v2-market-maker/scripts/nt_rc4_formal_testnet_multisymbol.py", line 778, in main
+    preflight_result = cast(dict[str, Any], preflight(key, secret, symbols))
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/nt-v2-market-maker/scripts/nt_rc4_formal_testnet_multisymbol.py", line 420, in preflight
+    account = cast(dict[str, Any], signed_get("/fapi/v2/account", key, secret))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/nt-v2-market-maker/scripts/nt_rc4_formal_testnet_multisymbol.py", line 365, in signed_get
+    return signed_request("GET", path, key, secret)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/nt-v2-market-maker/scripts/nt_rc4_formal_testnet_multisymbol.py", line 360, in signed_request
+    with safe_urlopen(request, timeout=20) as response:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/nt-v2-market-maker/scripts/binance_rest_safety.py", line 132, in safe_urlopen
+    _acquire_request_slot()
+  File "/root/nt-v2-market-maker/scripts/binance_rest_safety.py", line 69, in _acquire_request_slot
+    raise BinanceRateLimitBlocked(
+scripts.binance_rest_safety.BinanceRateLimitBlocked: Binance REST cooldown active until epoch 1789484853; refusing request

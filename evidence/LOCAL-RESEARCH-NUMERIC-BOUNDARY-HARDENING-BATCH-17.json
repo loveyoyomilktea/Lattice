@@ -1,0 +1,33 @@
+{
+  "project": "Project Lattice",
+  "phase": "LOCAL_RESEARCH_NUMERIC_BOUNDARY_HARDENING_BATCH_17",
+  "status": "PASS_LOCAL_RESEARCH_INPUT_FAIL_CLOSED",
+  "network_access": "none",
+  "finding": {
+    "components": [
+      "scripts/micro_alpha_signals.py",
+      "scripts/micro_alpha_identifiable.py",
+      "scripts/micro_alpha_executable.py"
+    ],
+    "issue": "boolean values could pass finite numeric validation in shadow/research inputs",
+    "risk": "invalid research observations or executable shadow quote parameters could be accepted"
+  },
+  "fix": {
+    "behavior": "reject bool for signal values, sequences, timestamps, horizons, prices, weights, and quote parameters",
+    "regression": "tests/test_research_numeric_boundary_bool_rejection.py"
+  },
+  "verification": {
+    "targeted": "7 passed",
+    "full_python": "118 passed",
+    "compileall": "PASS",
+    "evidence_integrity": "valid=true"
+  },
+  "boundaries": [
+    "research/shadow input validation only",
+    "research modules remain RESEARCH_ONLY",
+    "no default quote impact",
+    "no venue/Testnet evidence",
+    "production_readiness remains NOT_READY",
+    "Binance manual quarantine unchanged"
+  ]
+}
