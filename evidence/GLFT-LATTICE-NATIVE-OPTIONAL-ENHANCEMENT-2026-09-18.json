@@ -1,0 +1,21 @@
+{
+  "gate": "GLFT_LATTICE_NATIVE_OPTIONAL_ENHANCEMENT_2026-09-18",
+  "status": "PASS_LOCAL_RESEARCH_ONLY",
+  "upstream": {"project": "market-maker-rs", "revision": "36899f3e910997400bc95c3a8f3606776c002fbe", "source": "vendor/market-maker-rs/src/strategy/glft.rs"},
+  "formula": {
+    "as_reservation": "s - q * gamma * sigma^2 * tau",
+    "glft_reservation": "as_reservation - q * phi * f(tau)",
+    "penalty_functions": ["linear", "exponential", "quadratic"]
+  },
+  "lattice_implementation": {
+    "module": "crates/market-maker-rs/src/glft.rs",
+    "binding": "lattice_py.apply_glft_terminal_adjustment_py",
+    "default_enabled": false,
+    "spread_owner": "A&S baseline; GLFT enhancement does not replace spread",
+    "passivity_preserved": true,
+    "promotion_status": "RESEARCH_ONLY"
+  },
+  "validation": {"glft_tests": 3, "rust_workspace": "PASS", "clippy": "PASS", "python_default_quote_impact": false},
+  "evidence_boundary": "Local deterministic A&S+GLFT contract and binding only; no promoted default behavior, no profitability, no production evidence.",
+  "production_readiness": "NOT_READY"
+}

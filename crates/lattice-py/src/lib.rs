@@ -1,6 +1,7 @@
 use lattice_adapter::compute_upstream_as_quotes as compute_adapter_quotes;
 use lattice_core::admission::{admit_quote as rust_admit_quote, AdmissionError};
 use lattice_core::economics::EconomicsInput;
+use lattice_core::glft::{apply_glft_terminal_adjustment, GlftEnhancementConfig, PenaltyFunction};
 use lattice_core::microstructure::microprice as core_microprice;
 use lattice_core::quote_signals::{apply_signal_adjustments, QuoteSignalConfig};
 use lattice_core::risk::{
@@ -698,6 +699,58 @@ fn projected_portfolio_exposure(
     }
 }
 
+#[pyfunction]
+#[allow(clippy::too_many_arguments)]
+fn apply_glft_terminal_adjustment_py(
+    instrument: String,
+    bid_price: f64,
+    ask_price: f64,
+    reservation_price: f64,
+    spread: f64,
+    sequence: u64,
+    inventory: f64,
+    volatility: f64,
+    enabled: bool,
+    terminal_penalty: f64,
+    terminal_time_ms: u64,
+    current_time_ms: u64,
+    penalty_function: String,
+) -> PyResult<(f64, f64, f64, f64, bool)> {
+    let penalty_function = match penalty_function.as_str() {
+        "linear" => PenaltyFunction::Linear,
+        "exponential" => PenaltyFunction::Exponential,
+        "quadratic" => PenaltyFunction::Quadratic,
+        _ => return Err(PyValueError::new_err("unknown GLFT penalty function")),
+    };
+    let baseline = lattice_core::QuotePlan {
+        instrument,
+        bid_price,
+        ask_price,
+        reservation_price,
+        spread,
+        bid_post_only: true,
+        ask_post_only: true,
+        reduce_only: false,
+        source_sequence: sequence,
+    };
+    let config = GlftEnhancementConfig {
+        enabled,
+        terminal_penalty,
+        terminal_time_ms,
+        current_time_ms,
+        penalty_function,
+    };
+    let adjusted = apply_glft_terminal_adjustment(&baseline, inventory, volatility, &config)
+        .map_err(|error| PyValueError::new_err(format!("{error:?}")))?;
+    Ok((
+        adjusted.bid_price,
+        adjusted.ask_price,
+        adjusted.reservation_price,
+        adjusted.spread,
+        enabled,
+    ))
+}
+
 #[pymodule]
 fn lattice_py(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<PyFlattenTracker>()?;
@@ -705,6 +758,7 @@ fn lattice_py(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(compute_upstream_as_quotes, module)?)?;
     module.add_function(wrap_pyfunction!(compute_signal_quote_plan, module)?)?;
     module.add_function(wrap_pyfunction!(compute_quote_plan_with_signals, module)?)?;
+    module.add_function(wrap_pyfunction!(apply_glft_terminal_adjustment_py, module)?)?;
     module.add_function(wrap_pyfunction!(replay_order_lifecycle, module)?)?;
     module.add_function(wrap_pyfunction!(evaluate_testnet_preflight, module)?)?;
     module.add_function(wrap_pyfunction!(reconcile_remote_snapshot, module)?)?;

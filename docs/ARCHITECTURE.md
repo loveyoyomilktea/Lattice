@@ -16,6 +16,8 @@ The system is passive and does not predict future direction. The reservation pri
 
 Volatility primarily controls spread. Inventory controls reservation price and exposure. Expected edge must clear maker fees and configured minimum edge before a quote plan is emitted.
 
+GLFT is implemented as an optional terminal-inventory enhancement over the A&S baseline. It is disabled by default (`enabled=false`) and remains `RESEARCH_ONLY` until fee-adjusted, stratified evidence supports promotion. GLFT may shift the A&S reservation center near terminal time; it does not replace the A&S spread, passivity, inventory, or risk gates.
+
 ## Evidence levels
 
 `receipt-only`, `Backtest`, `Paper/Sandbox`, `Binance Futures Testnet`, and `production` are separate evidence classes. A passing probe never upgrades the formal strategy or production status.
