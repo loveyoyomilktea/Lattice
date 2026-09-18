@@ -6,13 +6,13 @@
 
 | 控制 | 本地证据 | 本地结论 | 外部/运行时缺口 |
 |---|---|---|---|
-| 隔离 | `validate_account_isolation` + `evidence/LOCAL-ACCOUNT-API-IP-ISOLATION-latest.json` | `PASS_LOCAL`：账户命名空间、凭据路径、venue URL 要求显式且互异；凭据值不读取 | `BLOCKED`：实际账户/IAM、主机网络/egress、生产与 Testnet 运行时 readback 未验证 |
+| 隔离 | `validate_account_isolation` + `evidence/LOCAL-ACCOUNT-API-IP-ISOLATION-latest.json` | `PASS_LOCAL`：账户命名空间、凭据路径、venue URL 要求显式且互异；凭据值不读取 | `BLOCKED_NOT_DEPLOYED`：本机仅发现 ACCOUNT-A Testnet 配置；无生产账户目录、无生产 deployment/current、无运行中 Lattice/Nautilus 服务 |
 | Least privilege | `validate_least_privilege_contract` + 新增回归测试 | `PASS_LOCAL_CONTRACT`：权限声明非空、无 transfer/withdraw、提现显式禁用 | `BLOCKED`：交易所 key 权限页面/API 实际权限、组织 IAM 和 secret mount 尚未外部核验 |
-| Kill switch | `validate_runtime_config` + `tests/test_production_guard.py` | `PASS_LOCAL`：必须是普通文件、内容精确为 `CLEAR`；缺失/软链 fail-closed | `BLOCKED`：生产主机触发、传播延迟、人工复核和真实订单撤销/flatten 未验证 |
-| Watchdog | `validate_watchdog_contract` + `tests/test_local_watchdog_contract.py` | `PASS_LOCAL_RECEIPT_CONTRACT`：过期 heartbeat、未来时间、非安全 receipt 告警 | `BLOCKED`：remote supervisor、systemd/K8s liveness、告警通道和自动 kill/rollback 未验证 |
-| Metrics | `validate_metrics_contract` + `LOCAL-SUPERVISED-PAPER-METRICS-latest.json` | `PASS_LOCAL_RECEIPT_ONLY`：受控 Paper/restart 指标、零失败、零订单、未连接 venue | `BLOCKED`：生产 callback/order latency、长期 RSS、告警阈值和 dashboard 未验证 |
-| Rollback | `validate_rollback_contract` + `LOCAL-RELEASE-ROLLBACK-PRECONDITION-latest.json` | `PASS_LOCAL_PRECONDITION`：当前/上一 release 必须存在且不同，receipt 必须为普通文件并含显式 marker | `BLOCKED`：真实部署切换、旧版本恢复、数据库/状态兼容、生产回滚演练未验证 |
-| Release artifact | `validate_release_artifact_contract` + 新增回归测试 | `PASS_LOCAL_CONTRACT`：revision、SHA-256、`Cargo.lock`、普通 artifact、clean worktree、无内嵌凭据均为显式字段 | `BLOCKED`：当前仓库无已提交 revision/clean baseline；生产主机加载、签名/供应链验证和原子切换未验证 |
+| Kill switch | `validate_runtime_config` + `tests/test_production_guard.py` | `PASS_LOCAL`：必须是普通文件、内容精确为 `CLEAR`；缺失/软链 fail-closed | `BLOCKED_NOT_DEPLOYED`：生产 kill-switch 文件和生产服务不存在，未触发任何服务 |
+| Watchdog | `validate_watchdog_contract` + `tests/test_local_watchdog_contract.py` | `PASS_LOCAL_RECEIPT_CONTRACT`：过期 heartbeat、未来时间、非安全 receipt 告警 | `BLOCKED_NOT_DEPLOYED`：无运行中 Lattice/Nautilus 服务和 remote supervisor；systemd 模板仅为 disabled Testnet 模板 |
+| Metrics | `validate_metrics_contract` + `LOCAL-SUPERVISED-PAPER-METRICS-latest.json` | `PASS_LOCAL_RECEIPT_ONLY`：受控 Paper/restart 指标、零失败、零订单、未连接 venue | `BLOCKED_NOT_DEPLOYED`：无生产服务、生产 callback/order latency、长期 RSS、告警阈值和 dashboard 未验证 |
+| Rollback | `validate_rollback_contract` + `LOCAL-RELEASE-ROLLBACK-PRECONDITION-latest.json` | `PASS_LOCAL_PRECONDITION`：当前/上一 release 必须存在且不同，receipt 必须为普通文件并含显式 marker | `BLOCKED_NOT_DEPLOYED`：`/opt/trading-prod/current` 和生产 venv 不存在，无法执行部署切换/回滚演练 |
+| Release artifact | `validate_release_artifact_contract` + 新增回归测试 + `evidence/LOCAL-RELEASE-BASELINE-MANIFEST-2026-09-18.json` | `PASS_LOCAL_CONTRACT`：revision、SHA-256、`Cargo.lock`、普通 artifact、clean worktree、无内嵌凭据；baseline 已提交并推送 GitHub | `BLOCKED_NOT_DEPLOYED`：当前生产 deployment/current 和生产 venv 不存在，主机加载、签名/供应链验证和原子切换未验证 |
 
 ## 运行边界与当前阻塞
 

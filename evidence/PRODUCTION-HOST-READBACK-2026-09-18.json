@@ -1,0 +1,31 @@
+{
+  "gate": "PRODUCTION_HOST_READBACK_2026-09-18",
+  "status": "BLOCKED_NOT_DEPLOYED",
+  "environment_claim": "current host designated production by operator",
+  "observed": {
+    "lattice_or_nautilus_process_running": false,
+    "lattice_production_service_present": false,
+    "adaptive_grid_testnet_template_present": true,
+    "adaptive_grid_testnet_template_enabled": false,
+    "account_a_directory_present": true,
+    "production_account_directory_present": false,
+    "production_kill_switch_present": false,
+    "production_deployment_current_present": false,
+    "production_venv_present": false,
+    "preflight_binary_present": true,
+    "account_a_credentials_metadata_checked": true,
+    "credential_contents_read": false
+  },
+  "service_boundary": "The discovered systemd template is explicitly TESTNET and order-enabled; it is not a production Lattice deployment.",
+  "blocked_gates": [
+    "production/Testnet/account runtime isolation readback",
+    "provider-side API permission verification",
+    "remote watchdog/liveness/alerting",
+    "deployment and rollback rehearsal",
+    "production read-only canary",
+    "venue-level runtime universe drain"
+  ],
+  "orders_submitted": 0,
+  "production_readiness": "NOT_READY",
+  "evidence_boundary": "Read-only local host metadata and service configuration; no service start, no credentials, no network request, no order submission."
+}
