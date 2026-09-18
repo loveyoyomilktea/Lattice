@@ -1,0 +1,77 @@
+{
+  "candidate_mode": "SHADOW_ONLY",
+  "default_quote_impact": false,
+  "evidence_boundary": "local deterministic Paper/Shadow cohort only; no venue, Testnet, or production evidence",
+  "groups": [
+    {
+      "as_only": {
+        "adverse_selection": {
+          "fills": 1,
+          "total_bps": 49.2511810232179
+        },
+        "entry_deviation": {
+          "fills": 1,
+          "total_bps": -1.0000000000005116
+        },
+        "fees": {
+          "flatten": 0.039608,
+          "maker": 0.019898
+        },
+        "flatten_deviation": {
+          "fills": 1,
+          "total_bps": 2.0202020202016184
+        },
+        "funding": -0.01,
+        "maker_entry": {
+          "fills": 1,
+          "total_bps": 51.00000000000052
+        },
+        "realized_net": -0.5395059999999988
+      },
+      "as_stationary_glft": {
+        "adverse_selection": {
+          "fills": 0,
+          "total_bps": 0.0
+        },
+        "entry_deviation": {
+          "fills": 0,
+          "total_bps": 0.0
+        },
+        "fees": {
+          "flatten": 0.0,
+          "maker": 0.0
+        },
+        "flatten_deviation": {
+          "fills": 0,
+          "total_bps": 0.0
+        },
+        "funding": 0.0,
+        "maker_entry": {
+          "fills": 0,
+          "total_bps": 0.0
+        },
+        "realized_net": 0.0
+      },
+      "paired_cases": 1,
+      "strata": {
+        "direction": "BUY",
+        "horizon_ms": 1000,
+        "instrument": "BTCUSDT",
+        "inventory_regime": "long",
+        "reconnect_mode": "none",
+        "volatility_regime": "low"
+      }
+    }
+  ],
+  "network_access": false,
+  "promotion_status": "RESEARCH_ONLY",
+  "status": "PAPER_SHADOW_RESEARCH_ONLY",
+  "stratification_fields": [
+    "instrument",
+    "horizon_ms",
+    "volatility_regime",
+    "inventory_regime",
+    "direction",
+    "reconnect_mode"
+  ]
+}

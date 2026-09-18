@@ -1,0 +1,35 @@
+{
+  "config": {
+    "days": 7,
+    "evidence_classification": "OBSERVATION_ONLY",
+    "max_request_weight": 1200,
+    "min_request_interval": 0.5,
+    "quantities": {
+      "BNBUSDT": "0.01",
+      "BTCUSDT": "0.001",
+      "ETHUSDT": "0.01",
+      "SOLUSDT": "1",
+      "XRPUSDT": "10"
+    },
+    "rounds_per_day": 1,
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "SOLUSDT",
+      "BNBUSDT",
+      "XRPUSDT"
+    ]
+  },
+  "mode": "PLAN_ONLY",
+  "network_calls": 0,
+  "orders_submitted": 0,
+  "required_gates": [
+    "fresh_signed_preflight_each_round",
+    "single_lifecycle_owner_token",
+    "shared_global_request_governor",
+    "cleanup_then_independent_readback",
+    "automatic_re_quarantine_each_round",
+    "fail_closed_without_retry"
+  ],
+  "schema": "lattice.testnet_week_supervisor.v1"
+}

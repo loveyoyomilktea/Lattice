@@ -49,14 +49,16 @@
 - [x] dynamic portfolio risk controller（local/native，permission/admission 已接线；venue/prod 未证明）
 
 ### 4. 策略经济性
-- [ ] 足够分层样本
-- [ ] maker entry / execution deviation
-- [ ] adverse selection markout
-- [ ] flatten cost
-- [ ] fees
-- [ ] realized net
-- [ ] baseline/candidate identifiable comparison
-- [ ] 默认逻辑不得因负样本被改变
+- [x] A&S-only vs A&S+stationary-GLFT 可识别 Paper/Shadow cohort（local receipt-only；candidate不影响默认）
+- [x] maker entry / execution deviation（local attribution contract）
+- [x] adverse selection markout（local attribution contract）
+- [x] flatten cost（local attribution contract）
+- [x] fees（local attribution contract）
+- [x] funding（local attribution contract）
+- [x] realized net（local attribution contract）
+- [x] baseline/candidate identifiable comparison（local cohort contract）
+- [x] 默认逻辑不得因负样本被改变
+- [ ] 足够 Testnet 分层样本
 
 ### 5. 性能容量
 - [x] quote callback latency（local receipt-only）
