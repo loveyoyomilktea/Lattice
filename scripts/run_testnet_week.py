@@ -78,7 +78,7 @@ def main() -> int:
     config = WeekConfig(
         symbols=DEFAULT_TESTNET_SYMBOLS,
         quantities=DEFAULT_TESTNET_QUANTITIES,
-        days=7,
+        days=3,
         rounds_per_day=1,
         round_interval_seconds=86400,
     )

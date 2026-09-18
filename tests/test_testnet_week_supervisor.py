@@ -61,6 +61,11 @@ def test_config_requires_explicit_symbol_quantity_mapping():
         WeekConfig(("BTCUSDT",), {"ETHUSDT": "0.001"})
 
 
+def test_three_day_plan_is_allowed():
+    config = WeekConfig(("BTCUSDT",), {"BTCUSDT": "0.001"}, days=3)
+    assert config.days == 3
+
+
 def test_plan_is_explicit_and_network_free():
     receipt = plan_receipt(WeekConfig(("BTCUSDT",), {"BTCUSDT": "0.001"}))
     assert receipt["mode"] == "PLAN_ONLY"

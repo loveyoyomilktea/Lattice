@@ -47,8 +47,8 @@ class WeekConfig:
         for symbol, quantity in self.quantities.items():
             if not isinstance(quantity, str) or not quantity.strip() or quantity.strip().startswith("-"):
                 raise ValueError(f"invalid explicit quantity for {symbol}")
-        if self.days != 7 or self.rounds_per_day < 1:
-            raise ValueError("this supervisor is exactly a seven-day bounded plan")
+        if self.days not in (3, 7) or self.rounds_per_day < 1:
+            raise ValueError("supervisor days must be exactly 3 or 7")
         if self.max_request_weight < 1 or self.min_request_interval < 0 or self.round_interval_seconds < 0:
             raise ValueError("invalid request governor or round interval limits")
         object.__setattr__(self, "symbols", symbols)
