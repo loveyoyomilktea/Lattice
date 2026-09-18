@@ -7,3 +7,4 @@ __pycache__/
 vendor/
 evidence/*.lock
 evidence/*.tmp
+evidence/binance-readback-cache.json
