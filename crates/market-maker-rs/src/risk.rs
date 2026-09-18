@@ -414,3 +414,177 @@ pub fn evaluate_portfolio_risk(
         symbol_budgets: budgets,
     })
 }
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct StartupAdmissionInput {
+    pub symbol: String,
+    pub desired_quantity: f64,
+    pub price: f64,
+    pub tick_size: f64,
+    pub step_size: f64,
+    pub min_quantity: f64,
+    pub min_notional: f64,
+    pub max_notional: f64,
+    pub current_position: f64,
+    pub pending_buy: f64,
+    pub pending_sell: f64,
+    pub liquidity_notional: f64,
+    pub volatility: f64,
+    pub margin_rate: f64,
+    pub correlation_weight: f64,
+    pub candidate_is_buy: bool,
+}
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct StartupAdmissionConfig {
+    pub gross_budget: f64,
+    pub net_budget: f64,
+    pub pending_budget: f64,
+    pub volatility_budget: f64,
+    pub concentration_limit: f64,
+    pub liquidity_fraction: f64,
+    pub available_margin: f64,
+}
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum StartupAdmissionReason {
+    InvalidMetadata,
+    InvalidQuantity,
+    PriceNotAligned,
+    QuantityBelowMinimum,
+    NotionalOutOfBounds,
+    RiskBudgetExceeded,
+    ActiveSymbolBudgetExceeded,
+}
+#[derive(Debug, Clone, PartialEq)]
+pub struct StartupAdmissionResult {
+    pub active_symbols: Vec<String>,
+    pub quantities: Vec<(String, f64)>,
+    pub rejected: Vec<(String, StartupAdmissionReason)>,
+}
+
+pub fn plan_startup_admission(
+    inputs: &[StartupAdmissionInput],
+    c: &StartupAdmissionConfig,
+) -> Result<StartupAdmissionResult, RiskLimitError> {
+    let config = PortfolioRiskConfig {
+        gross_budget: c.gross_budget,
+        net_budget: c.net_budget,
+        pending_budget: c.pending_budget,
+        volatility_budget: c.volatility_budget,
+        per_symbol_concentration_limit: c.concentration_limit,
+        liquidity_fraction: c.liquidity_fraction,
+        available_margin: c.available_margin,
+    };
+    if inputs.is_empty()
+        || !positive(c.gross_budget)
+        || !positive(c.net_budget)
+        || !positive(c.pending_budget)
+        || !positive(c.volatility_budget)
+        || !positive(c.available_margin)
+        || !(0.0..=1.0).contains(&c.concentration_limit)
+        || c.concentration_limit == 0.0
+        || !(0.0..=1.0).contains(&c.liquidity_fraction)
+        || c.liquidity_fraction == 0.0
+    {
+        return Err(RiskLimitError::InvalidInput);
+    }
+    let mut accepted: Vec<StartupAdmissionInput> = Vec::new();
+    let mut result = StartupAdmissionResult {
+        active_symbols: Vec::new(),
+        quantities: Vec::new(),
+        rejected: Vec::new(),
+    };
+    for input in inputs {
+        if accepted.len() >= 25 {
+            result.rejected.push((
+                input.symbol.clone(),
+                StartupAdmissionReason::ActiveSymbolBudgetExceeded,
+            ));
+            continue;
+        }
+        if !positive(input.price)
+            || !positive(input.tick_size)
+            || !positive(input.step_size)
+            || !positive(input.min_quantity)
+            || !positive(input.min_notional)
+            || !positive(input.max_notional)
+            || input.max_notional < input.min_notional
+        {
+            result.rejected.push((
+                input.symbol.clone(),
+                StartupAdmissionReason::InvalidMetadata,
+            ));
+            continue;
+        }
+        if !positive(input.desired_quantity) {
+            result.rejected.push((
+                input.symbol.clone(),
+                StartupAdmissionReason::InvalidQuantity,
+            ));
+            continue;
+        }
+        if (input.price / input.tick_size).fract() > 1e-9 {
+            result.rejected.push((
+                input.symbol.clone(),
+                StartupAdmissionReason::PriceNotAligned,
+            ));
+            continue;
+        }
+        let mut quantity = (input.desired_quantity / input.step_size).floor() * input.step_size;
+        if quantity < input.min_quantity {
+            result.rejected.push((
+                input.symbol.clone(),
+                StartupAdmissionReason::QuantityBelowMinimum,
+            ));
+            continue;
+        }
+        if quantity * input.price < input.min_notional {
+            result.rejected.push((
+                input.symbol.clone(),
+                StartupAdmissionReason::NotionalOutOfBounds,
+            ));
+            continue;
+        }
+        quantity = quantity
+            .min((input.max_notional / input.price / input.step_size).floor() * input.step_size);
+        let mut candidate = input.clone();
+        while quantity >= input.min_quantity {
+            candidate.desired_quantity = quantity;
+            let rows: Vec<PortfolioRiskInput> = accepted
+                .iter()
+                .chain(std::iter::once(&candidate))
+                .map(|i| PortfolioRiskInput {
+                    symbol: i.symbol.clone(),
+                    current_position: i.current_position,
+                    pending_buy: i.pending_buy,
+                    pending_sell: i.pending_sell,
+                    candidate_quantity: i.desired_quantity,
+                    candidate_is_buy: i.candidate_is_buy,
+                    mark_price: i.price,
+                    liquidity_notional: i.liquidity_notional,
+                    volatility: i.volatility,
+                    margin_rate: i.margin_rate,
+                    correlation_weight: i.correlation_weight,
+                })
+                .collect();
+            if evaluate_portfolio_risk(&rows, &config)
+                .map(|r| r.decision == RiskDecisionReason::Allowed)
+                .unwrap_or(false)
+            {
+                break;
+            }
+            quantity = ((quantity / input.step_size).floor() - 1.0) * input.step_size;
+        }
+        if quantity < input.min_quantity || quantity * input.price < input.min_notional {
+            result.rejected.push((
+                input.symbol.clone(),
+                StartupAdmissionReason::RiskBudgetExceeded,
+            ));
+            continue;
+        }
+        candidate.desired_quantity = quantity;
+        accepted.push(candidate);
+        result.active_symbols.push(input.symbol.clone());
+        result.quantities.push((input.symbol.clone(), quantity));
+    }
+    Ok(result)
+}

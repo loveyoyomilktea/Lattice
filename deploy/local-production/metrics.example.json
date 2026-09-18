@@ -1,0 +1,14 @@
+{
+  "status": "PASS_LOCAL_WATCHDOG",
+  "heartbeat_at": 0,
+  "venue_connected": false,
+  "orders_submitted": 0,
+  "production_readiness": "NOT_READY",
+  "completed_runs": 0,
+  "failed_runs": 0,
+  "callback_latency_p50_seconds": 0.0,
+  "callback_latency_p99_seconds": 0.0,
+  "rss_max_bytes": 0,
+  "reconnect_recoveries": 0,
+  "reconciliation_failures": 0
+}

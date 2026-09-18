@@ -141,6 +141,13 @@ class BinanceTestnetVenueAdapter:
                 and by_symbol[symbol].get("quoteAsset") == "USDT"
             )
         ]
+        active_admission = {
+            "status": "PASS" if metadata_valid else "BLOCKED",
+            "requested_count": len(symbols),
+            "admitted_count": len(symbols) - len(metadata_invalid_symbols),
+            "admitted_symbols": [symbol for symbol in symbols if symbol not in metadata_invalid_symbols],
+            "rejected_symbols": metadata_invalid_symbols,
+        }
         nonzero = self._nonzero_positions(positions)
         hedge = mode["dualSidePosition"]
         clean = not orders and not nonzero
@@ -153,12 +160,15 @@ class BinanceTestnetVenueAdapter:
             "can_trade": account.get("canTrade"),
             "metadata_valid": metadata_valid,
             "metadata_invalid_symbols": metadata_invalid_symbols,
+            "active_admission": active_admission,
         }
 
     @staticmethod
     def _owned(order: Mapping[str, Any], owner_token: str) -> bool:
         client_id = order.get("clientOrderId", order.get("client_order_id"))
-        return isinstance(client_id, str) and owner_token in client_id
+        if not isinstance(client_id, str) or len(client_id) > 36:
+            return False
+        return client_id.startswith("lc-") and f"-{owner_token}-" in client_id[3:]
 
     def cleanup(self, *, owner_token: str, symbols: Sequence[str], governor: SharedRequestGovernor) -> Mapping[str, Any]:
         if not owner_token or any(not isinstance(s, str) or not s for s in symbols):
@@ -171,9 +181,10 @@ class BinanceTestnetVenueAdapter:
         positions = self._nonzero_positions(self._request("GET", "/fapi/v2/positionRisk"))
         remaining_owned = [o for o in remaining if o.get("symbol") in symbols and self._owned(o, owner_token)]
         return {
-            "status": "PASS" if not remaining_owned and not positions else "FAIL_CLOSED_INCIDENT",
+            "status": "PASS" if not remaining and not positions else "FAIL_CLOSED_INCIDENT",
             "owner_token": owner_token,
             "canceled_open_orders": len(owned),
+            "remaining_open_orders": len(remaining),
             "remaining_owned_orders": len(remaining_owned),
             "nonzero_positions": len(positions),
         }
@@ -235,7 +246,10 @@ class FormalMultisymbolLifecycleRunner:
             "stdout": completed.stdout[-12000:],
             "stderr": completed.stderr[-12000:],
         }
-        if completed.returncode != 0 or "OrderRejected" in completed.stdout or "OrderRejected" in completed.stderr:
+        from scripts.testnet_week_supervisor import classify_runner_output
+        markers = classify_runner_output(completed.stdout, completed.stderr)
+        if completed.returncode != 0 or markers:
             result["status"] = "FAIL"
-            raise RuntimeError(json.dumps(result, sort_keys=True))
+            reason = "FAIL_CLOSED_RUNNER_OUTPUT: " + ", ".join(markers) if markers else "runner exit code was non-zero"
+            raise RuntimeError(reason + " " + json.dumps(result, sort_keys=True))
         return result

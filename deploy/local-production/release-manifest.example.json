@@ -1,0 +1,9 @@
+{
+  "revision": "REPLACE_WITH_COMMITTED_REVISION",
+  "artifact_sha256": "REPLACE_WITH_64_HEX_SHA256",
+  "artifact_path": "/opt/nt-v2-market-maker/releases/RELEASE_ID/market-maker",
+  "lockfile_path": "/opt/nt-v2-market-maker/releases/RELEASE_ID/Cargo.lock",
+  "clean_worktree": false,
+  "credentials_embedded": false,
+  "production_readiness": "NOT_READY"
+}

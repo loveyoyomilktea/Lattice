@@ -1,0 +1,13 @@
+[Unit]
+Description=NT v2 market maker local watchdog contract check
+
+[Service]
+Type=oneshot
+User=nt-mm-prod-like
+Group=nt-mm-prod-like
+ExecStart=/usr/bin/python3 /opt/nt-v2-market-maker/releases/current/scripts/local_production_gate.py watchdog --metrics /var/lib/nt-v2-market-maker/production-like/metrics.json --control-dir /var/lib/nt-v2-market-maker/production-like/control
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/nt-v2-market-maker/production-like

@@ -95,6 +95,13 @@ def test_cleanup_is_owner_scoped_and_readback_is_independent(tmp_path):
     assert all("DELETE" not in call[0] for call in transport.calls)
 
 
+def test_cleanup_classifies_any_residual_remote_order_as_fail_closed(tmp_path):
+    adapter = make_adapter(tmp_path, FixtureTransport())
+    result = adapter.cleanup(owner_token="owner-1", symbols=("BTCUSDT",), governor=adapter.governor)
+    assert result["status"] == "FAIL_CLOSED_INCIDENT"
+    assert result["remaining_open_orders"] == 1
+
+
 def test_lifecycle_runner_adapter_passes_owner_and_explicit_portfolio():
     calls = []
 
@@ -122,3 +129,20 @@ def test_lifecycle_runner_does_not_retry_failure():
     with pytest.raises(RuntimeError, match="fixture failure"):
         adapter.run_round(owner_token="owner-1", symbols=("BTCUSDT",), quantities={"BTCUSDT": "0.001"})
     assert len(attempts) == 1
+
+
+def test_subprocess_runner_fail_closes_for_nonempty_stderr_with_zero_exit(tmp_path):
+    script = tmp_path / "runner.py"
+    script.write_text("import sys; sys.stderr.write('diagnostic warning\\n')\n")
+    runner = FormalMultisymbolLifecycleRunner(script=script)
+    with pytest.raises(RuntimeError, match="RUNNER_STDERR_NONEMPTY"):
+        runner.run_round(owner_token="owner-1", symbols=("BTCUSDT",), quantities={"BTCUSDT": "0.001"})
+
+
+@pytest.mark.parametrize("marker", ["OrderRejected", "OrderDenied", "PendingExceedsExposure", "-2027", "client ID budget", "NOTIONAL_BELOW_MINIMUM", "segfault"])
+def test_subprocess_runner_fail_closes_for_safety_markers(tmp_path, marker):
+    script = tmp_path / "runner.py"
+    script.write_text("print(" + repr(marker) + ")\n")
+    runner = FormalMultisymbolLifecycleRunner(script=script)
+    with pytest.raises(RuntimeError, match="FAIL_CLOSED_RUNNER_OUTPUT"):
+        runner.run_round(owner_token="owner-1", symbols=("BTCUSDT",), quantities={"BTCUSDT": "0.001"})

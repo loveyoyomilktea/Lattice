@@ -10,11 +10,11 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "target" / "release"))
 from lattice_py import projected_portfolio_exposure
-from scripts.runtime_universe import RuntimeUniverse
+from scripts.runtime_universe import RuntimeUniverse, plan_startup_admission
 
 
 def _row(symbol: str) -> dict[str, object]:
-    return {"symbol": symbol, "status": "TRADING", "contractType": "PERPETUAL", "quoteAsset": "USDT", "pricePrecision": 2, "quantityPrecision": 3, "filters": [{"filterType": "PRICE_FILTER", "tickSize": "0.01"}, {"filterType": "LOT_SIZE", "stepSize": "0.001", "minQty": "0.001"}]}
+    return {"symbol": symbol, "status": "TRADING", "contractType": "PERPETUAL", "quoteAsset": "USDT", "pricePrecision": 2, "quantityPrecision": 3, "filters": [{"filterType": "PRICE_FILTER", "tickSize": "0.01"}, {"filterType": "LOT_SIZE", "stepSize": "0.001", "minQty": "0.001"}, {"filterType": "NOTIONAL", "minNotional": "0.1", "maxNotional": "1000"}]}
 
 
 def run_receipt() -> dict[str, object]:
@@ -22,6 +22,14 @@ def run_receipt() -> dict[str, object]:
     runtime = RuntimeUniverse.from_metadata(exchange_info, requested=("BTCUSDT", "ETHUSDT"))
     startup_symbols = list(runtime.symbols)
     startup_reload = runtime.refresh_metadata(exchange_info)
+    startup_admission = plan_startup_admission(
+        metadata={symbol: row for symbol, row in ((row["symbol"], row) for row in exchange_info["symbols"])},
+        requested=("BTCUSDT", "ETHUSDT"),
+        desired_quantities={"BTCUSDT": "0.0129", "ETHUSDT": "0.001"},
+        prices={"BTCUSDT": "100", "ETHUSDT": "100"},
+        account={"available_margin": "1000"},
+        risk={"gross_budget": "1.5", "net_budget": "1000", "pending_budget": "1000", "volatility_budget": "1000", "concentration_limit": "1", "liquidity_fraction": "1"},
+    )
 
     # Hedged instruments have zero net notional but still consume additive gross budget.
     portfolio_allowed = projected_portfolio_exposure(
@@ -44,6 +52,9 @@ def run_receipt() -> dict[str, object]:
     return {
         "status": "PASS_LOCAL_UNIVERSE_RISK_INTEGRATION" if (
             startup_reload == (True, "refreshed")
+            and startup_admission["active_symbols"] == ("BTCUSDT", "ETHUSDT")
+            and startup_admission["quantities"] == {"BTCUSDT": "0.012", "ETHUSDT": "0.001"}
+            and startup_admission["orders_submitted"] == 0
             and portfolio_allowed[0] == "allowed"
             and abs(portfolio_allowed[1] - 2.0) < 1e-12
             and abs(portfolio_allowed[2]) < 1e-12
@@ -55,6 +66,7 @@ def run_receipt() -> dict[str, object]:
             and removed == (True, "applied")
         ) else "BLOCKED",
         "startup_metadata_reload": {"symbols": startup_symbols, "result": startup_reload},
+        "startup_admission": startup_admission,
         "runtime_hot_update": {"drain": drain, "remove": removed, "final_symbols": list(runtime.symbols)},
         "venue_drain": {"exercised": False, "status": "NOT_PROVEN", "reason": "no venue or live subscription used"},
         "risk": {"hedged_allowed": portfolio_allowed, "gross_blocked": portfolio_gross_block},

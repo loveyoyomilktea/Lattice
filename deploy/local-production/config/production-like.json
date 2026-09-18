@@ -1,0 +1,23 @@
+{
+  "environment": "PRODUCTION_LIKE",
+  "trading_enabled": false,
+  "api_account": "PROD-LIKE-UNSET",
+  "account_namespace": "PROD-LIKE",
+  "credential_path": "/etc/nt-v2-market-maker/production-like/credentials.env",
+  "endpoint": "https://PRODUCTION-ENDPOINT-UNSET",
+  "testnet_endpoint": "https://TESTNET-ENDPOINT-UNSET",
+  "release_root": "/opt/nt-v2-market-maker/releases",
+  "current_release": "/opt/nt-v2-market-maker/releases/current",
+  "previous_release": "/opt/nt-v2-market-maker/releases/previous",
+  "control_dir": "/var/lib/nt-v2-market-maker/production-like/control",
+  "metrics_file": "/var/lib/nt-v2-market-maker/production-like/metrics.json",
+  "canary": {
+    "mode": "READ_ONLY",
+    "universe": ["BTCUSDT"],
+    "risk_budget": 0.0,
+    "post_only": true,
+    "reduce_only_flatten_exception": true,
+    "manual_approval": false
+  },
+  "production_readiness": "NOT_READY"
+}

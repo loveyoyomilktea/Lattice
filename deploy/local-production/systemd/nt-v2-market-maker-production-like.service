@@ -1,0 +1,28 @@
+[Unit]
+Description=NT v2 market maker production-like (disabled trading by default)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nt-mm-prod-like
+Group=nt-mm-prod-like
+WorkingDirectory=/opt/nt-v2-market-maker/releases/current
+EnvironmentFile=-/etc/nt-v2-market-maker/production-like/runtime.env
+Environment=NT_MM_ENVIRONMENT=PRODUCTION_LIKE
+Environment=NT_MM_TRADING_ENABLED=0
+Environment=NT_MM_CANARY_MODE=READ_ONLY
+Environment=NT_MM_KILL_SWITCH=TRIPPED
+ExecStartPre=/usr/bin/python3 /opt/nt-v2-market-maker/releases/current/scripts/local_production_gate.py check --config /etc/nt-v2-market-maker/production-like/config.json --control-dir /var/lib/nt-v2-market-maker/production-like/control
+ExecStart=/usr/bin/env /opt/nt-v2-market-maker/releases/current/bin/market-maker --config /etc/nt-v2-market-maker/production-like/config.json
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/nt-v2-market-maker/production-like
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

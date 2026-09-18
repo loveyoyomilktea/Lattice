@@ -1,0 +1,10 @@
+{
+  "mode": "READ_ONLY",
+  "universe": ["BTCUSDT"],
+  "risk_budget": 0.01,
+  "post_only": true,
+  "reduce_only_flatten_exception": true,
+  "manual_approval": true,
+  "rollback_receipt": "ROLLBACK_APPROVED_LOCAL_ONLY",
+  "production_readiness": "NOT_READY"
+}

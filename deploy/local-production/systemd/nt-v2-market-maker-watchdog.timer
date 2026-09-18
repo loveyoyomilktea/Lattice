@@ -1,0 +1,10 @@
+[Unit]
+Description=Run NT v2 market maker local watchdog contract check
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=30s
+Unit=nt-v2-market-maker-watchdog.service
+
+[Install]
+WantedBy=timers.target

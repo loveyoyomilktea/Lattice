@@ -46,6 +46,7 @@ from nautilus_trader.model import (
 )
 from nautilus_trader.trading import Strategy
 from scripts.binance_rest_safety import DEFAULT_REQUEST_BUDGET, SharedReadbackCoordinator, safe_urlopen
+from scripts.runtime_universe import plan_startup_admission
 
 ACCOUNT_DIR = Path("/etc/trading-prod/ACCOUNT-A")
 CREDENTIALS = ACCOUNT_DIR / "credentials.env"
@@ -58,26 +59,50 @@ DEFAULT_DEVELOPMENT_FIXTURE_QUANTITIES = {"BTCUSDT": "0.001", "ETHUSDT": "0.01"}
 DEFAULT_ENTRY_QUANTITY = "0.001"
 
 
+CLIENT_ORDER_ID_MAX_LENGTH = 36
+_CLIENT_ID_ALLOWED = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_")
+
+
+def _validate_scope_token(name: str, value: str) -> str:
+    if not value or any(ch not in _CLIENT_ID_ALLOWED for ch in value):
+        raise ValueError(f"{name} contains unsafe characters")
+    return value
+
+
+def client_order_id_for(lifecycle_id: str, owner_token: str, symbol: str) -> str:
+    """Build one bounded, lossless client id used by submission and cleanup."""
+    lifecycle_id = _validate_scope_token("lifecycle id", lifecycle_id)
+    owner_token = _validate_scope_token("owner token", owner_token)
+    symbol = _validate_scope_token("symbol", symbol)
+    client_id = f"lc-{lifecycle_id}-{owner_token}-{symbol[:4]}"
+    if len(client_id) > CLIENT_ORDER_ID_MAX_LENGTH:
+        raise ValueError(f"client order id exceeds {CLIENT_ORDER_ID_MAX_LENGTH} characters")
+    return client_id
+
+
 def cleanup_identity() -> tuple[str, str]:
-    """Return a per-run lifecycle id and an unguessable owner token."""
-    lifecycle_id = os.environ.get("LATTICE_LIFECYCLE_ID", "").strip()
-    owner_token = os.environ.get("LATTICE_OWNER_TOKEN", "").strip()
-    if not lifecycle_id:
-        lifecycle_id = uuid.uuid4().hex[:12]
-    if not owner_token:
-        owner_token = uuid.uuid4().hex[:12]
-    if any(ch not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_" for ch in lifecycle_id + owner_token):
-        raise ValueError("lifecycle id and owner token contain unsafe characters")
+    """Return bounded scope tokens; never silently truncate a caller token."""
+    lifecycle_id = os.environ.get("LATTICE_LIFECYCLE_ID", "").strip() or uuid.uuid4().hex[:8]
+    owner_token = os.environ.get("LATTICE_OWNER_TOKEN", "").strip() or uuid.uuid4().hex[:8]
+    _validate_scope_token("lifecycle id", lifecycle_id)
+    _validate_scope_token("owner token", owner_token)
+    # Validate the complete format before any order is submitted.
+    client_order_id_for(lifecycle_id, owner_token, "SYMBOL")
     return lifecycle_id, owner_token
 
 
 def order_matches_scope(order: dict[str, Any], lifecycle_id: str, owner_token: str) -> bool:
-    """Strictly attribute an exchange order to this lifecycle and owner."""
+    """Strictly attribute a bounded exchange order to this lifecycle and owner."""
     if not lifecycle_id or not owner_token:
         return False
     client_id = order.get("clientOrderId", order.get("client_order_id"))
     prefix = f"lc-{lifecycle_id}-{owner_token}-"
-    return isinstance(client_id, str) and client_id.startswith(prefix)
+    return (
+        isinstance(client_id, str)
+        and len(client_id) <= CLIENT_ORDER_ID_MAX_LENGTH
+        and client_id.startswith(prefix)
+        and 1 <= len(client_id[len(prefix):]) <= 4
+    )
 
 
 def cleanup_scope(lifecycle_id: str, owner_token: str, receipt: object) -> dict[str, object]:
@@ -383,6 +408,18 @@ def parse_entry_quantity_map() -> dict[str, str]:
 def quantities_for_symbols(symbols: tuple[str, ...]) -> dict[str, str]:
     mapped = parse_entry_quantity_map()
     return {symbol: mapped.get(symbol, DEFAULT_DEVELOPMENT_FIXTURE_QUANTITIES.get(symbol, DEFAULT_ENTRY_QUANTITY)) for symbol in symbols}
+
+
+def startup_admission_quantities(
+    symbols: tuple[str, ...], metadata: dict[str, dict[str, object]], prices: dict[str, object],
+    account: dict[str, object], risk: dict[str, object],
+) -> dict[str, object]:
+    """Resolve fixed runner quantities through the receipt-only startup gate."""
+    desired = quantities_for_symbols(symbols)
+    return plan_startup_admission(
+        metadata=metadata, requested=symbols, desired_quantities=desired,
+        prices=prices, account=account, risk=risk,
+    )
 
 
 def load_credentials() -> tuple[str, str]:
@@ -743,8 +780,8 @@ class FormalMultiSymbolStrategy(Strategy):
                 post_only=True,
                 reduce_only=False,
                 client_order_id=ClientOrderId.from_str(
-                    f"lc-{self.lifecycle_id}-{self.owner_token}-{state.symbol[:4]}"
-                ),
+                        client_order_id_for(self.lifecycle_id, self.owner_token, state.symbol)
+                    ),
             )
             self.submit_order(state.order)
             state.submitted_quote_ticks = state.quote_ticks

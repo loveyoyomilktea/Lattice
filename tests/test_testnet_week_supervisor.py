@@ -5,7 +5,13 @@ import json
 import pytest
 
 from scripts.binance_rest_safety import SharedRequestGovernor
-from scripts.testnet_week_supervisor import SupervisorError, WeekConfig, WeekSupervisor, plan_receipt
+from scripts.testnet_week_supervisor import (
+    SupervisorError,
+    WeekConfig,
+    WeekSupervisor,
+    classify_runner_output,
+    plan_receipt,
+)
 
 
 class FakeVenue:
@@ -103,6 +109,29 @@ def test_preflight_failure_stops_without_retry_but_requarantines(tmp_path):
     assert venue.cleanup_calls == []
     assert len(venue.quarantine_calls) == 1
     assert result["daily_receipts"][0]["status"] == "FAIL_CLOSED_INCIDENT"
+
+
+@pytest.mark.parametrize("marker", ["OrderRejected", "OrderDenied", "PendingExceedsExposure", "-2027", "client ID budget", "NOTIONAL_BELOW_MINIMUM", "segfault"])
+def test_runner_output_markers_are_fail_closed_even_with_zero_exit(marker):
+    assert marker in classify_runner_output("runner output: " + marker, "")
+
+
+def test_nonempty_stderr_is_fail_closed_even_with_zero_exit():
+    assert "RUNNER_STDERR_NONEMPTY" in classify_runner_output("normal stdout", "warning from runner")
+
+
+def test_notional_family_is_fail_closed():
+    assert "NOTIONAL" in classify_runner_output("exchange rejected: NOTIONAL", "")
+
+
+def test_twenty_five_symbol_preflight_requires_explicit_active_admission(tmp_path):
+    symbols = tuple(f"S{i:02d}" for i in range(25))
+    quantities = {symbol: "1" for symbol in symbols}
+    config = WeekConfig(symbols, quantities, round_interval_seconds=0)
+    governor = SharedRequestGovernor(tmp_path / "governor.json", max_weight=100, minimum_interval=0)
+    result = WeekSupervisor(config, FakeVenue(), FakeRunner(), governor).run()
+    assert result["summary"]["status"] == "FAIL_CLOSED_INCIDENT"
+    assert "active admission" in result["daily_receipts"][0]["errors"][0]
 
 
 def test_nonclean_readback_downgrades_lifecycle_and_stops(tmp_path):

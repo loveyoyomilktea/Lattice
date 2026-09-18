@@ -5,7 +5,7 @@ from copy import deepcopy
 from dataclasses import dataclass
 import hashlib
 import json
-from typing import Any
+from typing import Any, Mapping
 
 
 @dataclass
@@ -114,6 +114,10 @@ def _instrument_metadata(row: dict[str, Any]) -> dict[str, object]:
         raise ValueError("metadata PRICE_FILTER is missing")
     if "LOT_SIZE" not in by_type:
         raise ValueError("metadata LOT_SIZE is missing")
+    # Legacy runtime-universe fixtures predate notional filters.  Keep them
+    # loadable for state/control-plane tests; startup admission rejects the
+    # resulting zero bound before any symbol can become active.
+    notional_filter = by_type.get("NOTIONAL") or by_type.get("MIN_NOTIONAL") or {}
     price_filter = by_type["PRICE_FILTER"]
     lot_filter = by_type["LOT_SIZE"]
     return {
@@ -125,6 +129,261 @@ def _instrument_metadata(row: dict[str, Any]) -> dict[str, object]:
         "tick_size": _decimal(price_filter.get("tickSize"), "tickSize"),
         "step_size": _decimal(lot_filter.get("stepSize"), "stepSize"),
         "min_quantity": _decimal(lot_filter.get("minQty"), "minQty"),
+        "min_notional": _decimal(notional_filter.get("minNotional", notional_filter.get("notional", "0.00000001")), "minNotional"),
+        "max_notional": _decimal(notional_filter.get("maxNotional", "1e100"), "maxNotional"),
+    }
+
+
+def _floor_step(value: Decimal, step: Decimal) -> Decimal:
+    return (value // step) * step
+
+
+def _aligned(value: Decimal, quantum: Decimal) -> bool:
+    return value % quantum == 0
+
+
+def _decimal_text(value: Decimal) -> str:
+    return format(value.normalize(), "f")
+
+
+def parse_leverage_brackets(payload: object) -> dict[str, list[dict[str, str]]]:
+    """Parse a Binance ``/fapi/v1/leverageBracket`` fixture without network IO.
+
+    Binance has returned both ``bracket`` and ``brackets`` in examples.  The
+    parser accepts either spelling, but rejects missing, duplicate, malformed,
+    or non-finite values rather than silently weakening admission.
+    """
+    if not isinstance(payload, list) or not payload:
+        raise ValueError("leverage bracket response is invalid")
+    result: dict[str, list[dict[str, str]]] = {}
+    for row in payload:
+        if not isinstance(row, dict) or not isinstance(row.get("symbol"), str) or not row["symbol"]:
+            raise ValueError("leverage bracket row is invalid")
+        raw = row.get("brackets", row.get("bracket"))
+        if not isinstance(raw, list) or not raw or row["symbol"] in result:
+            raise ValueError("leverage bracket rows are invalid")
+        parsed = []
+        for item in raw:
+            if not isinstance(item, dict):
+                raise ValueError("leverage bracket item is invalid")
+            try:
+                floor = Decimal(str(item["notionalFloor"]))
+                cap = Decimal(str(item["notionalCap"]))
+                leverage = Decimal(str(item["initialLeverage"]))
+            except (KeyError, InvalidOperation, ValueError) as error:
+                raise ValueError("leverage bracket item is invalid") from error
+            if any(not v.is_finite() or v < 0 for v in (floor, cap)) or not leverage.is_finite() or leverage <= 0 or cap <= floor:
+                raise ValueError("leverage bracket bounds are invalid")
+            parsed.append({
+                "notional_floor": _decimal_text(floor),
+                "max_notional": _decimal_text(cap),
+                "initial_leverage": _decimal_text(leverage),
+                "initial_margin_rate": _decimal_text(Decimal(1) / leverage),
+            })
+        parsed.sort(key=lambda item: Decimal(item["notional_floor"]))
+        if Decimal(parsed[0]["notional_floor"]) != 0:
+            raise ValueError("leverage brackets must start at zero")
+        result[row["symbol"]] = parsed
+    return result
+
+
+def parse_account_available_margin(payload: object, *, asset: str = "USDT") -> str:
+    """Extract available margin from Binance account or balance fixtures."""
+    value: object | None = None
+    if isinstance(payload, dict) and "availableBalance" in payload:
+        value = payload["availableBalance"]
+    elif isinstance(payload, dict) and isinstance(payload.get("assets"), list):
+        rows = [row for row in payload["assets"] if isinstance(row, dict) and row.get("asset") == asset]
+        if len(rows) == 1:
+            value = rows[0].get("availableBalance")
+    try:
+        parsed = Decimal(str(value))
+    except (InvalidOperation, ValueError) as error:
+        raise ValueError("account available margin is invalid") from error
+    if not parsed.is_finite() or parsed <= 0:
+        raise ValueError("account available margin is invalid")
+    return _decimal_text(parsed)
+
+
+def admit_order(metadata: dict[str, object], brackets: list[Mapping[str, object]], *, price: object,
+                quantity: object, available_margin: object) -> dict[str, object]:
+    """Perform local, single-order Binance filter/bracket admission."""
+    try:
+        normalized = _instrument_metadata(metadata) if "filters" in metadata else metadata
+        p, q, margin = (Decimal(str(v)) for v in (price, quantity, available_margin))
+        step = Decimal(str(normalized["step_size"])); minimum = Decimal(str(normalized["min_quantity"]))
+        min_notional = Decimal(str(normalized["min_notional"])); max_notional = Decimal(str(normalized["max_notional"]))
+    except (KeyError, InvalidOperation, TypeError, ValueError) as error:
+        return {"allowed": False, "reason": "invalid_order_admission_input", "error": str(error)}
+    if any(not v.is_finite() or v <= 0 for v in (p, q, margin, step, minimum, min_notional, max_notional)):
+        return {"allowed": False, "reason": "invalid_order_admission_input"}
+    if not _aligned(q, step):
+        return {"allowed": False, "reason": "quantity_not_aligned"}
+    notional = p * q
+    if q < minimum:
+        return {"allowed": False, "reason": "quantity_below_min_qty"}
+    if notional < min_notional:
+        return {"allowed": False, "reason": "quantity_below_min_notional"}
+    if notional > max_notional:
+        return {"allowed": False, "reason": "quantity_above_max_notional"}
+    try:
+        bracket = next((b for b in brackets
+                        if Decimal(str(b["notional_floor"])) <= notional <= Decimal(str(b["max_notional"]))), None)
+        if bracket is None:
+            return {"allowed": False, "reason": "notional_outside_leverage_brackets"}
+        initial_margin = notional * Decimal(str(bracket["initial_margin_rate"]))
+    except (KeyError, InvalidOperation, TypeError, ValueError):
+        return {"allowed": False, "reason": "invalid_leverage_bracket"}
+    if initial_margin > margin:
+        return {"allowed": False, "reason": "insufficient_available_margin", "initial_margin": _decimal_text(initial_margin)}
+    return {"allowed": True, "reason": "allowed", "notional": _decimal_text(notional),
+            "initial_margin": _decimal_text(initial_margin), "bracket": bracket}
+
+
+def plan_startup_admission(
+    *, metadata: dict[str, dict[str, object]], requested: tuple[str, ...] | list[str],
+    desired_quantities: dict[str, object], prices: dict[str, object],
+    account: dict[str, object], risk: dict[str, object],
+    per_symbol: dict[str, dict[str, object]] | None = None,
+    leverage_brackets: object | None = None,
+    max_active_symbols: int = 25,
+) -> dict[str, object]:
+    """Plan a receipt-only startup universe; no symbol may quote before this passes.
+
+    Quantities are rounded down to venue LOT_SIZE steps.  A symbol which cannot
+    satisfy its own metadata or the remaining portfolio budget is rejected while
+    other valid symbols remain active.  Invalid global configuration is fatal.
+    """
+    symbols = tuple(requested)
+    if not symbols or len(set(symbols)) != len(symbols):
+        raise ValueError("requested symbols are invalid")
+    if not isinstance(max_active_symbols, int) or max_active_symbols <= 0:
+        raise ValueError("risk configuration is invalid")
+    if not isinstance(metadata, dict) or any(s not in metadata for s in symbols):
+        raise ValueError("metadata is incomplete")
+    if set(desired_quantities) != set(symbols) or set(prices) != set(symbols):
+        raise ValueError("quantity and price maps must cover requested symbols")
+    if not isinstance(account, dict) or not isinstance(risk, dict):
+        raise ValueError("risk configuration is invalid")
+    try:
+        margin_value = account["available_margin"] if "available_margin" in account else parse_account_available_margin(account)
+        available_margin = Decimal(str(margin_value))
+        budgets = {name: Decimal(str(risk[name])) for name in ("gross_budget", "net_budget", "pending_budget", "volatility_budget")}
+        concentration = Decimal(str(risk["concentration_limit"]))
+        liquidity_fraction = Decimal(str(risk["liquidity_fraction"]))
+    except (KeyError, InvalidOperation, ValueError) as error:
+        raise ValueError("risk configuration is invalid") from error
+    if any(not v.is_finite() or v <= 0 for v in (available_margin, *budgets.values())) or not 0 < concentration <= 1 or not 0 < liquidity_fraction <= 1:
+        raise ValueError("risk configuration is invalid")
+    per_symbol = per_symbol or {}
+    parsed_brackets = parse_leverage_brackets(leverage_brackets) if leverage_brackets is not None else {}
+    accepted: list[dict[str, object]] = []
+    quantities: dict[str, str] = {}
+    rejected: dict[str, str] = {}
+
+    def risk_rows() -> list[dict[str, object]]:
+        return accepted
+
+    for symbol in symbols:
+        if len(accepted) >= max_active_symbols:
+            rejected[symbol] = "active_symbol_budget_exceeded"
+            continue
+        try:
+            row = metadata[symbol]
+            if "filters" in row:
+                filters = row.get("filters")
+                if not isinstance(filters, list) or not any(isinstance(item, dict) and item.get("filterType") in {"NOTIONAL", "MIN_NOTIONAL"} for item in filters):
+                    raise ValueError("metadata_min_notional_missing")
+                row = _instrument_metadata(row)  # accept raw exchangeInfo rows
+            tick = Decimal(str(row["tick_size"])); step = Decimal(str(row["step_size"]))
+            min_qty = Decimal(str(row["min_quantity"])); min_notional = Decimal(str(row["min_notional"]))
+            max_notional = Decimal(str(row["max_notional"]))
+            price = Decimal(str(prices[symbol])); desired = Decimal(str(desired_quantities[symbol]))
+            if any(not v.is_finite() or v <= 0 for v in (tick, step, min_qty, min_notional, max_notional, price, desired)):
+                raise ValueError("invalid_metadata_or_quantity")
+            if not _aligned(price, tick):
+                raise ValueError("price_not_aligned")
+            quantity = _floor_step(desired, step)
+            if quantity < min_qty:
+                raise ValueError("quantity_below_min_qty")
+            if quantity * price < min_notional:
+                raise ValueError("quantity_below_min_notional")
+            if quantity * price > max_notional:
+                quantity = _floor_step(max_notional / price, step)
+            if quantity < min_qty or quantity * price < min_notional:
+                raise ValueError("quantity_above_max_notional")
+            if parsed_brackets:
+                order_check = admit_order(row if "filters" in row else metadata[symbol], parsed_brackets.get(symbol, []), price=price, quantity=quantity, available_margin=available_margin)
+                if not order_check["allowed"]:
+                    raise ValueError(str(order_check["reason"]))
+            extra = per_symbol.get(symbol, {})
+            bracket_rate = (Decimal(str(next((b["initial_margin_rate"] for b in parsed_brackets.get(symbol, [])
+                                               if Decimal(str(b["notional_floor"])) <= quantity * price <= Decimal(str(b["max_notional"]))), "1")))
+                            if parsed_brackets else Decimal("1"))
+            base = {"symbol": symbol, "position": float(extra.get("position", 0)), "pending_buy": float(extra.get("pending_buy", 0)), "pending_sell": float(extra.get("pending_sell", 0)), "candidate": float(quantity), "is_buy": extra.get("is_buy", True), "mark": float(price), "liquidity": float(extra.get("liquidity_notional", float(max_notional))), "volatility": float(extra.get("volatility", 0)), "margin_rate": float(extra.get("margin_rate", bracket_rate)), "correlation_weight": float(extra.get("correlation_weight", 0))}
+            candidate = quantity
+            # Reduce to the largest step which fits all portfolio budgets.
+            def fits(q: Decimal) -> bool:
+                trial = dict(base); trial["candidate"] = float(q)
+                try:
+                    result = PortfolioRiskController(float(budgets["gross_budget"]), float(budgets["net_budget"]), float(budgets["pending_budget"]), float(budgets["volatility_budget"]), float(concentration), float(liquidity_fraction), float(available_margin)).evaluate(risk_rows() + [trial])
+                except (ValueError, OverflowError):
+                    return False
+                return result["decision"] == "allowed" and q * price <= max_notional
+            if not fits(candidate):
+                lo = Decimal(0); hi = candidate
+                for _ in range(64):
+                    mid = _floor_step((lo + hi) / 2, step)
+                    if mid > lo and fits(mid): lo = mid
+                    else: hi = mid
+                candidate = lo
+            if candidate < min_qty or candidate * price < min_notional:
+                raise ValueError("risk_budget_exceeded")
+            base["candidate"] = float(candidate)
+            accepted.append(base)
+            quantities[symbol] = format(candidate, "f")
+        except (KeyError, InvalidOperation, ValueError, TypeError) as error:
+            rejected[symbol] = str(error) if str(error) else "invalid_metadata_or_quantity"
+    active_symbols = tuple(quantities)
+    if accepted:
+        final_risk = PortfolioRiskController(
+            float(budgets["gross_budget"]), float(budgets["net_budget"]),
+            float(budgets["pending_budget"]), float(budgets["volatility_budget"]),
+            float(concentration), float(liquidity_fraction), float(available_margin),
+        ).evaluate(accepted)
+        utilization = final_risk["utilization"]
+    else:
+        utilization = {"gross": 0.0, "net": 0.0, "pending": 0.0, "correlation": 0.0, "concentration": 0.0, "volatility": 0.0}
+    risk_budget = {
+        "gross_budget": format(budgets["gross_budget"], "f"),
+        "net_budget": format(budgets["net_budget"], "f"),
+        "pending_budget": format(budgets["pending_budget"], "f"),
+        "volatility_budget": format(budgets["volatility_budget"], "f"),
+        "available_margin": format(available_margin, "f"),
+        "concentration_limit": format(concentration, "f"),
+        "liquidity_fraction": format(liquidity_fraction, "f"),
+        "utilization": utilization,
+    }
+    receipt = {
+        "version": 1,
+        "requested": list(symbols),
+        "active_symbols": list(active_symbols),
+        "quantities": quantities,
+        "rejected": rejected,
+        "risk_budget": risk_budget,
+        "orders_submitted": 0,
+        "venue_connected": False,
+    }
+    receipt_hash = hashlib.sha256(json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    return {
+        **receipt,
+        "active_symbols": active_symbols,
+        "status": "PASS" if active_symbols else "BLOCKED",
+        "requested_count": len(symbols),
+        "admitted_count": len(active_symbols),
+        "max_active_symbols": max_active_symbols,
+        "risk_inputs": tuple(accepted),
+        "receipt_hash": receipt_hash,
     }
 
 

@@ -23,6 +23,24 @@ if str(ROOT) not in sys.path:
 from scripts.binance_rest_safety import SharedRequestGovernor
 
 
+FAIL_CLOSED_RUNNER_MARKERS = (
+    "OrderRejected", "OrderDenied", "PendingExceedsExposure", "-2027",
+    "client ID budget", "clientOrderId", "NOTIONAL", "NOTIONAL_BELOW_MINIMUM", "segfault",
+    "segmentation fault", "panic", "channel closed", "residual",
+)
+
+
+def classify_runner_output(stdout: str, stderr: str) -> list[str]:
+    """Classify unsafe runner evidence; exit code zero never overrides it."""
+    stdout = str(stdout or "")
+    stderr = str(stderr or "")
+    combined = f"{stdout}\n{stderr}"
+    markers = [marker for marker in FAIL_CLOSED_RUNNER_MARKERS if marker.lower() in combined.lower()]
+    if stderr.strip():
+        markers.append("RUNNER_STDERR_NONEMPTY")
+    return list(dict.fromkeys(markers))
+
+
 class SupervisorError(RuntimeError):
     """A safety gate failed; the supervisor must stop without retrying."""
 
@@ -161,9 +179,14 @@ class WeekSupervisor:
                     receipt["preflight"] = dict(preflight)
                     if preflight.get("status") != "PASS" or preflight.get("open_orders") not in ([], 0) or preflight.get("nonzero_positions") not in ([], 0):
                         raise SupervisorError("fresh signed preflight did not prove a clean account")
+                    if len(self.config.symbols) == 25 and preflight.get("active_admission", {}).get("status") != "PASS":
+                        raise SupervisorError("25-symbol active admission was not explicitly PASS")
                     owner_token = self.owner.acquire(round_id)
                     lifecycle = self.runner.run_round(owner_token=owner_token, symbols=self.config.symbols, quantities=self.config.quantities)
                     receipt["lifecycle"] = dict(lifecycle)
+                    markers = classify_runner_output(str(lifecycle.get("stdout", "")), str(lifecycle.get("stderr", "")))
+                    if markers:
+                        raise SupervisorError("FAIL_CLOSED_RUNNER_OUTPUT: " + ", ".join(markers))
                     if lifecycle.get("status") not in ("PASS", "PARTIAL"):
                         raise SupervisorError("lifecycle runner failed")
                     receipt["status"] = "PASS" if lifecycle.get("status") == "PASS" else "PARTIAL"
@@ -175,6 +198,10 @@ class WeekSupervisor:
                     if owner_token is not None:
                         try:
                             receipt["cleanup"] = dict(self.venue.cleanup(owner_token=owner_token, symbols=self.config.symbols, governor=self.governor))
+                            if receipt["cleanup"].get("status") != "PASS":
+                                receipt["status"] = "FAIL_CLOSED_INCIDENT"
+                                receipt["errors"].append("cleanup did not prove clean")
+                                stopped_reason = "cleanup did not prove clean"
                             receipt["readback"] = dict(self.venue.readback(symbols=self.config.symbols, governor=self.governor))
                             if not self._remote_clean(receipt["readback"]):
                                 receipt["status"] = "FAIL_CLOSED_INCIDENT"

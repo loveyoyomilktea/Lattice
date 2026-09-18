@@ -1,0 +1,7 @@
+{
+  "current_release": "/opt/nt-v2-market-maker/releases/current",
+  "previous_release": "/opt/nt-v2-market-maker/releases/previous",
+  "rollback_receipt": "/var/lib/nt-v2-market-maker/production-like/control/rollback.receipt",
+  "receipt_marker": "ROLLBACK_APPROVED_LOCAL_ONLY",
+  "production_readiness": "NOT_READY"
+}

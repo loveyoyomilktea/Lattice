@@ -62,6 +62,7 @@ ENDPOINT_WEIGHTS = {
     "signed:GET:/fapi/v2/account": 5,
     "signed:GET:/fapi/v1/positionSide/dual": 1,
     "signed:DELETE:/fapi/v1/order": 1,
+    "signed:POST:/fapi/v1/order": 1,
     "public:GET:/fapi/v1/exchangeInfo": 1,
     "public:GET:/fapi/v1/depth": 5,
 }

@@ -35,7 +35,27 @@ from scripts.nt_rc4_formal_testnet_multisymbol import (
     remote_state_readback,
     observed_symbol_state,
     classify_observed_cohort,
+    cleanup_identity,
+    client_order_id_for,
+    order_matches_scope,
 )
+
+
+def test_client_order_id_is_bounded_and_scope_consistent():
+    client_id = client_order_id_for("life", "owner", "BTCUSDT")
+    assert client_id == "lc-life-owner-BTCU"
+    assert len(client_id) <= 36
+    assert order_matches_scope({"clientOrderId": client_id}, "life", "owner")
+
+
+def test_client_order_id_rejects_overlong_scope_instead_of_truncating():
+    with pytest.raises(ValueError, match="36"):
+        client_order_id_for("l" * 20, "o" * 20, "BTCUSDT")
+
+
+def test_cleanup_identity_uses_bounded_tokens():
+    lifecycle_id, owner_token = cleanup_identity()
+    assert len(f"lc-{lifecycle_id}-{owner_token}-BTCU") <= 36
 def test_mixed_observed_cohort_remains_partial_observation_only():
     states = [
         {"entry": "filled_maker", "flatten": "reduce_only_taker", "terminal": "flat", "fixture_conformance": True},
