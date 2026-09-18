@@ -35,6 +35,7 @@ class WeekConfig:
     rounds_per_day: int = 1
     max_request_weight: int = 1200
     min_request_interval: float = 0.5
+    round_interval_seconds: float = 86_400.0
     evidence_classification: str = "OBSERVATION_ONLY"
 
     def __post_init__(self) -> None:
@@ -48,8 +49,8 @@ class WeekConfig:
                 raise ValueError(f"invalid explicit quantity for {symbol}")
         if self.days != 7 or self.rounds_per_day < 1:
             raise ValueError("this supervisor is exactly a seven-day bounded plan")
-        if self.max_request_weight < 1 or self.min_request_interval < 0:
-            raise ValueError("invalid request governor limits")
+        if self.max_request_weight < 1 or self.min_request_interval < 0 or self.round_interval_seconds < 0:
+            raise ValueError("invalid request governor or round interval limits")
         object.__setattr__(self, "symbols", symbols)
         object.__setattr__(self, "quantities", {s: self.quantities[s] for s in symbols})
 
@@ -61,6 +62,7 @@ class WeekConfig:
             "quantities": dict(self.quantities),
             "max_request_weight": self.max_request_weight,
             "min_request_interval": self.min_request_interval,
+            "round_interval_seconds": self.round_interval_seconds,
             "evidence_classification": self.evidence_classification,
         }
 
@@ -172,6 +174,8 @@ class WeekSupervisor:
                     receipt["request_governor"] = self.governor_snapshot()
                 if stopped_reason is not None:
                     break
+                if day_index < self.config.days - 1 and self.config.round_interval_seconds > 0:
+                    time.sleep(self.config.round_interval_seconds)
             if stopped_reason is not None:
                 break
         successful = sum(r["status"] == "PASS" for r in rounds)

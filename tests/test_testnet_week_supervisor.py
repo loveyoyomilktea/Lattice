@@ -44,7 +44,7 @@ class FakeRunner:
 
 
 def supervisor(tmp_path, venue=None, runner=None, **kwargs):
-    config = WeekConfig(symbols=("BTCUSDT", "ETHUSDT"), quantities={"BTCUSDT": "0.001", "ETHUSDT": "0.01"}, **kwargs)
+    config = WeekConfig(symbols=("BTCUSDT", "ETHUSDT"), quantities={"BTCUSDT": "0.001", "ETHUSDT": "0.01"}, round_interval_seconds=0, **kwargs)
     governor = SharedRequestGovernor(tmp_path / "governor.json", max_weight=100, minimum_interval=0)
     return WeekSupervisor(config, venue or FakeVenue(), runner or FakeRunner(), governor)
 
