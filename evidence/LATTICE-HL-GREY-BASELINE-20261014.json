@@ -1,0 +1,90 @@
+{
+  "status": "BASELINE_LOCAL_ONLY",
+  "code_revision": "27deb1477644e5336c83b0f33f96e0ae173fef76",
+  "captured_at": "2026-10-14T05:43:23.630047+00:00",
+  "worktree": [
+    " M app/maker_readback.py",
+    " D config/production.example.json",
+    " D config/schema.json",
+    " D config/testnet.example.json",
+    " M crates/lattice-adapter/src/lib.rs",
+    " M crates/lattice-adapter/src/live_signals.rs",
+    " M crates/lattice-adapter/src/maker_quote_state.rs",
+    " M crates/lattice-py/src/maker_slots.rs",
+    " M docs/MAKER-PERFORMANCE-GATES.md",
+    " M docs/MAKER-STAGE-STATUS.md",
+    " M tests/test_autonomous_shutdown.py",
+    " M tests/test_canonical_entrypoint.py",
+    " M tests/test_continuous_maker_caller.py",
+    " m vendor/microstructure-sim",
+    "?? .hermes/plans/2026-10-10_235524-maker-behavior-replication.md",
+    "?? .hermes/plans/2026-10-12_005454-runtime-universe-hot-add-remove-design.md",
+    "?? .hermes/plans/2026-10-14_132830-lattice-hl-grey-rollout.md",
+    "?? app/maker_command_admission.py",
+    "?? app/maker_economics_wire.py",
+    "?? crates/lattice-adapter/src/maker_close.rs",
+    "?? crates/lattice-adapter/tests/maker_close.rs",
+    "?? crates/lattice-adapter/tests/maker_slot_retirement.rs",
+    "?? docs/LATTICE-PRODUCTION-MAKER-CAPABILITY-DESIGN.md",
+    "?? docs/MAKER-NATIVE-REMAINING-BLOCKERS.md",
+    "?? evidence/FULL-CHAIN-SELF-AUDIT-20261011.md",
+    "?? evidence/Order-Enabled-Testnet-E2E-20261009.json",
+    "?? evidence/hyperliquid-wallet-20261011-0400.md",
+    "?? evidence/hyperliquid-wallet-20261011-0400/",
+    "?? evidence/hyperliquid-wallet-analysis-0x1081e214-20261011.md",
+    "?? evidence/tradfi20-validation/",
+    "?? tests/maker_exposure_bins.rs",
+    "?? tests/maker_exposure_repair.rs",
+    "?? tests/maker_quote_state.rs",
+    "?? tests/test_continuous_driver.py",
+    "?? tests/test_maker_cache_snapshot.py",
+    "?? tests/test_maker_command_admission.py",
+    "?? tests/test_maker_economics_wire.py",
+    "?? tests/test_maker_economics_wire_boundaries.py",
+    "?? tools/build_production_config.py",
+    "?? uv.lock"
+  ],
+  "config_sha256": "4b16d074fcf597593138e116173900a6825d2de91479783c27932144404b11d3",
+  "trading_enabled": false,
+  "artifacts": [
+    {
+      "path": "/root/lattice-native-integration/.venv-nt-wheel/lib/python3.12/site-packages/nautilus_trader/_libnautilus.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "b8f963592c276e76ccc1ff94631d116295d0d49f14dfff83c60becc4515fe395"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/release/lattice_py.so",
+      "sha256": "6074a84bfbf92e882d5bfe85bac2c730be88181c86a08abab0d73371e319116d"
+    }
+  ],
+  "tests": {
+    "command": "pytest continuous caller/driver/preflight/cache/command admission",
+    "exit_code": 0,
+    "passed": 57,
+    "subtests_passed": 40
+  },
+  "blockers": [
+    {
+      "capability": "three_level_caller",
+      "source_api": true,
+      "loaded_api": true,
+      "canonical_caller": "LEVEL_0_ONLY",
+      "production": "NOT_EXERCISED"
+    },
+    {
+      "capability": "budget_sizing",
+      "canonical_caller": "MAX_BASE_QTY_VENUE_FLOOR",
+      "required": "BUDGET_DOWNWARD_QUANTIZATION_OMISSION"
+    },
+    {
+      "capability": "target_vol_scalar",
+      "canonical_caller": "ABSENT",
+      "required": "SHADOW_ONLY_FIRST"
+    }
+  ],
+  "orders_submitted": 0,
+  "execution_client": false,
+  "production_readiness": "DEFERRED",
+  "testnet": "NOT_RUN",
+  "errors": [],
+  "acceptance": "BASELINE_CAPTURED_NOT_RUNTIME_ACCEPTANCE"
+}

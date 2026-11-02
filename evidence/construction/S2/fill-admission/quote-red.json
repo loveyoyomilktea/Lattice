@@ -1,0 +1,17 @@
+{
+  "stage": "S2",
+  "slice": "fill-admission",
+  "name": "quote-red",
+  "status": "RED_CONFIRMED",
+  "test": "tests/test_fill_quote_admission_v2.py",
+  "command": ".venv-py312/bin/pytest -q tests/test_fill_quote_admission_v2.py",
+  "result": {
+    "passed": 1,
+    "failed": 3,
+    "failure": "target/release/lattice_py.so was the pre-change extension and had no observe_native_fill_quote attribute"
+  },
+  "cause": "missing debug extension API before implementation",
+  "network": false,
+  "release": false,
+  "commit": false
+}

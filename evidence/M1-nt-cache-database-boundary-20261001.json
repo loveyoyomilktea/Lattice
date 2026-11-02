@@ -1,0 +1,59 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "M1_native_nt_cache_database_boundary",
+  "status": "WIRED_PARTIAL_LOCAL_CURRENT_REVISION",
+  "code_revision": "25eca6801d3f660dc5ca91ea6495dac3672c82ea",
+  "runner_exit_code": 0,
+  "environment": "LOCAL_NT_CACHE_DATABASE_RESEARCH",
+  "owner": "NautilusTrader::CacheDatabaseFactory/CacheDatabaseAdapter",
+  "caller": "app/lattice_live.py --run-cache-database-research -> run_data_only -> LiveNode.builder.with_cache_database_factory",
+  "orders_submitted": 0,
+  "execution_client": false,
+  "acceptance": {
+    "cache_config_wired": true,
+    "cache_database_factory_wired": true,
+    "canonical_nt_builder_caller_wired": true,
+    "cache_database_runtime_exercised": false,
+    "execution_client_registered": false,
+    "order_gate_closed": true
+  },
+  "native_source": {
+    "name": "nautilus-trader",
+    "revision": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d",
+    "factory_api": "crates/common/src/cache/database.rs::CacheDatabaseFactory",
+    "adapter_api": "crates/common/src/cache/database.rs::CacheDatabaseAdapter",
+    "builder_api": "crates/live/src/node/builder.rs::LiveNodeBuilder::with_cache_database_factory",
+    "python_config_api": "python/nautilus_trader/infrastructure/__init__.pyi::RedisCacheConfig",
+    "cache_config_api": "python/nautilus_trader/common/__init__.pyi::CacheConfig"
+  },
+  "configuration": {
+    "cache_encoding": "JSON",
+    "tick_capacity": 10000,
+    "bar_capacity": 10000,
+    "database_factory_host": "127.0.0.1",
+    "database_factory_port": 6379,
+    "connection_timeout_seconds": 1,
+    "response_timeout_seconds": 1,
+    "number_of_retries": 0,
+    "credentials_used": false
+  },
+  "local_gates": {
+    "red_subprocess_exit_code": 2,
+    "targeted_m1_python_tests_passed": 1,
+    "targeted_m1_python_test_exit_code": 0,
+    "p5_data_only_regression_exit_code": 0,
+    "python_tests_exit_code": 0,
+    "python_tests_passed": 8,
+    "python_compileall_exit_code": 0,
+    "rust_workspace_tests_exit_code": 0,
+    "cargo_clippy_workspace_all_targets_exit_code": 0,
+    "cargo_fmt_project_crates_exit_code": 0,
+    "self_containment_guard_exit_code": 0,
+    "git_diff_check_exit_code": 0
+  },
+  "errors": [],
+  "evidence_boundary": "Local canonical NT builder/factory wiring only. The pinned CacheDatabaseFactory/Adapter APIs are wired into the existing data-only LiveNode builder, but no Redis/Postgres connection, cache database load/save, restart recovery, Testnet, orders, or Production evidence was exercised.",
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "next_task": "M2_AdaptiveSpread"
+}

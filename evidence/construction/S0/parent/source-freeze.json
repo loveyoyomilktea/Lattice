@@ -1,0 +1,11 @@
+{
+  "observed_at": "2026-10-20T15:09:53.539145+00:00",
+  "files": {
+    "tools/receipt_validator.py": "64f6a7abdd19633b16e997f10e421dc2c1131b67dda8ddcee63fcfd45929d125",
+    "tools/verify_production_lifecycle.py": "9c7d7d0c7f0213fb1ba00a613557209354da448c948301a9402c4f5b24a88c90",
+    "tests/test_production_activation_contract.py": "97c249309b30336c45354f6d568bd3ddfe54801a563bb9061d48ebab7a51afc4",
+    "tests/test_construction_receipts.py": "784e0fd3c22db567e2f2b47256a3e2542fe7068bad6acfa88b16dbab0bc433f5",
+    "docs/M1A-M8-CONSTRUCTION-CONTRACTS.md": "946fd8787c6686a39cecd4e9b26883d87d36351246099deee2d9fa55a8de98e3",
+    "docs/PRODUCTION-ACTIVATION-CONTRACT.md": "a0a5bb5bfba9f86a666777ee847af6fb06646e89146b3228f975cdbfd9ad8a33"
+  }
+}

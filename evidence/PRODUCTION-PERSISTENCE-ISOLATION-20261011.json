@@ -1,0 +1,174 @@
+{
+  "status": "PARTIAL_ACCEPTANCE_NOT_MET",
+  "environment": "PRODUCTION",
+  "orders_submitted": 0,
+  "accepted": 0,
+  "filled": 0,
+  "provider_rejected": 0,
+  "new_blocker": "Rust RiskParity allocation * per_symbol_max_position_multiplier headroom below venue floor",
+  "event_counts": {
+    "quote_observation_decision": 9000,
+    "position_state_comparison": 9000,
+    "native_quote_blocked": 6441,
+    "native_signal_trade": 577,
+    "native_signal_quote_impact": 2559,
+    "native_quote_plan": 2559,
+    "venue_quantity_selected": 2559,
+    "portfolio_admission": 2559
+  },
+  "admission_diagnostics": [
+    {
+      "symbol": "BZUSDT",
+      "admission_count": 754,
+      "reason": "insufficient headroom for venue floor",
+      "last_allocation_usdt": "3.0159408561016106083205380106",
+      "symbol_limit_usdt": "0.4523911284152415912480807016",
+      "venue_quantity": {
+        "event": "venue_quantity_selected",
+        "execution_quantity": "0.05",
+        "inventory_base_quantity": "0.01",
+        "venue_floor": "0.05"
+      }
+    },
+    {
+      "symbol": "CLUSDT",
+      "admission_count": 1462,
+      "reason": "insufficient headroom for venue floor",
+      "last_allocation_usdt": "2.3043203622336671617951942059",
+      "symbol_limit_usdt": "0.3456480543350500742692791309",
+      "venue_quantity": {
+        "event": "venue_quantity_selected",
+        "execution_quantity": "0.06",
+        "inventory_base_quantity": "0.01",
+        "venue_floor": "0.06"
+      }
+    },
+    {
+      "symbol": "NVDAUSDT",
+      "admission_count": 343,
+      "reason": "insufficient headroom for venue floor",
+      "last_allocation_usdt": "12.223859327691656822856971078",
+      "symbol_limit_usdt": "1.833578899153748523428545662",
+      "venue_quantity": {
+        "event": "venue_quantity_selected",
+        "execution_quantity": "0.03",
+        "inventory_base_quantity": "0.01",
+        "venue_floor": "0.03"
+      }
+    }
+  ],
+  "persistence": {
+    "testnet_prefix": "trader-LATTICE-001",
+    "production_prefix": "trader-LATTICE-PRODUCTION-001",
+    "legacy_ltc_untouched": true,
+    "production_global_cache": {
+      "inflight_orders": [],
+      "open_orders": [],
+      "open_positions": [],
+      "per_symbol_clean": {
+        "AAPLUSDT": true,
+        "AMZNUSDT": true,
+        "ASMLUSDT": true,
+        "BYDUSDT": true,
+        "BZUSDT": true,
+        "CLUSDT": true,
+        "EWJUSDT": true,
+        "EWTUSDT": true,
+        "GOOGLUSDT": true,
+        "HK0700USDT": true,
+        "HK0992USDT": true,
+        "HK1810USDT": true,
+        "HYUNDAIUSDT": true,
+        "IWMUSDT": true,
+        "JPMUSDT": true,
+        "KODEX200USDT": true,
+        "METAUSDT": true,
+        "MSFTUSDT": true,
+        "NAVERUSDT": true,
+        "NVDAUSDT": true,
+        "QQQUSDT": true,
+        "SAMSUNGUSDT": true,
+        "SKHYNIXUSDT": true,
+        "SONYUSDT": true,
+        "SPYUSDT": true,
+        "STXXUSDT": true,
+        "TSLAUSDT": true,
+        "TSMUSDT": true,
+        "XAGUSDT": true,
+        "XAUUSDT": true
+      },
+      "snapshot_at_ns": 1791730804546333296
+    },
+    "managed_stop_clean": true
+  },
+  "account": {
+    "native_total_usdt": "180.00000000",
+    "native_free_usdt": "179.96400295",
+    "source": "order stdout native AccountState"
+  },
+  "process": {
+    "external_timeout": true,
+    "signal": "SIGINT",
+    "runner_exit": 1,
+    "trading_gate_restored": true
+  },
+  "native_terminal": {
+    "remote_zero_verified": true,
+    "scope": [
+      "SPYUSDT",
+      "QQQUSDT",
+      "IWMUSDT",
+      "AAPLUSDT",
+      "MSFTUSDT",
+      "NVDAUSDT",
+      "AMZNUSDT",
+      "GOOGLUSDT",
+      "METAUSDT",
+      "TSLAUSDT",
+      "JPMUSDT",
+      "HK0700USDT",
+      "HK1810USDT",
+      "HK0992USDT",
+      "BYDUSDT",
+      "KODEX200USDT",
+      "SAMSUNGUSDT",
+      "SKHYNIXUSDT",
+      "HYUNDAIUSDT",
+      "NAVERUSDT",
+      "EWJUSDT",
+      "SONYUSDT",
+      "STXXUSDT",
+      "ASMLUSDT",
+      "EWTUSDT",
+      "TSMUSDT",
+      "XAUUSDT",
+      "XAGUSDT",
+      "CLUSDT",
+      "BZUSDT"
+    ],
+    "scope_count": 30,
+    "all_account_clean": null
+  },
+  "verification": {
+    "targeted": "42 passed",
+    "full_python": "472 passed, 4 existing failures, 47 subtests passed"
+  },
+  "artifacts": {
+    "runtime/production-isolation-orders-20261011/process.json": "462257667c6fa2d1d8159cf4be084dbe371ccb0f1fdd38eb1c7073d3d0df90eb",
+    "runtime/production-isolation-orders-20261011/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime/production-isolation-orders-20261011/receipt.json": "cd090aadec9dd2a3ec527e5cca1b01dce2b86dbede876019c1542f68541bd1b4",
+    "runtime/production-isolation-orders-20261011/stdout.log": "833be499d4900474c0340f7ef6986979249ac89f776821e7f1d8f24d749b2993",
+    "runtime/production-isolation-independent-readback-20261011/process.json": "4c1ccc4b6f41e5a5ec5cb9fad63f54fb4a158a15651dfd3f545663752e968f9c",
+    "runtime/production-isolation-independent-readback-20261011/stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime/production-isolation-independent-readback-20261011/receipt.json": "c5bdf393fbd71009feaaef7b8180ca96ad882908fc15a78f24888ca6141aa88d",
+    "runtime/production-isolation-independent-readback-20261011/stdout.log": "f3982db4c1147d90df55a9f9c25462d9e4d4c7e3ac37dc17d13e2ecb7f837a97"
+  },
+  "code_changes": "Python persistence namespace and receipt serialization only; vendor, quote parameters and native binaries untouched",
+  "independent_post_exit_readback": {
+    "status": "PASS_PRODUCTION_NATIVE_READBACK_CAPABILITY",
+    "runner_exit": 0,
+    "remote_zero_verified": true,
+    "scope_count": 30,
+    "all_account_clean": null
+  }
+}

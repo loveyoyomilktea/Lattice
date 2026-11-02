@@ -1,0 +1,70 @@
+{
+  "project": "Lattice Native Integration",
+  "phase": "P0_P1_SOURCE_AND_ISOLATION_BASELINE",
+  "old_project": "READ_ONLY_ARCHIVE_NOT_A_RUNTIME_INPUT",
+  "sources": [
+    {
+      "name": "nautilus-trader",
+      "repository": "https://github.com/nautechsystems/nautilus_trader.git",
+      "path": "vendor/nautilus-trader",
+      "revision": "9a34c92e8db532a0f463a76c0d65580ea8a4881a",
+      "tree_sha256": "66ff8fc354733273769bbe4bbfd6ec95d42049c6ba41f4954bc5c8b9b10cde5f",
+      "license_metadata": "LGPL-3.0-only",
+      "license_file": "vendor/nautilus-trader/LICENSE",
+      "clone_status": "SOURCE_PATCH_COMMITTED_CANONICAL_WHEEL_RUNTIME_VERIFIED",
+      "runtime_artifact": ".venv-nt-wheel/lib/python3.12/site-packages/nautilus_trader/_libnautilus.cpython-312-x86_64-linux-gnu.so",
+      "runtime_artifact_sha256": "d34dba3d7814a03e0c50e62b9bb47e5a8be6d57dfdcc1945ddd171ccdaf8fef2",
+      "runtime_api_status_query": "load_binance_instrument_statuses=AVAILABLE",
+      "runtime_api_position_risk": "load_binance_position_risk_max_notionals=AVAILABLE"
+    },
+    {
+      "name": "market-maker-rs",
+      "repository": "https://github.com/joaquinbejar/market-maker-rs.git",
+      "path": "vendor/market-maker-rs",
+      "revision": "36899f3e910997400bc95c3a8f3606776c002fbe",
+      "tree_sha256": "0fd3a7e027187590c95e6d73f5fa8c0771eb9b052b719ccb90145d93ff3f4719",
+      "license_metadata": "MIT",
+      "license_file": "vendor/market-maker-rs/LICENSE",
+      "clone_status": "FRESH_CLONE_CLEAN"
+    },
+    {
+      "name": "microstructure-sim",
+      "repository": "https://github.com/mwaleedta/microstructure-sim",
+      "path": "vendor/microstructure-sim",
+      "revision": "ca9fe4c1dd0b14587e0658ad23d41b7ba836d447",
+      "tree_sha256": "22038aedfc623ce15b0dcf777bc7ff0908d36c62f405625cd0ecb532728dd5f5",
+      "license_metadata": "MIT_FROM_CARGO_WORKSPACE_METADATA",
+      "license_file": null,
+      "license_status": "UNVERIFIED_IN_TREE_LICENSE_FILE_ABSENT",
+      "declared_lattice_scope": [
+        "orderbook-core",
+        "metrics-engine"
+      ],
+      "declared_lattice_scope_status": "SCOPED_SOURCE_COMPLETE",
+      "scoped_receipt": "evidence/SIM-scoped-metrics-orderbook-20261001.json",
+      "full_tree_release_license_status": "UNVERIFIED_IN_TREE_LICENSE_FILE_ABSENT",
+      "clone_status": "FRESH_CLONE_CLEAN"
+    }
+  ],
+  "credentials": {
+    "workspace_credentials": false,
+    "old_testnet_credential_rotation_required_before_testnet": false,
+    "production_credentials": "NOT_CONFIGURED"
+  },
+  "runtime_boundary": {
+    "old_project_path_references_allowed": false,
+    "external_credential_paths_allowed": false,
+    "project_local_runtime_required": true,
+    "nt_runtime_distribution": "CANONICAL_PROJECT_LOCAL_WHEEL",
+    "nt_runtime_package": "nautilus-trader==2.0.0rc4",
+    "nt_runtime_wheel_required": true,
+    "source_build_artifacts": "REMOVED_IN_P0",
+    "source_build_toolchain_runtime_required": false,
+    "nt_source_revision_role": "SOURCE_NATIVE_OWNER_AND_BUILT_CANONICAL_RUNTIME",
+    "orders_authorized": false,
+    "testnet": "HISTORICAL_P9_NO_FILL_OBSERVATION_CURRENT_HEAD_P8_BLOCKED_NATIVE_ATTRIBUTION",
+    "production": "NOT_READY",
+    "nt_runtime_wheel": "runtime/nt-source-p9/dist-canonical/nautilus_trader-2.0.0rc4-cp312-cp312-manylinux_2_39_x86_64.whl",
+    "nt_runtime_wheel_sha256": "c4a338c0bd5d962f99c8f9a45472e214523f01f364140fafb285768cb617f29e"
+  }
+}

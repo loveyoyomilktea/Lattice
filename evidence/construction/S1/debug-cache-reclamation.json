@@ -1,0 +1,8 @@
+{
+  "scope": "target/debug/incremental only",
+  "reason": "S1 incremental test builds reduced available disk; no cargo/rustc process existed before removal",
+  "before": {"free_disk_human": "3.5GiB", "incremental_du": "646MiB"},
+  "after": {"free_disk_human": "4.1GiB"},
+  "protected": ["target/release", "runtime/nt-source-p9/target/release", "source", "installed artifacts", "historical evidence", "artifact SHA256 records"],
+  "b1_capacity_acceptance": "NOT_YET_ESTABLISHED"
+}

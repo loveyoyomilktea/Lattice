@@ -1,0 +1,28 @@
+[
+  {
+    "command": [
+      "rustfmt",
+      "--check",
+      "--edition",
+      "2021",
+      "--config",
+      "skip_children=true",
+      "crates/lattice-adapter/src/lib.rs",
+      "crates/lattice-adapter/tests/sim_attribution_v2.rs"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check",
+      "--",
+      "crates/lattice-adapter/src/lib.rs",
+      "crates/lattice-adapter/tests/sim_attribution_v2.rs"
+    ],
+    "exit_code": 0,
+    "output": ""
+  }
+]

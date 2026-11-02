@@ -1,0 +1,10 @@
+{
+  "source_status": "SIM_SLICE_LOCAL_TESTS_PASS",
+  "loaded_status": "NOT_BUILT_NOT_LOADED",
+  "production_status": "NOT_RUN",
+  "recovery_status": "NOT_RUN",
+  "stage_exit": "S2_NOT_ACCEPTED_BY_CHILD",
+  "network_requests": 0,
+  "release_builds": 0,
+  "notes": "Parent must integrate caller, artifact B1, Q1 and S6/Q2 predicates. Cargo generated untracked vendor lock moved into evidence; no original lock replaced."
+}

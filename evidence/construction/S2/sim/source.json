@@ -1,0 +1,9 @@
+{
+  "parent_revision": "63750a3a15f08365d3b25e1735c1d0393a28f5ff",
+  "vendor_revision": "ca9fe4c1dd0b14587e0658ad23d41b7ba836d447",
+  "source_sha256": "e177ea82b4e7085c477cb96f6ba3bf0a41c90e1adf2c5f29d4b25b9f51fecee7",
+  "dirty_diff_sha256": "d27e41aa6183f44215e96bf01b2dc0e673594ac8a10e92c03c89223e778f5a87",
+  "owner": "metrics_engine::MicrostructureTracker",
+  "scope": "SIM metrics only; caller untouched",
+  "contract": "ATTRIBUTION_V2 SIM additive snapshot fields; parent wire pending"
+}

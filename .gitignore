@@ -1,0 +1,33 @@
+# Secrets and local runtime
+.env
+.env.*
+config/testnet.json
+config/production.json
+.venv-*/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+target/
+runtime/
+*.so
+*.dylib
+*.pyd
+*.log
+
+# Large generated artifacts (never commit)
+*.tar
+*.tar.*
+*.gz
+*.zip
+*.whl
+*.so
+*.dylib
+*.pyd
+*.a
+*.rlib
+*.o
+*.bin
+
+# Local evidence artifacts
+.evidence-local/

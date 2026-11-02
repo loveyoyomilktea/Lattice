@@ -1,0 +1,12 @@
+{
+  "observed_at": "2026-10-20T15:51:21.478262+00:00",
+  "session": "proc_07508dcb4bc6",
+  "shell_pid": 172579,
+  "rustc_pid": 172767,
+  "memory": [
+    "VmHWM:\t 2064212 kB",
+    "VmRSS:\t  743892 kB"
+  ],
+  "free_bytes": 5084758016,
+  "claim": "CURRENT_SOURCE_TARGETED_TEST_BUILD_NOT_B1_WHEEL"
+}

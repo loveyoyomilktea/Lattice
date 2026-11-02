@@ -1,0 +1,138 @@
+{
+  "schema": "CONSTRUCTION_CHECKPOINT_V1",
+  "plan": ".hermes/plans/2026-10-20_223959-lattice-m1a-m8-construction.md",
+  "updated_at": "2026-10-21T11:06:46.308224+00:00",
+  "current_stage": "S1",
+  "current_scope": "Q0",
+  "stages": {
+    "S0": {
+      "source_status": "SOURCE_LOCAL_ACCEPTED",
+      "production_status": "NOT_EXERCISED",
+      "recovery_status": "NOT_OPENED",
+      "source_commit": "27e9021eeaa5d824a53131f23ee826c409d07b29",
+      "artifact_input_commit": "27e9021eeaa5d824a53131f23ee826c409d07b29",
+      "evidence_commit": "3cae63e605fc49e53fb90a2c5145d3108a147f0c",
+      "raw_log_commit": "298d8715d13779147d8c000ebe5c7879d2a3a0f7"
+    },
+    "S1": {
+      "source_status": "IN_PROGRESS",
+      "production_status": "NOT_RUN",
+      "recovery_status": "NOT_OPENED",
+      "components": {
+        "mmrs_v2": "LOCAL_COMPONENT_VERIFIED_43_TESTS",
+        "income_late_flow": "RED_1_FAILED_THEN_GREEN_2_PASSED",
+        "protection_wire": "TYPECHECK_PASS_NOT_LOADED",
+        "nt_zero_wallet": "LOCAL_SOURCE_GREEN_1_PARSER_REGRESSION_5",
+        "continuous_financing": "UNPROVEN_FAIL_CLOSED",
+        "exchange_clock": "LOCAL_18_PASSED_CALLER_PENDING",
+        "income_interval_planner": "STANDALONE_4_PASSED_NOT_WIRED",
+        "native_async_persistence": "TYPECHECK_PASS_NOT_LOADED_REDIS_RUNTIME_PENDING",
+        "native_income_interval": "native QueryAccount explicit interval source+typecheck exit0; canonical interval production and completeness pending",
+        "exchange_clock_wire": "TYPECHECK_PASS_REGISTERED_NOT_LOADED",
+        "raw_provenance": "actual original native parser GREEN6passed exit0",
+        "checkpoint_wire": "LOCAL_10_PASSED_2_NOT_LOADED_SKIPPED_43_SUBTESTS_CALLER_PENDING",
+        "financing_envelope": "STATELESS_LOCAL_10_PASSED_OWNER_FACTS_CALLER_PENDING",
+        "native_async_read": "TYPECHECK_PASS_MAILBOX_10_PASSED_NOT_LOADED_REDIS_RUNTIME_PENDING",
+        "mmrs_cooldown": "parent behavior regression exit 0; source vendor de78af6bb302b3b23289ae0f2ec88098ebca9d0f",
+        "income_watermark": "source 07ca1dd; duplicate capacity RED then 5-test regression exit0; HTTP persistent interval still pending",
+        "cache_lifecycle": "RED2failed\u2192GREEN3passed; compiled Cache scoped436passed2ignored; sourceNT7cbc09aa",
+        "protection_income_wire": "source a57cb75 and cargo check exit0; not loaded",
+        "native_time_domain": "stdonly1passed nativepythoncheckexit0 strictloadedRED expected old artifact; sourceNT07639327",
+        "restore_caller": "request/poll\u2192policy envelope\u2192native fullrestore\u2192backendversion checkpoint source wired; missingbaseline/accountupdate/currentcut not complete",
+        "protection_quote": "dynamic read-only account cut guard local RED GREEN",
+        "income_caller": "persistentowner interval\u2192original QueryAccount actual caller; runtimeexplicitbounds required; coverageguard preserves NOT_READY",
+        "baseline": "confirmedMissing\u2192originalCache cut\u2192Clock\u2192new_v2\u2192CAS sourcewired; loadedpending",
+        "account_fact_cut": "fd0497a618 limited metadata epoch actual7pass plusCache regression, no trade continuity",
+        "source_risk_config": "nativeequityfraction mapping wired baseline, loadedpending"
+      },
+      "source_commit": "df205dd",
+      "vendor_commit": "de78af6bb302b3b23289ae0f2ec88098ebca9d0f",
+      "build_process": null,
+      "artifact_input_commit": null,
+      "nt_vendor_commit": "07639327cc78222bbd40b38a29f60afad45da4dc",
+      "evidence_commit": "6c09610a25e0731937d4b4b3a5120da6cc5dd4b3",
+      "remaining_required_predicates": [
+        "native interval caller and watermark across days",
+        "partial raw account facts and ingress prefix",
+        "conservative continuous financing proof",
+        "native asynchronous protection persistence and actual restore caller",
+        "exchange clock NT sampling/canonical wiring",
+        "B1 compile/install/loaded behavior and Q1"
+      ],
+      "active_workers": {},
+      "integration_check1": {
+        "exit_code": 101,
+        "error": "PyStubType not implemented for &[u8]",
+        "repair": "Bound<PyBytes> with borrowed as_bytes; bounded copy unchanged",
+        "log": "evidence/construction/S1/native-integration-check.log"
+      },
+      "read_provenance_typecheck": {
+        "exit_code": 0,
+        "log": "evidence/construction/S1/native-read-provenance-check2.log",
+        "preceding_failure": "Params has no FromIterator; use original Params::new/insert",
+        "latest_exit_code": 0,
+        "latest_log": "evidence/construction/S1/native-read-provenance-check2.log"
+      },
+      "native_read_timeout_check": {
+        "exit_code": 0,
+        "log": "evidence/construction/S1/native-timeout-hardened-check2.log",
+        "previous_failure": "ReplySender missing Clone fixed",
+        "unknown_semantics": "worker latches original owner before sending Unknown; no deadline capacity reuse"
+      }
+    },
+    "S2": {
+      "source_status": "PARTIAL",
+      "sim_vendor_commit": "71c83b0bf4f7555300fe1e0780facc7989c81810",
+      "bridge_source_commit": "4be47e954d996b612dfffe693aca281bedc02f87",
+      "artifact_input_commit": null,
+      "evidence_commit": null,
+      "loaded_status": "WIRED_RUNTIME_UNEXERCISED",
+      "production_status": "NOT_RUN",
+      "recovery_status": "Q0_UNCHANGED",
+      "components": {
+        "sim": "sixnewtests fullcrate8pass",
+        "bridge": "crossinstrument actualRED\u2192GREEN adapter297passed child; parenttypecheckexit0",
+        "close": "notreviewedthisexecution",
+        "event_sink": "b0a5873 canonical start/record/timer/stop finite drain localTDD, 299adapterchildtests notstageexit",
+        "fill_admission": "12d64c0 originaleconomicsAccepted/Duplicate, native debugbindingpass, quoteadmission child live"
+      }
+    },
+    "S3": {
+      "source_status": "PENDING",
+      "production_status": "NOT_RUN",
+      "recovery_status": "NOT_OPENED"
+    },
+    "S4": {
+      "source_status": "PENDING",
+      "production_status": "NOT_RUN",
+      "recovery_status": "NOT_OPENED"
+    },
+    "S5": {
+      "source_status": "PENDING",
+      "production_status": "NOT_RUN",
+      "recovery_status": "NOT_OPENED"
+    },
+    "S6": {
+      "source_status": "PENDING",
+      "production_status": "NOT_RUN",
+      "recovery_status": "NOT_OPENED"
+    },
+    "S7": {
+      "source_status": "PENDING",
+      "production_status": "NOT_RUN",
+      "recovery_status": "NOT_OPENED"
+    },
+    "S8": {
+      "source_status": "PENDING",
+      "production_status": "NOT_RUN",
+      "recovery_status": "NOT_OPENED"
+    }
+  },
+  "m1a": "M1A_LOCAL_CURRENT_REVISION_PASS",
+  "m1a_exercised_code_revision": "3a4741d9cdb163584a38be89ff73728f446476c9",
+  "m1a_acceptance_commit": "b6bff3a5cf4ef2d9fcd692e421766195dd89bc8a",
+  "venue_requests_this_execution": 0,
+  "historical_remote_state": "UNKNOWN",
+  "native_builds_this_execution": 0,
+  "free_bytes": 3331010560
+}

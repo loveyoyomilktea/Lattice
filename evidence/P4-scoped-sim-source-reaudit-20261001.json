@@ -1,0 +1,58 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "P4_scoped_sim_source_boundary_reaudit",
+  "status": "PASS_LOCAL_SCOPED_VENDOR_SOURCE",
+  "code_revision": "ea07622c70fd2522d71501f9ba0e9a678538e5b9",
+  "runner_exit_code": 0,
+  "environment": "LOCAL_SCOPED_SIM_SOURCE",
+  "owner": "vendor/microstructure-sim::{orderbook-core,metrics-engine}",
+  "caller": "cargo test --manifest-path vendor/microstructure-sim/{orderbook-core,metrics}/Cargo.toml --all-targets",
+  "orders_submitted": 0,
+  "execution_client": false,
+  "acceptance": {
+    "orderbook_core_source_present": true,
+    "metrics_engine_source_present": true,
+    "metrics_engine_depends_on_orderbook_core": true,
+    "orderbook_core_tests_exit_code": 0,
+    "orderbook_core_tests_passed": 24,
+    "metrics_engine_tests_exit_code": 0,
+    "metrics_engine_tests_passed": 2,
+    "declared_lattice_sim_scope_complete": true,
+    "full_sim_tree_license_file_verified": false,
+    "full_sim_tree_release_status_verified": false,
+    "full_sim_tree_verification_required_for_declared_scope": false,
+    "canonical_lattice_caller_wired": false,
+    "caller_scan_production_sources_only": true,
+    "caller_scan_found_scoped_sim_owner": false
+  },
+  "local_gates": {
+    "rust_workspace_tests_exit_code": 0,
+    "cargo_fmt_exit_code": 0,
+    "cargo_clippy_exit_code": 0,
+    "python_tests_exit_code": 0,
+    "python_tests_passed": 2,
+    "python_compileall_exit_code": 0,
+    "self_containment_guard_exit_code": 0,
+    "worktree_after_vendor_artifact_cleanup": "CLEAN"
+  },
+  "native_source": {
+    "name": "microstructure-sim",
+    "revision": "ca9fe4c1dd0b14587e0658ad23d41b7ba836d447",
+    "workspace_license_metadata": "MIT",
+    "included_crates": [
+      "orderbook-core",
+      "metrics-engine"
+    ],
+    "excluded_crates": [
+      "market-maker",
+      "simulator",
+      "exchange-feed",
+      "stat-arb"
+    ]
+  },
+  "errors": [],
+  "evidence_boundary": "Current-revision scoped vendor source and test re-audit only. No current Lattice Rust/PyO3 canonical caller wiring, no RuntimeUniverse/admission integration, no network, no Testnet, and no Production evidence.",
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "credentials_used": false
+}

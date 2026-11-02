@@ -1,0 +1,77 @@
+{
+  "task": "S1 MMRS cooldown expiry risk re-review",
+  "source": "vendor/market-maker-rs/src/risk/circuit_breaker.rs",
+  "baseline_parent_head": "eea565886d7bbef02828e89cb58baaf5dfb620a2",
+  "vendor_head": "7519e362637ac77cfe6387ab976b7a749cad4e5c",
+  "env": {
+    "CARGO_TARGET_DIR": "/root/lattice-native-integration/target",
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "features": "serde",
+    "profile": "test (not release)"
+  },
+  "records": [
+    {
+      "stage": "RED active V2 loss expiry",
+      "recorded_at_utc": "2026-10-21T07:16:54.650546+00:00",
+      "command": "cargo test --manifest-path vendor/market-maker-rs/Cargo.toml --features serde s1_v2_loss_is_rechecked_when_cooldown_expires -- --exact risk::circuit_breaker::s1_v2_tests::s1_v2_loss_is_rechecked_when_cooldown_expires",
+      "exit_code": 101,
+      "observed": "Expected assertion failure: expired cooldown must re-evaluate still-breached V2 risk."
+    },
+    {
+      "stage": "RED restored V2 loss expiry",
+      "recorded_at_utc": "2026-10-21T07:16:54.650546+00:00",
+      "command": "cargo test --manifest-path vendor/market-maker-rs/Cargo.toml --features serde s1_restored_v2_loss_cooldown_is_rechecked_when_expired -- --exact risk::circuit_breaker::s1_v2_tests::s1_restored_v2_loss_cooldown_is_rechecked_when_expired",
+      "exit_code": 101,
+      "observed": "Expected assertion failure: restored expired cooldown must re-evaluate still-breached V2 risk."
+    },
+    {
+      "stage": "GREEN active V2 loss expiry",
+      "recorded_at_utc": "2026-10-21T07:16:54.650546+00:00",
+      "command": "cargo test --manifest-path vendor/market-maker-rs/Cargo.toml --features serde s1_v2_loss_is_rechecked_when_cooldown_expires -- --exact risk::circuit_breaker::s1_v2_tests::s1_v2_loss_is_rechecked_when_cooldown_expires",
+      "exit_code": 0,
+      "observed": "1 passed."
+    },
+    {
+      "stage": "GREEN restored V2 loss expiry",
+      "recorded_at_utc": "2026-10-21T07:16:54.650546+00:00",
+      "command": "cargo test --manifest-path vendor/market-maker-rs/Cargo.toml --features serde s1_restored_v2_loss_cooldown_is_rechecked_when_expired -- --exact risk::circuit_breaker::s1_v2_tests::s1_restored_v2_loss_cooldown_is_rechecked_when_expired",
+      "exit_code": 0,
+      "observed": "1 passed."
+    },
+    {
+      "stage": "FULL crate tests + doctests",
+      "recorded_at_utc": "2026-10-21T07:16:54.650546+00:00",
+      "command": "cargo test --manifest-path vendor/market-maker-rs/Cargo.toml --features serde",
+      "exit_code": 0,
+      "observed": "649 unit tests passed; 157 doctests passed, 11 ignored; integration target 0 tests."
+    },
+    {
+      "stage": "S1 V2 focused regression set after formatting",
+      "recorded_at_utc": "2026-10-21T07:17:36.564183+00:00",
+      "command": "cargo test --manifest-path vendor/market-maker-rs/Cargo.toml --features serde s1_v2_tests",
+      "exit_code": 0,
+      "observed": "11 passed; 0 failed; 638 filtered out; 0 doctests selected."
+    },
+    {
+      "stage": "rustfmt validation",
+      "recorded_at_utc": "2026-10-21T07:17:36.564183+00:00",
+      "command": "rustfmt --edition 2024 vendor/market-maker-rs/src/risk/circuit_breaker.rs; cargo fmt --manifest-path vendor/market-maker-rs/Cargo.toml -- --check",
+      "exit_code": 0,
+      "observed": "Formatting check passed. Plain rustfmt default initially returned edition parse error; edition 2024 invocation passed."
+    },
+    {
+      "stage": "scoped vendor whitespace validation",
+      "recorded_at_utc": "2026-10-21T07:17:36.564183+00:00",
+      "command": "git -C vendor/market-maker-rs diff --check",
+      "exit_code": 0,
+      "observed": "No whitespace errors."
+    }
+  ],
+  "limits": [
+    "No release build or integration with outer Lattice/PyO3/canonical runtime was requested or run.",
+    "Tests establish the native MMRS owner contract only; no live/Testnet/Production behavior claimed.",
+    "No new ledger or strategy parameters added."
+  ],
+  "created_at_utc": "2026-10-21T07:16:54.650546+00:00"
+}

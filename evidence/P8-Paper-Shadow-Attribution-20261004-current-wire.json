@@ -1,0 +1,133 @@
+{
+  "acceptance": {
+    "canonical_nt_event_runtime_exercised": false,
+    "default_quote_impact": false,
+    "native_adverse_selection_owner_present": true,
+    "native_fee_owner_present": false,
+    "native_flatten_execution_deviation_owner_present": false,
+    "native_maker_execution_deviation_owner_present": false,
+    "native_markout_owner_present": true,
+    "native_realized_net_owner_present": false,
+    "native_spread_capture_owner_present": true,
+    "nt_event_source_to_sim_caller_wired": true,
+    "orders_enabled": false,
+    "paired_horizon_fields_present": true,
+    "runtime_universe_admission_allowed": true,
+    "runtime_universe_admission_attempted": true,
+    "typed_fill_wire_exercised": false,
+    "typed_position_wire_exercised": false,
+    "typed_quote_wire_exercised": true
+  },
+  "admission": {
+    "admitted": true,
+    "draining_rejected": true,
+    "duplicate_rejected": true,
+    "foreign_rejected": true,
+    "symbols": [
+      "BTCUSDT"
+    ],
+    "unknown_rejected": true
+  },
+  "caller": "app/lattice_live.py --run-order-lifecycle -> NT Strategy.on_quote/on_order_filled/on_position_closed -> lattice_py.vendor_sim_attribution_bridge",
+  "code_revision": "2eaa7d8db213eb79d0eb558cc5378dcde102dfaf",
+  "credentials_used": false,
+  "environment": "LOCAL_PAPER_SHADOW_ATTRIBUTION",
+  "errors": [],
+  "evidence_boundary": "Local current-revision typed-wire/canonical-caller evidence only. NT on_quote/on_order_filled/on_position_closed callbacks are wired to one opaque Rust/PyO3 bridge, and the bridge calls the native SIM tracker. This run has no NT fill or position-close event, so fees, maker/flatten execution deviation, and realized_net are NOT_APPLICABLE_NO_FILL. Runtime Paper/Shadow event delivery remains unexercised; no orders, Testnet, or Production evidence.",
+  "execution_client": false,
+  "field_status": {
+    "fees": "NOT_APPLICABLE_NO_FILL",
+    "flatten_execution_deviation": "NOT_APPLICABLE_NO_FILL",
+    "maker_execution_deviation": "NOT_APPLICABLE_NO_FILL",
+    "realized_net": "NOT_APPLICABLE_NO_FILL"
+  },
+  "gate": "P8_paper_shadow_attribution",
+  "native_available_fields": {
+    "adverse_selection": -1.5,
+    "markout_1s": -0.75,
+    "markout_30s": -0.75,
+    "markout_5min": -0.75,
+    "markout_5s": -0.75,
+    "spread_capture": 1.5
+  },
+  "native_owner_gaps": [
+    "sim_fee_owner_api",
+    "sim_execution_deviation_owner_api",
+    "sim_realized_net_owner_api"
+  ],
+  "order_gate": "CLOSED",
+  "orders_submitted": 0,
+  "owner": "NT Strategy callbacks -> lattice_py.vendor_sim_attribution_bridge -> microstructure-sim::metrics-engine",
+  "owner_caller_audit": {
+    "canonical_nt_event_to_sim_caller_wired": true,
+    "canonical_nt_fill_to_sim_caller_wired": true,
+    "canonical_nt_position_to_sim_caller_wired": true,
+    "canonical_nt_quote_to_sim_caller_wired": true,
+    "canonical_p8_sim_owner_called": true,
+    "nt_lifecycle_fill_callback_source_present": true,
+    "nt_lifecycle_position_closed_callback_source_present": true,
+    "nt_order_filled_commission_source_present": true,
+    "nt_position_closed_realized_pnl_field_present": true,
+    "nt_position_commissions_source_present": true,
+    "nt_position_realized_pnl_source_present": true,
+    "sim_execution_deviation_owner_api_present": false,
+    "sim_fee_owner_api_present": false,
+    "sim_metrics_source_present": true,
+    "sim_performance_pnl_api_present": true,
+    "sim_realized_net_owner_api_present": false,
+    "source_paths": {
+      "nt_order_filled": "vendor/nautilus-trader/crates/model/src/events/order/filled.rs",
+      "nt_position": "vendor/nautilus-trader/crates/model/src/position.rs",
+      "nt_position_closed": "vendor/nautilus-trader/crates/model/src/events/position/closed.rs",
+      "sim_metrics": [
+        "vendor/microstructure-sim/metrics/src/microstructure.rs",
+        "vendor/microstructure-sim/metrics/src/performance.rs"
+      ]
+    },
+    "source_revisions": {
+      "microstructure_sim": "ca9fe4c1dd0b14587e0658ad23d41b7ba836d447",
+      "nautilus_trader": "1070299e701a15dc84a928b60d60738a4bfe9c6c"
+    }
+  },
+  "production_readiness": "NOT_READY",
+  "project": "Lattice Native Integration",
+  "runner_exit_code": 0,
+  "status": "WIRED_WITH_DATA_DEPENDENCY",
+  "symbols": [
+    "BTCUSDT"
+  ],
+  "testnet": "NOT_RUN",
+  "trading_enabled": false,
+  "wire_probe": {
+    "adverse_selection": 0.0,
+    "ask_price": 101.0,
+    "bid_price": 100.0,
+    "instrument_id": "BTCUSDT",
+    "markout_1s": 0.0,
+    "markout_30s": 0.0,
+    "markout_5min": 0.0,
+    "markout_5s": 0.0,
+    "midpoint": 100.5,
+    "quoted_spread": 1.0,
+    "spread_capture": 0.0,
+    "ts_event": 1000000000
+  },
+  "wire_snapshot": {
+    "adverse_selection": 0.0,
+    "commission_events": [],
+    "fill_updates": 0,
+    "flatten_execution_deviation": null,
+    "flatten_execution_deviation_samples": 0,
+    "maker_entry_execution_deviation": null,
+    "maker_entry_execution_deviation_samples": 0,
+    "markout_1s": 0.0,
+    "markout_30s": 0.0,
+    "markout_5min": 0.0,
+    "markout_5s": 0.0,
+    "native_owner": "NT event fields + microstructure-sim::metrics-engine",
+    "quote_updates": 1,
+    "realized_net": null,
+    "realized_net_events": [],
+    "spread_capture": 0.0
+  }
+}

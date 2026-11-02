@@ -1,0 +1,20 @@
+{
+  "exit_code": 1,
+  "failed": 18,
+  "passed": 1469,
+  "skipped": 42,
+  "subtests_passed": 284,
+  "log": "python-current-suite.log",
+  "failure_groups": [
+    {
+      "count": 11,
+      "cause": "old installed native lacks clock/checkpoint interfaces",
+      "resolution": "B1 loaded strict tests pending"
+    },
+    {
+      "count": 7,
+      "cause": "new restore gate closure dependency missing in extracted target-only test harness",
+      "resolution": "closure-green.log local37passed; source guard maintained; target fixture explicitly preconfirmed, not runtime proof"
+    }
+  ]
+}

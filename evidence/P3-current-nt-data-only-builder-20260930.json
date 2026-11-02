@@ -1,0 +1,69 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "P3_minimal_nt_data_only_canonical_entrypoint",
+  "status": "PASS_LOCAL_NT_DATA_ONLY_BUILDER",
+  "code_revision": "0e60522f47a4e5fadb83b98c741d65011071d2cb",
+  "runner_exit_code": 0,
+  "environment": "TESTNET",
+  "owner": "NT LiveNode/DataClient (execution disabled)",
+  "caller": "app/lattice_live.py --run-data-only",
+  "orders_submitted": 0,
+  "execution_client": false,
+  "trading_enabled": false,
+  "symbols": [
+    "BTCUSDT"
+  ],
+  "acceptance": {
+    "config_validated": true,
+    "data_client_constructed": true,
+    "data_tester_constructed": true,
+    "live_node_built": true,
+    "node_disposed": true,
+    "network_started": false,
+    "execution_client_registered": false
+  },
+  "native_source": {
+    "name": "nautilus-trader",
+    "revision": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d",
+    "package_version": "2.0.0rc4",
+    "product_type": "USD_M",
+    "binance_environment": "TESTNET"
+  },
+  "release_artifact": {
+    "path": "vendor/nautilus-trader/target/release/libnautilus_pyo3.so",
+    "sha256": "fb64a8ccf94892cb5721c4d181dbf3b998b944fce10f499a5195c9ddbec14b01",
+    "build_profile": "release; opt-level=2; lto=thin; codegen-units=16; CARGO_BUILD_JOBS=1"
+  },
+  "local_gates": {
+    "rust_workspace_tests": {
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    "cargo_fmt_check": {
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    "cargo_clippy_warnings_as_errors": {
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    "python_tests": {
+      "exit_code": 0,
+      "passed": 2,
+      "failed": 0
+    },
+    "python_compileall": {
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    "self_containment_guard": {
+      "exit_code": 0,
+      "result": "PASS"
+    }
+  },
+  "errors": [],
+  "evidence_boundary": "Local NT import, Binance data-client/DataTester/LiveNode builder construction and disposal only. No network, venue, RuntimeUniverse/admission lifecycle, Testnet data lifecycle, Testnet orders, or Production evidence.",
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "credentials_used": false
+}

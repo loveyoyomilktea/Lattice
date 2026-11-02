@@ -1,0 +1,36 @@
+{
+  "acceptance": {
+    "entry_rejection_no_flatten": true,
+    "entry_rejection_no_retry": true,
+    "entry_rejection_terminal": true,
+    "flatten_rejection_fail_closed": true,
+    "flatten_rejection_no_retry": true,
+    "orders_submitted": 0,
+    "typed_event_boundary_local_only": true
+  },
+  "caller": "tests/test_canonical_entrypoint.py -> app/lattice_live.py::classify_rejection_lifecycle",
+  "canonical_path": "local typed rejection event -> canonical rejection classifier -> terminal/retry/flatten policy",
+  "code_revision": "b89dd3bd4ae64ed8e0638ae6fa54d308373b1b8e",
+  "environment": "LOCAL_RECEIPT_ONLY",
+  "errors": [],
+  "evidence_boundary": "Deterministic local rejection policy only. Entry rejection terminalizes an unfilled entry without retry or flatten; reduce-only flatten rejection is fail-closed without blind retry. This does not prove provider wire rejection or Testnet behavior.",
+  "execution_client": false,
+  "gate": "P4_Local_Rejection_Gates",
+  "local_gates": {
+    "compileall": "PASS",
+    "full_python_suite": "38 passed",
+    "self_containment": "PASS",
+    "targeted_rejection_tests": "2 passed"
+  },
+  "next_task": "P4_Testnet_Provider_Rejection_Observation",
+  "order_gate": "CLOSED",
+  "orders_submitted": 0,
+  "owner": "Canonical Lattice rejection classifier over NT typed lifecycle state",
+  "production_readiness": "NOT_READY",
+  "project": "Lattice Native Integration",
+  "runner_exit_code": 0,
+  "status": "PASS_LOCAL_CURRENT_REVISION",
+  "testnet": "NOT_RUN",
+  "testnet_observation_policy": "P2/P3 Testnet fill outcomes remain observation-only; provider rejection Testnet gates remain pending.",
+  "trading_enabled": false
+}

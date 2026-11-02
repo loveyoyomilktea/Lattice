@@ -1,0 +1,16 @@
+[workspace]
+members = [
+    "crates/lattice-adapter",
+    "crates/lattice-runtime",
+    "crates/lattice-py",
+]
+exclude = ["vendor/microstructure-sim", "vendor/market-maker-rs"]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+license = "UNLICENSED"
+version = "0.1.0"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"

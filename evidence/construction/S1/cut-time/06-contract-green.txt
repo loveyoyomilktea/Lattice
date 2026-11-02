@@ -1,0 +1,40 @@
+test_bounded_observation_requires_native_derived_start_and_capacity (test_protection_restore_v2.ProtectionRestoreV2Tests.test_bounded_observation_requires_native_derived_start_and_capacity) ... ok
+test_conflicting_duplicate_row_rejects_without_committing_checkpoint (test_protection_restore_v2.ProtectionRestoreV2Tests.test_conflicting_duplicate_row_rejects_without_committing_checkpoint) ... ok
+test_day_transition_keeps_loss_and_does_not_clear_halt (test_protection_restore_v2.ProtectionRestoreV2Tests.test_day_transition_keeps_loss_and_does_not_clear_halt) ... ok
+test_deposit_full_roundtrip_replay_and_continuation (test_protection_restore_v2.ProtectionRestoreV2Tests.test_deposit_full_roundtrip_replay_and_continuation) ... ok
+test_exact_duplicate_rows_and_overlapping_history_count_transfer_once (test_protection_restore_v2.ProtectionRestoreV2Tests.test_exact_duplicate_rows_and_overlapping_history_count_transfer_once) ... ok
+test_initial_active_roundtrip_is_native_validated (test_protection_restore_v2.ProtectionRestoreV2Tests.test_initial_active_roundtrip_is_native_validated) ... ok
+test_late_external_flow_rejected_across_day_without_committing_cut (test_protection_restore_v2.ProtectionRestoreV2Tests.test_late_external_flow_rejected_across_day_without_committing_cut) ... ok
+test_mixed_v1_v2_income_observation_modes_reject (test_protection_restore_v2.ProtectionRestoreV2Tests.test_mixed_v1_v2_income_observation_modes_reject) ... ok
+test_policy_boundaries_and_leverage_never_expand_budget (test_protection_restore_v2.ProtectionRestoreV2Tests.test_policy_boundaries_and_leverage_never_expand_budget) ... ok
+test_policy_exact_fields_integer_overflows_and_currency (test_protection_restore_v2.ProtectionRestoreV2Tests.test_policy_exact_fields_integer_overflows_and_currency) ... ok
+test_policy_fraction_conversion_exact_native_config (test_protection_restore_v2.ProtectionRestoreV2Tests.test_policy_fraction_conversion_exact_native_config) ... ok
+test_query_interval_uses_persisted_checkpoint_as_inclusive_start (test_protection_restore_v2.ProtectionRestoreV2Tests.test_query_interval_uses_persisted_checkpoint_as_inclusive_start) ... ok
+test_restore_rejects_identity_config_and_native_tampering (test_protection_restore_v2.ProtectionRestoreV2Tests.test_restore_rejects_identity_config_and_native_tampering) ... 
+  test_restore_rejects_identity_config_and_native_tampering (test_protection_restore_v2.ProtectionRestoreV2Tests.test_restore_rejects_identity_config_and_native_tampering) (missing='identity') ... ERROR
+test_restore_wrapper_errors_return_no_owner_and_preserve_original_halt (test_protection_restore_v2.ProtectionRestoreV2Tests.test_restore_wrapper_errors_return_no_owner_and_preserve_original_halt) ... ok
+test_rows_alone_never_prove_completeness (test_protection_restore_v2.ProtectionRestoreV2Tests.test_rows_alone_never_prove_completeness) ... ok
+test_same_time_conflicting_day_or_cut_rejects_and_preserves_evidence (test_protection_restore_v2.ProtectionRestoreV2Tests.test_same_time_conflicting_day_or_cut_rejects_and_preserves_evidence) ... ok
+test_v1_constructor_update_receipt_negative_retained (test_protection_restore_v2.ProtectionRestoreV2Tests.test_v1_constructor_update_receipt_negative_retained) ... ok
+test_v2_rejects_income_only_restore_even_before_first_observation (test_protection_restore_v2.ProtectionRestoreV2Tests.test_v2_rejects_income_only_restore_even_before_first_observation) ... ok
+test_v2_rejects_legacy_updates_and_reset (test_protection_restore_v2.ProtectionRestoreV2Tests.test_v2_rejects_legacy_updates_and_reset) ... ok
+test_v2_wire_api_available (test_protection_restore_v2.ProtectionRestoreV2Tests.test_v2_wire_api_available) ... ok
+test_v3_delayed_cut_uses_account_cut_watermark (test_protection_restore_v2.ProtectionRestoreV2Tests.test_v3_delayed_cut_uses_account_cut_watermark) ... ok
+test_v3_invalid_contract_halts_without_advancing_account_cut (test_protection_restore_v2.ProtectionRestoreV2Tests.test_v3_invalid_contract_halts_without_advancing_account_cut) ... ok
+test_v3_wire_api_available (test_protection_restore_v2.ProtectionRestoreV2Tests.test_v3_wire_api_available) ... ok
+
+======================================================================
+ERROR: test_restore_rejects_identity_config_and_native_tampering (test_protection_restore_v2.ProtectionRestoreV2Tests.test_restore_rejects_identity_config_and_native_tampering) (missing='identity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/lattice-native-integration/tests/test_protection_restore_v2.py", line 241, in test_restore_rejects_identity_config_and_native_tampering
+    self.restore(bad)
+  File "/root/lattice-native-integration/tests/test_protection_restore_v2.py", line 186, in restore
+    expected_identity=state['identity'])
+                      ~~~~~^^^^^^^^^^^^
+KeyError: 'identity'
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.052s
+
+FAILED (errors=1)

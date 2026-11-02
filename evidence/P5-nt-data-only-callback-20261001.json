@@ -1,0 +1,77 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "P5_nt_data_only_canonical_callback",
+  "status": "PASS_LOCAL_NT_DATA_ONLY_CALLBACK",
+  "code_revision": "e90564a11aa6c6211eb868b30acedc2589a961a6",
+  "runner_exit_code": 0,
+  "environment": "LOCAL",
+  "owner": "NT Strategy callback + Rust-owned RuntimeUniverse/admission",
+  "caller": "app/lattice_live.py --run-data-only",
+  "orders_submitted": 0,
+  "execution_client": false,
+  "trading_enabled": false,
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "acceptance": {
+    "runtime_universe_initialized": true,
+    "admission_attempted": true,
+    "admission_allowed": true,
+    "unknown_state_rejected": true,
+    "duplicate_state_rejected": true,
+    "draining_state_rejected": true,
+    "foreign_state_rejected": true,
+    "live_node_built": true,
+    "data_client_constructed": true,
+    "strategy_registered": true,
+    "callback_owner": "NT Strategy callback",
+    "per_instrument_state_isolated": true,
+    "sequence_monotonic": true,
+    "history_ready": true,
+    "callback_error_count": 0,
+    "data_tester_constructed": true,
+    "node_disposed": true,
+    "network_started": false,
+    "execution_client_registered": false,
+    "default_quote_impact": false
+  },
+  "per_instrument_state": {
+    "BTCUSDT": {
+      "quote_updates": 1,
+      "sequence": 1,
+      "history_length": 1,
+      "history_ready": true,
+      "error_count": 0
+    },
+    "ETHUSDT": {
+      "quote_updates": 1,
+      "sequence": 1,
+      "history_length": 1,
+      "history_ready": true,
+      "error_count": 0
+    }
+  },
+  "native_source": {
+    "nt_revision": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d",
+    "pinned_package_version": "2.0.0rc4",
+    "runtime_owner": "crates/lattice-runtime/src/lib.rs",
+    "callback_wire": "crates/lattice-py/src/lib.rs",
+    "release_artifact": "target/release/lattice_py.so",
+    "release_artifact_sha256": "e89dd00d4ea7f421ef12ce84b96d9341d760a835a34af6bed10a7f061a552f7d"
+  },
+  "local_gates": {
+    "rust_workspace_tests_exit_code": 0,
+    "cargo_fmt_project_crates_exit_code": 0,
+    "cargo_clippy_project_crates_exit_code": 0,
+    "python_tests_exit_code": 0,
+    "python_tests_passed": 3,
+    "python_compileall_exit_code": 0,
+    "self_containment_guard_exit_code": 0
+  },
+  "errors": [],
+  "evidence_boundary": "Local NT LiveNode/Strategy callback with deterministic QuoteTick fixtures for two instruments. Rust-owned RuntimeUniverse/admission and per-instrument callback state are exercised; no network, venue, Testnet lifecycle, orders, or Production evidence.",
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "credentials_used": false
+}

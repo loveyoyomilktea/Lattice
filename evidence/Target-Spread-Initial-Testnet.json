@@ -1,0 +1,1106 @@
+{
+  "status": "PARTIAL",
+  "evidence_class": "OBSERVATION_ONLY",
+  "source_revision": "16d81df2fdcea47a548aa12ec61fd250246492e7",
+  "runner_exit_code": 124,
+  "signal_owner": "GNU timeout SIGINT at 300s; SIGKILL only after 20s grace",
+  "duration_seconds": 315.642624493,
+  "observation_bound_seconds": 300,
+  "raw_status": "FAIL_CLOSED_TESTNET_ORDER_LIFECYCLE",
+  "orders_submitted": 0,
+  "remote_zero_verified": true,
+  "stderr_bytes": 0,
+  "protected_unchanged": true,
+  "event_counts": {
+    "socket_disconnected": 20,
+    "position_state_comparison": 7606,
+    "socket_recovery_reconciled": 10,
+    "quote_observation_decision": 7596,
+    "native_quote_blocked": 1887,
+    "native_signal_quote_impact": 5709,
+    "native_quote_plan": 5709,
+    "venue_quantity_selected": 5709,
+    "portfolio_admission_blocked": 5709
+  },
+  "block_reasons": {
+    "VOLATILITY_WARMUP": 111,
+    "VOLATILITY_NOT_POSITIVE": 249,
+    "portfolio admission unavailable: unique symbols, positive price and volatility required": 332,
+    "portfolio admission unavailable: nonconstant real return series required": 5368,
+    "InvalidInput(\"VPIN warmup\")": 1527,
+    "portfolio admission unavailable: portfolio volatility unready: SOLUSDT": 1,
+    "portfolio admission unavailable: portfolio volatility unready: BNBUSDT": 8
+  },
+  "timestamp_decisions": {
+    "ACCEPTED": 5929,
+    "SAME_TIME_UPDATE": 1667
+  },
+  "per_symbol": {
+    "ADAUSDT": {
+      "event_counts": {
+        "socket_disconnected": 2,
+        "position_state_comparison": 1094,
+        "socket_recovery_reconciled": 1,
+        "quote_observation_decision": 1093,
+        "native_quote_blocked": 108,
+        "native_signal_quote_impact": 985,
+        "native_quote_plan": 985,
+        "venue_quantity_selected": 985,
+        "portfolio_admission_blocked": 985
+      },
+      "block_reasons": {
+        "VOLATILITY_WARMUP": 14,
+        "VOLATILITY_NOT_POSITIVE": 94,
+        "portfolio admission unavailable: unique symbols, positive price and volatility required": 71,
+        "portfolio admission unavailable: nonconstant real return series required": 914
+      },
+      "timestamp_decisions": {
+        "ACCEPTED": 940,
+        "SAME_TIME_UPDATE": 153
+      },
+      "positive_sigma_diagnostic_count": 985,
+      "max_reset_count": 0,
+      "max_completed_buckets": 234,
+      "diagnostic_example": [
+        {
+          "ask_distance": "0.0001297254515361920059544178",
+          "ask_distance_bps": "5.0486651697292082488584470000",
+          "bid_distance": "0.0001297254515361920059544178",
+          "bid_distance_bps": "5.0486651697292082488584470000",
+          "cohort_resets": 0,
+          "completed_second_buckets": 19,
+          "contiguous_second_buckets": 20,
+          "effective_volatility": "0.4129440091932583",
+          "mid": "0.25695",
+          "missing_seconds": 10,
+          "model_inventory": "0",
+          "model_price_unit": "RELATIVE_TO_MID",
+          "observed_volatility": "0.4129440091932583",
+          "plan_attempts": 109,
+          "plan_block_reason": null,
+          "raw_model_ask": "0.2570797254515361920059544178",
+          "raw_model_bid": "0.2568202745484638079940455822",
+          "reference_mid": "1",
+          "sampling_contract": "OBSERVED_DT_REALIZED_VOL_V1",
+          "timestamp_equal": 0,
+          "timestamp_regressed": 0,
+          "volatility": "0.4129440091932583",
+          "volatility_return_count": 18,
+          "volatility_unit": "ANNUALIZED_LOG_RETURN"
+        }
+      ],
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "ADAUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "ADAUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791644343892568911
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791644342879767482,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791644342622388692,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "failure": null,
+      "terminal": false,
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "entry_filled_qty": "0"
+    },
+    "AVAXUSDT": {
+      "event_counts": {
+        "socket_disconnected": 2,
+        "position_state_comparison": 477,
+        "socket_recovery_reconciled": 1,
+        "quote_observation_decision": 476,
+        "native_quote_blocked": 56,
+        "native_signal_quote_impact": 420,
+        "native_quote_plan": 420,
+        "venue_quantity_selected": 420,
+        "portfolio_admission_blocked": 420
+      },
+      "block_reasons": {
+        "VOLATILITY_WARMUP": 6,
+        "VOLATILITY_NOT_POSITIVE": 9,
+        "InvalidInput(\"VPIN warmup\")": 41,
+        "portfolio admission unavailable: unique symbols, positive price and volatility required": 51,
+        "portfolio admission unavailable: nonconstant real return series required": 369
+      },
+      "timestamp_decisions": {
+        "ACCEPTED": 410,
+        "SAME_TIME_UPDATE": 66
+      },
+      "positive_sigma_diagnostic_count": 461,
+      "max_reset_count": 0,
+      "max_completed_buckets": 209,
+      "diagnostic_example": [
+        {
+          "ask_distance": "0.005302181715032292337600000",
+          "ask_distance_bps": "5.01340933720905100000000",
+          "bid_distance": "0.005302181715032292337600000",
+          "bid_distance_bps": "5.01340933720905100000000",
+          "cohort_resets": 0,
+          "completed_second_buckets": 6,
+          "contiguous_second_buckets": 7,
+          "effective_volatility": "0.2167632754365249",
+          "mid": "10.5760",
+          "missing_seconds": 2,
+          "model_inventory": "0",
+          "model_price_unit": "RELATIVE_TO_MID",
+          "observed_volatility": "0.2167632754365249",
+          "plan_attempts": 16,
+          "plan_block_reason": null,
+          "raw_model_ask": "10.581302181715032292337600000",
+          "raw_model_bid": "10.570697818284967707662400000",
+          "reference_mid": "1",
+          "sampling_contract": "OBSERVED_DT_REALIZED_VOL_V1",
+          "timestamp_equal": 0,
+          "timestamp_regressed": 0,
+          "volatility": "0.2167632754365249",
+          "volatility_return_count": 5,
+          "volatility_unit": "ANNUALIZED_LOG_RETURN"
+        }
+      ],
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "AVAXUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "AVAXUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791644343892568911
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791644342879767482,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791644342622388692,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "failure": null,
+      "terminal": false,
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "entry_filled_qty": "0"
+    },
+    "BCHUSDT": {
+      "event_counts": {
+        "socket_disconnected": 2,
+        "position_state_comparison": 759,
+        "socket_recovery_reconciled": 1,
+        "quote_observation_decision": 758,
+        "native_quote_blocked": 40,
+        "native_signal_quote_impact": 718,
+        "native_quote_plan": 718,
+        "venue_quantity_selected": 718,
+        "portfolio_admission_blocked": 718
+      },
+      "block_reasons": {
+        "VOLATILITY_WARMUP": 40,
+        "portfolio admission unavailable: portfolio volatility unready: SOLUSDT": 1,
+        "portfolio admission unavailable: portfolio volatility unready: BNBUSDT": 8,
+        "portfolio admission unavailable: unique symbols, positive price and volatility required": 97,
+        "portfolio admission unavailable: nonconstant real return series required": 612
+      },
+      "timestamp_decisions": {
+        "ACCEPTED": 679,
+        "SAME_TIME_UPDATE": 79
+      },
+      "positive_sigma_diagnostic_count": 718,
+      "max_reset_count": 0,
+      "max_completed_buckets": 206,
+      "diagnostic_example": [
+        {
+          "ask_distance": "0.14221290400736659076191209",
+          "ask_distance_bps": "5.0569083121118887283105020000",
+          "bid_distance": "0.14221290400736659076191209",
+          "bid_distance_bps": "5.0569083121118887283105020000",
+          "cohort_resets": 0,
+          "completed_second_buckets": 3,
+          "contiguous_second_buckets": 4,
+          "effective_volatility": "0.4465498019678367",
+          "mid": "281.2250",
+          "missing_seconds": 0,
+          "model_inventory": "0",
+          "model_price_unit": "RELATIVE_TO_MID",
+          "observed_volatility": "0.4465498019678367",
+          "plan_attempts": 41,
+          "plan_block_reason": null,
+          "raw_model_ask": "281.36721290400736659076191209",
+          "raw_model_bid": "281.08278709599263340923808791",
+          "reference_mid": "1",
+          "sampling_contract": "OBSERVED_DT_REALIZED_VOL_V1",
+          "timestamp_equal": 0,
+          "timestamp_regressed": 0,
+          "volatility": "0.4465498019678367",
+          "volatility_return_count": 2,
+          "volatility_unit": "ANNUALIZED_LOG_RETURN"
+        }
+      ],
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "BCHUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "BCHUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791644343892568911
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791644342879767482,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791644342622388692,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "failure": null,
+      "terminal": false,
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "entry_filled_qty": "0"
+    },
+    "BNBUSDT": {
+      "event_counts": {
+        "socket_disconnected": 2,
+        "position_state_comparison": 443,
+        "socket_recovery_reconciled": 1,
+        "quote_observation_decision": 442,
+        "native_quote_blocked": 369,
+        "native_signal_quote_impact": 73,
+        "native_quote_plan": 73,
+        "venue_quantity_selected": 73,
+        "portfolio_admission_blocked": 73
+      },
+      "block_reasons": {
+        "VOLATILITY_WARMUP": 12,
+        "InvalidInput(\"VPIN warmup\")": 357,
+        "portfolio admission unavailable: nonconstant real return series required": 73
+      },
+      "timestamp_decisions": {
+        "ACCEPTED": 401,
+        "SAME_TIME_UPDATE": 41
+      },
+      "positive_sigma_diagnostic_count": 430,
+      "max_reset_count": 0,
+      "max_completed_buckets": 198,
+      "diagnostic_example": [
+        {
+          "ask_distance": "0.37727301448192189302525566",
+          "ask_distance_bps": "5.005346863400136559360730000",
+          "bid_distance": "0.37727301448192189302525566",
+          "bid_distance_bps": "5.005346863400136559360730000",
+          "cohort_resets": 0,
+          "completed_second_buckets": 3,
+          "contiguous_second_buckets": 4,
+          "effective_volatility": "0.136877351492256",
+          "mid": "753.740",
+          "missing_seconds": 4,
+          "model_inventory": "0",
+          "model_price_unit": "RELATIVE_TO_MID",
+          "observed_volatility": "0.136877351492256",
+          "plan_attempts": 13,
+          "plan_block_reason": null,
+          "raw_model_ask": "754.11727301448192189302525566",
+          "raw_model_bid": "753.36272698551807810697474434",
+          "reference_mid": "1",
+          "sampling_contract": "OBSERVED_DT_REALIZED_VOL_V1",
+          "timestamp_equal": 0,
+          "timestamp_regressed": 0,
+          "volatility": "0.136877351492256",
+          "volatility_return_count": 2,
+          "volatility_unit": "ANNUALIZED_LOG_RETURN"
+        }
+      ],
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "BNBUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "BNBUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791644343892568911
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791644342879767482,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791644342622388692,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "failure": null,
+      "terminal": false,
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "entry_filled_qty": "0"
+    },
+    "DOTUSDT": {
+      "event_counts": {
+        "socket_disconnected": 2,
+        "position_state_comparison": 798,
+        "socket_recovery_reconciled": 1,
+        "quote_observation_decision": 797,
+        "native_quote_blocked": 57,
+        "native_signal_quote_impact": 740,
+        "native_quote_plan": 740,
+        "venue_quantity_selected": 740,
+        "portfolio_admission_blocked": 740
+      },
+      "block_reasons": {
+        "VOLATILITY_WARMUP": 4,
+        "InvalidInput(\"VPIN warmup\")": 53,
+        "portfolio admission unavailable: unique symbols, positive price and volatility required": 44,
+        "portfolio admission unavailable: nonconstant real return series required": 696
+      },
+      "timestamp_decisions": {
+        "ACCEPTED": 513,
+        "SAME_TIME_UPDATE": 284
+      },
+      "positive_sigma_diagnostic_count": 793,
+      "max_reset_count": 0,
+      "max_completed_buckets": 192,
+      "diagnostic_example": [
+        {
+          "ask_distance": "0.0006914793774127108059059590",
+          "ask_distance_bps": "5.5155091123291920388127860000",
+          "bid_distance": "0.0006914793774127108059059590",
+          "bid_distance_bps": "5.5155091123291920388127860000",
+          "cohort_resets": 0,
+          "completed_second_buckets": 3,
+          "contiguous_second_buckets": 4,
+          "effective_volatility": "1.34400294999637",
+          "mid": "1.253700",
+          "missing_seconds": 0,
+          "model_inventory": "0",
+          "model_price_unit": "RELATIVE_TO_MID",
+          "observed_volatility": "1.34400294999637",
+          "plan_attempts": 5,
+          "plan_block_reason": null,
+          "raw_model_ask": "1.2543914793774127108059059590",
+          "raw_model_bid": "1.2530085206225872891940940410",
+          "reference_mid": "1",
+          "sampling_contract": "OBSERVED_DT_REALIZED_VOL_V1",
+          "timestamp_equal": 0,
+          "timestamp_regressed": 0,
+          "volatility": "1.34400294999637",
+          "volatility_return_count": 2,
+          "volatility_unit": "ANNUALIZED_LOG_RETURN"
+        }
+      ],
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "DOTUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "DOTUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791644343892568911
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791644342879767482,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791644342622388692,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "failure": null,
+      "terminal": false,
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "entry_filled_qty": "0"
+    },
+    "ETHUSDT": {
+      "event_counts": {
+        "socket_disconnected": 2,
+        "position_state_comparison": 973,
+        "socket_recovery_reconciled": 1,
+        "quote_observation_decision": 972,
+        "native_quote_blocked": 448,
+        "native_signal_quote_impact": 524,
+        "native_quote_plan": 524,
+        "venue_quantity_selected": 524,
+        "portfolio_admission_blocked": 524
+      },
+      "block_reasons": {
+        "VOLATILITY_WARMUP": 4,
+        "VOLATILITY_NOT_POSITIVE": 15,
+        "InvalidInput(\"VPIN warmup\")": 429,
+        "portfolio admission unavailable: nonconstant real return series required": 524
+      },
+      "timestamp_decisions": {
+        "ACCEPTED": 748,
+        "SAME_TIME_UPDATE": 224
+      },
+      "positive_sigma_diagnostic_count": 953,
+      "max_reset_count": 0,
+      "max_completed_buckets": 235,
+      "diagnostic_example": [
+        {
+          "ask_distance": "1.2548162807885557315531118",
+          "ask_distance_bps": "5.0000051034955580366552510000",
+          "bid_distance": "1.2548162807885557315531118",
+          "bid_distance_bps": "5.0000051034955580366552510000",
+          "cohort_resets": 0,
+          "completed_second_buckets": 7,
+          "contiguous_second_buckets": 8,
+          "effective_volatility": "0.004228787756728449",
+          "mid": "2509.63",
+          "missing_seconds": 1,
+          "model_inventory": "0",
+          "model_price_unit": "RELATIVE_TO_MID",
+          "observed_volatility": "0.004228787756728449",
+          "plan_attempts": 20,
+          "plan_block_reason": null,
+          "raw_model_ask": "2510.8848162807885557315531118",
+          "raw_model_bid": "2508.3751837192114442684468882",
+          "reference_mid": "1",
+          "sampling_contract": "OBSERVED_DT_REALIZED_VOL_V1",
+          "timestamp_equal": 0,
+          "timestamp_regressed": 0,
+          "volatility": "0.004228787756728449",
+          "volatility_return_count": 6,
+          "volatility_unit": "ANNUALIZED_LOG_RETURN"
+        }
+      ],
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "ETHUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "ETHUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791644343892568911
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791644342879767482,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791644342622388692,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "failure": null,
+      "terminal": false,
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "entry_filled_qty": "0"
+    },
+    "LINKUSDT": {
+      "event_counts": {
+        "socket_disconnected": 2,
+        "position_state_comparison": 988,
+        "socket_recovery_reconciled": 1,
+        "quote_observation_decision": 987,
+        "native_quote_blocked": 153,
+        "native_signal_quote_impact": 834,
+        "native_quote_plan": 834,
+        "venue_quantity_selected": 834,
+        "portfolio_admission_blocked": 834
+      },
+      "block_reasons": {
+        "VOLATILITY_WARMUP": 12,
+        "VOLATILITY_NOT_POSITIVE": 11,
+        "InvalidInput(\"VPIN warmup\")": 130,
+        "portfolio admission unavailable: nonconstant real return series required": 834
+      },
+      "timestamp_decisions": {
+        "ACCEPTED": 665,
+        "SAME_TIME_UPDATE": 322
+      },
+      "positive_sigma_diagnostic_count": 964,
+      "max_reset_count": 0,
+      "max_completed_buckets": 219,
+      "diagnostic_example": [
+        {
+          "ask_distance": "0.006596550702813740241330765",
+          "ask_distance_bps": "5.0011756655145869911529680000",
+          "bid_distance": "0.006596550702813740241330765",
+          "bid_distance_bps": "5.0011756655145869911529680000",
+          "cohort_resets": 0,
+          "completed_second_buckets": 7,
+          "contiguous_second_buckets": 8,
+          "effective_volatility": "0.064183580147643",
+          "mid": "13.190",
+          "missing_seconds": 5,
+          "model_inventory": "0",
+          "model_price_unit": "RELATIVE_TO_MID",
+          "observed_volatility": "0.064183580147643",
+          "plan_attempts": 24,
+          "plan_block_reason": null,
+          "raw_model_ask": "13.196596550702813740241330765",
+          "raw_model_bid": "13.183403449297186259758669235",
+          "reference_mid": "1",
+          "sampling_contract": "OBSERVED_DT_REALIZED_VOL_V1",
+          "timestamp_equal": 0,
+          "timestamp_regressed": 0,
+          "volatility": "0.064183580147643",
+          "volatility_return_count": 6,
+          "volatility_unit": "ANNUALIZED_LOG_RETURN"
+        }
+      ],
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "LINKUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "LINKUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791644343892568911
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791644342879767482,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791644342622388692,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "failure": null,
+      "terminal": false,
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "entry_filled_qty": "0"
+    },
+    "LTCUSDT": {
+      "event_counts": {
+        "socket_disconnected": 2,
+        "position_state_comparison": 768,
+        "socket_recovery_reconciled": 1,
+        "quote_observation_decision": 767,
+        "native_quote_blocked": 391,
+        "native_signal_quote_impact": 376,
+        "native_quote_plan": 376,
+        "venue_quantity_selected": 376,
+        "portfolio_admission_blocked": 376
+      },
+      "block_reasons": {
+        "VOLATILITY_WARMUP": 4,
+        "VOLATILITY_NOT_POSITIVE": 14,
+        "InvalidInput(\"VPIN warmup\")": 373,
+        "portfolio admission unavailable: nonconstant real return series required": 376
+      },
+      "timestamp_decisions": {
+        "ACCEPTED": 495,
+        "SAME_TIME_UPDATE": 272
+      },
+      "positive_sigma_diagnostic_count": 749,
+      "max_reset_count": 0,
+      "max_completed_buckets": 199,
+      "diagnostic_example": [
+        {
+          "ask_distance": "0.032122557650345319653095033",
+          "ask_distance_bps": "5.0054628204667424469178080000",
+          "bid_distance": "0.032122557650345319653095033",
+          "bid_distance_bps": "5.0054628204667424469178080000",
+          "cohort_resets": 0,
+          "completed_second_buckets": 8,
+          "contiguous_second_buckets": 9,
+          "effective_volatility": "0.1383536154674739",
+          "mid": "64.1750",
+          "missing_seconds": 3,
+          "model_inventory": "0",
+          "model_price_unit": "RELATIVE_TO_MID",
+          "observed_volatility": "0.1383536154674739",
+          "plan_attempts": 19,
+          "plan_block_reason": null,
+          "raw_model_ask": "64.207122557650345319653095033",
+          "raw_model_bid": "64.142877442349654680346904967",
+          "reference_mid": "1",
+          "sampling_contract": "OBSERVED_DT_REALIZED_VOL_V1",
+          "timestamp_equal": 0,
+          "timestamp_regressed": 0,
+          "volatility": "0.1383536154674739",
+          "volatility_return_count": 7,
+          "volatility_unit": "ANNUALIZED_LOG_RETURN"
+        }
+      ],
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "LTCUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "LTCUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791644343892568911
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791644342879767482,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791644342622388692,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "failure": null,
+      "terminal": false,
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "entry_filled_qty": "0"
+    },
+    "SOLUSDT": {
+      "event_counts": {
+        "socket_disconnected": 2,
+        "position_state_comparison": 603,
+        "socket_recovery_reconciled": 1,
+        "quote_observation_decision": 602,
+        "native_quote_blocked": 204,
+        "native_signal_quote_impact": 398,
+        "native_quote_plan": 398,
+        "venue_quantity_selected": 398,
+        "portfolio_admission_blocked": 398
+      },
+      "block_reasons": {
+        "VOLATILITY_WARMUP": 5,
+        "VOLATILITY_NOT_POSITIVE": 91,
+        "InvalidInput(\"VPIN warmup\")": 108,
+        "portfolio admission unavailable: nonconstant real return series required": 398
+      },
+      "timestamp_decisions": {
+        "ACCEPTED": 490,
+        "SAME_TIME_UPDATE": 112
+      },
+      "positive_sigma_diagnostic_count": 506,
+      "max_reset_count": 0,
+      "max_completed_buckets": 216,
+      "diagnostic_example": [
+        {
+          "ask_distance": "0.05531692131822821770831549",
+          "ask_distance_bps": "5.0003996671844716572488580000",
+          "bid_distance": "0.05531692131822821770831549",
+          "bid_distance_bps": "5.0003996671844716572488580000",
+          "cohort_resets": 0,
+          "completed_second_buckets": 37,
+          "contiguous_second_buckets": 38,
+          "effective_volatility": "0.03742237047335167",
+          "mid": "110.6250",
+          "missing_seconds": 11,
+          "model_inventory": "0",
+          "model_price_unit": "RELATIVE_TO_MID",
+          "observed_volatility": "0.03742237047335167",
+          "plan_attempts": 97,
+          "plan_block_reason": null,
+          "raw_model_ask": "110.68031692131822821770831549",
+          "raw_model_bid": "110.56968307868177178229168451",
+          "reference_mid": "1",
+          "sampling_contract": "OBSERVED_DT_REALIZED_VOL_V1",
+          "timestamp_equal": 0,
+          "timestamp_regressed": 0,
+          "volatility": "0.03742237047335167",
+          "volatility_return_count": 36,
+          "volatility_unit": "ANNUALIZED_LOG_RETURN"
+        }
+      ],
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "SOLUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "SOLUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791644343892568911
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791644342879767482,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791644342622388692,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "failure": null,
+      "terminal": false,
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "entry_filled_qty": "0"
+    },
+    "XRPUSDT": {
+      "event_counts": {
+        "socket_disconnected": 2,
+        "position_state_comparison": 703,
+        "socket_recovery_reconciled": 1,
+        "quote_observation_decision": 702,
+        "native_quote_blocked": 61,
+        "native_signal_quote_impact": 641,
+        "native_quote_plan": 641,
+        "venue_quantity_selected": 641,
+        "portfolio_admission_blocked": 641
+      },
+      "block_reasons": {
+        "VOLATILITY_WARMUP": 10,
+        "VOLATILITY_NOT_POSITIVE": 15,
+        "InvalidInput(\"VPIN warmup\")": 36,
+        "portfolio admission unavailable: unique symbols, positive price and volatility required": 69,
+        "portfolio admission unavailable: nonconstant real return series required": 572
+      },
+      "timestamp_decisions": {
+        "ACCEPTED": 588,
+        "SAME_TIME_UPDATE": 114
+      },
+      "positive_sigma_diagnostic_count": 677,
+      "max_reset_count": 0,
+      "max_completed_buckets": 209,
+      "diagnostic_example": [
+        {
+          "ask_distance": "0.0007136394302806233658522375",
+          "ask_distance_bps": "5.0681019123686056803652970000",
+          "bid_distance": "0.0007136394302806233658522375",
+          "bid_distance_bps": "5.0681019123686056803652970000",
+          "cohort_resets": 0,
+          "completed_second_buckets": 7,
+          "contiguous_second_buckets": 8,
+          "effective_volatility": "0.488496776792898",
+          "mid": "1.4081",
+          "missing_seconds": 0,
+          "model_inventory": "0",
+          "model_price_unit": "RELATIVE_TO_MID",
+          "observed_volatility": "0.488496776792898",
+          "plan_attempts": 26,
+          "plan_block_reason": null,
+          "raw_model_ask": "1.4088136394302806233658522375",
+          "raw_model_bid": "1.4073863605697193766341477625",
+          "reference_mid": "1",
+          "sampling_contract": "OBSERVED_DT_REALIZED_VOL_V1",
+          "timestamp_equal": 0,
+          "timestamp_regressed": 0,
+          "volatility": "0.488496776792898",
+          "volatility_return_count": 6,
+          "volatility_unit": "ANNUALIZED_LOG_RETURN"
+        }
+      ],
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "XRPUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "XRPUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791644343892568911
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791644342879767482,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791644342622388692,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "failure": null,
+      "terminal": false,
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "entry_filled_qty": "0"
+    }
+  },
+  "scope_limitations": [
+    "No invented volatility floor",
+    "TARGET_SPREAD_INITIAL_UNCALIBRATED; gamma=.5 kappa=1999.7500104167",
+    "50bps cap preserved",
+    "No portfolio wiring changes",
+    "No Binance update ID on quote callback; duplicate means observed payload duplicate, not proven exchange replay"
+  ],
+  "raw_receipt_path": "runtime/target-spread-initial-run/orders.receipt.json",
+  "raw_receipt_sha256": "b33f81e3dfc967d0baf1dd88f6786df431ada7cbef6a74301d9ec11f76a09bd1",
+  "parameter_initialization": {
+    "gamma": "0.5",
+    "target_fixed_half_spread_bps": 5,
+    "kappa": "1999.7500104166666558159722383690889297969757959051",
+    "range": {
+      "2": "4999.7500041666666659722222223875661375248015862312",
+      "3": "3333.0833395833333309895833345889136897699265264811",
+      "5": "1999.7500104166666558159722383690889297969757959051"
+    },
+    "classification": "TARGET_SPREAD_INITIAL_UNCALIBRATED",
+    "config_other_fields_unchanged": true
+  },
+  "exact_event_counts": {
+    "socket_disconnected": 20,
+    "position_state_comparison": 7606,
+    "socket_recovery_reconciled": 10,
+    "quote_observation_decision": 7596,
+    "native_quote_blocked": 1887,
+    "native_signal_quote_impact": 5709,
+    "native_quote_plan": 5709,
+    "venue_quantity_selected": 5709,
+    "portfolio_admission_blocked": 5709
+  },
+  "native_risk_decisions": {},
+  "quote_examples": {
+    "ADAUSDT": {
+      "ask_price": "0.25720",
+      "base_ask": "0.25710",
+      "base_bid": "0.25680",
+      "bid_price": "0.25670",
+      "event": "native_signal_quote_impact",
+      "owner": "MMRS OBI/OFI/VPIN -> Lattice Rust quote modifier"
+    },
+    "AVAXUSDT": {
+      "ask_price": "10.5810",
+      "base_ask": "10.5800",
+      "base_bid": "10.5690",
+      "bid_price": "10.5660",
+      "event": "native_signal_quote_impact",
+      "owner": "MMRS OBI/OFI/VPIN -> Lattice Rust quote modifier"
+    },
+    "BCHUSDT": {
+      "ask_price": "281.43",
+      "base_ask": "281.37",
+      "base_bid": "281.08",
+      "bid_price": "281.07",
+      "event": "native_signal_quote_impact",
+      "owner": "MMRS OBI/OFI/VPIN -> Lattice Rust quote modifier"
+    },
+    "BNBUSDT": {
+      "ask_price": "754.100",
+      "base_ask": "754.080",
+      "base_bid": "753.310",
+      "bid_price": "753.170",
+      "event": "native_signal_quote_impact",
+      "owner": "MMRS OBI/OFI/VPIN -> Lattice Rust quote modifier"
+    },
+    "DOTUSDT": {
+      "ask_price": "1.256200",
+      "base_ask": "1.256100",
+      "base_bid": "1.251100",
+      "bid_price": "1.250800",
+      "event": "native_signal_quote_impact",
+      "owner": "MMRS OBI/OFI/VPIN -> Lattice Rust quote modifier"
+    },
+    "ETHUSDT": {
+      "ask_price": "2510.40",
+      "base_ask": "2510.42",
+      "base_bid": "2507.89",
+      "bid_price": "2507.42",
+      "event": "native_signal_quote_impact",
+      "owner": "MMRS OBI/OFI/VPIN -> Lattice Rust quote modifier"
+    },
+    "LINKUSDT": {
+      "ask_price": "13.193",
+      "base_ask": "13.191",
+      "base_bid": "13.177",
+      "bid_price": "13.175",
+      "event": "native_signal_quote_impact",
+      "owner": "MMRS OBI/OFI/VPIN -> Lattice Rust quote modifier"
+    },
+    "LTCUSDT": {
+      "ask_price": "64.21",
+      "base_ask": "64.20",
+      "base_bid": "64.10",
+      "bid_price": "64.08",
+      "event": "native_signal_quote_impact",
+      "owner": "MMRS OBI/OFI/VPIN -> Lattice Rust quote modifier"
+    },
+    "SOLUSDT": {
+      "ask_price": "110.7000",
+      "base_ask": "110.6900",
+      "base_bid": "110.5700",
+      "bid_price": "110.5500",
+      "event": "native_signal_quote_impact",
+      "owner": "MMRS OBI/OFI/VPIN -> Lattice Rust quote modifier"
+    },
+    "XRPUSDT": {
+      "ask_price": "1.4091",
+      "base_ask": "1.4089",
+      "base_bid": "1.4073",
+      "bid_price": "1.4071",
+      "event": "native_signal_quote_impact",
+      "owner": "MMRS OBI/OFI/VPIN -> Lattice Rust quote modifier"
+    }
+  },
+  "acceptance": {
+    "quote_generation": true,
+    "orders_submitted": false,
+    "risk_scale_or_reject": false,
+    "calibration": "NOT_IDENTIFIABLE_NO_ORDER_EXPOSURE"
+  },
+  "new_blocker_owner": "Portfolio correlation input validation / CorrelationMatrix nonconstant aligned returns; portfolio wiring excluded from this task",
+  "failed_local_preflight": "runtime/target-spread-initial/preflight.stderr.log; script import corrected before fresh preflight",
+  "testnet_repeat_count": 0
+}

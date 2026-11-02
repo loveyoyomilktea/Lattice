@@ -1,0 +1,68 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "V3_native_trade_flow_ofi_owner_research",
+  "status": "PASS_LOCAL_CURRENT_REVISION",
+  "code_revision": "c4cb1c8f943c51d37b4fa9f3b0af53c4dd20d9c2",
+  "runner_exit_code": 0,
+  "environment": "LOCAL_OFI_RESEARCH",
+  "owner": "market_maker_rs::analytics::order_flow::OrderFlowAnalyzer::get_stats",
+  "caller": "app/lattice_live.py --run-ofi-research -> lattice_py.vendor_trade_flow_ofi_py -> lattice-adapter::vendor_trade_flow_ofi",
+  "orders_submitted": 0,
+  "execution_client": false,
+  "acceptance": {
+    "native_ofi_owner_called": true,
+    "canonical_ofi_research_caller_wired": true,
+    "vendor_ofi_semantics": true,
+    "default_quote_impact": false,
+    "orders_enabled": false,
+    "invalid_input_fail_closed": true
+  },
+  "trade_flow_ofi": {
+    "buy_volume": 18.0,
+    "sell_volume": 5.0,
+    "buy_count": 2,
+    "sell_count": 1,
+    "imbalance": 0.5652173913043478,
+    "window_start": 0,
+    "window_end": 4000,
+    "native_owner": "market_maker_rs::analytics::order_flow::OrderFlowAnalyzer::get_stats",
+    "default_quote_impact": false
+  },
+  "native_source": {
+    "name": "market-maker-rs",
+    "revision": "36899f3e910997400bc95c3a8f3606776c002fbe",
+    "api": "vendor/market-maker-rs/src/analytics/order_flow.rs::OrderFlowAnalyzer::get_stats",
+    "semantic_contract": "aggressor-side trade volume imbalance over a rolling time window",
+    "excluded_semantics": [
+      "book-snapshot OFI",
+      "depth-weighted OBI",
+      "microprice"
+    ]
+  },
+  "release_artifact": {
+    "path": "target/release/lattice_py.so",
+    "sha256": "3f7b2fd515738c6b22afa8110aa8328f4a873da5772d11d34d6661e552a4d327",
+    "exported_symbol": "vendor_trade_flow_ofi_py"
+  },
+  "local_gates": {
+    "red_subprocess_exit_code": 2,
+    "invalid_config_runtime_exit_code": 1,
+    "targeted_python_test_exit_code": 0,
+    "targeted_python_tests_passed": 1,
+    "rust_adapter_ofi_tests_passed": 2,
+    "rust_adapter_ofi_tests_exit_code": 0,
+    "rust_workspace_tests_exit_code": 0,
+    "cargo_fmt_exit_code": 0,
+    "cargo_clippy_workspace_all_targets_exit_code": 0,
+    "python_tests_exit_code": 0,
+    "python_tests_passed": 6,
+    "python_compileall_exit_code": 0,
+    "self_containment_guard_exit_code": 0,
+    "git_diff_check_exit_code": 0
+  },
+  "errors": [],
+  "evidence_boundary": "Local pinned MMRS OrderFlowAnalyzer trade-flow OFI owner/parity research only. Aggressor-side trade-flow OFI is observation-only and does not alter default quotes, admission, or orders. No real-data Paper, Testnet lifecycle, orders, profitability, or Production evidence.",
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "credentials_used": false
+}

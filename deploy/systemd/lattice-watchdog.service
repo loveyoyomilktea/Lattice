@@ -1,0 +1,20 @@
+[Unit]
+Description=Lattice local heartbeat guard (no external alert delivery)
+ConditionPathExists=/root/lattice-native-integration/runtime/ops
+
+[Service]
+Type=oneshot
+WorkingDirectory=/root/lattice-native-integration
+UMask=0077
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/root/lattice-native-integration/.venv-nt-wheel/bin/python /root/lattice-native-integration/app/ops_control.py --watchdog --state-dir /root/lattice-native-integration/runtime/ops --max-age-secs 10
+Restart=no
+TimeoutStartSec=10
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/root/lattice-native-integration/runtime/ops
+StandardOutput=journal
+StandardError=journal

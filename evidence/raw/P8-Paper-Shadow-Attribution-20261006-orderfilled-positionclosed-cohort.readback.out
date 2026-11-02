@@ -1,0 +1,904 @@
+[1m2026-10-06T07:38:30.725920261Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-ONLY-001: =================================================================[0m
+[1m2026-10-06T07:38:30.725947132Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-ONLY-001:  NAUTILUS TRADER - Automated Algorithmic Trading Platform[0m
+[1m2026-10-06T07:38:30.725947779Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-ONLY-001:  by Nautech Systems Pty Ltd.[0m
+[1m2026-10-06T07:38:30.725948032Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-ONLY-001:  Copyright (C) 2015-2026. All rights reserved.[0m
+[1m2026-10-06T07:38:30.725948285Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-ONLY-001: =================================================================[0m
+[1m2026-10-06T07:38:30.725948589Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⣀⡤⠤⠤⠤⠤⠤⠤⠤⢤⡀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:38:30.725949009Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: ⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠤⠖⠚⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⠁⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:38:30.725949315Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: ⠀⠀⠀⠀⠀⠀⢀⣠⠖⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⡴⠚⠁⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:38:30.725949542Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: ⠀⠀⠀⠀⢀⡴⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡞⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:38:30.725949781Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: ⠀⠀⠀⣠⠏⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠤⠖⠒⠒⠒⠒⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:38:30.725950470Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: ⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⢀⡖⠋⣠⢴⢪⠞⣩⢟⡭⠵⢤⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:38:30.725950726Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: ⠀⠀⣦⡙⠦⣄⡀⠀⢀⣠⠴⠋⢠⡐⣇⢸⡘⢦⡇⣏⡴⣋⡭⠖⠮⢥⡀⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:38:30.725950881Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: ⠀⠀⢸⡉⠓⠦⠭⠭⠭⠴⣺⠃⠸⣷⢬⣓⣛⠒⠩⣌⢡⡷⢒⣫⠭⣝⡛⠆⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:38:30.725951034Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: ⠀⠀⠀⠙⠦⢤⣀⣠⠤⠞⣡⠞⡆⠺⣭⣭⡷⢇⣷⡻⠡⠾⣛⣒⠦⢤⡙⡆⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:38:30.725951178Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: ⠀⠀⠀⠈⠳⣖⠒⠒⠒⠋⠁⣠⠇⡼⢦⠀⣌⡉⢥⣄⣛⡻⢥⡈⠉⢳⡙⠇⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:38:30.725951406Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: ⠀⠀⠀⠀⠀⠈⠙⣒⣒⣒⣋⡥⠞⠁⣸⠃⡇⠙⢦⢹⠀⠙⡆⢳⢀⡴⠃⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:38:30.725951547Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: ⠀⠀⠀⠀⠀⠀⠀⠈⠙⠒⠦⠤⠴⣚⣡⠞⠁⣠⠏⡼⢀⣠⠇⠞⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:38:30.725951684Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠉⠉⠉⠑⠚⠋⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:38:30.725951824Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-ONLY-001: =================================================================[0m
+[1m2026-10-06T07:38:30.725952074Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-ONLY-001:  SYSTEM SPECIFICATION[0m
+[1m2026-10-06T07:38:30.725952336Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-ONLY-001: =================================================================[0m
+[1m2026-10-06T07:38:30.725953094Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: CPU architecture: Intel(R) Xeon(R) Platinum[0m
+[1m2026-10-06T07:38:30.725953901Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: CPU(s): 4 @ 2499 MHz[0m
+[1m2026-10-06T07:38:30.725954729Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: OS: kernel-6.8.0-63-generic Linux (Ubuntu 24.04)[0m
+[1m2026-10-06T07:38:30.725996596Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-ONLY-001: =================================================================[0m
+[1m2026-10-06T07:38:30.725996976Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-ONLY-001:  MEMORY USAGE[0m
+[1m2026-10-06T07:38:30.725997194Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-ONLY-001: =================================================================[0m
+[1m2026-10-06T07:38:30.725999051Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: RAM-Total: 7.10 GiB[0m
+[1m2026-10-06T07:38:30.725999899Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: RAM-Used: 1.40 GiB (19.66%)[0m
+[1m2026-10-06T07:38:30.726000576Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: RAM-Avail: 5.70 GiB (80.34%)[0m
+[1m2026-10-06T07:38:30.726001170Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: Swap-Total: 5.00 GiB[0m
+[1m2026-10-06T07:38:30.726002316Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: Swap-Used: 0.00 GiB (0.00%)[0m
+[1m2026-10-06T07:38:30.726004644Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: Swap-Avail: 5.00 GiB (100.00%)[0m
+[1m2026-10-06T07:38:30.726059210Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-ONLY-001: =================================================================[0m
+[1m2026-10-06T07:38:30.726069176Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-ONLY-001:  IDENTIFIERS[0m
+[1m2026-10-06T07:38:30.726069495Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-ONLY-001: =================================================================[0m
+[1m2026-10-06T07:38:30.726070608Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: trader_id: LATTICE-001[0m
+[1m2026-10-06T07:38:30.726071449Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: machine_id: iZ6weda1fbybmqi491frhhZ[0m
+[1m2026-10-06T07:38:30.726072876Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: instance_id: 8cd6bef4-e74e-42ed-9b2b-f5f78fefa09c[0m
+[1m2026-10-06T07:38:30.726073569Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: PID: 113431[0m
+[1m2026-10-06T07:38:30.726073918Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-ONLY-001: =================================================================[0m
+[1m2026-10-06T07:38:30.726074149Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-ONLY-001:  VERSIONING[0m
+[1m2026-10-06T07:38:30.726074367Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-ONLY-001: =================================================================[0m
+[1m2026-10-06T07:38:30.726089001Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: nautilus_trader: 2.0.0rc4[0m
+[1m2026-10-06T07:38:30.726089733Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: nautilus_core: 0.63.0[0m
+[1m2026-10-06T07:38:30.726095181Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: python: 3.12.3[0m
+[1m2026-10-06T07:38:30.726103099Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: git_commit: 9a34c92e8db5[0m
+[1m2026-10-06T07:38:30.726103677Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: rustc: 1.98.0 (88d9e12ae 2026-08-18)[0m
+[1m2026-10-06T07:38:30.726104143Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: target: x86_64-unknown-linux-gnu[0m
+[1m2026-10-06T07:38:30.726104539Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: profile: release[0m
+[1m2026-10-06T07:38:30.726104806Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: panic: abort[0m
+[1m2026-10-06T07:38:30.726105322Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: precision: high (128-bit, 16 dp)[0m
+[1m2026-10-06T07:38:30.726105829Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: allocator: mimalloc 0.1.52[0m
+[1m2026-10-06T07:38:30.726106171Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: libc_runtime: glibc 2.39[0m
+[1m2026-10-06T07:38:30.726106531Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: cargo_lock: 40f0bfd3[0m
+[1m2026-10-06T07:38:30.726106838Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: libc_crate: 0.2.189[0m
+[1m2026-10-06T07:38:30.726107072Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: rust_decimal: 1.42.1[0m
+[1m2026-10-06T07:38:30.726107632Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: rustls: 0.23.43[0m
+[1m2026-10-06T07:38:30.726108155Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: aws_lc_rs: 1.18.0[0m
+[1m2026-10-06T07:38:30.726108450Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: tokio: 1.53.1[0m
+[1m2026-10-06T07:38:30.726108834Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: pyo3: 0.29.2[0m
+[1m2026-10-06T07:38:30.726109220Z[0m [INFO] LATTICE-001.LATTICE-DATA-ONLY-001: pyo3_async_runtimes: 0.29.0[0m
+[1m2026-10-06T07:38:30.726647455Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-ONLY-001: =================================================================[0m
+[1m2026-10-06T07:38:30.726667976Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Building system kernel[0m
+[1m2026-10-06T07:38:30.728049624Z[0m [INFO] LATTICE-001.nautilus_live::node::builder: Registered DataClient-BINANCE[0m
+[1m2026-10-06T07:38:30.729060667Z[0m [INFO] LATTICE-001.nautilus_execution::engine: Subscribed to instrument updates for venue BINANCE[0m
+[1m2026-10-06T07:38:30.729073989Z[0m [INFO] LATTICE-001.nautilus_live::node::builder: Registered ExecutionClient-BINANCE[0m
+[1m2026-10-06T07:38:30.729083598Z[0m [INFO] LATTICE-001.nautilus_live::node::builder: Built successfully[0m
+[1m2026-10-06T07:38:30.729132231Z[0m [INFO] LATTICE-001.P5-OBS-001: Ready[0m
+[1m2026-10-06T07:38:30.729157263Z[0m [INFO] LATTICE-001.nautilus_system::python::registration: Registered Python strategy P5-OBS-001 with trader LATTICE-001[0m
+[1m2026-10-06T07:38:30.729158463Z[0m [INFO] LATTICE-001.nautilus_live::python::node: Registered Python strategy P5-OBS-001[0m
+[1m2026-10-06T07:38:30.729197639Z[0m [INFO] LATTICE-001.DataActor: Ready[0m
+[1m2026-10-06T07:38:30.729203967Z[0m [INFO] LATTICE-001.nautilus_system::trader: Registered actor DataActor with trader LATTICE-001[0m
+[1m2026-10-06T07:38:30.731187232Z[0m [INFO] LATTICE-001.nautilus_live::node: Event loop starting[0m
+[1m2026-10-06T07:38:30.731196053Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Starting[0m
+[1m2026-10-06T07:38:30.731202958Z[0m [INFO] LATTICE-001.nautilus_binance::futures::data: Started: client_id=BINANCE, product_type=UsdM, environment=Testnet[0m
+[1m2026-10-06T07:38:30.731209508Z[0m [INFO] LATTICE-001.nautilus_binance::futures::execution: Started: client_id=BINANCE, account_id=BINANCE-001, account_type=Margin, environment=Testnet[0m
+[1m2026-10-06T07:38:30.731213454Z[0m [INFO] LATTICE-001.nautilus_execution::engine: Started[0m
+[1m2026-10-06T07:38:30.731214510Z[0m [INFO] LATTICE-001.nautilus_risk::engine: Started[0m
+[1m2026-10-06T07:38:30.731215660Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Initializing trader[0m
+[1m2026-10-06T07:38:30.731216757Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Started[0m
+[1m2026-10-06T07:38:30.731223302Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Connecting data clients...[0m
+[1m2026-10-06T07:38:30.883288024Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument EOSUSDT: Symbol 'EOSUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.883564952Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument OMGUSDT: Symbol 'OMGUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.883666534Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument WAVESUSDT: Symbol 'WAVESUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.883680712Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MKRUSDT: Symbol 'MKRUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.883717390Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument DEFIUSDT: Symbol 'DEFIUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.883739716Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BALUSDT: Symbol 'BALUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.883872493Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FTMUSDT: Symbol 'FTMUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.883898480Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FLMUSDT: Symbol 'FLMUSDT' is not trading (status: PreSettle)[0m
+[1m2026-10-06T07:38:30.883915215Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TOMOUSDT: Symbol 'TOMOUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.883923053Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument RENUSDT: Symbol 'RENUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.883981882Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument OCEANUSDT: Symbol 'OCEANUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.884560456Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument CTKUSDT: Symbol 'CTKUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.884586765Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ALPHAUSDT: Symbol 'ALPHAUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.884686748Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument UNFIUSDT: Symbol 'UNFIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.884733474Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LITUSDT: Symbol 'LITUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.884746847Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument REEFUSDT: Symbol 'REEFUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.884769519Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument XEMUSDT: Symbol 'XEMUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.884782108Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCSTUSDT: Symbol 'BTCSTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.884843164Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LINAUSDT: Symbol 'LINAUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.884853729Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument STMXUSDT: Symbol 'STMXUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.884904470Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument NKNUSDT: Symbol 'NKNUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.884916329Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument DGBUSDT: Symbol 'DGBUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.884929589Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BAKEUSDT: Symbol 'BAKEUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.884976712Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument AUDIOUSDT: Symbol 'AUDIOUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.885044611Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument KLAYUSDT: Symbol 'KLAYUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.885106324Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ANTUSDT: Symbol 'ANTUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.885805619Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument DARUSDT: Symbol 'DARUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.885916120Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument CVXUSDT: Symbol 'CVXUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.885931295Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FOOTBALLUSDT: Symbol 'FOOTBALLUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.885954137Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BLUEBIRDUSDT: Symbol 'BLUEBIRDUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.886680277Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument AGIXUSDT: Symbol 'AGIXUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.886772480Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument PERPUSDT: Symbol 'PERPUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.886960083Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument AMBUSDT: Symbol 'AMBUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.886979140Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LEVERUSDT: Symbol 'LEVERUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.887075178Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument IDEXUSDT: Symbol 'IDEXUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.887124660Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument RADUSDT: Symbol 'RADUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.887149191Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument KEYUSDT: Symbol 'KEYUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.887164502Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument COMBOUSDT: Symbol 'COMBOUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.887209052Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MDTUSDT: Symbol 'MDTUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.887304273Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument OXTUSDT: Symbol 'OXTUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.887343249Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument HIFIUSDT: Symbol 'HIFIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.887369356Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument GLMRUSDT: Symbol 'GLMRUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.887398636Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument STRAXUSDT: Symbol 'STRAXUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.887414263Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LOOMUSDT: Symbol 'LOOMUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.887436435Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BONDUSDT: Symbol 'BONDUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.887450616Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ORBSUSDT: Symbol 'ORBSUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.887459556Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument STPTUSDT: Symbol 'STPTUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.887547751Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument SNTUSDT: Symbol 'SNTUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.887657354Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BADGERUSDT: Symbol 'BADGERUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.887692788Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MBLUSDT: Symbol 'MBLUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.887883904Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument NFPUSDT: Symbol 'NFPUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.888762108Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MAVIAUSDT: Symbol 'MAVIAUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.889124394Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument OMNIUSDT: Symbol 'OMNIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.889371164Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ALPACAUSDT: Symbol 'ALPACAUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.889404203Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument VIDTUSDT: Symbol 'VIDTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.889412098Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument NULSUSDT: Symbol 'NULSUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.889460478Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BSWUSDT: Symbol 'BSWUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.889496594Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument NEIROETHUSDT: Symbol 'NEIROETHUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.889532152Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument AERGOUSDT: Symbol 'AERGOUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.889557614Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument UXLINKUSDT: Symbol 'UXLINKUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.889591224Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument KDAUSDT: Symbol 'KDAUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.889673927Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LOKAUSDT: Symbol 'LOKAUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.889797418Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TROYUSDT: Symbol 'TROYUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.890077865Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ABCCCUSDT: Symbol 'ABCCCUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.890103589Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument DEGOUSDT: Symbol 'DEGOUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.890236446Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_250627: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_250627'[0m
+[1m2026-10-06T07:38:30.890262225Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_250627: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_250627'[0m
+[1m2026-10-06T07:38:30.890299700Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument AI16ZUSDT: Symbol 'AI16ZUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.890543218Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument B3USDT: Symbol 'B3USDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.890768494Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_250926: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_250926'[0m
+[1m2026-10-06T07:38:30.890784281Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BNXUSDT: Symbol 'BNXUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.890789192Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_250926: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_250926'[0m
+[1m2026-10-06T07:38:30.890872614Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument XCNUSDT: Symbol 'XCNUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.890884152Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument PUMPUSDT: Symbol 'PUMPUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.890970894Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MEMEFIUSDT: Symbol 'MEMEFIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.891359160Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_251226: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_251226'[0m
+[1m2026-10-06T07:38:30.891377325Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_251226: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_251226'[0m
+[1m2026-10-06T07:38:30.891391267Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument OLUSDT: Symbol 'OLUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.891453429Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument IDOL: Symbol 'IDOL' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.891480016Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TANSSIUSDT: Symbol 'TANSSIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.892419727Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument A2ZUSDT: Symbol 'A2ZUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.892660729Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BIOUSDC: Symbol 'BIOUSDC' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.892672979Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument SOMIUSDT: Symbol 'SOMIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.892822371Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BDXNUSDT: Symbol 'BDXNUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.892955302Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ZKCUSDT: Symbol 'ZKCUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893064008Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_260327: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_260327'[0m
+[1m2026-10-06T07:38:30.893072631Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_260327: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_260327'[0m
+[1m2026-10-06T07:38:30.893157608Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FFUSDT: Symbol 'FFUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893166105Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument VFYUSDT: Symbol 'VFYUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893173579Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument EDENUSDT: Symbol 'EDENUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893182110Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TRUTHUSDT: Symbol 'TRUTHUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893191809Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument NOMUSDT: Symbol 'NOMUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893204917Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument 2ZUSDT: Symbol '2ZUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893212590Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LYNUSDT: Symbol 'LYNUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893221018Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument EVAAUSDT: Symbol 'EVAAUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893228578Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument KGENUSDT: Symbol 'KGENUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893309812Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ENSOUSDT: Symbol 'ENSOUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893331867Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument CLOUSDT: Symbol 'CLOUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893351682Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument RECALLUSDT: Symbol 'RECALLUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893361325Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ZBTUSDT: Symbol 'ZBTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893368880Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument RVVUSDT: Symbol 'RVVUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893406896Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BLUAIUSDT: Symbol 'BLUAIUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893412156Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TURTLEUSDT: Symbol 'TURTLEUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893469060Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MMTUSDT: Symbol 'MMTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893484431Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TRUSTUSDT: Symbol 'TRUSTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893492488Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument UAIUSDT: Symbol 'UAIUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893499918Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FOLKSUSDT: Symbol 'FOLKSUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893520202Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ALLOUSDT: Symbol 'ALLOUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893551916Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument PIEVERSEUSDT: Symbol 'PIEVERSEUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893586948Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument GAIBUSDT: Symbol 'GAIBUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893724881Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BMNRUSDT: Symbol 'BMNRUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.893739254Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_260626: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_260626'[0m
+[1m2026-10-06T07:38:30.893745585Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_260626: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_260626'[0m
+[1m2026-10-06T07:38:30.893874538Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ELSAUSDT: Symbol 'ELSAUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.894014980Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ROBOUSDT: Symbol 'ROBOUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.894026942Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument KATUSDT: Symbol 'KATUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.894032808Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MANTRAUSDT: Symbol 'MANTRAUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.894039375Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument COPPERUSDT: Symbol 'COPPERUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.894045968Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument 龙虾USDT: Symbol '龙虾USDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.894068351Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument EDGEUSDT: Symbol 'EDGEUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.894075587Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_260925: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_260925'[0m
+[1m2026-10-06T07:38:30.894081056Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_260925: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_260925'[0m
+[1m2026-10-06T07:38:30.894105105Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument GOOGLEUSDT: Unsupported underlying type 'COIN' for TRADIFI_PERPETUAL symbol 'GOOGLEUSDT'[0m
+[1m2026-10-06T07:38:30.894132199Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FAKEKR000660USDT: Symbol 'FAKEKR000660USDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.894141460Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument SPACEFUSDT: Symbol 'SPACEFUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.894147998Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument SPACEFAUSDT: Unsupported underlying type 'COIN' for TRADIFI_PERPETUAL symbol 'SPACEFAUSDT'[0m
+[1m2026-10-06T07:38:30.894176653Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BSBUSDT_260618: Unsupported USD-M contract type 'CURRENT_WEEK' for symbol 'BSBUSDT_260618'[0m
+[1m2026-10-06T07:38:30.894185837Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BSBUSDT_260625: Unsupported USD-M contract type 'NEXT_WEEK' for symbol 'BSBUSDT_260625'[0m
+[1m2026-10-06T07:38:30.894218820Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument DISUSDT: Symbol 'DISUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.894296649Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MINIMAXUSDT: Symbol 'MINIMAXUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.894311700Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ZHIPUUSDT: Symbol 'ZHIPUUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.894319135Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument HK0700USDT: Symbol 'HK0700USDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.894326935Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument HK1810USDT: Symbol 'HK1810USDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.894334482Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TENCENTUSDT: Symbol 'TENCENTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.894341895Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FAHOODUSDT: Symbol 'FAHOODUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.894349723Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument CSOPSAMSUNG2LUSDT: Symbol 'CSOPSAMSUNG2LUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.894357588Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ABCUSDT: Symbol 'ABCUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:30.894386421Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument 哈基米USDT: Symbol '哈基米USDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.894430911Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_270326: Symbol 'BTCUSDT_270326' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.894438977Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_270326: Symbol 'ETHUSDT_270326' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:30.951034010Z[0m [INFO] LATTICE-001.nautilus_binance::futures::data: Connecting to Binance Futures market WebSocket...[0m
+[1m2026-10-06T07:38:30.986156597Z[0m [INFO] LATTICE-001.nautilus_binance::futures::data: Binance Futures market WebSocket connected[0m
+[1m2026-10-06T07:38:30.986166634Z[0m [INFO] LATTICE-001.nautilus_binance::futures::data: Connecting to Binance Futures public WebSocket...[0m
+[1m2026-10-06T07:38:31.015112943Z[0m [INFO] LATTICE-001.nautilus_binance::futures::data: Binance Futures public WebSocket connected[0m
+[1m2026-10-06T07:38:31.015153242Z[0m [INFO] LATTICE-001.nautilus_binance::futures::data: Connected: client_id=BINANCE[0m
+[1m2026-10-06T07:38:31.143426050Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Connecting execution clients...[0m
+[1m2026-10-06T07:38:31.178236612Z[0m [INFO] LATTICE-001.nautilus_binance::futures::execution: Hedge mode (dual side position): true[0m
+[1m2026-10-06T07:38:31.337594452Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument EOSUSDT: Symbol 'EOSUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.337903409Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument OMGUSDT: Symbol 'OMGUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.337989068Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument WAVESUSDT: Symbol 'WAVESUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.338005773Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MKRUSDT: Symbol 'MKRUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.338039871Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument DEFIUSDT: Symbol 'DEFIUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.338066973Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BALUSDT: Symbol 'BALUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.338199597Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FTMUSDT: Symbol 'FTMUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.338229008Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FLMUSDT: Symbol 'FLMUSDT' is not trading (status: PreSettle)[0m
+[1m2026-10-06T07:38:31.338242895Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TOMOUSDT: Symbol 'TOMOUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.338251308Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument RENUSDT: Symbol 'RENUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.338335077Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument OCEANUSDT: Symbol 'OCEANUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.338364661Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument CTKUSDT: Symbol 'CTKUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.338389740Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ALPHAUSDT: Symbol 'ALPHAUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.339090837Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument UNFIUSDT: Symbol 'UNFIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.339129238Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LITUSDT: Symbol 'LITUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.339135166Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument REEFUSDT: Symbol 'REEFUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.339155292Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument XEMUSDT: Symbol 'XEMUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.339160307Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCSTUSDT: Symbol 'BTCSTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.339207812Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LINAUSDT: Symbol 'LINAUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.339219365Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument STMXUSDT: Symbol 'STMXUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.339258494Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument NKNUSDT: Symbol 'NKNUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.339269149Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument DGBUSDT: Symbol 'DGBUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.339279852Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BAKEUSDT: Symbol 'BAKEUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.339311648Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument AUDIOUSDT: Symbol 'AUDIOUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.339367765Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument KLAYUSDT: Symbol 'KLAYUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.339408094Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ANTUSDT: Symbol 'ANTUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.340000048Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument DARUSDT: Symbol 'DARUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.340072863Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument CVXUSDT: Symbol 'CVXUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.340089203Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FOOTBALLUSDT: Symbol 'FOOTBALLUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.340106288Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BLUEBIRDUSDT: Symbol 'BLUEBIRDUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.340672643Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument AGIXUSDT: Symbol 'AGIXUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.340727262Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument PERPUSDT: Symbol 'PERPUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.340767105Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument AMBUSDT: Symbol 'AMBUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.340775611Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LEVERUSDT: Symbol 'LEVERUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.340856671Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument IDEXUSDT: Symbol 'IDEXUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.340887101Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument RADUSDT: Symbol 'RADUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.340899408Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument KEYUSDT: Symbol 'KEYUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.340903746Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument COMBOUSDT: Symbol 'COMBOUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.340928601Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MDTUSDT: Symbol 'MDTUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.340991213Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument OXTUSDT: Symbol 'OXTUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.341012825Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument HIFIUSDT: Symbol 'HIFIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.341024514Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument GLMRUSDT: Symbol 'GLMRUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.341036653Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument STRAXUSDT: Symbol 'STRAXUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.341047188Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LOOMUSDT: Symbol 'LOOMUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.341060076Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BONDUSDT: Symbol 'BONDUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.341068369Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ORBSUSDT: Symbol 'ORBSUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.341072623Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument STPTUSDT: Symbol 'STPTUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.341117074Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument SNTUSDT: Symbol 'SNTUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.341153143Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BADGERUSDT: Symbol 'BADGERUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.341173482Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MBLUSDT: Symbol 'MBLUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.341265043Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument NFPUSDT: Symbol 'NFPUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.341425145Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MAVIAUSDT: Symbol 'MAVIAUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.342135316Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument OMNIUSDT: Symbol 'OMNIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.342293891Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ALPACAUSDT: Symbol 'ALPACAUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.342316047Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument VIDTUSDT: Symbol 'VIDTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.342323293Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument NULSUSDT: Symbol 'NULSUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.342351833Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BSWUSDT: Symbol 'BSWUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.342365845Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument NEIROETHUSDT: Symbol 'NEIROETHUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.342375791Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument AERGOUSDT: Symbol 'AERGOUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.342390823Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument UXLINKUSDT: Symbol 'UXLINKUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.342407837Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument KDAUSDT: Symbol 'KDAUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.342438743Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LOKAUSDT: Symbol 'LOKAUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.342515034Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TROYUSDT: Symbol 'TROYUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.342709291Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ABCCCUSDT: Symbol 'ABCCCUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.342724641Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument DEGOUSDT: Symbol 'DEGOUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.342802198Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_250627: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_250627'[0m
+[1m2026-10-06T07:38:31.342824705Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_250627: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_250627'[0m
+[1m2026-10-06T07:38:31.342863410Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument AI16ZUSDT: Symbol 'AI16ZUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.343008316Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument B3USDT: Symbol 'B3USDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.343142850Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_250926: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_250926'[0m
+[1m2026-10-06T07:38:31.343151951Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BNXUSDT: Symbol 'BNXUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.343156204Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_250926: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_250926'[0m
+[1m2026-10-06T07:38:31.343218684Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument XCNUSDT: Symbol 'XCNUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.343226289Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument PUMPUSDT: Symbol 'PUMPUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.343272955Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MEMEFIUSDT: Symbol 'MEMEFIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.343478089Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_251226: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_251226'[0m
+[1m2026-10-06T07:38:31.343486429Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_251226: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_251226'[0m
+[1m2026-10-06T07:38:31.343496413Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument OLUSDT: Symbol 'OLUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.343548444Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument IDOL: Symbol 'IDOL' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.343573392Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TANSSIUSDT: Symbol 'TANSSIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.344245178Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument A2ZUSDT: Symbol 'A2ZUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.344404612Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BIOUSDC: Symbol 'BIOUSDC' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344413437Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument SOMIUSDT: Symbol 'SOMIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.344473445Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BDXNUSDT: Symbol 'BDXNUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.344553497Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ZKCUSDT: Symbol 'ZKCUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344608714Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_260327: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_260327'[0m
+[1m2026-10-06T07:38:31.344618462Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_260327: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_260327'[0m
+[1m2026-10-06T07:38:31.344673394Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FFUSDT: Symbol 'FFUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344681805Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument VFYUSDT: Symbol 'VFYUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344685516Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument EDENUSDT: Symbol 'EDENUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344690026Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TRUTHUSDT: Symbol 'TRUTHUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344694382Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument NOMUSDT: Symbol 'NOMUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344697928Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument 2ZUSDT: Symbol '2ZUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344701760Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LYNUSDT: Symbol 'LYNUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344704981Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument EVAAUSDT: Symbol 'EVAAUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344709793Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument KGENUSDT: Symbol 'KGENUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344747474Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ENSOUSDT: Symbol 'ENSOUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344756265Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument CLOUSDT: Symbol 'CLOUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344765935Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument RECALLUSDT: Symbol 'RECALLUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344777217Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ZBTUSDT: Symbol 'ZBTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344784892Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument RVVUSDT: Symbol 'RVVUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344818936Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BLUAIUSDT: Symbol 'BLUAIUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344829796Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TURTLEUSDT: Symbol 'TURTLEUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344901179Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MMTUSDT: Symbol 'MMTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344910144Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TRUSTUSDT: Symbol 'TRUSTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344915545Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument UAIUSDT: Symbol 'UAIUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344919857Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FOLKSUSDT: Symbol 'FOLKSUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344937912Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ALLOUSDT: Symbol 'ALLOUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344960010Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument PIEVERSEUSDT: Symbol 'PIEVERSEUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.344980823Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument GAIBUSDT: Symbol 'GAIBUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.345052625Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BMNRUSDT: Symbol 'BMNRUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.345060321Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_260626: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_260626'[0m
+[1m2026-10-06T07:38:31.345064708Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_260626: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_260626'[0m
+[1m2026-10-06T07:38:31.345130058Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ELSAUSDT: Symbol 'ELSAUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.345247241Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ROBOUSDT: Symbol 'ROBOUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.345254978Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument KATUSDT: Symbol 'KATUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.345258913Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MANTRAUSDT: Symbol 'MANTRAUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.345263464Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument COPPERUSDT: Symbol 'COPPERUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.345267517Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument 龙虾USDT: Symbol '龙虾USDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.345276874Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument EDGEUSDT: Symbol 'EDGEUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.345280088Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_260925: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_260925'[0m
+[1m2026-10-06T07:38:31.345283696Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_260925: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_260925'[0m
+[1m2026-10-06T07:38:31.345303825Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument GOOGLEUSDT: Unsupported underlying type 'COIN' for TRADIFI_PERPETUAL symbol 'GOOGLEUSDT'[0m
+[1m2026-10-06T07:38:31.345328919Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FAKEKR000660USDT: Symbol 'FAKEKR000660USDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.345337102Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument SPACEFUSDT: Symbol 'SPACEFUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.345341231Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument SPACEFAUSDT: Unsupported underlying type 'COIN' for TRADIFI_PERPETUAL symbol 'SPACEFAUSDT'[0m
+[1m2026-10-06T07:38:31.345360928Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BSBUSDT_260618: Unsupported USD-M contract type 'CURRENT_WEEK' for symbol 'BSBUSDT_260618'[0m
+[1m2026-10-06T07:38:31.345368681Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BSBUSDT_260625: Unsupported USD-M contract type 'NEXT_WEEK' for symbol 'BSBUSDT_260625'[0m
+[1m2026-10-06T07:38:31.345388338Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument DISUSDT: Symbol 'DISUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.345435963Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MINIMAXUSDT: Symbol 'MINIMAXUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.345446419Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ZHIPUUSDT: Symbol 'ZHIPUUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.345450754Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument HK0700USDT: Symbol 'HK0700USDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.345454876Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument HK1810USDT: Symbol 'HK1810USDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.345459084Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TENCENTUSDT: Symbol 'TENCENTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.345463119Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FAHOODUSDT: Symbol 'FAHOODUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.345466678Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument CSOPSAMSUNG2LUSDT: Symbol 'CSOPSAMSUNG2LUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.345470911Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ABCUSDT: Symbol 'ABCUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:38:31.345484637Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument 哈基米USDT: Symbol '哈基米USDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.345513111Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_270326: Symbol 'BTCUSDT_270326' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.345520377Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_270326: Symbol 'ETHUSDT_270326' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:38:31.429955008Z[0m [INFO] LATTICE-001.nautilus_portfolio::portfolio: Updated AccountState(account_id=BINANCE-001, account_type=MARGIN, base_currency=None, is_reported=true, balances=[AccountBalance(total=0.01000000 BTC, locked=0.00000000 BTC, free=0.01000000 BTC), AccountBalance(total=4988.27982970 USDT, locked=0.00000000 USDT, free=4988.27982970 USDT), AccountBalance(total=5000.00000000 USDC, locked=0.00000000 USDC, free=5000.00000000 USDC)], margins=[], event_id=750742f4-b93c-4e6d-958f-388f00856cf3)[0m
+[1m2026-10-06T07:38:31.440697191Z[0m [INFO] LATTICE-001.nautilus_binance::common::execution: Account BINANCE-001 registered[0m
+[1m2026-10-06T07:38:31.440770299Z[0m [INFO] LATTICE-001.nautilus_binance::futures::execution: Connected: client_id=BINANCE[0m
+[1m2026-10-06T07:38:31.440781331Z[0m [INFO] LATTICE-001.nautilus_live::node: Awaiting engine connections (60s timeout)...[0m
+[1m2026-10-06T07:38:31.440787862Z[0m [INFO] LATTICE-001.nautilus_live::node: All engine clients connected[0m
+[1m2026-10-06T07:38:31.440793369Z[0m [94m[INFO] LATTICE-001.nautilus_live::node: Starting execution state reconciliation...[0m
+[1m2026-10-06T07:38:31.440796017Z[0m [94m[INFO] LATTICE-001.nautilus_live::node: Requesting mass status from BINANCE...[0m
+[1m2026-10-06T07:38:31.440799144Z[0m [INFO] LATTICE-001.nautilus_binance::futures::execution: Generating ExecutionMassStatus (lookback_mins=None)[0m
+[1m2026-10-06T07:38:31.481122909Z[0m [INFO] LATTICE-001.nautilus_binance::futures::execution: Received 0 OrderStatusReports[0m
+[1m2026-10-06T07:38:31.481133805Z[0m [INFO] LATTICE-001.nautilus_binance::futures::execution: Received 0 FillReports[0m
+[1m2026-10-06T07:38:31.481134417Z[0m [INFO] LATTICE-001.nautilus_binance::futures::execution: Received 0 PositionReports[0m
+[1m2026-10-06T07:38:31.481140297Z[0m [94m[INFO] LATTICE-001.nautilus_live::node: Reconciling ExecutionMassStatus for BINANCE[0m
+[1m2026-10-06T07:38:31.481159537Z[0m [94m[INFO] LATTICE-001.nautilus_live::execution::manager: Reconciling ExecutionMassStatus for BINANCE[0m
+[1m2026-10-06T07:38:31.481160390Z[0m [94m[INFO] LATTICE-001.nautilus_live::execution::manager: Received 0 order(s), 0 fill(s), 0 position(s)[0m
+[1m2026-10-06T07:38:31.481179694Z[0m [94m[INFO] LATTICE-001.nautilus_live::execution::manager: Reconciliation complete for BINANCE: reconciled=0, external=0, open=0, fills=0, positions=0, skipped=0, filtered=0[0m
+[1m2026-10-06T07:38:31.481181842Z[0m [94m[INFO] LATTICE-001.nautilus_live::node: Reconciliation for BINANCE succeeded[0m
+[1m2026-10-06T07:38:31.481184359Z[0m [INFO] LATTICE-001.nautilus_portfolio::portfolio: Initialized 0 open orders[0m
+[1m2026-10-06T07:38:31.481186805Z[0m [INFO] LATTICE-001.nautilus_portfolio::portfolio: Initialized 0 open positions[0m
+[1m2026-10-06T07:38:31.481188476Z[0m [INFO] LATTICE-001.nautilus_portfolio::portfolio: Initialized 0 Wallet reservations[0m
+[1m2026-10-06T07:38:31.481189709Z[0m [94m[INFO] LATTICE-001.nautilus_live::node: Startup reconciliation completed in 0.04s[0m
+[1m2026-10-06T07:38:31.481193285Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Starting trader...[0m
+[1m2026-10-06T07:38:31.481201772Z[0m [INFO] LATTICE-001.nautilus_execution::order_emulator::emulator: Started[0m
+[1m2026-10-06T07:38:31.481210701Z[0m [INFO] LATTICE-001.nautilus_system::trader: Starting[0m
+[1m2026-10-06T07:38:31.481216304Z[0m [INFO] LATTICE-001.DataActor: Starting[0m
+[1m2026-10-06T07:38:31.481225522Z[0m [INFO] LATTICE-001.nautilus_common::actor::data_actor: [CMD]--> Subscribe(Quotes(SubscribeQuotes { instrument_id: "BTCUSDT-PERP.BINANCE", client_id: Some("BINANCE"), venue: Some("BINANCE"), command_id: UUID4(ae9c1bd5-c752-455c-be96-2de0d6b8ff10), ts_init: UnixNanos(1791272311481225342), correlation_id: None, params: None }))[0m
+[1m2026-10-06T07:38:31.481245635Z[0m [INFO] LATTICE-001.nautilus_common::actor::data_actor: [CMD]--> Subscribe(Trades(SubscribeTrades { instrument_id: "BTCUSDT-PERP.BINANCE", client_id: Some("BINANCE"), venue: Some("BINANCE"), command_id: UUID4(48effcac-7175-48e1-a78d-b78581be5baf), ts_init: UnixNanos(1791272311481245546), correlation_id: None, params: None }))[0m
+[1m2026-10-06T07:38:31.481263581Z[0m [INFO] LATTICE-001.DataActor: Running[0m
+[1m2026-10-06T07:38:31.481278325Z[0m [INFO] LATTICE-001.P5-OBS-001: Starting[0m
+[1m2026-10-06T07:38:31.481280749Z[0m [INFO] LATTICE-001.nautilus_trading::strategy: Starting P5-OBS-001[0m
+[1m2026-10-06T07:38:31.481331135Z[0m [INFO] LATTICE-001.nautilus_common::actor::data_actor: [CMD]--> Subscribe(Quotes(SubscribeQuotes { instrument_id: "BTCUSDT-PERP.BINANCE", client_id: None, venue: Some("BINANCE"), command_id: UUID4(a0317b36-f154-4a0f-9a2b-17570369d5dc), ts_init: UnixNanos(1791272311481331056), correlation_id: None, params: None }))[0m
+[1m2026-10-06T07:38:31.481343060Z[0m [INFO] LATTICE-001.nautilus_common::actor::data_actor: [CMD]--> Subscribe(Trades(SubscribeTrades { instrument_id: "BTCUSDT-PERP.BINANCE", client_id: None, venue: Some("BINANCE"), command_id: UUID4(fcf5362a-a906-49f1-8137-7200cead8344), ts_init: UnixNanos(1791272311481343003), correlation_id: None, params: None }))[0m
+[1m2026-10-06T07:38:31.481358905Z[0m [INFO] LATTICE-001.nautilus_common::actor::data_actor: [CMD]--> Subscribe(BookSnapshots(SubscribeBookSnapshots { instrument_id: "BTCUSDT-PERP.BINANCE", book_type: L2_MBP, client_id: None, venue: Some("BINANCE"), command_id: UUID4(181fe81d-7c52-4c0a-ba9f-707e5187b025), ts_init: UnixNanos(1791272311481358833), depth: None, interval_ms: 1000, correlation_id: None, params: None }))[0m
+{"data_tester_subscription_commands_issued": 3, "event": "on_start", "native_quote_refcount_api": "NOT_EXPOSED", "observation": "callback", "strategy_requested_refcount": 3, "strategy_subscription_commands_issued": 3, "subscription_commands_issued": 3, "symbols": ["BTCUSDT"]}
+[1m2026-10-06T07:38:31.481452740Z[0m [INFO] LATTICE-001.P5-OBS-001: Running[0m
+[1m2026-10-06T07:38:31.481458872Z[0m [INFO] LATTICE-001.nautilus_system::trader: Running[0m
+[1m2026-10-06T07:38:31.481460170Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Trader started[0m
+[1m2026-10-06T07:38:31.481497751Z[0m [94m[INFO] LATTICE-001.nautilus_data::client: Subscribed BTCUSDT-PERP.BINANCE quotes[0m
+[1m2026-10-06T07:38:31.481530099Z[0m [94m[INFO] LATTICE-001.nautilus_data::client: Subscribed BTCUSDT-PERP.BINANCE trades[0m
+[1m2026-10-06T07:38:31.481575602Z[0m [94m[INFO] LATTICE-001.nautilus_data::client: Subscribed BTCUSDT-PERP.BINANCE order book deltas[0m
+{"event": "on_quote", "live_quote_updates": 1, "observation": "callback", "quote_instrument_id": "BTCUSDT-PERP.BINANCE"}
+[1m2026-10-06T07:39:00.782908058Z[0m [INFO] LATTICE-001.nautilus_live::node: Received stop signal from handle[0m
+[1m2026-10-06T07:39:00.782921707Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Stopping trader...[0m
+[1m2026-10-06T07:39:00.782927564Z[0m [INFO] LATTICE-001.nautilus_system::trader: Stopping[0m
+[1m2026-10-06T07:39:00.782933128Z[0m [INFO] LATTICE-001.DataActor: Stopping[0m
+[1m2026-10-06T07:39:00.782940780Z[0m [INFO] LATTICE-001.nautilus_common::actor::data_actor: [CMD]--> Unsubscribe(Quotes(UnsubscribeQuotes { instrument_id: "BTCUSDT-PERP.BINANCE", client_id: Some("BINANCE"), venue: Some("BINANCE"), command_id: UUID4(60d66768-b236-4e37-b389-4badd1efc078), ts_init: UnixNanos(1791272340782940572), correlation_id: None, params: None }))[0m
+[1m2026-10-06T07:39:00.782969292Z[0m [INFO] LATTICE-001.nautilus_common::actor::data_actor: [CMD]--> Unsubscribe(Trades(UnsubscribeTrades { instrument_id: "BTCUSDT-PERP.BINANCE", client_id: Some("BINANCE"), venue: Some("BINANCE"), command_id: UUID4(668dee30-dd3a-4515-9218-66410cc8dbe1), ts_init: UnixNanos(1791272340782969189), correlation_id: None, params: None }))[0m
+[1m2026-10-06T07:39:00.782972574Z[0m [INFO] LATTICE-001.DataActor: Stopped[0m
+[1m2026-10-06T07:39:00.782977153Z[0m [INFO] LATTICE-001.P5-OBS-001: Stopping[0m
+{"data_tester_subscription_commands_issued": 3, "event": "on_stop", "live_quote_updates": 266, "native_quote_refcount_api": "NOT_EXPOSED", "observation": "callback", "strategy_requested_refcount": 3, "strategy_subscription_commands_issued": 3, "subscription_commands_issued": 3}
+[1m2026-10-06T07:39:00.783047647Z[0m [INFO] LATTICE-001.P5-OBS-001: Stopped[0m
+[1m2026-10-06T07:39:00.783054734Z[0m [INFO] LATTICE-001.nautilus_system::trader: Stopped[0m
+[1m2026-10-06T07:39:00.783056053Z[0m [INFO] LATTICE-001.nautilus_live::node: Awaiting residual events (10s)...[0m
+[1m2026-10-06T07:39:10.784002746Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Disconnecting clients...[0m
+[1m2026-10-06T07:39:10.784313799Z[0m [INFO] LATTICE-001.nautilus_binance::futures::data: Disconnected: client_id=BINANCE[0m
+[1m2026-10-06T07:39:11.798198639Z[0m [INFO] LATTICE-001.nautilus_binance::futures::execution: Disconnected: client_id=BINANCE[0m
+[1m2026-10-06T07:39:11.798218355Z[0m [INFO] LATTICE-001.nautilus_live::node: Awaiting engine disconnections (10s timeout)...[0m
+[1m2026-10-06T07:39:11.798224432Z[0m [INFO] LATTICE-001.nautilus_live::node: All engine clients disconnected[0m
+[1m2026-10-06T07:39:11.798273858Z[0m [INFO] LATTICE-001.nautilus_binance::futures::data: Stopping BINANCE[0m
+[1m2026-10-06T07:39:11.798283994Z[0m [INFO] LATTICE-001.nautilus_binance::futures::execution: Stopped: client_id=BINANCE[0m
+[1m2026-10-06T07:39:11.798287366Z[0m [INFO] LATTICE-001.nautilus_execution::engine: Stopped[0m
+[1m2026-10-06T07:39:11.798289951Z[0m [INFO] LATTICE-001.nautilus_risk::engine: Stopped[0m
+[1m2026-10-06T07:39:11.798292320Z[0m [INFO] LATTICE-001.nautilus_execution::order_emulator::emulator: Stopped[0m
+[1m2026-10-06T07:39:11.798294839Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Stopped[0m
+[1m2026-10-06T07:39:11.799749854Z[0m [INFO] LATTICE-001.nautilus_live::node: Drained 2 remaining events during shutdown[0m
+[1m2026-10-06T07:39:11.799763725Z[0m [INFO] LATTICE-001.nautilus_live::node: Event loop stopped[0m
+[1m2026-10-06T07:39:11.800317042Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Disposing[0m
+[1m2026-10-06T07:39:11.800334102Z[0m [INFO] LATTICE-001.nautilus_system::trader: Disposing[0m
+[1m2026-10-06T07:39:11.800340040Z[0m [INFO] LATTICE-001.DataActor: Disposing[0m
+[1m2026-10-06T07:39:11.800345851Z[0m [INFO] LATTICE-001.DataActor: Disposed[0m
+[1m2026-10-06T07:39:11.800369237Z[0m [INFO] LATTICE-001.P5-OBS-001: Disposing[0m
+[1m2026-10-06T07:39:11.800390019Z[0m [INFO] LATTICE-001.P5-OBS-001: Disposed[0m
+[1m2026-10-06T07:39:11.800405344Z[0m [INFO] LATTICE-001.nautilus_system::trader: Disposed[0m
+[1m2026-10-06T07:39:11.800407312Z[0m [INFO] LATTICE-001.nautilus_binance::futures::data: Stopping BINANCE[0m
+[1m2026-10-06T07:39:11.800417296Z[0m [INFO] LATTICE-001.nautilus_execution::engine: Stopped[0m
+[1m2026-10-06T07:39:11.800420729Z[0m [INFO] LATTICE-001.nautilus_risk::engine: Stopped[0m
+[1m2026-10-06T07:39:11.800422500Z[0m [INFO] LATTICE-001.nautilus_execution::order_emulator::emulator: Stopped[0m
+[1m2026-10-06T07:39:11.800429343Z[0m [INFO] LATTICE-001.nautilus_binance::futures::data: Stopping BINANCE[0m
+[1m2026-10-06T07:39:11.800431554Z[0m [INFO] LATTICE-001.nautilus_execution::engine: Disposed[0m
+[1m2026-10-06T07:39:11.800432338Z[0m [INFO] LATTICE-001.nautilus_risk::engine: Disposed[0m
+[1m2026-10-06T07:39:11.800433903Z[0m [INFO] LATTICE-001.nautilus_execution::order_emulator::emulator: Disposed[0m
+[1m2026-10-06T07:39:11.800945455Z[0m [INFO] LATTICE-001.nautilus_common::cache: Reset cache[0m
+[1m2026-10-06T07:39:11.800974340Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Disposed[0m
+[1m2026-10-06T07:39:11.801063028Z[0m [INFO] LATTICE-001.nautilus_live::node::builder: Building LiveNode with 1 data clients and 1 execution clients[0m
+[1m2026-10-06T07:39:11.801499551Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-READBACK-001: =================================================================[0m
+[1m2026-10-06T07:39:11.801507387Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-READBACK-001:  NAUTILUS TRADER - Automated Algorithmic Trading Platform[0m
+[1m2026-10-06T07:39:11.801507956Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-READBACK-001:  by Nautech Systems Pty Ltd.[0m
+[1m2026-10-06T07:39:11.801508299Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-READBACK-001:  Copyright (C) 2015-2026. All rights reserved.[0m
+[1m2026-10-06T07:39:11.801508903Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-READBACK-001: =================================================================[0m
+[1m2026-10-06T07:39:11.801509209Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⣀⡤⠤⠤⠤⠤⠤⠤⠤⢤⡀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:39:11.801509564Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: ⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠤⠖⠚⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⠁⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:39:11.801509902Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: ⠀⠀⠀⠀⠀⠀⢀⣠⠖⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⡴⠚⠁⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:39:11.801510142Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: ⠀⠀⠀⠀⢀⡴⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡞⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:39:11.801510456Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: ⠀⠀⠀⣠⠏⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠤⠖⠒⠒⠒⠒⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:39:11.801510784Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: ⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⢀⡖⠋⣠⢴⢪⠞⣩⢟⡭⠵⢤⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:39:11.801511046Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: ⠀⠀⣦⡙⠦⣄⡀⠀⢀⣠⠴⠋⢠⡐⣇⢸⡘⢦⡇⣏⡴⣋⡭⠖⠮⢥⡀⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:39:11.801511538Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: ⠀⠀⢸⡉⠓⠦⠭⠭⠭⠴⣺⠃⠸⣷⢬⣓⣛⠒⠩⣌⢡⡷⢒⣫⠭⣝⡛⠆⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:39:11.801511761Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: ⠀⠀⠀⠙⠦⢤⣀⣠⠤⠞⣡⠞⡆⠺⣭⣭⡷⢇⣷⡻⠡⠾⣛⣒⠦⢤⡙⡆⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:39:11.801511991Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: ⠀⠀⠀⠈⠳⣖⠒⠒⠒⠋⠁⣠⠇⡼⢦⠀⣌⡉⢥⣄⣛⡻⢥⡈⠉⢳⡙⠇⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:39:11.801512142Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: ⠀⠀⠀⠀⠀⠈⠙⣒⣒⣒⣋⡥⠞⠁⣸⠃⡇⠙⢦⢹⠀⠙⡆⢳⢀⡴⠃⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:39:11.801512997Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: ⠀⠀⠀⠀⠀⠀⠀⠈⠙⠒⠦⠤⠴⣚⣡⠞⠁⣠⠏⡼⢀⣠⠇⠞⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:39:11.801513216Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠉⠉⠉⠑⠚⠋⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀[0m
+[1m2026-10-06T07:39:11.801513444Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-READBACK-001: =================================================================[0m
+[1m2026-10-06T07:39:11.801513694Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-READBACK-001:  SYSTEM SPECIFICATION[0m
+[1m2026-10-06T07:39:11.801513873Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-READBACK-001: =================================================================[0m
+[1m2026-10-06T07:39:11.801514705Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: CPU architecture: Intel(R) Xeon(R) Platinum[0m
+[1m2026-10-06T07:39:11.801515685Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: CPU(s): 4 @ 2499 MHz[0m
+[1m2026-10-06T07:39:11.801516363Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: OS: kernel-6.8.0-63-generic Linux (Ubuntu 24.04)[0m
+[1m2026-10-06T07:39:11.801559575Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-READBACK-001: =================================================================[0m
+[1m2026-10-06T07:39:11.801559998Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-READBACK-001:  MEMORY USAGE[0m
+[1m2026-10-06T07:39:11.801560225Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-READBACK-001: =================================================================[0m
+[1m2026-10-06T07:39:11.801561657Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: RAM-Total: 7.10 GiB[0m
+[1m2026-10-06T07:39:11.801562574Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: RAM-Used: 1.87 GiB (26.40%)[0m
+[1m2026-10-06T07:39:11.801563442Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: RAM-Avail: 5.23 GiB (73.60%)[0m
+[1m2026-10-06T07:39:11.801563958Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: Swap-Total: 5.00 GiB[0m
+[1m2026-10-06T07:39:11.801564443Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: Swap-Used: 0.00 GiB (0.00%)[0m
+[1m2026-10-06T07:39:11.801566395Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: Swap-Avail: 5.00 GiB (100.00%)[0m
+[1m2026-10-06T07:39:11.801567116Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-READBACK-001: =================================================================[0m
+[1m2026-10-06T07:39:11.801567430Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-READBACK-001:  IDENTIFIERS[0m
+[1m2026-10-06T07:39:11.801567735Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-READBACK-001: =================================================================[0m
+[1m2026-10-06T07:39:11.801568681Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: trader_id: LATTICE-RB-001[0m
+[1m2026-10-06T07:39:11.801569220Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: machine_id: iZ6weda1fbybmqi491frhhZ[0m
+[1m2026-10-06T07:39:11.801570641Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: instance_id: e58bb81e-2524-410b-83b8-6298092de744[0m
+[1m2026-10-06T07:39:11.801571089Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: PID: 113431[0m
+[1m2026-10-06T07:39:11.801571369Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-READBACK-001: =================================================================[0m
+[1m2026-10-06T07:39:11.801571764Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-READBACK-001:  VERSIONING[0m
+[1m2026-10-06T07:39:11.801571954Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-READBACK-001: =================================================================[0m
+[1m2026-10-06T07:39:11.801583649Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: nautilus_trader: 2.0.0rc4[0m
+[1m2026-10-06T07:39:11.801584253Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: nautilus_core: 0.63.0[0m
+[1m2026-10-06T07:39:11.801589493Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: python: 3.12.3[0m
+[1m2026-10-06T07:39:11.801593944Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: git_commit: 9a34c92e8db5[0m
+[1m2026-10-06T07:39:11.801595119Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: rustc: 1.98.0 (88d9e12ae 2026-08-18)[0m
+[1m2026-10-06T07:39:11.801595600Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: target: x86_64-unknown-linux-gnu[0m
+[1m2026-10-06T07:39:11.801595891Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: profile: release[0m
+[1m2026-10-06T07:39:11.801596128Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: panic: abort[0m
+[1m2026-10-06T07:39:11.801596613Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: precision: high (128-bit, 16 dp)[0m
+[1m2026-10-06T07:39:11.801596864Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: allocator: mimalloc 0.1.52[0m
+[1m2026-10-06T07:39:11.801597105Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: libc_runtime: glibc 2.39[0m
+[1m2026-10-06T07:39:11.801597442Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: cargo_lock: 40f0bfd3[0m
+[1m2026-10-06T07:39:11.801597773Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: libc_crate: 0.2.189[0m
+[1m2026-10-06T07:39:11.801598156Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: rust_decimal: 1.42.1[0m
+[1m2026-10-06T07:39:11.801598568Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: rustls: 0.23.43[0m
+[1m2026-10-06T07:39:11.801598902Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: aws_lc_rs: 1.18.0[0m
+[1m2026-10-06T07:39:11.801599190Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: tokio: 1.53.1[0m
+[1m2026-10-06T07:39:11.801599531Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: pyo3: 0.29.2[0m
+[1m2026-10-06T07:39:11.801599868Z[0m [INFO] LATTICE-001.LATTICE-DATA-READBACK-001: pyo3_async_runtimes: 0.29.0[0m
+[1m2026-10-06T07:39:11.802044131Z[0m [36m[INFO] LATTICE-001.LATTICE-DATA-READBACK-001: =================================================================[0m
+[1m2026-10-06T07:39:11.802052031Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Building system kernel[0m
+[1m2026-10-06T07:39:11.803098803Z[0m [INFO] LATTICE-001.nautilus_live::node::builder: Registered DataClient-BINANCE[0m
+[1m2026-10-06T07:39:11.804054951Z[0m [INFO] LATTICE-001.nautilus_execution::engine: Subscribed to instrument updates for venue BINANCE[0m
+[1m2026-10-06T07:39:11.804062791Z[0m [INFO] LATTICE-001.nautilus_live::node::builder: Registered ExecutionClient-BINANCE[0m
+[1m2026-10-06T07:39:11.804072158Z[0m [INFO] LATTICE-001.nautilus_live::node::builder: Built successfully[0m
+[1m2026-10-06T07:39:11.804143116Z[0m [INFO] LATTICE-001.P5-OBS-001: Ready[0m
+[1m2026-10-06T07:39:11.804164465Z[0m [INFO] LATTICE-001.nautilus_system::python::registration: Registered Python strategy P5-OBS-001 with trader LATTICE-RB-001[0m
+[1m2026-10-06T07:39:11.804168867Z[0m [INFO] LATTICE-001.nautilus_live::python::node: Registered Python strategy P5-OBS-001[0m
+[1m2026-10-06T07:39:11.804192358Z[0m [INFO] LATTICE-001.DataActor: Ready[0m
+[1m2026-10-06T07:39:11.804201676Z[0m [INFO] LATTICE-001.nautilus_system::trader: Registered actor DataActor with trader LATTICE-RB-001[0m
+[1m2026-10-06T07:39:11.804551764Z[0m [INFO] LATTICE-001.nautilus_live::node: Event loop starting[0m
+[1m2026-10-06T07:39:11.804559932Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Starting[0m
+[1m2026-10-06T07:39:11.804561396Z[0m [INFO] LATTICE-001.nautilus_binance::futures::data: Started: client_id=BINANCE, product_type=UsdM, environment=Testnet[0m
+[1m2026-10-06T07:39:11.804566616Z[0m [INFO] LATTICE-001.nautilus_binance::futures::execution: Started: client_id=BINANCE, account_id=BINANCE-001, account_type=Margin, environment=Testnet[0m
+[1m2026-10-06T07:39:11.804570047Z[0m [INFO] LATTICE-001.nautilus_execution::engine: Started[0m
+[1m2026-10-06T07:39:11.804571810Z[0m [INFO] LATTICE-001.nautilus_risk::engine: Started[0m
+[1m2026-10-06T07:39:11.804572652Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Initializing trader[0m
+[1m2026-10-06T07:39:11.804573595Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Started[0m
+[1m2026-10-06T07:39:11.804575756Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Connecting data clients...[0m
+[1m2026-10-06T07:39:11.903203653Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument EOSUSDT: Symbol 'EOSUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.903421571Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument OMGUSDT: Symbol 'OMGUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.903486850Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument WAVESUSDT: Symbol 'WAVESUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.903497105Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MKRUSDT: Symbol 'MKRUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.903516331Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument DEFIUSDT: Symbol 'DEFIUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.903535877Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BALUSDT: Symbol 'BALUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.903623727Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FTMUSDT: Symbol 'FTMUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.903692737Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FLMUSDT: Symbol 'FLMUSDT' is not trading (status: PreSettle)[0m
+[1m2026-10-06T07:39:11.903697701Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TOMOUSDT: Symbol 'TOMOUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.903703119Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument RENUSDT: Symbol 'RENUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.903777705Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument OCEANUSDT: Symbol 'OCEANUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.903806313Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument CTKUSDT: Symbol 'CTKUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.903825474Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ALPHAUSDT: Symbol 'ALPHAUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.903922348Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument UNFIUSDT: Symbol 'UNFIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.903972976Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LITUSDT: Symbol 'LITUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.903986193Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument REEFUSDT: Symbol 'REEFUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.904015627Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument XEMUSDT: Symbol 'XEMUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.904030562Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCSTUSDT: Symbol 'BTCSTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.904107726Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LINAUSDT: Symbol 'LINAUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.904123748Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument STMXUSDT: Symbol 'STMXUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.904183658Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument NKNUSDT: Symbol 'NKNUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.904197832Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument DGBUSDT: Symbol 'DGBUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.904218174Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BAKEUSDT: Symbol 'BAKEUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.904273799Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument AUDIOUSDT: Symbol 'AUDIOUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.904370645Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument KLAYUSDT: Symbol 'KLAYUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.904442724Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ANTUSDT: Symbol 'ANTUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.904575098Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument DARUSDT: Symbol 'DARUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.904705308Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument CVXUSDT: Symbol 'CVXUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.904719414Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FOOTBALLUSDT: Symbol 'FOOTBALLUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.904753016Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BLUEBIRDUSDT: Symbol 'BLUEBIRDUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.904887622Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument AGIXUSDT: Symbol 'AGIXUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.904982080Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument PERPUSDT: Symbol 'PERPUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.905050641Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument AMBUSDT: Symbol 'AMBUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.905063836Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LEVERUSDT: Symbol 'LEVERUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.905149761Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument IDEXUSDT: Symbol 'IDEXUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.905190310Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument RADUSDT: Symbol 'RADUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.905213744Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument KEYUSDT: Symbol 'KEYUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.905221279Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument COMBOUSDT: Symbol 'COMBOUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.905249453Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MDTUSDT: Symbol 'MDTUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.905317306Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument OXTUSDT: Symbol 'OXTUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.905344782Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument HIFIUSDT: Symbol 'HIFIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.905369896Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument GLMRUSDT: Symbol 'GLMRUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.905390198Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument STRAXUSDT: Symbol 'STRAXUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.905405128Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LOOMUSDT: Symbol 'LOOMUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.905424778Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BONDUSDT: Symbol 'BONDUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.905438017Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ORBSUSDT: Symbol 'ORBSUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.905447041Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument STPTUSDT: Symbol 'STPTUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.905510218Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument SNTUSDT: Symbol 'SNTUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.905573011Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BADGERUSDT: Symbol 'BADGERUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.905597027Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MBLUSDT: Symbol 'MBLUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.905784914Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument NFPUSDT: Symbol 'NFPUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.906037954Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MAVIAUSDT: Symbol 'MAVIAUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.906362429Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument OMNIUSDT: Symbol 'OMNIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.906656345Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ALPACAUSDT: Symbol 'ALPACAUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.906703329Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument VIDTUSDT: Symbol 'VIDTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.906709091Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument NULSUSDT: Symbol 'NULSUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.906744858Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BSWUSDT: Symbol 'BSWUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.906762696Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument NEIROETHUSDT: Symbol 'NEIROETHUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.906777021Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument AERGOUSDT: Symbol 'AERGOUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.906794374Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument UXLINKUSDT: Symbol 'UXLINKUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.906821667Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument KDAUSDT: Symbol 'KDAUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.906855371Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LOKAUSDT: Symbol 'LOKAUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.906967460Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TROYUSDT: Symbol 'TROYUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.907234640Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ABCCCUSDT: Symbol 'ABCCCUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.907257933Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument DEGOUSDT: Symbol 'DEGOUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.907337693Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_250627: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_250627'[0m
+[1m2026-10-06T07:39:11.907353113Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_250627: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_250627'[0m
+[1m2026-10-06T07:39:11.907376925Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument AI16ZUSDT: Symbol 'AI16ZUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.907551352Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument B3USDT: Symbol 'B3USDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.907711731Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_250926: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_250926'[0m
+[1m2026-10-06T07:39:11.907721365Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BNXUSDT: Symbol 'BNXUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.907725873Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_250926: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_250926'[0m
+[1m2026-10-06T07:39:11.907795690Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument XCNUSDT: Symbol 'XCNUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.907805651Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument PUMPUSDT: Symbol 'PUMPUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.907857083Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MEMEFIUSDT: Symbol 'MEMEFIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.908069862Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_251226: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_251226'[0m
+[1m2026-10-06T07:39:11.908080818Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_251226: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_251226'[0m
+[1m2026-10-06T07:39:11.908098093Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument OLUSDT: Symbol 'OLUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.908162767Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument IDOL: Symbol 'IDOL' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.908204147Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TANSSIUSDT: Symbol 'TANSSIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.908450822Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument A2ZUSDT: Symbol 'A2ZUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.908675636Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BIOUSDC: Symbol 'BIOUSDC' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.908691122Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument SOMIUSDT: Symbol 'SOMIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.908759550Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BDXNUSDT: Symbol 'BDXNUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.908870038Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ZKCUSDT: Symbol 'ZKCUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.908943142Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_260327: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_260327'[0m
+[1m2026-10-06T07:39:11.908953129Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_260327: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_260327'[0m
+[1m2026-10-06T07:39:11.909014838Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FFUSDT: Symbol 'FFUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909028684Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument VFYUSDT: Symbol 'VFYUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909037200Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument EDENUSDT: Symbol 'EDENUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909048427Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TRUTHUSDT: Symbol 'TRUTHUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909056197Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument NOMUSDT: Symbol 'NOMUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909063590Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument 2ZUSDT: Symbol '2ZUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909071201Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LYNUSDT: Symbol 'LYNUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909081906Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument EVAAUSDT: Symbol 'EVAAUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909088430Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument KGENUSDT: Symbol 'KGENUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909158846Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ENSOUSDT: Symbol 'ENSOUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909173607Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument CLOUSDT: Symbol 'CLOUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909192427Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument RECALLUSDT: Symbol 'RECALLUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909197051Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ZBTUSDT: Symbol 'ZBTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909201954Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument RVVUSDT: Symbol 'RVVUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909225580Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BLUAIUSDT: Symbol 'BLUAIUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909235171Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TURTLEUSDT: Symbol 'TURTLEUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909307633Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MMTUSDT: Symbol 'MMTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909322792Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TRUSTUSDT: Symbol 'TRUSTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909332034Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument UAIUSDT: Symbol 'UAIUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909341109Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FOLKSUSDT: Symbol 'FOLKSUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909372691Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ALLOUSDT: Symbol 'ALLOUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909399855Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument PIEVERSEUSDT: Symbol 'PIEVERSEUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909434606Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument GAIBUSDT: Symbol 'GAIBUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909557279Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BMNRUSDT: Symbol 'BMNRUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909572235Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_260626: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_260626'[0m
+[1m2026-10-06T07:39:11.909579682Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_260626: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_260626'[0m
+[1m2026-10-06T07:39:11.909720077Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ELSAUSDT: Symbol 'ELSAUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909889478Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ROBOUSDT: Symbol 'ROBOUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909902819Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument KATUSDT: Symbol 'KATUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909909688Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MANTRAUSDT: Symbol 'MANTRAUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909917513Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument COPPERUSDT: Symbol 'COPPERUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909926191Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument 龙虾USDT: Symbol '龙虾USDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909946451Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument EDGEUSDT: Symbol 'EDGEUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.909961095Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_260925: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_260925'[0m
+[1m2026-10-06T07:39:11.909970128Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_260925: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_260925'[0m
+[1m2026-10-06T07:39:11.910012622Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument GOOGLEUSDT: Unsupported underlying type 'COIN' for TRADIFI_PERPETUAL symbol 'GOOGLEUSDT'[0m
+[1m2026-10-06T07:39:11.910056813Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FAKEKR000660USDT: Symbol 'FAKEKR000660USDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.910069415Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument SPACEFUSDT: Symbol 'SPACEFUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.910079702Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument SPACEFAUSDT: Unsupported underlying type 'COIN' for TRADIFI_PERPETUAL symbol 'SPACEFAUSDT'[0m
+[1m2026-10-06T07:39:11.910124916Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BSBUSDT_260618: Unsupported USD-M contract type 'CURRENT_WEEK' for symbol 'BSBUSDT_260618'[0m
+[1m2026-10-06T07:39:11.910137504Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BSBUSDT_260625: Unsupported USD-M contract type 'NEXT_WEEK' for symbol 'BSBUSDT_260625'[0m
+[1m2026-10-06T07:39:11.910175640Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument DISUSDT: Symbol 'DISUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.910250961Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MINIMAXUSDT: Symbol 'MINIMAXUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.910263332Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ZHIPUUSDT: Symbol 'ZHIPUUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.910269398Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument HK0700USDT: Symbol 'HK0700USDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.910276162Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument HK1810USDT: Symbol 'HK1810USDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.910289131Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TENCENTUSDT: Symbol 'TENCENTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.910309372Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FAHOODUSDT: Symbol 'FAHOODUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.910321430Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument CSOPSAMSUNG2LUSDT: Symbol 'CSOPSAMSUNG2LUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.910329804Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ABCUSDT: Symbol 'ABCUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:11.910353865Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument 哈基米USDT: Symbol '哈基米USDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.910387708Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_270326: Symbol 'BTCUSDT_270326' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.910397095Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_270326: Symbol 'ETHUSDT_270326' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:11.966429894Z[0m [INFO] LATTICE-001.nautilus_binance::futures::data: Connecting to Binance Futures market WebSocket...[0m
+[1m2026-10-06T07:39:11.995611347Z[0m [INFO] LATTICE-001.nautilus_binance::futures::data: Binance Futures market WebSocket connected[0m
+[1m2026-10-06T07:39:11.995623938Z[0m [INFO] LATTICE-001.nautilus_binance::futures::data: Connecting to Binance Futures public WebSocket...[0m
+[1m2026-10-06T07:39:12.027154224Z[0m [INFO] LATTICE-001.nautilus_binance::futures::data: Binance Futures public WebSocket connected[0m
+[1m2026-10-06T07:39:12.027196952Z[0m [INFO] LATTICE-001.nautilus_binance::futures::data: Connected: client_id=BINANCE[0m
+[1m2026-10-06T07:39:12.034860068Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Connecting execution clients...[0m
+[1m2026-10-06T07:39:12.064828864Z[0m [INFO] LATTICE-001.nautilus_binance::futures::execution: Hedge mode (dual side position): true[0m
+[1m2026-10-06T07:39:12.213482657Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument EOSUSDT: Symbol 'EOSUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.213685020Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument OMGUSDT: Symbol 'OMGUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.213734236Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument WAVESUSDT: Symbol 'WAVESUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.213744467Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MKRUSDT: Symbol 'MKRUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.213761473Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument DEFIUSDT: Symbol 'DEFIUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.213771814Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BALUSDT: Symbol 'BALUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.213858326Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FTMUSDT: Symbol 'FTMUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.213876158Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FLMUSDT: Symbol 'FLMUSDT' is not trading (status: PreSettle)[0m
+[1m2026-10-06T07:39:12.213881486Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TOMOUSDT: Symbol 'TOMOUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.213885020Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument RENUSDT: Symbol 'RENUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.213923225Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument OCEANUSDT: Symbol 'OCEANUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.213945523Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument CTKUSDT: Symbol 'CTKUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.213957741Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ALPHAUSDT: Symbol 'ALPHAUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214013380Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument UNFIUSDT: Symbol 'UNFIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214040157Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LITUSDT: Symbol 'LITUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214048911Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument REEFUSDT: Symbol 'REEFUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214067768Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument XEMUSDT: Symbol 'XEMUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.214076268Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCSTUSDT: Symbol 'BTCSTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.214118008Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LINAUSDT: Symbol 'LINAUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.214126316Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument STMXUSDT: Symbol 'STMXUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.214158852Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument NKNUSDT: Symbol 'NKNUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214167658Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument DGBUSDT: Symbol 'DGBUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214177577Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BAKEUSDT: Symbol 'BAKEUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214210876Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument AUDIOUSDT: Symbol 'AUDIOUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214258965Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument KLAYUSDT: Symbol 'KLAYUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214304312Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ANTUSDT: Symbol 'ANTUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214413538Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument DARUSDT: Symbol 'DARUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214500441Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument CVXUSDT: Symbol 'CVXUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214513934Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FOOTBALLUSDT: Symbol 'FOOTBALLUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214531713Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BLUEBIRDUSDT: Symbol 'BLUEBIRDUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214608173Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument AGIXUSDT: Symbol 'AGIXUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214679692Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument PERPUSDT: Symbol 'PERPUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214714623Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument AMBUSDT: Symbol 'AMBUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214723445Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LEVERUSDT: Symbol 'LEVERUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214768431Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument IDEXUSDT: Symbol 'IDEXUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214800499Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument RADUSDT: Symbol 'RADUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214815203Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument KEYUSDT: Symbol 'KEYUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214823051Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument COMBOUSDT: Symbol 'COMBOUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.214855498Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MDTUSDT: Symbol 'MDTUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214904351Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument OXTUSDT: Symbol 'OXTUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214926627Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument HIFIUSDT: Symbol 'HIFIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214943876Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument GLMRUSDT: Symbol 'GLMRUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214961449Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument STRAXUSDT: Symbol 'STRAXUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.214973031Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LOOMUSDT: Symbol 'LOOMUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.214984126Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BONDUSDT: Symbol 'BONDUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.214988109Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ORBSUSDT: Symbol 'ORBSUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.214992232Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument STPTUSDT: Symbol 'STPTUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.215040096Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument SNTUSDT: Symbol 'SNTUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.215076874Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BADGERUSDT: Symbol 'BADGERUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.215097652Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MBLUSDT: Symbol 'MBLUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.215193899Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument NFPUSDT: Symbol 'NFPUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.215344265Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MAVIAUSDT: Symbol 'MAVIAUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.216115891Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument OMNIUSDT: Symbol 'OMNIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.216272119Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ALPACAUSDT: Symbol 'ALPACAUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.216292241Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument VIDTUSDT: Symbol 'VIDTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.216297487Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument NULSUSDT: Symbol 'NULSUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.216326660Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BSWUSDT: Symbol 'BSWUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.216341166Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument NEIROETHUSDT: Symbol 'NEIROETHUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.216362357Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument AERGOUSDT: Symbol 'AERGOUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.216375596Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument UXLINKUSDT: Symbol 'UXLINKUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.216402669Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument KDAUSDT: Symbol 'KDAUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.216441487Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LOKAUSDT: Symbol 'LOKAUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.216513618Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TROYUSDT: Symbol 'TROYUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.216731125Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ABCCCUSDT: Symbol 'ABCCCUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.216751433Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument DEGOUSDT: Symbol 'DEGOUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.216835549Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_250627: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_250627'[0m
+[1m2026-10-06T07:39:12.216852009Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_250627: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_250627'[0m
+[1m2026-10-06T07:39:12.216877631Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument AI16ZUSDT: Symbol 'AI16ZUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.217011663Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument B3USDT: Symbol 'B3USDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.217135467Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_250926: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_250926'[0m
+[1m2026-10-06T07:39:12.217150417Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BNXUSDT: Symbol 'BNXUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.217154326Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_250926: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_250926'[0m
+[1m2026-10-06T07:39:12.217217620Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument XCNUSDT: Symbol 'XCNUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.217226915Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument PUMPUSDT: Symbol 'PUMPUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.217275299Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MEMEFIUSDT: Symbol 'MEMEFIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.217546328Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_251226: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_251226'[0m
+[1m2026-10-06T07:39:12.217561268Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_251226: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_251226'[0m
+[1m2026-10-06T07:39:12.217573702Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument OLUSDT: Symbol 'OLUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.217652318Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument IDOL: Symbol 'IDOL' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.217678882Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TANSSIUSDT: Symbol 'TANSSIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.217883521Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument A2ZUSDT: Symbol 'A2ZUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.218039700Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BIOUSDC: Symbol 'BIOUSDC' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218049492Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument SOMIUSDT: Symbol 'SOMIUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.218107334Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BDXNUSDT: Symbol 'BDXNUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.218186868Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ZKCUSDT: Symbol 'ZKCUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218243219Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_260327: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_260327'[0m
+[1m2026-10-06T07:39:12.218251030Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_260327: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_260327'[0m
+[1m2026-10-06T07:39:12.218294164Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FFUSDT: Symbol 'FFUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218303264Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument VFYUSDT: Symbol 'VFYUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218308503Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument EDENUSDT: Symbol 'EDENUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218314993Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TRUTHUSDT: Symbol 'TRUTHUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218324072Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument NOMUSDT: Symbol 'NOMUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218328431Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument 2ZUSDT: Symbol '2ZUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218332099Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument LYNUSDT: Symbol 'LYNUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218336657Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument EVAAUSDT: Symbol 'EVAAUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218346235Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument KGENUSDT: Symbol 'KGENUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218385490Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ENSOUSDT: Symbol 'ENSOUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218394077Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument CLOUSDT: Symbol 'CLOUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218404001Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument RECALLUSDT: Symbol 'RECALLUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218412859Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ZBTUSDT: Symbol 'ZBTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218417452Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument RVVUSDT: Symbol 'RVVUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218438208Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BLUAIUSDT: Symbol 'BLUAIUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218446055Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TURTLEUSDT: Symbol 'TURTLEUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218489258Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MMTUSDT: Symbol 'MMTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218500303Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TRUSTUSDT: Symbol 'TRUSTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218504789Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument UAIUSDT: Symbol 'UAIUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218508659Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FOLKSUSDT: Symbol 'FOLKSUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218524118Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ALLOUSDT: Symbol 'ALLOUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218545563Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument PIEVERSEUSDT: Symbol 'PIEVERSEUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218567377Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument GAIBUSDT: Symbol 'GAIBUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218664656Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BMNRUSDT: Symbol 'BMNRUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218676558Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_260626: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_260626'[0m
+[1m2026-10-06T07:39:12.218681164Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_260626: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_260626'[0m
+[1m2026-10-06T07:39:12.218745137Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ELSAUSDT: Symbol 'ELSAUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218884547Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ROBOUSDT: Symbol 'ROBOUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218893520Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument KATUSDT: Symbol 'KATUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218898413Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MANTRAUSDT: Symbol 'MANTRAUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218903284Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument COPPERUSDT: Symbol 'COPPERUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218907381Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument 龙虾USDT: Symbol '龙虾USDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218917465Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument EDGEUSDT: Symbol 'EDGEUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218921317Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_260925: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'ETHUSDT_260925'[0m
+[1m2026-10-06T07:39:12.218924943Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_260925: Unsupported USD-M contract type 'CURRENT_QUARTER DELIVERING' for symbol 'BTCUSDT_260925'[0m
+[1m2026-10-06T07:39:12.218944581Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument GOOGLEUSDT: Unsupported underlying type 'COIN' for TRADIFI_PERPETUAL symbol 'GOOGLEUSDT'[0m
+[1m2026-10-06T07:39:12.218971167Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FAKEKR000660USDT: Symbol 'FAKEKR000660USDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.218980444Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument SPACEFUSDT: Symbol 'SPACEFUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.218986121Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument SPACEFAUSDT: Unsupported underlying type 'COIN' for TRADIFI_PERPETUAL symbol 'SPACEFAUSDT'[0m
+[1m2026-10-06T07:39:12.219007814Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BSBUSDT_260618: Unsupported USD-M contract type 'CURRENT_WEEK' for symbol 'BSBUSDT_260618'[0m
+[1m2026-10-06T07:39:12.219016032Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BSBUSDT_260625: Unsupported USD-M contract type 'NEXT_WEEK' for symbol 'BSBUSDT_260625'[0m
+[1m2026-10-06T07:39:12.219039196Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument DISUSDT: Symbol 'DISUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.219085688Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument MINIMAXUSDT: Symbol 'MINIMAXUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.219095170Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ZHIPUUSDT: Symbol 'ZHIPUUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.219099238Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument HK0700USDT: Symbol 'HK0700USDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.219103926Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument HK1810USDT: Symbol 'HK1810USDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.219108148Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument TENCENTUSDT: Symbol 'TENCENTUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.219113765Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument FAHOODUSDT: Symbol 'FAHOODUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.219118553Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument CSOPSAMSUNG2LUSDT: Symbol 'CSOPSAMSUNG2LUSDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.219123761Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ABCUSDT: Symbol 'ABCUSDT' is not trading (status: Settling)[0m
+[1m2026-10-06T07:39:12.219143047Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument 哈基米USDT: Symbol '哈基米USDT' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.219172770Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument BTCUSDT_270326: Symbol 'BTCUSDT_270326' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.219181222Z[0m [1;33m[WARN] LATTICE-001.nautilus_binance::futures::http::client: Skipping Binance Futures instrument ETHUSDT_270326: Symbol 'ETHUSDT_270326' is not trading (status: PendingTrading)[0m
+[1m2026-10-06T07:39:12.301284742Z[0m [INFO] LATTICE-001.nautilus_portfolio::portfolio: Updated AccountState(account_id=BINANCE-001, account_type=MARGIN, base_currency=None, is_reported=true, balances=[AccountBalance(total=0.01000000 BTC, locked=0.00000000 BTC, free=0.01000000 BTC), AccountBalance(total=4988.27982970 USDT, locked=0.00000000 USDT, free=4988.27982970 USDT), AccountBalance(total=5000.00000000 USDC, locked=0.00000000 USDC, free=5000.00000000 USDC)], margins=[], event_id=1a553acf-190d-47f5-b2b9-40b11feb6387)[0m
+[1m2026-10-06T07:39:12.313138701Z[0m [INFO] LATTICE-001.nautilus_binance::common::execution: Account BINANCE-001 registered[0m
+[1m2026-10-06T07:39:12.313201139Z[0m [INFO] LATTICE-001.nautilus_binance::futures::execution: Connected: client_id=BINANCE[0m
+[1m2026-10-06T07:39:12.313204986Z[0m [INFO] LATTICE-001.nautilus_live::node: Awaiting engine connections (60s timeout)...[0m
+[1m2026-10-06T07:39:12.313221197Z[0m [INFO] LATTICE-001.nautilus_live::node: All engine clients connected[0m
+[1m2026-10-06T07:39:12.313227754Z[0m [94m[INFO] LATTICE-001.nautilus_live::node: Starting execution state reconciliation...[0m
+[1m2026-10-06T07:39:12.313233543Z[0m [94m[INFO] LATTICE-001.nautilus_live::node: Requesting mass status from BINANCE...[0m
+[1m2026-10-06T07:39:12.313236572Z[0m [INFO] LATTICE-001.nautilus_binance::futures::execution: Generating ExecutionMassStatus (lookback_mins=None)[0m
+[1m2026-10-06T07:39:12.370422428Z[0m [INFO] LATTICE-001.nautilus_binance::futures::execution: Received 0 OrderStatusReports[0m
+[1m2026-10-06T07:39:12.370433935Z[0m [INFO] LATTICE-001.nautilus_binance::futures::execution: Received 0 FillReports[0m
+[1m2026-10-06T07:39:12.370434665Z[0m [INFO] LATTICE-001.nautilus_binance::futures::execution: Received 0 PositionReports[0m
+[1m2026-10-06T07:39:12.370439838Z[0m [94m[INFO] LATTICE-001.nautilus_live::node: Reconciling ExecutionMassStatus for BINANCE[0m
+[1m2026-10-06T07:39:12.370445826Z[0m [94m[INFO] LATTICE-001.nautilus_live::execution::manager: Reconciling ExecutionMassStatus for BINANCE[0m
+[1m2026-10-06T07:39:12.370447180Z[0m [94m[INFO] LATTICE-001.nautilus_live::execution::manager: Received 0 order(s), 0 fill(s), 0 position(s)[0m
+[1m2026-10-06T07:39:12.370453359Z[0m [94m[INFO] LATTICE-001.nautilus_live::execution::manager: Reconciliation complete for BINANCE: reconciled=0, external=0, open=0, fills=0, positions=0, skipped=0, filtered=0[0m
+[1m2026-10-06T07:39:12.370455945Z[0m [94m[INFO] LATTICE-001.nautilus_live::node: Reconciliation for BINANCE succeeded[0m
+[1m2026-10-06T07:39:12.370458853Z[0m [INFO] LATTICE-001.nautilus_portfolio::portfolio: Initialized 0 open orders[0m
+[1m2026-10-06T07:39:12.370461405Z[0m [INFO] LATTICE-001.nautilus_portfolio::portfolio: Initialized 0 open positions[0m
+[1m2026-10-06T07:39:12.370463123Z[0m [INFO] LATTICE-001.nautilus_portfolio::portfolio: Initialized 0 Wallet reservations[0m
+[1m2026-10-06T07:39:12.370464985Z[0m [94m[INFO] LATTICE-001.nautilus_live::node: Startup reconciliation completed in 0.06s[0m
+[1m2026-10-06T07:39:12.370467845Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Starting trader...[0m
+[1m2026-10-06T07:39:12.370476891Z[0m [INFO] LATTICE-001.nautilus_execution::order_emulator::emulator: Started[0m
+[1m2026-10-06T07:39:12.370481894Z[0m [INFO] LATTICE-001.nautilus_system::trader: Starting[0m
+[1m2026-10-06T07:39:12.370489060Z[0m [INFO] LATTICE-001.DataActor: Starting[0m
+[1m2026-10-06T07:39:12.370501561Z[0m [INFO] LATTICE-001.nautilus_common::actor::data_actor: [CMD]--> Subscribe(Quotes(SubscribeQuotes { instrument_id: "BTCUSDT-PERP.BINANCE", client_id: Some("BINANCE"), venue: Some("BINANCE"), command_id: UUID4(6f31bfce-c914-4fa8-b383-bdd7863561a3), ts_init: UnixNanos(1791272352370501371), correlation_id: None, params: None }))[0m
+[1m2026-10-06T07:39:12.370520132Z[0m [INFO] LATTICE-001.nautilus_common::actor::data_actor: [CMD]--> Subscribe(Trades(SubscribeTrades { instrument_id: "BTCUSDT-PERP.BINANCE", client_id: Some("BINANCE"), venue: Some("BINANCE"), command_id: UUID4(6c07c409-40b0-4799-8d13-a75c0adb378a), ts_init: UnixNanos(1791272352370520049), correlation_id: None, params: None }))[0m
+[1m2026-10-06T07:39:12.370538518Z[0m [INFO] LATTICE-001.DataActor: Running[0m
+[1m2026-10-06T07:39:12.370541263Z[0m [INFO] LATTICE-001.P5-OBS-001: Starting[0m
+[1m2026-10-06T07:39:12.370542831Z[0m [INFO] LATTICE-001.nautilus_trading::strategy: Starting P5-OBS-001[0m
+[1m2026-10-06T07:39:12.370567086Z[0m [INFO] LATTICE-001.nautilus_common::actor::data_actor: [CMD]--> Subscribe(Quotes(SubscribeQuotes { instrument_id: "BTCUSDT-PERP.BINANCE", client_id: None, venue: Some("BINANCE"), command_id: UUID4(ead8aca1-e484-4049-ba56-4d481a08fa72), ts_init: UnixNanos(1791272352370567000), correlation_id: None, params: None }))[0m
+[1m2026-10-06T07:39:12.370576832Z[0m [INFO] LATTICE-001.nautilus_common::actor::data_actor: [CMD]--> Subscribe(Trades(SubscribeTrades { instrument_id: "BTCUSDT-PERP.BINANCE", client_id: None, venue: Some("BINANCE"), command_id: UUID4(5be9ae0e-808a-4bab-915a-6955e6f9e160), ts_init: UnixNanos(1791272352370576749), correlation_id: None, params: None }))[0m
+[1m2026-10-06T07:39:12.370589707Z[0m [INFO] LATTICE-001.nautilus_common::actor::data_actor: [CMD]--> Subscribe(BookSnapshots(SubscribeBookSnapshots { instrument_id: "BTCUSDT-PERP.BINANCE", book_type: L2_MBP, client_id: None, venue: Some("BINANCE"), command_id: UUID4(ad53562d-8a38-4171-8787-bef816f76b89), ts_init: UnixNanos(1791272352370589634), depth: None, interval_ms: 1000, correlation_id: None, params: None }))[0m
+{"data_tester_subscription_commands_issued": 0, "event": "on_start", "native_quote_refcount_api": "NOT_EXPOSED", "observation": "callback", "strategy_requested_refcount": 3, "strategy_subscription_commands_issued": 3, "subscription_commands_issued": 3, "symbols": ["BTCUSDT"]}
+[1m2026-10-06T07:39:12.370699248Z[0m [INFO] LATTICE-001.P5-OBS-001: Running[0m
+[1m2026-10-06T07:39:12.370707380Z[0m [INFO] LATTICE-001.nautilus_system::trader: Running[0m
+[1m2026-10-06T07:39:12.370708045Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Trader started[0m
+[1m2026-10-06T07:39:12.370750711Z[0m [94m[INFO] LATTICE-001.nautilus_data::client: Subscribed BTCUSDT-PERP.BINANCE quotes[0m
+[1m2026-10-06T07:39:12.370792365Z[0m [94m[INFO] LATTICE-001.nautilus_data::client: Subscribed BTCUSDT-PERP.BINANCE trades[0m
+[1m2026-10-06T07:39:12.370838423Z[0m [94m[INFO] LATTICE-001.nautilus_data::client: Subscribed BTCUSDT-PERP.BINANCE order book deltas[0m
+{"event": "on_quote", "live_quote_updates": 1, "observation": "callback", "quote_instrument_id": "BTCUSDT-PERP.BINANCE"}
+[1m2026-10-06T07:39:41.872435670Z[0m [INFO] LATTICE-001.nautilus_live::node: Received stop signal from handle[0m
+[1m2026-10-06T07:39:41.872453327Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Stopping trader...[0m
+[1m2026-10-06T07:39:41.872459943Z[0m [INFO] LATTICE-001.nautilus_system::trader: Stopping[0m
+[1m2026-10-06T07:39:41.872465070Z[0m [INFO] LATTICE-001.DataActor: Stopping[0m
+[1m2026-10-06T07:39:41.872473119Z[0m [INFO] LATTICE-001.nautilus_common::actor::data_actor: [CMD]--> Unsubscribe(Quotes(UnsubscribeQuotes { instrument_id: "BTCUSDT-PERP.BINANCE", client_id: Some("BINANCE"), venue: Some("BINANCE"), command_id: UUID4(11f7bc3d-7c65-4fa5-ba87-593da5e842c6), ts_init: UnixNanos(1791272381872472956), correlation_id: None, params: None }))[0m
+[1m2026-10-06T07:39:41.872494386Z[0m [INFO] LATTICE-001.nautilus_common::actor::data_actor: [CMD]--> Unsubscribe(Trades(UnsubscribeTrades { instrument_id: "BTCUSDT-PERP.BINANCE", client_id: Some("BINANCE"), venue: Some("BINANCE"), command_id: UUID4(8db5980c-b677-48d5-a347-2303f054e7f1), ts_init: UnixNanos(1791272381872494279), correlation_id: None, params: None }))[0m
+[1m2026-10-06T07:39:41.872498829Z[0m [INFO] LATTICE-001.DataActor: Stopped[0m
+[1m2026-10-06T07:39:41.872513313Z[0m [INFO] LATTICE-001.P5-OBS-001: Stopping[0m
+{"data_tester_subscription_commands_issued": 0, "event": "on_stop", "live_quote_updates": 252, "native_quote_refcount_api": "NOT_EXPOSED", "observation": "callback", "strategy_requested_refcount": 3, "strategy_subscription_commands_issued": 3, "subscription_commands_issued": 3}
+[1m2026-10-06T07:39:41.872603563Z[0m [INFO] LATTICE-001.P5-OBS-001: Stopped[0m
+[1m2026-10-06T07:39:41.872612218Z[0m [INFO] LATTICE-001.nautilus_system::trader: Stopped[0m
+[1m2026-10-06T07:39:41.872613239Z[0m [INFO] LATTICE-001.nautilus_live::node: Awaiting residual events (10s)...[0m
+[1m2026-10-06T07:39:51.874406034Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Disconnecting clients...[0m
+[1m2026-10-06T07:39:51.874785242Z[0m [INFO] LATTICE-001.nautilus_binance::futures::data: Disconnected: client_id=BINANCE[0m
+[1m2026-10-06T07:39:52.885402830Z[0m [INFO] LATTICE-001.nautilus_binance::futures::execution: Disconnected: client_id=BINANCE[0m
+[1m2026-10-06T07:39:52.885418108Z[0m [INFO] LATTICE-001.nautilus_live::node: Awaiting engine disconnections (10s timeout)...[0m
+[1m2026-10-06T07:39:52.885424803Z[0m [INFO] LATTICE-001.nautilus_live::node: All engine clients disconnected[0m
+[1m2026-10-06T07:39:52.885468921Z[0m [INFO] LATTICE-001.nautilus_binance::futures::data: Stopping BINANCE[0m
+[1m2026-10-06T07:39:52.885488637Z[0m [INFO] LATTICE-001.nautilus_binance::futures::execution: Stopped: client_id=BINANCE[0m
+[1m2026-10-06T07:39:52.885495249Z[0m [INFO] LATTICE-001.nautilus_execution::engine: Stopped[0m
+[1m2026-10-06T07:39:52.885497210Z[0m [INFO] LATTICE-001.nautilus_risk::engine: Stopped[0m
+[1m2026-10-06T07:39:52.885499026Z[0m [INFO] LATTICE-001.nautilus_execution::order_emulator::emulator: Stopped[0m
+[1m2026-10-06T07:39:52.885501450Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Stopped[0m
+[1m2026-10-06T07:39:52.887271517Z[0m [INFO] LATTICE-001.nautilus_live::node: Drained 2 remaining events during shutdown[0m
+[1m2026-10-06T07:39:52.887284721Z[0m [INFO] LATTICE-001.nautilus_live::node: Event loop stopped[0m
+[1m2026-10-06T07:39:52.887799029Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Disposing[0m
+[1m2026-10-06T07:39:52.887811447Z[0m [INFO] LATTICE-001.nautilus_system::trader: Disposing[0m
+[1m2026-10-06T07:39:52.887817106Z[0m [INFO] LATTICE-001.DataActor: Disposing[0m
+[1m2026-10-06T07:39:52.887821983Z[0m [INFO] LATTICE-001.DataActor: Disposed[0m
+[1m2026-10-06T07:39:52.887842263Z[0m [INFO] LATTICE-001.P5-OBS-001: Disposing[0m
+[1m2026-10-06T07:39:52.887856175Z[0m [INFO] LATTICE-001.P5-OBS-001: Disposed[0m
+[1m2026-10-06T07:39:52.887867748Z[0m [INFO] LATTICE-001.nautilus_system::trader: Disposed[0m
+[1m2026-10-06T07:39:52.887875000Z[0m [INFO] LATTICE-001.nautilus_binance::futures::data: Stopping BINANCE[0m
+[1m2026-10-06T07:39:52.887883783Z[0m [INFO] LATTICE-001.nautilus_execution::engine: Stopped[0m
+[1m2026-10-06T07:39:52.887888213Z[0m [INFO] LATTICE-001.nautilus_risk::engine: Stopped[0m
+[1m2026-10-06T07:39:52.887890293Z[0m [INFO] LATTICE-001.nautilus_execution::order_emulator::emulator: Stopped[0m
+[1m2026-10-06T07:39:52.887897551Z[0m [INFO] LATTICE-001.nautilus_binance::futures::data: Stopping BINANCE[0m
+[1m2026-10-06T07:39:52.887906192Z[0m [INFO] LATTICE-001.nautilus_execution::engine: Disposed[0m
+[1m2026-10-06T07:39:52.887906716Z[0m [INFO] LATTICE-001.nautilus_risk::engine: Disposed[0m
+[1m2026-10-06T07:39:52.887909459Z[0m [INFO] LATTICE-001.nautilus_execution::order_emulator::emulator: Disposed[0m
+[1m2026-10-06T07:39:52.888376930Z[0m [INFO] LATTICE-001.nautilus_common::cache: Reset cache[0m
+[1m2026-10-06T07:39:52.888407977Z[0m [INFO] LATTICE-001.nautilus_system::kernel: Disposed[0m
+{"acceptance": {"admission_allowed": true, "admission_attempted": true, "bounded_shutdown": true, "callback_error_count": 0, "callback_owner": "NT Strategy callback", "config_validated": true, "data_client_constructed": true, "data_tester_constructed": true, "data_tester_subscription_commands_issued": 0, "draining_state_rejected": true, "duplicate_state_rejected": true, "execution_client_registered": true, "foreign_state_rejected": true, "history_ready": true, "independent_remote_readback": true, "independent_remote_readback_open_orders_count": 0, "independent_remote_readback_open_positions_count": 0, "independent_remote_readback_terminal_clean": true, "live_node_built": true, "live_orderbook_updates": 28, "live_quote_updates": 266, "live_trade_updates": 45, "network_started": true, "node_disposed": true, "nt_cache_open_orders_count": 0, "nt_cache_open_positions_count": 0, "nt_cache_terminal_clean": true, "orderbook_updates_by_instrument": {"BTCUSDT": 28}, "per_instrument_state_isolated": true, "reconciliation_configured": true, "remote_readback_exercised": false, "remote_reconciliation_exercised": true, "runtime_universe_initialized": true, "sequence_monotonic": true, "strategy_registered": true, "strategy_subscription_commands_issued": 0, "trade_updates_by_instrument": {"BTCUSDT": 45}, "unknown_state_rejected": true}, "caller": "app/lattice_live.py --run-data-only -> NT LiveNode/Data/Execution/reconciliation", "canonical_path": "config -> RuntimeUniverse -> native admission -> NT LiveNode/Data/Execution -> reconciliation/readback", "code_revision": "d98d1567aad72ccc9c47fffa3e565a42782356d2", "environment": "TESTNET_READONLY", "errors": [], "evidence_boundary": "NT LiveNode/Data/ExecutionClient/reconciliation path. Network and native startup reconciliation are enabled only by explicit runtime.network_enabled; independent remote readback remains a separate gate.", "execution_client": true, "gate": "P5_nt_data_only_canonical_callback", "orders_submitted": 0, "owner": "NT LiveNode/DataClient/ExecutionClient/reconciliation (orders disabled)", "production_readiness": "NOT_READY", "project": "Lattice Native Integration", "runner_exit_code": 0, "status": "PASS_TESTNET_READONLY_NATIVE_RECONCILIATION", "symbols": ["BTCUSDT"], "testnet": "PASS_TESTNET_READONLY", "trading_enabled": false}

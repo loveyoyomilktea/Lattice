@@ -1,0 +1,112 @@
+[
+  {
+    "symbol": "ETHUSDT",
+    "status": "TRADING",
+    "contractType": "PERPETUAL",
+    "underlyingType": "COIN",
+    "price": "2505.91",
+    "step": "0.001",
+    "min_notional": "20",
+    "quantity": "0.008",
+    "quoteVolume": "34401882808.49"
+  },
+  {
+    "symbol": "SOLUSDT",
+    "status": "TRADING",
+    "contractType": "PERPETUAL",
+    "underlyingType": "COIN",
+    "price": "109.5400",
+    "step": "0.01",
+    "min_notional": "5",
+    "quantity": "0.05",
+    "quoteVolume": "197684528.0598"
+  },
+  {
+    "symbol": "BNBUSDT",
+    "status": "TRADING",
+    "contractType": "PERPETUAL",
+    "underlyingType": "COIN",
+    "price": "748.600",
+    "step": "0.01",
+    "min_notional": "5",
+    "quantity": "0.01",
+    "quoteVolume": "29047811999.921"
+  },
+  {
+    "symbol": "XRPUSDT",
+    "status": "TRADING",
+    "contractType": "PERPETUAL",
+    "underlyingType": "COIN",
+    "price": "1.3960",
+    "step": "0.1",
+    "min_notional": "5",
+    "quantity": "3.6",
+    "quoteVolume": "34877980234.7065"
+  },
+  {
+    "symbol": "ADAUSDT",
+    "status": "TRADING",
+    "contractType": "PERPETUAL",
+    "underlyingType": "COIN",
+    "price": "0.24720",
+    "step": "1",
+    "min_notional": "5",
+    "quantity": "21",
+    "quoteVolume": "451131688.76570"
+  },
+  {
+    "symbol": "LINKUSDT",
+    "status": "TRADING",
+    "contractType": "PERPETUAL",
+    "underlyingType": "COIN",
+    "price": "12.938",
+    "step": "0.01",
+    "min_notional": "5",
+    "quantity": "0.39",
+    "quoteVolume": "122490097.867"
+  },
+  {
+    "symbol": "AVAXUSDT",
+    "status": "TRADING",
+    "contractType": "PERPETUAL",
+    "underlyingType": "COIN",
+    "price": "10.2870",
+    "step": "1",
+    "min_notional": "5",
+    "quantity": "1",
+    "quoteVolume": "82077676.4650"
+  },
+  {
+    "symbol": "LTCUSDT",
+    "status": "TRADING",
+    "contractType": "PERPETUAL",
+    "underlyingType": "COIN",
+    "price": "63.52",
+    "step": "0.001",
+    "min_notional": "5",
+    "quantity": "0.079",
+    "quoteVolume": "154826364.99"
+  },
+  {
+    "symbol": "DOTUSDT",
+    "status": "TRADING",
+    "contractType": "PERPETUAL",
+    "underlyingType": "COIN",
+    "price": "1.238400",
+    "step": "0.1",
+    "min_notional": "5",
+    "quantity": "4.1",
+    "quoteVolume": "138722596.197810"
+  },
+  {
+    "symbol": "BCHUSDT",
+    "status": "TRADING",
+    "contractType": "PERPETUAL",
+    "underlyingType": "COIN",
+    "price": "277.51",
+    "step": "0.001",
+    "min_notional": "5",
+    "quantity": "0.019",
+    "quoteVolume": "66788924325.72"
+  }
+]

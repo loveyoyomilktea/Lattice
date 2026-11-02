@@ -1,0 +1,765 @@
+{
+  "status": "PARTIAL",
+  "evidence_class": "OBSERVATION_ONLY",
+  "source_revision": "6cb2a09ce0712c596484dea9987e88929ce707f0",
+  "runner_exit_code": 124,
+  "external_timeout": true,
+  "orders_submitted": 10,
+  "remote_zero_verified": true,
+  "protected_unchanged": true,
+  "stderr_bytes": 0,
+  "per_symbol": {
+    "ADAUSDT": {
+      "entry": {
+        "client_order_id": "O-20261010-162711-001-001-3",
+        "maker_exposure": {
+          "active_quantity": "0",
+          "censored_events": 0,
+          "distance_bps_ns": "90582907675.65252334879622725",
+          "exposure_ns": 7690116415,
+          "orders": [
+            [
+              "O-20261010-162711-001-001-3",
+              7690116415,
+              "315294773015",
+              "90582907675.65252334879622725",
+              0,
+              true
+            ]
+          ],
+          "quantity_ns": "315294773015"
+        },
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "1321937555"
+      },
+      "maker_exposure": {
+        "active_quantity": "0",
+        "censored_events": 0,
+        "distance_bps_ns": "90582907675.65252334879622725",
+        "exposure_ns": 7690116415,
+        "orders": [
+          [
+            "O-20261010-162711-001-001-3",
+            7690116415,
+            "315294773015",
+            "90582907675.65252334879622725",
+            0,
+            true
+          ]
+        ],
+        "quantity_ns": "315294773015"
+      },
+      "terminal": true,
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "ADAUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "ADAUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791649877092900988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791649876079589154,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791649875815827108,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "AVAXUSDT": {
+      "entry": {
+        "client_order_id": "O-20261010-162744-001-001-7",
+        "maker_exposure": {
+          "active_quantity": "0",
+          "censored_events": 0,
+          "distance_bps_ns": "4740979184.8432871702232918983",
+          "exposure_ns": 627985158,
+          "orders": [
+            [
+              "O-20261010-162744-001-001-7",
+              627985158,
+              "627985158",
+              "4740979184.8432871702232918983",
+              0,
+              true
+            ]
+          ],
+          "quantity_ns": "627985158"
+        },
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "541311902"
+      },
+      "maker_exposure": {
+        "active_quantity": "0",
+        "censored_events": 0,
+        "distance_bps_ns": "4740979184.8432871702232918983",
+        "exposure_ns": 627985158,
+        "orders": [
+          [
+            "O-20261010-162744-001-001-7",
+            627985158,
+            "627985158",
+            "4740979184.8432871702232918983",
+            0,
+            true
+          ]
+        ],
+        "quantity_ns": "627985158"
+      },
+      "terminal": true,
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "AVAXUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "AVAXUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791649877092900988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791649876079589154,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791649875815827108,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "BCHUSDT": {
+      "entry": {
+        "client_order_id": "O-20261010-162711-001-001-1",
+        "maker_exposure": {
+          "active_quantity": "0",
+          "censored_events": 0,
+          "distance_bps_ns": "1643769115.5273298130440988569",
+          "exposure_ns": 271009181,
+          "orders": [
+            [
+              "O-20261010-162711-001-001-1",
+              271009181,
+              "12195413.145",
+              "1643769115.5273298130440988569",
+              0,
+              true
+            ]
+          ],
+          "quantity_ns": "12195413.145"
+        },
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "2591135830"
+      },
+      "maker_exposure": {
+        "active_quantity": "0",
+        "censored_events": 0,
+        "distance_bps_ns": "1643769115.5273298130440988569",
+        "exposure_ns": 271009181,
+        "orders": [
+          [
+            "O-20261010-162711-001-001-1",
+            271009181,
+            "12195413.145",
+            "1643769115.5273298130440988569",
+            0,
+            true
+          ]
+        ],
+        "quantity_ns": "12195413.145"
+      },
+      "terminal": true,
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "BCHUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "BCHUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791649877092900988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791649876079589154,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791649875815827108,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "BNBUSDT": {
+      "entry": {
+        "client_order_id": "O-20261010-163007-001-001-10",
+        "maker_exposure": {
+          "active_quantity": "0.02",
+          "censored_events": 0,
+          "distance_bps_ns": "384957932113.07382836437267748",
+          "exposure_ns": 57794504264,
+          "orders": [
+            [
+              "O-20261010-163007-001-001-10",
+              57794504264,
+              "1155890085.28",
+              "384957932113.07382836437267748",
+              0,
+              false
+            ]
+          ],
+          "quantity_ns": "1155890085.28"
+        },
+        "status": "ACCEPTED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": "2659297621"
+      },
+      "maker_exposure": {
+        "active_quantity": "0.02",
+        "censored_events": 0,
+        "distance_bps_ns": "384957932113.07382836437267748",
+        "exposure_ns": 57794504264,
+        "orders": [
+          [
+            "O-20261010-163007-001-001-10",
+            57794504264,
+            "1155890085.28",
+            "384957932113.07382836437267748",
+            0,
+            false
+          ]
+        ],
+        "quantity_ns": "1155890085.28"
+      },
+      "terminal": false,
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "BNBUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "BNBUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791649877092900988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791649876079589154,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791649875815827108,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "exposure_coverage": "RIGHT_CENSORED_NO_TERMINAL_ACK"
+    },
+    "DOTUSDT": {
+      "entry": {
+        "client_order_id": "O-20261010-162712-001-001-5",
+        "maker_exposure": {
+          "active_quantity": "0",
+          "censored_events": 0,
+          "distance_bps_ns": "780364862.56089350073270228652",
+          "exposure_ns": 100502347,
+          "orders": [
+            [
+              "O-20261010-162712-001-001-5",
+              100502347,
+              "733667133.1",
+              "780364862.56089350073270228652",
+              0,
+              true
+            ]
+          ],
+          "quantity_ns": "733667133.1"
+        },
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "648356967"
+      },
+      "maker_exposure": {
+        "active_quantity": "0",
+        "censored_events": 0,
+        "distance_bps_ns": "780364862.56089350073270228652",
+        "exposure_ns": 100502347,
+        "orders": [
+          [
+            "O-20261010-162712-001-001-5",
+            100502347,
+            "733667133.1",
+            "780364862.56089350073270228652",
+            0,
+            true
+          ]
+        ],
+        "quantity_ns": "733667133.1"
+      },
+      "terminal": true,
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "DOTUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "DOTUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791649877092900988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791649876079589154,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791649875815827108,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "ETHUSDT": {
+      "entry": {
+        "client_order_id": "O-20261010-162840-001-001-8",
+        "maker_exposure": {
+          "active_quantity": "0",
+          "censored_events": 0,
+          "distance_bps_ns": "19356013411.758602870316981055",
+          "exposure_ns": 2795739068,
+          "orders": [
+            [
+              "O-20261010-162840-001-001-8",
+              2795739068,
+              "27957390.680",
+              "19356013411.758602870316981055",
+              0,
+              true
+            ]
+          ],
+          "quantity_ns": "27957390.680"
+        },
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "16819131144"
+      },
+      "maker_exposure": {
+        "active_quantity": "0",
+        "censored_events": 0,
+        "distance_bps_ns": "19356013411.758602870316981055",
+        "exposure_ns": 2795739068,
+        "orders": [
+          [
+            "O-20261010-162840-001-001-8",
+            2795739068,
+            "27957390.680",
+            "19356013411.758602870316981055",
+            0,
+            true
+          ]
+        ],
+        "quantity_ns": "27957390.680"
+      },
+      "terminal": true,
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "ETHUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "ETHUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791649877092900988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791649876079589154,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791649875815827108,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "LINKUSDT": {
+      "entry": {
+        "client_order_id": "O-20261010-162712-001-001-4",
+        "maker_exposure": {
+          "active_quantity": "0",
+          "censored_events": 0,
+          "distance_bps_ns": "1790305800.0920881480188897439",
+          "exposure_ns": 288507511,
+          "orders": [
+            [
+              "O-20261010-162712-001-001-4",
+              288507511,
+              "248116459.46",
+              "1790305800.0920881480188897439",
+              0,
+              true
+            ]
+          ],
+          "quantity_ns": "248116459.46"
+        },
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "1055109855"
+      },
+      "maker_exposure": {
+        "active_quantity": "0",
+        "censored_events": 0,
+        "distance_bps_ns": "1790305800.0920881480188897439",
+        "exposure_ns": 288507511,
+        "orders": [
+          [
+            "O-20261010-162712-001-001-4",
+            288507511,
+            "248116459.46",
+            "1790305800.0920881480188897439",
+            0,
+            true
+          ]
+        ],
+        "quantity_ns": "248116459.46"
+      },
+      "terminal": true,
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "LINKUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "LINKUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791649877092900988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791649876079589154,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791649875815827108,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "LTCUSDT": {
+      "entry": {
+        "client_order_id": "O-20261010-162928-001-001-9",
+        "maker_exposure": {
+          "active_quantity": "0",
+          "censored_events": 0,
+          "distance_bps_ns": "149224782214.43587946741415471",
+          "exposure_ns": 21294376422,
+          "orders": [
+            [
+              "O-20261010-162928-001-001-9",
+              21294376422,
+              "4194992155.134",
+              "149224782214.43587946741415471",
+              0,
+              true
+            ]
+          ],
+          "quantity_ns": "4194992155.134"
+        },
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "1594789860"
+      },
+      "maker_exposure": {
+        "active_quantity": "0",
+        "censored_events": 0,
+        "distance_bps_ns": "149224782214.43587946741415471",
+        "exposure_ns": 21294376422,
+        "orders": [
+          [
+            "O-20261010-162928-001-001-9",
+            21294376422,
+            "4194992155.134",
+            "149224782214.43587946741415471",
+            0,
+            true
+          ]
+        ],
+        "quantity_ns": "4194992155.134"
+      },
+      "terminal": true,
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "LTCUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "LTCUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791649877092900988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791649876079589154,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791649875815827108,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "SOLUSDT": {
+      "entry": {
+        "client_order_id": "O-20261010-162719-001-001-6",
+        "maker_exposure": {
+          "active_quantity": "0",
+          "censored_events": 0,
+          "distance_bps_ns": "93368356976.17426820966643806",
+          "exposure_ns": 12102186741,
+          "orders": [
+            [
+              "O-20261010-162719-001-001-6",
+              12102186741,
+              "1210218674.10",
+              "93368356976.17426820966643806",
+              0,
+              true
+            ]
+          ],
+          "quantity_ns": "1210218674.10"
+        },
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "4220520179"
+      },
+      "maker_exposure": {
+        "active_quantity": "0",
+        "censored_events": 0,
+        "distance_bps_ns": "93368356976.17426820966643806",
+        "exposure_ns": 12102186741,
+        "orders": [
+          [
+            "O-20261010-162719-001-001-6",
+            12102186741,
+            "1210218674.10",
+            "93368356976.17426820966643806",
+            0,
+            true
+          ]
+        ],
+        "quantity_ns": "1210218674.10"
+      },
+      "terminal": true,
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "SOLUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "SOLUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791649877092900988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791649876079589154,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791649875815827108,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "XRPUSDT": {
+      "entry": {
+        "client_order_id": "O-20261010-162711-001-001-2",
+        "maker_exposure": {
+          "active_quantity": "0",
+          "censored_events": 0,
+          "distance_bps_ns": "210952286259.35168482032536068",
+          "exposure_ns": 28244352720,
+          "orders": [
+            [
+              "O-20261010-162711-001-001-2",
+              28244352720,
+              "251374739208.0",
+              "210952286259.35168482032536068",
+              0,
+              true
+            ]
+          ],
+          "quantity_ns": "251374739208.0"
+        },
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "3518229608"
+      },
+      "maker_exposure": {
+        "active_quantity": "0",
+        "censored_events": 0,
+        "distance_bps_ns": "210952286259.35168482032536068",
+        "exposure_ns": 28244352720,
+        "orders": [
+          [
+            "O-20261010-162711-001-001-2",
+            28244352720,
+            "251374739208.0",
+            "210952286259.35168482032536068",
+            0,
+            true
+          ]
+        ],
+        "quantity_ns": "251374739208.0"
+      },
+      "terminal": true,
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "XRPUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "XRPUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791649877092900988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791649876079589154,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791649875815827108,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    }
+  },
+  "exposure_contract": "ACCEPTED_START_LOCAL_NATIVE_CLOCK_V1",
+  "raw_receipt_path": "runtime/maker-exposure-validation/orders.receipt.json",
+  "raw_receipt_sha256": "8cb8270fc12dc05aba0c0b00941c07022e12fe51f0b28446374a40413dff24a6",
+  "limitations": [
+    "Single bounded BUY observation, not continuous dual-side",
+    "No fills; no kappa calibration",
+    "BNBUSDT remained accepted/nonterminal at external timeout",
+    "Exposure distance uses latest L1 midpoint, no queue/L2 evidence"
+  ],
+  "stage1_status": "PARTIAL_EXPOSURE_CAPTURE",
+  "continuous_activation_gate": "BLOCKED_UNTIL_TERMINAL_MEASUREMENT_AND_BATCH_RISK_VERIFIED"
+}

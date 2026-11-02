@@ -1,0 +1,73 @@
+{
+  "caller": "app/lattice_live.py --run-data-only --config config/testnet.json",
+  "canonical_readonly_smoke": {
+    "errors": [],
+    "independent_remote_readback_terminal_clean": true,
+    "live_quote_updates": 77,
+    "open_orders": 0,
+    "open_positions": 0,
+    "runner_exit_code": 0,
+    "status": "PASS_TESTNET_READONLY_NATIVE_RECONCILIATION",
+    "stderr": "/tmp/lattice-p0-postclean-readonly.stderr",
+    "stdout": "/tmp/lattice-p0-postclean-readonly.stdout"
+  },
+  "cleanup": {
+    "diagnostics_venv_removed": true,
+    "source_nt_python_artifact_removed": true,
+    "source_nt_venv_removed": true,
+    "vendor_nt_revision": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d",
+    "vendor_nt_source_clean": true,
+    "vendor_nt_target_removed": true
+  },
+  "code_revision": "01ca64b968cdf23601b0c453fb149c136f5fae51",
+  "environment": "LOCAL_POST_CLEAN_TESTNET_READONLY_SMOKE",
+  "acceptance": {
+    "config_validated": true,
+    "wheel_import": true,
+    "lattice_py_import_and_admission": true,
+    "source_build_artifacts_removed": true,
+    "vendor_nt_source_clean": true,
+    "canonical_readonly_smoke_exit_code": 0,
+    "live_quote_updates": 77,
+    "independent_remote_readback_terminal_clean": true,
+    "independent_remote_readback_open_orders_count": 0,
+    "independent_remote_readback_open_positions_count": 0,
+    "orders_submitted": 0
+  },
+  "errors": [],
+  "testnet": "PASS_TESTNET_READONLY_NATIVE_RECONCILIATION",
+  "evidence_boundary": "P0 provenance/source-build cleanup only. The retained prebuilt NT wheel and project lattice_py runtime were re-imported and the canonical read-only Testnet path exited 0 with zero orders and zero positions. This does not promote order stability or Production readiness.",
+  "execution_client": true,
+  "gate": "P0_Provenance_Source_Build_Cleanup",
+  "local_gates": {
+    "compileall": "PASS",
+    "config_safety": "PASS",
+    "lattice_py_import_and_admission": "PASS",
+    "python_tests": "26 passed",
+    "self_containment_guard": "PASS",
+    "wheel_import": "PASS"
+  },
+  "next_task": "P1_Lifecycle_Classification_Regressions",
+  "order_gate": "CLOSED",
+  "orders_submitted": 0,
+  "owner": "Project provenance boundary + prebuilt NT wheel + project lattice_py runtime",
+  "pinned_revisions": {
+    "market_maker_rs": "36899f3e910997400bc95c3a8f3606776c002fbe",
+    "microstructure_sim": "ca9fe4c1dd0b14587e0658ad23d41b7ba836d447",
+    "nautilus_trader": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d"
+  },
+  "production_readiness": "NOT_READY",
+  "project": "Lattice Native Integration",
+  "retained_runtime": {
+    "lattice_py": "/root/lattice-native-integration/target/release/lattice_py.so",
+    "lattice_py_sha256": "9e877f62f0879f3af75700b3ea3aa79d17131f313ce5caa404af72529376a250",
+    "nt_artifact": "/root/lattice-native-integration/.venv-nt-wheel/lib/python3.12/site-packages/nautilus_trader/_libnautilus.cpython-312-x86_64-linux-gnu.so",
+    "nt_artifact_sha256": "9c1df59123290dd5f21cef671644ac53396c17c93375b91177fd2713f65a3692",
+    "nt_package": "nautilus-trader==2.0.0rc4",
+    "nt_python": "/root/lattice-native-integration/.venv-nt-wheel/bin/python",
+    "nt_runtime": "PREBUILT_WHEEL"
+  },
+  "runner_exit_code": 0,
+  "status": "PASS_LOCAL_CURRENT_REVISION",
+  "trading_enabled": false
+}

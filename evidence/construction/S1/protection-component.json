@@ -1,0 +1,18 @@
+{
+  "stage": "S1",
+  "component": "MMRS protection V2 and income interval safety",
+  "source_status": "LOCAL_COMPONENT_VERIFIED",
+  "loaded_status": "NOT_LOADED_B1_PENDING",
+  "production_status": "NOT_RUN",
+  "recovery_status": "NOT_OPENED",
+  "source_commit": "5c2cf9caa6a1f63542f408587fb3e4ff5176396a",
+  "vendor_commit": "7519e362637ac77cfe6387ab976b7a749cad4e5c",
+  "mmrs_parent_rerun": {"passed": 43, "failed": 0, "exit_code": 0, "log": "mmrs/parent-serde-breaker.log"},
+  "income_late_flow_red": {"passed": 0, "failed": 1, "exit_code": 101, "log": "parent-income-red.log"},
+  "income_green": {"passed": 2, "failed": 0, "exit_code": 0, "log": "parent-income-compatibility.log"},
+  "artifact_input_commit": null,
+  "native_build_batch": "B1_NOT_FROZEN",
+  "venue_requests": 0,
+  "historical_remote_state": "UNKNOWN",
+  "limits": ["Full S1 account fact producer, caller, persistence, clock and income interval fetching remain in progress", "PyO3 V2 source exists but is not yet typechecked/loaded", "Not an S1 stage PASS"]
+}

@@ -1,0 +1,26 @@
+[Unit]
+Description=Lattice bounded read-only candidate (not installed or authorized)
+ConditionPathExists=/root/lattice-native-integration/runtime/ops/authorization.json
+ConditionPathExists=/root/lattice-native-integration/runtime/ops/kill-switch.json
+
+[Service]
+Type=oneshot
+WorkingDirectory=/root/lattice-native-integration
+UMask=0077
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStartPre=/root/lattice-native-integration/.venv-nt-wheel/bin/python /root/lattice-native-integration/app/ops_control.py --check --config /root/lattice-native-integration/config/testnet.json --state-dir /root/lattice-native-integration/runtime/ops
+ExecStart=/root/lattice-native-integration/.venv-nt-wheel/bin/python /root/lattice-native-integration/app/lattice_live.py --run-data-only --config /root/lattice-native-integration/config/testnet.json --ops-state-dir /root/lattice-native-integration/runtime/ops
+Restart=no
+TimeoutStartSec=270
+TimeoutStopSec=30
+KillMode=control-group
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/root/lattice-native-integration/runtime/ops
+StandardOutput=journal
+StandardError=journal
+
+# No [Install] section: explicit manual start only after separate validation.

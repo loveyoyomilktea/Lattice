@@ -1,0 +1,4349 @@
+[
+  {
+    "path": "app/lattice_live.py",
+    "line": 21,
+    "kind": "ast_import",
+    "module": "app.runtime_status",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 2032,
+    "kind": "ast_import",
+    "module": "app.final_dispatch_risk",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 3816,
+    "kind": "ast_import",
+    "module": "app.execution_leverage",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 217,
+    "kind": "ast_import",
+    "module": "app.continuous_references",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 234,
+    "kind": "ast_import",
+    "module": "app.continuous_references",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 2238,
+    "kind": "ast_import",
+    "module": "app.config_environment",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 2283,
+    "kind": "ast_import",
+    "module": "app.execution_leverage",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 10388,
+    "kind": "ast_import",
+    "module": "app.metadata_gate",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 6972,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 7313,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 7538,
+    "kind": "ast_import",
+    "module": "app.maker_transport_wire",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 8003,
+    "kind": "ast_import",
+    "module": "app.protection_checkpoint_wire",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 8084,
+    "kind": "ast_import",
+    "module": "app.protection_checkpoint_wire",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 8152,
+    "kind": "ast_import",
+    "module": "app.protection_checkpoint_wire",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 9423,
+    "kind": "ast_import",
+    "module": "app.continuous_resources",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 9988,
+    "kind": "ast_import",
+    "module": "app.sandbox_coverage",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 3593,
+    "kind": "ast_import",
+    "module": "app.final_dispatch_risk",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 5250,
+    "kind": "ast_import",
+    "module": "app.bounded_event_sink",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 5251,
+    "kind": "ast_import",
+    "module": "app.continuous_sink",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 5552,
+    "kind": "ast_import",
+    "module": "app.commission_provenance",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 5573,
+    "kind": "ast_import",
+    "module": "app.commission_provenance",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 6237,
+    "kind": "ast_import",
+    "module": "app.manual_leverage",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 6618,
+    "kind": "ast_import",
+    "module": "app.final_dispatch_risk",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 7703,
+    "kind": "ast_import",
+    "module": "app.final_dispatch_risk",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 7794,
+    "kind": "ast_import",
+    "module": "app.maker_transport_wire",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 9450,
+    "kind": "ast_import",
+    "module": "app.continuous_retention",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 5486,
+    "kind": "ast_import",
+    "module": "app.continuous_history",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 6796,
+    "kind": "ast_import",
+    "module": "app.continuous_history",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 7385,
+    "kind": "ast_import",
+    "module": "app.final_dispatch_risk",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 7655,
+    "kind": "ast_import",
+    "module": "app.continuous_references",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 8491,
+    "kind": "ast_import",
+    "module": "app.final_dispatch_risk",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 8686,
+    "kind": "ast_import",
+    "module": "app.commission_provenance",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 9457,
+    "kind": "ast_import",
+    "module": "app.continuous_references",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 7165,
+    "kind": "ast_import",
+    "module": "app.commission_provenance",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 7612,
+    "kind": "ast_import",
+    "module": "app.commission_provenance",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 7759,
+    "kind": "ast_import",
+    "module": "app.commission_provenance",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 7478,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 8646,
+    "kind": "ast_import",
+    "module": "app.continuous_references",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 7230,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 8661,
+    "kind": "ast_import",
+    "module": "app.continuous_references",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 21,
+    "kind": "text_reference",
+    "text": "from app.runtime_status import encode_response, summary, diagnostic, StatusSnapshots",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 23,
+    "kind": "text_reference",
+    "text": "if exc.name not in {\"app\", \"app.runtime_status\"}:",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 28,
+    "kind": "text_reference",
+    "text": "# is already installed above so callbacks keep using the same app.* owner.",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 217,
+    "kind": "text_reference",
+    "text": "from app.continuous_references import pin_desired_inputs",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 234,
+    "kind": "text_reference",
+    "text": "from app.continuous_references import release_retired_desired_pin",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 1092,
+    "kind": "text_reference",
+    "text": "if \"app.quote_calibration\" in sys.modules:",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 1093,
+    "kind": "text_reference",
+    "text": "return sys.modules[\"app.quote_calibration\"]",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 1099,
+    "kind": "text_reference",
+    "text": "# External file loaders can expose the package without exposing app/.",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 1100,
+    "kind": "text_reference",
+    "text": "return import_module(\"app.quote_calibration\")",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 2032,
+    "kind": "text_reference",
+    "text": "from app.final_dispatch_risk import QuoteRefreshPending",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 2034,
+    "kind": "text_reference",
+    "text": "if exc.name not in {\"app\", \"app.final_dispatch_risk\"}:",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 2238,
+    "kind": "text_reference",
+    "text": "from app.config_environment import resolve_config_environment",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 2283,
+    "kind": "text_reference",
+    "text": "from app.execution_leverage import validate_futures_leverages",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 2705,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --validate-only\",",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 3322,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-p8-nt-callback-cohort -> run_data_only -> NT LiveNode/DataClient/Strategy.on_quote\",",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 3392,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-minimal-callback -> NT LiveNode/DataClient/Strategy.on_quote\",",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 3437,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-reconnect-readonly -> NT Strategy.subscribe_socket_state/reconnect_socket -> LiveNode/Data/Execution -> readback\",",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 3532,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-data-only -> NT LiveNode/Data/Execution/reconciliation\",",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 3593,
+    "kind": "text_reference",
+    "text": "from app.final_dispatch_risk import QuoteRefreshPending",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 3816,
+    "kind": "text_reference",
+    "text": "from app.execution_leverage import binance_execution_kwargs, sandbox_execution_kwargs",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 4090,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-order-lifecycle -> load_binance_instrument_statuses -> RuntimeUniverse/admission\",",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 5250,
+    "kind": "text_reference",
+    "text": "from app.bounded_event_sink import BoundedEventSink",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 5251,
+    "kind": "text_reference",
+    "text": "from app.continuous_sink import sink_arguments, prepare_sink_directory",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 5486,
+    "kind": "text_reference",
+    "text": "from app.continuous_history import append_recent",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 5552,
+    "kind": "text_reference",
+    "text": "from app.commission_provenance import require_canonical_commission",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 5573,
+    "kind": "text_reference",
+    "text": "from app.commission_provenance import require_canonical_commission",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 6237,
+    "kind": "text_reference",
+    "text": "from app.manual_leverage import apply_manual_leverage",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 6618,
+    "kind": "text_reference",
+    "text": "from app.final_dispatch_risk import collect_final_dispatch_close_facts",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 6620,
+    "kind": "text_reference",
+    "text": "if exc.name not in {\"app\", \"app.final_dispatch_risk\"}:",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 6796,
+    "kind": "text_reference",
+    "text": "from app.continuous_history import append_recent",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 6972,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import QuoteRefreshPending, FinancingRefreshPending, observe_maker_touch, set_maker_desired_with_context",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 7165,
+    "kind": "text_reference",
+    "text": "from app.commission_provenance import require_canonical_commission",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 7230,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import existing_close_can_keep",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 7313,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import set_maker_desired_with_context, FinancingRefreshPending, QuoteRefreshPending",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 7385,
+    "kind": "text_reference",
+    "text": "from app.final_dispatch_risk import revalidate_final_dispatch_cache_risk",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 7478,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import existing_close_can_keep",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 7538,
+    "kind": "text_reference",
+    "text": "from app.maker_transport_wire import loaded_maker_transport_capabilities, NativeTransportUnavailable",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 7612,
+    "kind": "text_reference",
+    "text": "from app.commission_provenance import require_canonical_commission",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 7655,
+    "kind": "text_reference",
+    "text": "from app.continuous_references import pin_command_inputs",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 7703,
+    "kind": "text_reference",
+    "text": "from app.final_dispatch_risk import revalidate_final_dispatch_cache_risk",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 7759,
+    "kind": "text_reference",
+    "text": "from app.commission_provenance import require_canonical_commission",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 7794,
+    "kind": "text_reference",
+    "text": "from app.maker_transport_wire import (",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 8003,
+    "kind": "text_reference",
+    "text": "from app.protection_checkpoint_wire import request_restore",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 8084,
+    "kind": "text_reference",
+    "text": "from app.protection_checkpoint_wire import request_checkpoint, poll_checkpoint",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 8152,
+    "kind": "text_reference",
+    "text": "from app.protection_checkpoint_wire import poll_restore",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 8491,
+    "kind": "text_reference",
+    "text": "from app.final_dispatch_risk import collect_final_dispatch_close_facts",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 8646,
+    "kind": "text_reference",
+    "text": "from app.continuous_references import pin_desired_inputs",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 8661,
+    "kind": "text_reference",
+    "text": "from app.continuous_references import release_retired_desired_pin",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 8686,
+    "kind": "text_reference",
+    "text": "from app.commission_provenance import require_canonical_commission",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 9423,
+    "kind": "text_reference",
+    "text": "from app.continuous_resources import resource_decision",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 9450,
+    "kind": "text_reference",
+    "text": "from app.continuous_retention import ContinuousRetentionCaller",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 9457,
+    "kind": "text_reference",
+    "text": "from app.continuous_references import release_acknowledged_references",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 9988,
+    "kind": "text_reference",
+    "text": "from app.sandbox_coverage import partial_execution_coverage",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 10086,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-order-lifecycle -> NT LiveNode/Data/Execution -> Strategy order callbacks -> native reconciliation/readback\",",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/lattice_live.py",
+    "line": 10388,
+    "kind": "text_reference",
+    "text": "from app.metadata_gate import verify_metadata",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/final_dispatch_risk.py",
+    "line": 97,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/final_dispatch_risk.py",
+    "line": 97,
+    "kind": "text_reference",
+    "text": "from app import lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/maker_command_admission.py",
+    "line": 178,
+    "kind": "ast_import",
+    "module": "app.maker_readback",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/maker_command_admission.py",
+    "line": 178,
+    "kind": "text_reference",
+    "text": "from app.maker_readback import compare_native_owned_state",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/metadata_gate.py",
+    "line": 92,
+    "kind": "ast_import",
+    "module": "app.sandbox_venue_cap",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/metadata_gate.py",
+    "line": 92,
+    "kind": "text_reference",
+    "text": "from app.sandbox_venue_cap import venue_cap_arguments",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/sandbox_coverage.py",
+    "line": 5,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "app/sandbox_coverage.py",
+    "line": 5,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import sandbox_sink_complete, sandbox_execution_evidence_complete",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_dynamic_signal_wire_gap.py",
+    "line": 25,
+    "kind": "text_reference",
+    "text": "strategy = (ROOT / \"app/lattice_live.py\").read_text()",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_mode_caller.py",
+    "line": 6,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_mode_caller.py",
+    "line": 92,
+    "kind": "ast_import",
+    "module": "app.runtime_status",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_mode_caller.py",
+    "line": 6,
+    "kind": "text_reference",
+    "text": "from app import lattice_live as live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_mode_caller.py",
+    "line": 92,
+    "kind": "text_reference",
+    "text": "from app.runtime_status import continuous_metrics",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_venue_cap.py",
+    "line": 8,
+    "kind": "ast_import",
+    "module": "app.sandbox_venue_cap",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_venue_cap.py",
+    "line": 15,
+    "kind": "ast_import",
+    "module": "app.sandbox_venue_cap",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_venue_cap.py",
+    "line": 21,
+    "kind": "ast_import",
+    "module": "app.sandbox_venue_cap",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_venue_cap.py",
+    "line": 28,
+    "kind": "ast_import",
+    "module": "app.sandbox_venue_cap",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_venue_cap.py",
+    "line": 8,
+    "kind": "text_reference",
+    "text": "from app.sandbox_venue_cap import venue_cap_arguments",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_venue_cap.py",
+    "line": 15,
+    "kind": "text_reference",
+    "text": "from app.sandbox_venue_cap import venue_cap_arguments",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_venue_cap.py",
+    "line": 21,
+    "kind": "text_reference",
+    "text": "from app.sandbox_venue_cap import venue_cap_arguments",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_venue_cap.py",
+    "line": 28,
+    "kind": "text_reference",
+    "text": "from app.sandbox_venue_cap import venue_cap_arguments",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_commission_dispatch_gate.py",
+    "line": 7,
+    "kind": "text_reference",
+    "text": "tree = ast.parse(Path('app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_commission_dispatch_gate.py",
+    "line": 18,
+    "kind": "text_reference",
+    "text": "tree = ast.parse(Path('app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_commission_dispatch_gate.py",
+    "line": 33,
+    "kind": "text_reference",
+    "text": "tree = ast.parse(Path('app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_fresh_exposure_gross_scope.py",
+    "line": 23,
+    "kind": "text_reference",
+    "text": "source = Path(__file__).resolve().parents[1] / 'app/lattice_live.py'",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_commission_timer_gate.py",
+    "line": 6,
+    "kind": "text_reference",
+    "text": "tree = ast.parse(Path('app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_quote_parameters.py",
+    "line": 11,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_quote_parameters.py",
+    "line": 12,
+    "kind": "ast_import",
+    "module": "app.quote_calibration",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_quote_parameters.py",
+    "line": 11,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import resolve_runtime_startup, validate_resolved_quote_snapshot",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_quote_parameters.py",
+    "line": 12,
+    "kind": "text_reference",
+    "text": "from app.quote_calibration import resolve_quote_snapshot",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_ops_control_unit.py",
+    "line": 118,
+    "kind": "text_reference",
+    "text": "result = subprocess.run([sys.executable, str(ROOT / \"app/ops_control.py\"),",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_single_trading_logic.py",
+    "line": 10,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_single_trading_logic.py",
+    "line": 10,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import load_config",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_validation_stage.py",
+    "line": 1,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_validation_stage.py",
+    "line": 1,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import sandbox_stage_evidence_complete",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_manifest_failclosed.py",
+    "line": 11,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_manifest_failclosed.py",
+    "line": 11,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import resolve_runtime_startup",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_canonical_cli.py",
+    "line": 1,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_canonical_cli.py",
+    "line": 1,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import build_parser",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_sink_startup.py",
+    "line": 19,
+    "kind": "ast_import",
+    "module": "app.continuous_sink",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_sink_startup.py",
+    "line": 20,
+    "kind": "ast_import",
+    "module": "app.bounded_event_sink",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_continuous_sink_startup.py",
+    "line": 5,
+    "kind": "text_reference",
+    "text": "tree=ast.parse(Path('app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_sink_startup.py",
+    "line": 19,
+    "kind": "text_reference",
+    "text": "from app.continuous_sink import prepare_sink_directory, sink_arguments",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_sink_startup.py",
+    "line": 20,
+    "kind": "text_reference",
+    "text": "from app.bounded_event_sink import BoundedEventSink",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_sandbox_required_horizon.py",
+    "line": 2,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_required_horizon.py",
+    "line": 2,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import sandbox_execution_evidence_complete, RUNTIME_UNIVERSE_SCHEMA",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_authenticated_fee_required.py",
+    "line": 118,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_authenticated_fee_required.py",
+    "line": 118,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import register_canonical_execution",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_canonical_binance_environment.py",
+    "line": 7,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_canonical_binance_environment.py",
+    "line": 7,
+    "kind": "text_reference",
+    "text": "from app import lattice_live as live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_live_parameter_caller_execution.py",
+    "line": 9,
+    "kind": "text_reference",
+    "text": "tree = ast.parse((Path(__file__).parents[1] / 'app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_bounded_event_sink.py",
+    "line": 138,
+    "kind": "text_reference",
+    "text": "with mock.patch('app.bounded_event_sink.os.link', side_effect=OSError('rotation failed')):",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_bounded_event_sink.py",
+    "line": 354,
+    "kind": "text_reference",
+    "text": "assert importlib.util.find_spec('app.bounded_event_sink') is not None, 'bounded sink implementation missing'",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_bounded_event_sink.py",
+    "line": 355,
+    "kind": "text_reference",
+    "text": "return importlib.import_module('app.bounded_event_sink').BoundedEventSink",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_runtime_router_recovery.py",
+    "line": 10,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_router_recovery.py",
+    "line": 58,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_router_recovery.py",
+    "line": 10,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import runtime_universe_manifest_payload, resolve_runtime_startup",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_router_recovery.py",
+    "line": 58,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import restore_runtime_universe_manifest",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_sim_fill_caller.py",
+    "line": 14,
+    "kind": "text_reference",
+    "text": "caller=(root/'app/lattice_live.py').read_text()",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_production_environment_literal.py",
+    "line": 2,
+    "kind": "ast_import",
+    "module": "app.config_environment",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_production_environment_literal.py",
+    "line": 2,
+    "kind": "text_reference",
+    "text": "from app.config_environment import resolve_config_environment",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_fee_bounds.py",
+    "line": 6,
+    "kind": "text_reference",
+    "text": "t=ast.parse(Path('app/lattice_live.py').read_text());m=next(n for n in ast.walk(t) if isinstance(n,ast.FunctionDef) and n.name=='_update_live_bounds')",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_tradfi_portfolio_readiness.py",
+    "line": 32,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_tradfi_portfolio_readiness.py",
+    "line": 33,
+    "kind": "ast_import",
+    "module": "app.final_dispatch_risk",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_tradfi_portfolio_readiness.py",
+    "line": 11,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_tradfi_portfolio_readiness.py",
+    "line": 11,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import portfolio_ready_universe as select",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_tradfi_portfolio_readiness.py",
+    "line": 32,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import portfolio_ready_universe",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_tradfi_portfolio_readiness.py",
+    "line": 33,
+    "kind": "text_reference",
+    "text": "from app.final_dispatch_risk import QuoteRefreshPending",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_tradfi_portfolio_readiness.py",
+    "line": 45,
+    "kind": "text_reference",
+    "text": "tree = ast.parse(Path('app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_native_scoped_flatten.py",
+    "line": 5,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_native_scoped_flatten.py",
+    "line": 5,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import quote_version",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_universe_canonical.py",
+    "line": 277,
+    "kind": "text_reference",
+    "text": "spec = importlib.util.spec_from_file_location('universe_live', Path(__file__).resolve().parents[1] / 'app/lattice_live.py')",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_zero_position_runtime.py",
+    "line": 11,
+    "kind": "text_reference",
+    "text": "spec = importlib.util.spec_from_file_location('app.zero_cli', ROOT / 'app/lattice_live.py')",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_canonical_entrypoint.py",
+    "line": 769,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_canonical_entrypoint.py",
+    "line": 769,
+    "kind": "text_reference",
+    "text": "from app import lattice_live as module",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_canonical_entrypoint.py",
+    "line": 1057,
+    "kind": "text_reference",
+    "text": "assert receipt[\"caller\"] == \"app/lattice_live.py --run-data-only -> NT LiveNode/Data/Execution/reconciliation\"",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_sink_parent.py",
+    "line": 3,
+    "kind": "ast_import",
+    "module": "app.continuous_sink",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_sink_parent.py",
+    "line": 3,
+    "kind": "text_reference",
+    "text": "from app.continuous_sink import prepare_sink_directory",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_final_dispatch_revalidation.py",
+    "line": 7,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_final_dispatch_revalidation.py",
+    "line": 7,
+    "kind": "text_reference",
+    "text": "from app import maker_command_admission as admission",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_audit_convergence_sink.py",
+    "line": 6,
+    "kind": "ast_import",
+    "module": "app.bounded_event_sink",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_audit_convergence_sink.py",
+    "line": 6,
+    "kind": "text_reference",
+    "text": "from app.bounded_event_sink import BoundedEventSink",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_audit_convergence_sink.py",
+    "line": 117,
+    "kind": "text_reference",
+    "text": "with mock.patch('app.bounded_event_sink.os.replace', side_effect=OSError('replace failed')):",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_audit_convergence_sink.py",
+    "line": 128,
+    "kind": "text_reference",
+    "text": "with mock.patch('app.bounded_event_sink.os.unlink', side_effect=OSError('eviction failed')):",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_sink_o1_coalescing.py",
+    "line": 4,
+    "kind": "ast_import",
+    "module": "app.bounded_event_sink",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_sink_o1_coalescing.py",
+    "line": 4,
+    "kind": "text_reference",
+    "text": "from app.bounded_event_sink import BoundedEventSink",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_config_scale_lookback_schema.py",
+    "line": 1,
+    "kind": "text_reference",
+    "text": "\"\"\"Pure JSON validation: no app/native imports, credentials, or network.\"\"\"",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_reference_ack.py",
+    "line": 1,
+    "kind": "ast_import",
+    "module": "app.continuous_references",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_continuous_reference_ack.py",
+    "line": 1,
+    "kind": "text_reference",
+    "text": "from app.continuous_references import release_acknowledged_references",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_sink_batched_writer.py",
+    "line": 8,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_sink_batched_writer.py",
+    "line": 8,
+    "kind": "text_reference",
+    "text": "from app import bounded_event_sink as module",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_bootstrap_paused_contract.py",
+    "line": 2,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_bootstrap_paused_contract.py",
+    "line": 2,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import initialize_runtime_universe",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_resources.py",
+    "line": 1,
+    "kind": "ast_import",
+    "module": "app.continuous_resources",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_resources.py",
+    "line": 1,
+    "kind": "text_reference",
+    "text": "from app.continuous_resources import resource_decision",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_startup_manifest.py",
+    "line": 6,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_startup_manifest.py",
+    "line": 6,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import resolve_runtime_startup",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_retention_caller.py",
+    "line": 12,
+    "kind": "ast_import",
+    "module": "app.continuous_retention",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_retention_caller.py",
+    "line": 42,
+    "kind": "ast_import",
+    "module": "app.continuous_retention",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_retention_caller.py",
+    "line": 51,
+    "kind": "ast_import",
+    "module": "app.continuous_retention",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_retention_caller.py",
+    "line": 70,
+    "kind": "ast_import",
+    "module": "app.continuous_retention",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_retention_caller.py",
+    "line": 12,
+    "kind": "text_reference",
+    "text": "from app.continuous_retention import ContinuousRetentionCaller",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_retention_caller.py",
+    "line": 42,
+    "kind": "text_reference",
+    "text": "from app.continuous_retention import ContinuousRetentionCaller",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_retention_caller.py",
+    "line": 51,
+    "kind": "text_reference",
+    "text": "from app.continuous_retention import ContinuousRetentionCaller",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_retention_caller.py",
+    "line": 70,
+    "kind": "text_reference",
+    "text": "from app.continuous_retention import ContinuousRetentionCaller",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_manual_leverage.py",
+    "line": 28,
+    "kind": "ast_import",
+    "module": "app.manual_leverage",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_manual_leverage.py",
+    "line": 28,
+    "kind": "text_reference",
+    "text": "from app.manual_leverage import apply_manual_leverage",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_maker_caller.py",
+    "line": 283,
+    "kind": "text_reference",
+    "text": "tree = ast.parse((ROOT / \"app/lattice_live.py\").read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_maker_caller.py",
+    "line": 328,
+    "kind": "text_reference",
+    "text": "tree = ast.parse((ROOT / \"app/lattice_live.py\").read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_native_hedge_cleanup.py",
+    "line": 6,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_native_hedge_cleanup.py",
+    "line": 6,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import quote_version, order_is_closed",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_maker_exposure_dispatch.py",
+    "line": 3,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_maker_exposure_dispatch.py",
+    "line": 3,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import observe_maker_exposure_event",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_hotadd_manifest_identity.py",
+    "line": 70,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_hotadd_manifest_identity.py",
+    "line": 70,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import resolve_runtime_startup",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_startup_wiring.py",
+    "line": 7,
+    "kind": "text_reference",
+    "text": "source = (Path(__file__).resolve().parents[1] / 'app/lattice_live.py').read_text()",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_history.py",
+    "line": 1,
+    "kind": "ast_import",
+    "module": "app.continuous_history",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_history.py",
+    "line": 1,
+    "kind": "text_reference",
+    "text": "from app.continuous_history import append_recent",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_exchange_risk_rate.py",
+    "line": 2,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_exchange_risk_rate.py",
+    "line": 2,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import risk_engine_rate_from_exchange_info",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_parameter_decoupling_migration.py",
+    "line": 16,
+    "kind": "text_reference",
+    "text": "spec = importlib.util.spec_from_file_location('migration_quote_contract', ROOT / 'app/quote_calibration.py')",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_parameter_decoupling_migration.py",
+    "line": 34,
+    "kind": "text_reference",
+    "text": "tree = ast.parse((ROOT / 'app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_session_prior.py",
+    "line": 5,
+    "kind": "ast_import",
+    "module": "app.quote_calibration",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_session_prior.py",
+    "line": 5,
+    "kind": "text_reference",
+    "text": "from app.quote_calibration import validate_live_signals",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_close_final_dispatch.py",
+    "line": 5,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_close_final_dispatch.py",
+    "line": 5,
+    "kind": "text_reference",
+    "text": "from app import final_dispatch_risk as risk",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_close_dispatch_position_link.py",
+    "line": 40,
+    "kind": "ast_import",
+    "module": "app.final_dispatch_risk",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_close_dispatch_position_link.py",
+    "line": 40,
+    "kind": "text_reference",
+    "text": "import app.final_dispatch_risk as final",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_expired_target_close_continuity.py",
+    "line": 15,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_expired_target_close_continuity.py",
+    "line": 9,
+    "kind": "text_reference",
+    "text": "tree = ast.parse((Path(__file__).parents[1] / 'app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_expired_target_close_continuity.py",
+    "line": 15,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import set_maker_desired_with_context",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_timer_reservation_readmission.py",
+    "line": 58,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_timer_reservation_readmission.py",
+    "line": 84,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_timer_reservation_readmission.py",
+    "line": 58,
+    "kind": "text_reference",
+    "text": "from app import lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_timer_reservation_readmission.py",
+    "line": 84,
+    "kind": "text_reference",
+    "text": "from app import lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_recovery_caller.py",
+    "line": 11,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_recovery_caller.py",
+    "line": 11,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import runtime_universe_manifest_key, runtime_universe_manifest_payload, RUNTIME_UNIVERSE_SCHEMA",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_recovery_caller.py",
+    "line": 12,
+    "kind": "text_reference",
+    "text": "tree = ast.parse(Path('app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_recovery_durable_barrier.py",
+    "line": 4,
+    "kind": "text_reference",
+    "text": "source=Path('app/lattice_live.py').read_text()",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_quote_lookback_policy.py",
+    "line": 16,
+    "kind": "text_reference",
+    "text": "s=Path('app/lattice_live.py').read_text()",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_canonical_sandbox.py",
+    "line": 5,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_canonical_sandbox.py",
+    "line": 5,
+    "kind": "text_reference",
+    "text": "from app import lattice_live as live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_production_order_gate.py",
+    "line": 7,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_production_order_gate.py",
+    "line": 7,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import load_config",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_single_order_callback_path.py",
+    "line": 6,
+    "kind": "text_reference",
+    "text": "tree=ast.parse((Path(__file__).resolve().parents[1]/'app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_maker_batch_side_scope.py",
+    "line": 3,
+    "kind": "ast_import",
+    "module": "app.maker_transport_wire",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_maker_batch_side_scope.py",
+    "line": 3,
+    "kind": "text_reference",
+    "text": "from app.maker_transport_wire import PreparedMakerOrder,MakerTransportPolicy,submit_prepared_maker_orders",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_gate.py",
+    "line": 28,
+    "kind": "ast_import",
+    "module": "app.metadata_gate",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_gate.py",
+    "line": 39,
+    "kind": "ast_import",
+    "module": "app.metadata_gate",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_gate.py",
+    "line": 47,
+    "kind": "ast_import",
+    "module": "app.metadata_gate",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_gate.py",
+    "line": 56,
+    "kind": "ast_import",
+    "module": "app.metadata_gate",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_gate.py",
+    "line": 83,
+    "kind": "ast_import",
+    "module": "app.metadata_gate",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_gate.py",
+    "line": 106,
+    "kind": "ast_import",
+    "module": "app.metadata_gate",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_gate.py",
+    "line": 121,
+    "kind": "ast_import",
+    "module": "app.metadata_gate",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_gate.py",
+    "line": 128,
+    "kind": "ast_import",
+    "module": "app.metadata_gate",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_gate.py",
+    "line": 28,
+    "kind": "text_reference",
+    "text": "from app.metadata_gate import validate_metadata_snapshot",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_gate.py",
+    "line": 39,
+    "kind": "text_reference",
+    "text": "from app.metadata_gate import validate_metadata_snapshot",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_gate.py",
+    "line": 47,
+    "kind": "text_reference",
+    "text": "from app.metadata_gate import validate_metadata_snapshot",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_gate.py",
+    "line": 56,
+    "kind": "text_reference",
+    "text": "from app.metadata_gate import verify_metadata",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_gate.py",
+    "line": 83,
+    "kind": "text_reference",
+    "text": "from app.metadata_gate import verify_metadata",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_gate.py",
+    "line": 106,
+    "kind": "text_reference",
+    "text": "from app.metadata_gate import verify_metadata",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_gate.py",
+    "line": 121,
+    "kind": "text_reference",
+    "text": "from app.metadata_gate import verify_metadata",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_gate.py",
+    "line": 128,
+    "kind": "text_reference",
+    "text": "from app.metadata_gate import validate_metadata_snapshot",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_passive_close_reprice.py",
+    "line": 58,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_passive_close_reprice.py",
+    "line": 14,
+    "kind": "text_reference",
+    "text": "tree = ast.parse((Path(__file__).parents[1] / 'app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_passive_close_reprice.py",
+    "line": 58,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import set_maker_desired_with_context",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_passive_close_reprice.py",
+    "line": 71,
+    "kind": "text_reference",
+    "text": "'app.final_dispatch_risk.collect_final_dispatch_close_facts',return_value=([leg],[],set())):",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_protection_pause.py",
+    "line": 5,
+    "kind": "text_reference",
+    "text": "tree=ast.parse(Path('app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_final_dispatch_cache_risk.py",
+    "line": 10,
+    "kind": "ast_import",
+    "module": "app.final_dispatch_risk",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_final_dispatch_cache_risk.py",
+    "line": 11,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_final_dispatch_cache_risk.py",
+    "line": 181,
+    "kind": "ast_import",
+    "module": "app.final_dispatch_risk",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_final_dispatch_cache_risk.py",
+    "line": 10,
+    "kind": "text_reference",
+    "text": "from app.final_dispatch_risk import revalidate_final_dispatch_cache_risk",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_final_dispatch_cache_risk.py",
+    "line": 11,
+    "kind": "text_reference",
+    "text": "from app import lattice_live as live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_final_dispatch_cache_risk.py",
+    "line": 181,
+    "kind": "text_reference",
+    "text": "from app.final_dispatch_risk import AdmissionRefreshPending",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_audit_convergence_receipt.py",
+    "line": 3,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_audit_convergence_receipt.py",
+    "line": 3,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import lifecycle_receipt_facts",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_commission_quote_reuse_gate.py",
+    "line": 20,
+    "kind": "text_reference",
+    "text": "require_protection_permission=__import__('app.lattice_live',fromlist=['require_protection_permission']).require_protection_permission)(state,quote)",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_commission_quote_reuse_gate.py",
+    "line": 141,
+    "kind": "text_reference",
+    "text": "monkeypatch.setattr('app.commission_provenance.require_canonical_commission',",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_desired_caller.py",
+    "line": 2,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_desired_caller.py",
+    "line": 2,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import set_maker_desired_with_context",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_inventory_scale_policy.py",
+    "line": 17,
+    "kind": "text_reference",
+    "text": "tree = ast.parse((ROOT / 'app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_protection_checkpoint_wire.py",
+    "line": 9,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_protection_checkpoint_wire.py",
+    "line": 9,
+    "kind": "text_reference",
+    "text": "from app import protection_checkpoint_wire as wire",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_canonical_hedge_position_view.py",
+    "line": 14,
+    "kind": "text_reference",
+    "text": "SOURCE = Path(__file__).resolve().parents[1] / 'app/lattice_live.py'",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_live_venue_quantity.py",
+    "line": 33,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_live_venue_quantity.py",
+    "line": 25,
+    "kind": "text_reference",
+    "text": "source = (ROOT / \"app/lattice_live.py\").read_text()",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_live_venue_quantity.py",
+    "line": 33,
+    "kind": "text_reference",
+    "text": "from app import lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_live_venue_quantity.py",
+    "line": 50,
+    "kind": "text_reference",
+    "text": "exec(compile(ast.Module(body=[observation], type_ignores=[]), str(ROOT / \"app/lattice_live.py\"), \"exec\"), env)",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_live_venue_quantity.py",
+    "line": 70,
+    "kind": "text_reference",
+    "text": "exec(compile(ast.Module(body=[selection], type_ignores=[]), str(ROOT / \"app/lattice_live.py\"), \"exec\"), env)",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_kappa_no_receipt_caller.py",
+    "line": 8,
+    "kind": "text_reference",
+    "text": "tree = ast.parse((ROOT/'app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_kappa_no_receipt_caller.py",
+    "line": 15,
+    "kind": "text_reference",
+    "text": "tree = ast.parse((ROOT/'app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_kappa_no_receipt_caller.py",
+    "line": 27,
+    "kind": "text_reference",
+    "text": "tree=ast.parse((ROOT/'app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_price_inventory_scale_policy.py",
+    "line": 6,
+    "kind": "text_reference",
+    "text": "s=Path('app/lattice_live.py').read_text()",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_initial_subset_cli.py",
+    "line": 6,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_initial_subset_cli.py",
+    "line": 6,
+    "kind": "text_reference",
+    "text": "from app import lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_environment_persistence_receipt.py",
+    "line": 1,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_environment_persistence_receipt.py",
+    "line": 1,
+    "kind": "text_reference",
+    "text": "from app import lattice_live as live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_m1a_no_rest_admission.py",
+    "line": 7,
+    "kind": "text_reference",
+    "text": "tree=ast.parse((Path(__file__).parents[1]/'app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_maker_readback.py",
+    "line": 2,
+    "kind": "ast_import",
+    "module": "app.maker_readback",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_maker_readback.py",
+    "line": 2,
+    "kind": "text_reference",
+    "text": "from app.maker_readback import compare_native_owned_state",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_passive_close_reconcile.py",
+    "line": 56,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_passive_close_reconcile.py",
+    "line": 14,
+    "kind": "text_reference",
+    "text": "source = ast.parse((Path(__file__).parents[1] / 'app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_passive_close_reconcile.py",
+    "line": 56,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import set_maker_desired_with_context",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_passive_close_reconcile.py",
+    "line": 75,
+    "kind": "text_reference",
+    "text": "'app.final_dispatch_risk.collect_final_dispatch_close_facts',return_value=facts):",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_passive_close_reconcile.py",
+    "line": 105,
+    "kind": "text_reference",
+    "text": "source = Path('app/lattice_live.py').read_text()",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_retention_dispatch.py",
+    "line": 1,
+    "kind": "ast_import",
+    "module": "app.continuous_retention",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_retention_dispatch.py",
+    "line": 1,
+    "kind": "text_reference",
+    "text": "from app.continuous_retention import ContinuousRetentionCaller",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_target_spread_initial.py",
+    "line": 1,
+    "kind": "ast_import",
+    "module": "app.quote_calibration",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_target_spread_initial.py",
+    "line": 1,
+    "kind": "text_reference",
+    "text": "from app.quote_calibration import validate_quote_overrides",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_sink.py",
+    "line": 1,
+    "kind": "ast_import",
+    "module": "app.continuous_sink",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_sink.py",
+    "line": 1,
+    "kind": "text_reference",
+    "text": "from app.continuous_sink import sink_arguments",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sink_reference_pins.py",
+    "line": 6,
+    "kind": "ast_import",
+    "module": "app.bounded_event_sink",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_sink_reference_pins.py",
+    "line": 143,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_sink_reference_pins.py",
+    "line": 175,
+    "kind": "ast_import",
+    "module": "app.continuous_sink",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sink_reference_pins.py",
+    "line": 6,
+    "kind": "text_reference",
+    "text": "from app.bounded_event_sink import BoundedEventSink",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_sink_reference_pins.py",
+    "line": 143,
+    "kind": "text_reference",
+    "text": "from app import bounded_event_sink as module",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_sink_reference_pins.py",
+    "line": 175,
+    "kind": "text_reference",
+    "text": "from app.continuous_sink import sink_arguments",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_identity_pins.py",
+    "line": 1,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_identity_pins.py",
+    "line": 1,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import _reserve_identity",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_native_transport_api.py",
+    "line": 3,
+    "kind": "ast_import",
+    "module": "app.maker_transport_wire",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_native_transport_api.py",
+    "line": 3,
+    "kind": "text_reference",
+    "text": "from app.maker_transport_wire import NativeTransportUnavailable, MakerTransportPolicy",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_exposure_exit.py",
+    "line": 7,
+    "kind": "text_reference",
+    "text": "spec=importlib.util.spec_from_file_location('live_exposure_exit',ROOT/'app/lattice_live.py')",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_maker_transport_wire.py",
+    "line": 13,
+    "kind": "text_reference",
+    "text": "return importlib.import_module(\"app.maker_transport_wire\")",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_scope.py",
+    "line": 1,
+    "kind": "ast_import",
+    "module": "app.continuous_scope",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_scope.py",
+    "line": 1,
+    "kind": "text_reference",
+    "text": "from app.continuous_scope import expanded_scope",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_execution_leverage.py",
+    "line": 7,
+    "kind": "ast_import",
+    "module": "app.execution_leverage",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_execution_leverage.py",
+    "line": 7,
+    "kind": "text_reference",
+    "text": "from app.execution_leverage import (",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_live_parameter_caller_wiring.py",
+    "line": 5,
+    "kind": "text_reference",
+    "text": "SOURCE = Path(__file__).parents[1] / 'app/lattice_live.py'",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_credential_preflight.py",
+    "line": 2,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_credential_preflight.py",
+    "line": 2,
+    "kind": "text_reference",
+    "text": "from app import lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_active_scope.py",
+    "line": 2,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_active_scope.py",
+    "line": 2,
+    "kind": "text_reference",
+    "text": "from app import lattice_live as live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_manifest_confirmation.py",
+    "line": 3,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_manifest_confirmation.py",
+    "line": 3,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import persist_runtime_universe_manifest, runtime_universe_manifest_payload, load_runtime_universe_manifest",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_live_policy_config_pure.py",
+    "line": 11,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_live_policy_config_pure.py",
+    "line": 11,
+    "kind": "text_reference",
+    "text": "from app import quote_calibration as qc",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_live_policy_config_pure.py",
+    "line": 17,
+    "kind": "text_reference",
+    "text": "tree = ast.parse((ROOT / 'app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_protection_restore_scheduling.py",
+    "line": 8,
+    "kind": "ast_import",
+    "module": "app.protection_checkpoint_wire",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_protection_restore_scheduling.py",
+    "line": 18,
+    "kind": "ast_import",
+    "module": "app.protection_checkpoint_wire",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_protection_restore_scheduling.py",
+    "line": 8,
+    "kind": "text_reference",
+    "text": "from app.protection_checkpoint_wire import parse_restore_receipt",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_protection_restore_scheduling.py",
+    "line": 18,
+    "kind": "text_reference",
+    "text": "from app.protection_checkpoint_wire import parse_restore_receipt",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_risk_failure_acceptance.py",
+    "line": 10,
+    "kind": "text_reference",
+    "text": "tree = ast.parse(Path('app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_dynamic_signal_integration_blocker.py",
+    "line": 24,
+    "kind": "text_reference",
+    "text": "canonical = (ROOT / \"app/lattice_live.py\").read_text()",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_native_signal_side.py",
+    "line": 6,
+    "kind": "text_reference",
+    "text": "p=Path(__file__).resolve().parents[1]/'app/lattice_live.py'",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_support_boundary.py",
+    "line": 12,
+    "kind": "text_reference",
+    "text": "assert not (ROOT / 'app/lattice_live.py').exists(), 'legacy trading owner still present'",
+    "classification": "test_boundary"
+  },
+  {
+    "path": "tests/test_runtime_support_boundary.py",
+    "line": 32,
+    "kind": "text_reference",
+    "text": "if isinstance(module, str) and (module == 'app' or module.startswith('app.')):",
+    "classification": "test_boundary"
+  },
+  {
+    "path": "tests/test_continuous_references.py",
+    "line": 1,
+    "kind": "ast_import",
+    "module": "app.continuous_references",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_continuous_references.py",
+    "line": 1,
+    "kind": "text_reference",
+    "text": "from app.continuous_references import pin_command_inputs, release_terminal_reference",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_retired_funding_callback.py",
+    "line": 10,
+    "kind": "text_reference",
+    "text": "tree = ast.parse(Path('app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_production_credential_source.py",
+    "line": 2,
+    "kind": "ast_import",
+    "module": "app.config_environment",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_production_credential_source.py",
+    "line": 2,
+    "kind": "text_reference",
+    "text": "from app.config_environment import resolve_config_environment",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_status_native.py",
+    "line": 2,
+    "kind": "ast_import",
+    "module": "app.runtime_status",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_status_native.py",
+    "line": 2,
+    "kind": "text_reference",
+    "text": "from app.runtime_status import continuous_symbol_metrics",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_direction_history_close_entry.py",
+    "line": 6,
+    "kind": "text_reference",
+    "text": "tree=ast.parse(Path('app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_quote_health_recovery.py",
+    "line": 8,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_quote_health_recovery.py",
+    "line": 16,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_quote_health_recovery.py",
+    "line": 31,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_quote_health_recovery.py",
+    "line": 38,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_quote_health_recovery.py",
+    "line": 8,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import quote_observation_health",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_quote_health_recovery.py",
+    "line": 16,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import quote_observation_health",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_quote_health_recovery.py",
+    "line": 31,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import quote_observation_health",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_quote_health_recovery.py",
+    "line": 38,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import quote_observation_health",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_no_single_position_callers.py",
+    "line": 6,
+    "kind": "text_reference",
+    "text": "s=Path('app/lattice_live.py').read_text()",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_initial_subset.py",
+    "line": 4,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_initial_subset.py",
+    "line": 4,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import initialize_runtime_universe",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_manifest_recovery.py",
+    "line": 7,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_manifest_recovery.py",
+    "line": 7,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import restore_runtime_universe_manifest",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_admission_evidence.py",
+    "line": 5,
+    "kind": "text_reference",
+    "text": "t=ast.parse(Path('app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_dispatch_queue_capture.py",
+    "line": 7,
+    "kind": "text_reference",
+    "text": "source = (Path(__file__).resolve().parents[1] / 'app/lattice_live.py').read_text()",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_portfolio_cache_snapshot.py",
+    "line": 8,
+    "kind": "text_reference",
+    "text": "spec=importlib.util.spec_from_file_location('snapshot_live',ROOT/'app/lattice_live.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sink_budget_cache.py",
+    "line": 9,
+    "kind": "text_reference",
+    "text": "'budget_cache_sink', Path(__file__).parents[1] / 'app/bounded_event_sink.py')",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_residual_cancel_batch.py",
+    "line": 5,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_residual_cancel_batch.py",
+    "line": 5,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import order_is_closed",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_managed_control.py",
+    "line": 7,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_managed_control.py",
+    "line": 59,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_managed_control.py",
+    "line": 174,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_managed_control.py",
+    "line": 7,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import validate_runtime_universe_command",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_managed_control.py",
+    "line": 59,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import RuntimeUniverseSocket",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_managed_control.py",
+    "line": 174,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import RuntimeUniverseSocket",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_manual_leverage_control.py",
+    "line": 1,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_manual_leverage_control.py",
+    "line": 1,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import validate_runtime_universe_command",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_desired_rejection.py",
+    "line": 3,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_desired_rejection.py",
+    "line": 3,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import set_maker_desired_with_context",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_quote_calibration_cli.py",
+    "line": 142,
+    "kind": "text_reference",
+    "text": "owners = [name for name in ('app.quote_calibration', 'quote_calibration') if name in sys.modules]",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_quote_calibration_cli.py",
+    "line": 152,
+    "kind": "text_reference",
+    "text": "if event == 'call' and frame.f_code.co_name == 'main' and frame.f_code.co_filename.endswith('/app/lattice_live.py'):",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_quote_calibration_cli.py",
+    "line": 173,
+    "kind": "text_reference",
+    "text": "invocation = [str(ENTRYPOINT)] if mode == \"direct\" else [\"-m\", \"app.lattice_live\"]",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_missing_cap.py",
+    "line": 6,
+    "kind": "ast_import",
+    "module": "app.metadata_gate",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_missing_cap.py",
+    "line": 15,
+    "kind": "ast_import",
+    "module": "app.metadata_gate",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_missing_cap.py",
+    "line": 39,
+    "kind": "ast_import",
+    "module": "app.metadata_gate",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_missing_cap.py",
+    "line": 51,
+    "kind": "ast_import",
+    "module": "app.metadata_gate",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_missing_cap.py",
+    "line": 78,
+    "kind": "ast_import",
+    "module": "app.metadata_gate",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_missing_cap.py",
+    "line": 88,
+    "kind": "ast_import",
+    "module": "app.metadata_gate",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_missing_cap.py",
+    "line": 6,
+    "kind": "text_reference",
+    "text": "from app.metadata_gate import validate_metadata_snapshot",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_missing_cap.py",
+    "line": 15,
+    "kind": "text_reference",
+    "text": "from app.metadata_gate import validate_metadata_snapshot",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_missing_cap.py",
+    "line": 39,
+    "kind": "text_reference",
+    "text": "from app.metadata_gate import validate_metadata_snapshot",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_missing_cap.py",
+    "line": 51,
+    "kind": "text_reference",
+    "text": "from app.metadata_gate import validate_metadata_snapshot",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_missing_cap.py",
+    "line": 78,
+    "kind": "text_reference",
+    "text": "from app.metadata_gate import validate_metadata_snapshot",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_metadata_missing_cap.py",
+    "line": 88,
+    "kind": "text_reference",
+    "text": "from app.metadata_gate import validate_metadata_snapshot",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_deadline_callback.py",
+    "line": 5,
+    "kind": "text_reference",
+    "text": "t=ast.parse(Path('app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_partial_coverage.py",
+    "line": 1,
+    "kind": "ast_import",
+    "module": "app.sandbox_coverage",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_partial_coverage.py",
+    "line": 1,
+    "kind": "text_reference",
+    "text": "from app.sandbox_coverage import partial_execution_coverage",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_config_environment.py",
+    "line": 92,
+    "kind": "ast_import",
+    "module": "app.config_environment",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_config_environment.py",
+    "line": 11,
+    "kind": "text_reference",
+    "text": "spec = importlib.util.spec_from_file_location(\"lattice_live_env_test\", ROOT / \"app/lattice_live.py\")",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_config_environment.py",
+    "line": 92,
+    "kind": "text_reference",
+    "text": "from app.config_environment import resolve_config_environment",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_audit_convergence_identity.py",
+    "line": 2,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_audit_convergence_identity.py",
+    "line": 2,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import _reserve_identity",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_project_redis_dotenv.py",
+    "line": 4,
+    "kind": "ast_import",
+    "module": "app.config_environment",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_project_redis_dotenv.py",
+    "line": 5,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_project_redis_dotenv.py",
+    "line": 4,
+    "kind": "text_reference",
+    "text": "from app.config_environment import resolve_config_environment",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_project_redis_dotenv.py",
+    "line": 5,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import cache_database_parameters",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_protection_startup_v2.py",
+    "line": 11,
+    "kind": "text_reference",
+    "text": "tree = ast.parse((ROOT / 'app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_protection_startup_v2.py",
+    "line": 23,
+    "kind": "text_reference",
+    "text": "exec(compile(ast.fix_missing_locations(ast.Module(body=[node], type_ignores=[])), str(ROOT/'app/lattice_live.py'), 'exec'), env)",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_preflight.py",
+    "line": 8,
+    "kind": "ast_import",
+    "module": "app.final_dispatch_risk",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_preflight.py",
+    "line": 10,
+    "kind": "ast_import",
+    "module": "app.final_dispatch_risk",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_preflight.py",
+    "line": 36,
+    "kind": "ast_import",
+    "module": "app.final_dispatch_risk",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_preflight.py",
+    "line": 8,
+    "kind": "text_reference",
+    "text": "from app.final_dispatch_risk import AdmissionRefreshPending",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_preflight.py",
+    "line": 10,
+    "kind": "text_reference",
+    "text": "import app.final_dispatch_risk as risk",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_preflight.py",
+    "line": 36,
+    "kind": "text_reference",
+    "text": "from app.final_dispatch_risk import QuoteRefreshPending",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_preflight.py",
+    "line": 40,
+    "kind": "text_reference",
+    "text": "with patch('app.final_dispatch_risk.revalidate_final_dispatch_cache_risk',",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_commission_receipt.py",
+    "line": 4,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_commission_receipt.py",
+    "line": 4,
+    "kind": "text_reference",
+    "text": "from app import commission_provenance as subject",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_cancel_diagnostic_caller.py",
+    "line": 7,
+    "kind": "text_reference",
+    "text": "source = (Path(__file__).resolve().parents[1] / 'app/lattice_live.py').read_text()",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_cancel_diagnostic_caller.py",
+    "line": 88,
+    "kind": "text_reference",
+    "text": "tree = ast.parse((Path(__file__).resolve().parents[1] / 'app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sink_capped_segments.py",
+    "line": 5,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_sink_capped_segments.py",
+    "line": 5,
+    "kind": "text_reference",
+    "text": "from app import bounded_event_sink as m",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_multi_symbol_pending_admission.py",
+    "line": 6,
+    "kind": "text_reference",
+    "text": "s=Path('app/lattice_live.py').read_text()",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_borrowed_prior_boundary.py",
+    "line": 6,
+    "kind": "ast_import",
+    "module": "app.quote_calibration",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_borrowed_prior_boundary.py",
+    "line": 6,
+    "kind": "text_reference",
+    "text": "from app.quote_calibration import validate_live_signals",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_live_portfolio_contract.py",
+    "line": 6,
+    "kind": "text_reference",
+    "text": "spec=importlib.util.spec_from_file_location('risk_contract_live',ROOT/'app/lattice_live.py')",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_session_runtime_contract.py",
+    "line": 4,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_session_runtime_contract.py",
+    "line": 4,
+    "kind": "text_reference",
+    "text": "from app import lattice_live as live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_production_startup_fail_closed.py",
+    "line": 5,
+    "kind": "ast_import",
+    "module": "app.config_environment",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_production_startup_fail_closed.py",
+    "line": 6,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_production_startup_fail_closed.py",
+    "line": 5,
+    "kind": "text_reference",
+    "text": "from app.config_environment import resolve_config_environment",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_production_startup_fail_closed.py",
+    "line": 6,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import run_order_lifecycle",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sink_decimal_detachment.py",
+    "line": 10,
+    "kind": "ast_import",
+    "module": "app.bounded_event_sink",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_sink_decimal_detachment.py",
+    "line": 10,
+    "kind": "text_reference",
+    "text": "from app.bounded_event_sink import BoundedEventSink",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_sink_decimal_detachment.py",
+    "line": 50,
+    "kind": "text_reference",
+    "text": "with mock.patch('app.bounded_event_sink.json.loads',",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_sink_decimal_detachment.py",
+    "line": 52,
+    "kind": "text_reference",
+    "text": "mock.patch('app.bounded_event_sink.json.dumps', wraps=original_dumps) as dumps:",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_commission_provenance.py",
+    "line": 19,
+    "kind": "ast_import",
+    "module": "app.commission_provenance",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_commission_provenance.py",
+    "line": 46,
+    "kind": "ast_import",
+    "module": "app.commission_provenance",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_commission_provenance.py",
+    "line": 19,
+    "kind": "text_reference",
+    "text": "from app.commission_provenance import validate_commission_wire",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_commission_provenance.py",
+    "line": 46,
+    "kind": "text_reference",
+    "text": "import app.commission_provenance as module",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_ops_control.py",
+    "line": 33,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_ops_control.py",
+    "line": 9,
+    "kind": "text_reference",
+    "text": "ENTRYPOINT = ROOT / \"app/lattice_live.py\"",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_ops_control.py",
+    "line": 33,
+    "kind": "text_reference",
+    "text": "from app import lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sink_physical_segregation.py",
+    "line": 7,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_sink_physical_segregation.py",
+    "line": 7,
+    "kind": "text_reference",
+    "text": "from app import bounded_event_sink as module",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_sandbox_sink_accounting.py",
+    "line": 1,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_sandbox_sink_accounting.py",
+    "line": 1,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import sandbox_sink_complete",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_live_portfolio_caller.py",
+    "line": 6,
+    "kind": "text_reference",
+    "text": "source = (Path(__file__).resolve().parents[1] / \"app/lattice_live.py\").read_text()",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_desired_reference_pins.py",
+    "line": 9,
+    "kind": "ast_import",
+    "module": "app.bounded_event_sink",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_desired_reference_pins.py",
+    "line": 10,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_desired_reference_pins.py",
+    "line": 9,
+    "kind": "text_reference",
+    "text": "from app.bounded_event_sink import BoundedEventSink",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_desired_reference_pins.py",
+    "line": 10,
+    "kind": "text_reference",
+    "text": "from app import continuous_references as references",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_continuous_stop_policy.py",
+    "line": 29,
+    "kind": "ast_import",
+    "module": "app.continuous_stop_policy",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_stop_policy.py",
+    "line": 35,
+    "kind": "ast_import",
+    "module": "app.continuous_stop_policy",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_stop_policy.py",
+    "line": 41,
+    "kind": "ast_import",
+    "module": "app",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_stop_policy.py",
+    "line": 72,
+    "kind": "ast_import",
+    "module": "app.continuous_resources",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_stop_policy.py",
+    "line": 24,
+    "kind": "text_reference",
+    "text": "policy = importlib.import_module('app.continuous_stop_policy')",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_stop_policy.py",
+    "line": 29,
+    "kind": "text_reference",
+    "text": "from app.continuous_stop_policy import bounded_completion_allowed",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_stop_policy.py",
+    "line": 35,
+    "kind": "text_reference",
+    "text": "from app.continuous_stop_policy import bounded_completion_allowed",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_stop_policy.py",
+    "line": 41,
+    "kind": "text_reference",
+    "text": "from app import continuous_stop_policy",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_stop_policy.py",
+    "line": 72,
+    "kind": "text_reference",
+    "text": "from app.continuous_resources import resource_decision",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_status.py",
+    "line": 92,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_status.py",
+    "line": 99,
+    "kind": "ast_import",
+    "module": "app.lattice_live",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_status.py",
+    "line": 118,
+    "kind": "ast_import",
+    "module": "app.runtime_status",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_status.py",
+    "line": 138,
+    "kind": "ast_import",
+    "module": "app.runtime_status",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_status.py",
+    "line": 92,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import validate_runtime_universe_command",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_status.py",
+    "line": 99,
+    "kind": "text_reference",
+    "text": "from app.lattice_live import RuntimeUniverseSocket",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_status.py",
+    "line": 118,
+    "kind": "text_reference",
+    "text": "from app.runtime_status import StatusSnapshots",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_runtime_status.py",
+    "line": 138,
+    "kind": "text_reference",
+    "text": "from app.runtime_status import StatusSnapshots",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_reference_sweep.py",
+    "line": 2,
+    "kind": "ast_import",
+    "module": "app.continuous_references",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_continuous_reference_sweep.py",
+    "line": 2,
+    "kind": "text_reference",
+    "text": "from app.continuous_references import sweep_terminal_references",
+    "classification": "retained_support_rehome"
+  },
+  {
+    "path": "tests/test_quote_calibration.py",
+    "line": 10,
+    "kind": "text_reference",
+    "text": "path = ROOT / 'app/quote_calibration.py'",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_target_expiry_close_preservation.py",
+    "line": 6,
+    "kind": "text_reference",
+    "text": "s=Path('app/lattice_live.py').read_text()",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": "tests/test_continuous_retention_hook.py",
+    "line": 5,
+    "kind": "text_reference",
+    "text": "t=ast.parse(Path('app/lattice_live.py').read_text())",
+    "classification": "legacy_owner_test_or_source"
+  },
+  {
+    "path": ".evidence-local/p10-final/collect_evidence.py",
+    "line": 58,
+    "kind": "text_reference",
+    "text": "'caller':'app/lattice_live.py --run-data-only --ops-state-dir; release tool performs offline inventory only',",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/rehearse_ops.py",
+    "line": 25,
+    "kind": "text_reference",
+    "text": "command = [sys.executable, str(ROOT/'app/lattice_live.py'), '--run-data-only', '--config', str(CONFIG), '--ops-state-dir',str(STATE)]",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/rehearse_ops.py",
+    "line": 38,
+    "kind": "text_reference",
+    "text": "watch_command = [sys.executable,str(ROOT/'app/ops_control.py'),'--watchdog','--state-dir',str(STATE),'--max-age-secs','10']",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 566,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --validate-only\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 1154,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-p8-nt-callback-cohort -> run_data_only -> NT LiveNode/DataClient/Strategy.on_quote\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 1224,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-minimal-callback -> NT LiveNode/DataClient/Strategy.on_quote\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 1269,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-reconnect-readonly -> NT Strategy.subscribe_socket_state/reconnect_socket -> LiveNode/Data/Execution -> readback\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 1340,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-data-only -> NT LiveNode/Data/Execution/reconciliation\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 1414,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-order-lifecycle -> load_binance_instrument_statuses -> RuntimeUniverse/admission\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 2380,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-order-lifecycle -> NT LiveNode/Data/Execution -> Strategy order callbacks -> native reconciliation/readback\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 2564,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-cache-database-research -> run_data_only -> LiveNode.builder.with_cache_database_factory\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 2626,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-adaptive-spread-research -> lattice_py.vendor_adaptive_spread_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 2682,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-vpin-research -> lattice_py.vendor_vpin_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 2739,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-circuit-breaker-research -> lattice_py.vendor_circuit_breaker_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 2846,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-circuit-breaker-canonical -> RuntimeUniverse/admission -> lattice_py.vendor_circuit_breaker_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 2907,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-drawdown-research -> lattice_py.vendor_drawdown_tracker_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 2964,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-portfolio-risk-research -> lattice_py.vendor_portfolio_risk_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3020,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-correlation-matrix-research -> lattice_py.vendor_correlation_matrix_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3085,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-multi-underlying-research -> lattice_py.vendor_multi_underlying_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3156,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-portfolio-position-research -> lattice_py.vendor_portfolio_position_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3218,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-hedge-calculator-research -> lattice_py.vendor_hedge_calculator_py -> lattice-adapter::vendor_hedge_calculator\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3285,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-quote-research -> lattice_py.default_as_quote_plan_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3336,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-glft-research -> lattice_py.vendor_glft_quote_plan_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3385,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-risk-limits-research -> lattice_py.vendor_risk_limits_check_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3437,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-quote-chain-research -> lattice_py.vendor_quote_chain_plan_py -> lattice-adapter native owners\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3502,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-risk-chain-research -> lattice_py.vendor_risk_chain_plan_py -> lattice-adapter native owners\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3565,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-obi-research -> lattice_py.vendor_orderbook_imbalance_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3631,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-ofi-research -> lattice_py.vendor_trade_flow_ofi_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3696,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-sim-attribution-research -> lattice_py.vendor_sim_attribution_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3987,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-order-lifecycle -> NT Strategy callbacks -> lattice_py.vendor_sim_attribution_bridge -> microstructure-sim::metrics-engine\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-release/slots-current/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/tests/test_canonical_entrypoint.py",
+    "line": 979,
+    "kind": "text_reference",
+    "text": "assert receipt[\"caller\"] == \"app/lattice_live.py --run-data-only -> NT LiveNode/Data/Execution/reconciliation\"",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 634,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --validate-only\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 1225,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-p8-nt-callback-cohort -> run_data_only -> NT LiveNode/DataClient/Strategy.on_quote\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 1295,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-minimal-callback -> NT LiveNode/DataClient/Strategy.on_quote\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 1340,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-reconnect-readonly -> NT Strategy.subscribe_socket_state/reconnect_socket -> LiveNode/Data/Execution -> readback\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 1411,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-data-only -> NT LiveNode/Data/Execution/reconciliation\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 1496,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-order-lifecycle -> load_binance_instrument_statuses -> RuntimeUniverse/admission\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 3038,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-order-lifecycle -> NT LiveNode/Data/Execution -> Strategy order callbacks -> native reconciliation/readback\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 3222,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-cache-database-research -> run_data_only -> LiveNode.builder.with_cache_database_factory\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 3284,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-adaptive-spread-research -> lattice_py.vendor_adaptive_spread_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 3340,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-vpin-research -> lattice_py.vendor_vpin_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 3397,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-circuit-breaker-research -> lattice_py.vendor_circuit_breaker_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 3504,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-circuit-breaker-canonical -> RuntimeUniverse/admission -> lattice_py.vendor_circuit_breaker_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 3565,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-drawdown-research -> lattice_py.vendor_drawdown_tracker_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 3622,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-portfolio-risk-research -> lattice_py.vendor_portfolio_risk_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 3678,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-correlation-matrix-research -> lattice_py.vendor_correlation_matrix_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 3743,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-multi-underlying-research -> lattice_py.vendor_multi_underlying_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 3814,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-portfolio-position-research -> lattice_py.vendor_portfolio_position_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 3876,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-hedge-calculator-research -> lattice_py.vendor_hedge_calculator_py -> lattice-adapter::vendor_hedge_calculator\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 3943,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-quote-research -> lattice_py.default_as_quote_plan_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 3994,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-glft-research -> lattice_py.vendor_glft_quote_plan_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 4043,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-risk-limits-research -> lattice_py.vendor_risk_limits_check_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 4095,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-quote-chain-research -> lattice_py.vendor_quote_chain_plan_py -> lattice-adapter native owners\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 4160,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-risk-chain-research -> lattice_py.vendor_risk_chain_plan_py -> lattice-adapter native owners\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 4223,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-obi-research -> lattice_py.vendor_orderbook_imbalance_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 4289,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-ofi-research -> lattice_py.vendor_trade_flow_ofi_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 4354,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-sim-attribution-research -> lattice_py.vendor_sim_attribution_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/task0-start/app/lattice_live.py",
+    "line": 4645,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-order-lifecycle -> NT Strategy callbacks -> lattice_py.vendor_sim_attribution_bridge -> microstructure-sim::metrics-engine\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 566,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --validate-only\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 1154,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-p8-nt-callback-cohort -> run_data_only -> NT LiveNode/DataClient/Strategy.on_quote\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 1224,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-minimal-callback -> NT LiveNode/DataClient/Strategy.on_quote\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 1269,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-reconnect-readonly -> NT Strategy.subscribe_socket_state/reconnect_socket -> LiveNode/Data/Execution -> readback\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 1340,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-data-only -> NT LiveNode/Data/Execution/reconciliation\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 1414,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-order-lifecycle -> load_binance_instrument_statuses -> RuntimeUniverse/admission\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 2380,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-order-lifecycle -> NT LiveNode/Data/Execution -> Strategy order callbacks -> native reconciliation/readback\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 2564,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-cache-database-research -> run_data_only -> LiveNode.builder.with_cache_database_factory\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 2626,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-adaptive-spread-research -> lattice_py.vendor_adaptive_spread_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 2682,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-vpin-research -> lattice_py.vendor_vpin_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 2739,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-circuit-breaker-research -> lattice_py.vendor_circuit_breaker_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 2846,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-circuit-breaker-canonical -> RuntimeUniverse/admission -> lattice_py.vendor_circuit_breaker_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 2907,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-drawdown-research -> lattice_py.vendor_drawdown_tracker_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 2964,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-portfolio-risk-research -> lattice_py.vendor_portfolio_risk_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3020,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-correlation-matrix-research -> lattice_py.vendor_correlation_matrix_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3085,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-multi-underlying-research -> lattice_py.vendor_multi_underlying_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3156,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-portfolio-position-research -> lattice_py.vendor_portfolio_position_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3218,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-hedge-calculator-research -> lattice_py.vendor_hedge_calculator_py -> lattice-adapter::vendor_hedge_calculator\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3285,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-quote-research -> lattice_py.default_as_quote_plan_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3336,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-glft-research -> lattice_py.vendor_glft_quote_plan_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3385,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-risk-limits-research -> lattice_py.vendor_risk_limits_check_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3437,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-quote-chain-research -> lattice_py.vendor_quote_chain_plan_py -> lattice-adapter native owners\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3502,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-risk-chain-research -> lattice_py.vendor_risk_chain_plan_py -> lattice-adapter native owners\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3565,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-obi-research -> lattice_py.vendor_orderbook_imbalance_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3631,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-ofi-research -> lattice_py.vendor_trade_flow_ofi_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3696,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-sim-attribution-research -> lattice_py.vendor_sim_attribution_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/app/lattice_live.py",
+    "line": 3987,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-order-lifecycle -> NT Strategy callbacks -> lattice_py.vendor_sim_attribution_bridge -> microstructure-sim::metrics-engine\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86/tests/test_canonical_entrypoint.py",
+    "line": 979,
+    "kind": "text_reference",
+    "text": "assert receipt[\"caller\"] == \"app/lattice_live.py --run-data-only -> NT LiveNode/Data/Execution/reconciliation\"",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 581,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --validate-only\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 1172,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-p8-nt-callback-cohort -> run_data_only -> NT LiveNode/DataClient/Strategy.on_quote\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 1242,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-minimal-callback -> NT LiveNode/DataClient/Strategy.on_quote\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 1287,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-reconnect-readonly -> NT Strategy.subscribe_socket_state/reconnect_socket -> LiveNode/Data/Execution -> readback\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 1358,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-data-only -> NT LiveNode/Data/Execution/reconciliation\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 1432,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-order-lifecycle -> load_binance_instrument_statuses -> RuntimeUniverse/admission\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 2398,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-order-lifecycle -> NT LiveNode/Data/Execution -> Strategy order callbacks -> native reconciliation/readback\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 2582,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-cache-database-research -> run_data_only -> LiveNode.builder.with_cache_database_factory\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 2644,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-adaptive-spread-research -> lattice_py.vendor_adaptive_spread_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 2700,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-vpin-research -> lattice_py.vendor_vpin_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 2757,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-circuit-breaker-research -> lattice_py.vendor_circuit_breaker_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 2864,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-circuit-breaker-canonical -> RuntimeUniverse/admission -> lattice_py.vendor_circuit_breaker_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 2925,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-drawdown-research -> lattice_py.vendor_drawdown_tracker_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 2982,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-portfolio-risk-research -> lattice_py.vendor_portfolio_risk_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 3038,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-correlation-matrix-research -> lattice_py.vendor_correlation_matrix_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 3103,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-multi-underlying-research -> lattice_py.vendor_multi_underlying_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 3174,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-portfolio-position-research -> lattice_py.vendor_portfolio_position_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 3236,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-hedge-calculator-research -> lattice_py.vendor_hedge_calculator_py -> lattice-adapter::vendor_hedge_calculator\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 3303,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-quote-research -> lattice_py.default_as_quote_plan_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 3354,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-glft-research -> lattice_py.vendor_glft_quote_plan_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 3403,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-risk-limits-research -> lattice_py.vendor_risk_limits_check_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 3455,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-quote-chain-research -> lattice_py.vendor_quote_chain_plan_py -> lattice-adapter native owners\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 3520,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-risk-chain-research -> lattice_py.vendor_risk_chain_plan_py -> lattice-adapter native owners\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 3583,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-obi-research -> lattice_py.vendor_orderbook_imbalance_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 3649,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-ofi-research -> lattice_py.vendor_trade_flow_ofi_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 3714,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-sim-attribution-research -> lattice_py.vendor_sim_attribution_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/app/lattice_live.py",
+    "line": 4005,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-order-lifecycle -> NT Strategy callbacks -> lattice_py.vendor_sim_attribution_bridge -> microstructure-sim::metrics-engine\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/tests/test_ops_control_unit.py",
+    "line": 118,
+    "kind": "text_reference",
+    "text": "result = subprocess.run([sys.executable, str(ROOT / \"app/ops_control.py\"),",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/tests/test_canonical_entrypoint.py",
+    "line": 979,
+    "kind": "text_reference",
+    "text": "assert receipt[\"caller\"] == \"app/lattice_live.py --run-data-only -> NT LiveNode/Data/Execution/reconciliation\"",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/3c587c07c0a9cbd4f039aafe016fa353a02124ada60dbaa477a41f76e47f7f43/tests/test_ops_control.py",
+    "line": 9,
+    "kind": "text_reference",
+    "text": "ENTRYPOINT = ROOT / \"app/lattice_live.py\"",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 581,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --validate-only\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 1172,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-p8-nt-callback-cohort -> run_data_only -> NT LiveNode/DataClient/Strategy.on_quote\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 1242,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-minimal-callback -> NT LiveNode/DataClient/Strategy.on_quote\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 1287,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-reconnect-readonly -> NT Strategy.subscribe_socket_state/reconnect_socket -> LiveNode/Data/Execution -> readback\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 1358,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-data-only -> NT LiveNode/Data/Execution/reconciliation\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 1432,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-order-lifecycle -> load_binance_instrument_statuses -> RuntimeUniverse/admission\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 2398,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-order-lifecycle -> NT LiveNode/Data/Execution -> Strategy order callbacks -> native reconciliation/readback\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 2582,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-cache-database-research -> run_data_only -> LiveNode.builder.with_cache_database_factory\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 2644,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-adaptive-spread-research -> lattice_py.vendor_adaptive_spread_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 2700,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-vpin-research -> lattice_py.vendor_vpin_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 2757,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-circuit-breaker-research -> lattice_py.vendor_circuit_breaker_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 2864,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-circuit-breaker-canonical -> RuntimeUniverse/admission -> lattice_py.vendor_circuit_breaker_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 2925,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-drawdown-research -> lattice_py.vendor_drawdown_tracker_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 2982,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-portfolio-risk-research -> lattice_py.vendor_portfolio_risk_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 3038,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-correlation-matrix-research -> lattice_py.vendor_correlation_matrix_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 3103,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-multi-underlying-research -> lattice_py.vendor_multi_underlying_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 3174,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-portfolio-position-research -> lattice_py.vendor_portfolio_position_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 3236,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-hedge-calculator-research -> lattice_py.vendor_hedge_calculator_py -> lattice-adapter::vendor_hedge_calculator\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 3303,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-quote-research -> lattice_py.default_as_quote_plan_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 3354,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-glft-research -> lattice_py.vendor_glft_quote_plan_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 3403,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-risk-limits-research -> lattice_py.vendor_risk_limits_check_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 3455,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-quote-chain-research -> lattice_py.vendor_quote_chain_plan_py -> lattice-adapter native owners\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 3520,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-risk-chain-research -> lattice_py.vendor_risk_chain_plan_py -> lattice-adapter native owners\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 3583,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-obi-research -> lattice_py.vendor_orderbook_imbalance_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 3649,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-ofi-research -> lattice_py.vendor_trade_flow_ofi_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 3714,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-sim-attribution-research -> lattice_py.vendor_sim_attribution_py\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/app/lattice_live.py",
+    "line": 4005,
+    "kind": "text_reference",
+    "text": "\"caller\": \"app/lattice_live.py --run-order-lifecycle -> NT Strategy callbacks -> lattice_py.vendor_sim_attribution_bridge -> microstructure-sim::metrics-engine\",",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/tests/test_ops_control_unit.py",
+    "line": 118,
+    "kind": "text_reference",
+    "text": "result = subprocess.run([sys.executable, str(ROOT / \"app/ops_control.py\"),",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/tests/test_canonical_entrypoint.py",
+    "line": 979,
+    "kind": "text_reference",
+    "text": "assert receipt[\"caller\"] == \"app/lattice_live.py --run-data-only -> NT LiveNode/Data/Execution/reconciliation\"",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": ".evidence-local/p10-final/slots/e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa/tests/test_ops_control.py",
+    "line": 9,
+    "kind": "text_reference",
+    "text": "ENTRYPOINT = ROOT / \"app/lattice_live.py\"",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": "runtime/hot-complete-acceptance/restart_observer.py",
+    "line": 6,
+    "kind": "text_reference",
+    "text": "p=subprocess.Popen([str(root/'.venv-nt-wheel/bin/python'),'app/lattice_live.py','--config','config/production.json','--run-order-lifecycle','--verify-zero-position-termination'],cwd=root,stdout=f,stderr=subprocess.STDOUT,env=__import__('os').environ|{'PYTHONPATH':'target/release'})",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": "runtime/native-rebind/live_supervisor.py",
+    "line": 29,
+    "kind": "text_reference",
+    "text": "p=subprocess.Popen([str(root/'.venv-nt-wheel/bin/python'),'app/lattice_live.py','--config','config/production.json','--run-order-lifecycle'],cwd=root,stdout=f,stderr=subprocess.STDOUT,env=os.environ|{'PYTHONPATH':'target/release'})",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  },
+  {
+    "path": "runtime/native-rebind/readonly_supervisor.py",
+    "line": 6,
+    "kind": "text_reference",
+    "text": "p=subprocess.Popen([str(root/'.venv-nt-wheel/bin/python'),'app/lattice_live.py','--config','config/production.json','--run-order-lifecycle','--verify-zero-position-termination'],cwd=root,stdout=f,stderr=subprocess.STDOUT,env=os.environ|{'PYTHONPATH':'target/release'})",
+    "classification": "historical_evidence_not_canonical_do_not_modify"
+  }
+]

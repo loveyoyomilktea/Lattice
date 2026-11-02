@@ -1,0 +1,62 @@
+{
+  "stage": "S1",
+  "recorded_at": "2026-10-21T08:05:38.344698+00:00",
+  "source_commit": "1b7bdc59837df1f6f94c7db24fca8563a8fa44ad",
+  "items": [
+    {
+      "id": "S1-CACHE-LIFECYCLE",
+      "location": "NT Cache reset/dispose + checkpoint poll",
+      "actual": "Actual original Cache RED2failed then GREEN3passed exit0",
+      "difference": "reset/dispose must invalidate visibility without releasing unresolved IO capacity",
+      "affects_stage_exit": false,
+      "plan_status": "SOURCE_LOCAL_ACCEPTED",
+      "escalation_section6": false,
+      "source_commit": "NT7cbc09aa296286be6d2b414569705ea3f0c58a9d",
+      "evidence": [
+        "cache-lifecycle/parent-red2.log",
+        "cache-lifecycle/parent-green2.log"
+      ]
+    },
+    {
+      "id": "S1-CONTINUOUS-FACTS",
+      "location": "NT Cache ingress/account publication + app _opening_financing_facts",
+      "actual": "continuous adverse-debit/event coverage unproven; original generation fence still fail-closed",
+      "difference": "covered mutation must support continuous account cut; unknown remains NOT_READY",
+      "affects_stage_exit": true,
+      "plan_status": "BLOCKED",
+      "escalation_section6": "4 requires verified architecture-internal alternative and counterevidence before escalation"
+    },
+    {
+      "id": "S1-RESTORE-CALLER",
+      "location": "app/lattice_live.py restore scheduling",
+      "actual": "request/poll and deny gates wired; native validated restore/newbaseline+checkpoint not yet complete",
+      "difference": "full native state restore and backend confirmed permission required",
+      "affects_stage_exit": true,
+      "plan_status": "PARTIAL",
+      "escalation_section6": false
+    },
+    {
+      "id": "S1-LOADED",
+      "location": "B1",
+      "actual": "new source not built/installed; strict new-interface tests fail on old extension",
+      "difference": "actual import/hash/interfaces/behavior required after B1",
+      "affects_stage_exit": false,
+      "plan_status": "WIRED_RUNTIME_UNEXERCISED",
+      "dependency": "S3 B1 integrated batch",
+      "escalation_section6": false
+    },
+    {
+      "id": "S1-INCOME-CAPACITY-DUPLICATE",
+      "location": "IncomeCheckpoint::observe_v2",
+      "actual": "seen.len + rows.len rejected known replay at capacity",
+      "difference": "duplicate identity must not consume capacity twice",
+      "affects_stage_exit": false,
+      "plan_status": "SOURCE_LOCAL_ACCEPTED",
+      "evidence": [
+        "income-watermark/capacity-red.log",
+        "income-watermark/capacity-regression.log"
+      ],
+      "source_commit": "07ca1dd"
+    }
+  ]
+}

@@ -1,0 +1,790 @@
+{
+  "status": "DIAGNOSED_PARTIAL",
+  "source_receipt_sha256": "3859b5e9a34874a6380ee796a4a2454c7980ec2233b054ded362d310a2220d58",
+  "sampling_contract": "OBSERVED_DT_REALIZED_VOL_V1",
+  "sample_semantics": "last observed midpoint per second; newest incomplete bucket excluded; minimum 4 completed buckets; gaps retained, no interpolation",
+  "vpin": {
+    "bucket_volume_base_units": 5,
+    "num_buckets": 20,
+    "minimum_completed_volume_base_units": 100,
+    "prior_trade_volume_unproven": true,
+    "important_semantics": "Upstream completes at most one bucket per trade and discards overflow instead of splitting; total volume >=100 alone does not prove 20 buckets. Replayed from recorded native trade events using unchanged upstream algorithm.",
+    "appropriate_for_180s_all_symbols": false,
+    "parameters_changed": false
+  },
+  "portfolio_root_cause": "Python caller requires every configured symbol to have quote and volatility before native admission; unrelated flat unready symbols block ready candidate",
+  "per_symbol": [
+    {
+      "symbol": "AAPLUSDT",
+      "quotes": 60,
+      "unique_midpoints": 1,
+      "second_buckets": 34,
+      "completed_midpoint_changes": 0,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 4,
+        "VOLATILITY_NOT_POSITIVE": 56
+      }
+    },
+    {
+      "symbol": "AMZNUSDT",
+      "quotes": 78,
+      "unique_midpoints": 1,
+      "second_buckets": 51,
+      "completed_midpoint_changes": 0,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 5,
+        "VOLATILITY_NOT_POSITIVE": 73
+      }
+    },
+    {
+      "symbol": "ASMLUSDT",
+      "quotes": 12,
+      "unique_midpoints": 2,
+      "second_buckets": 11,
+      "completed_midpoint_changes": 1,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 3,
+        "VOLATILITY_NOT_POSITIVE": 1,
+        "InvalidInput(\"VPIN warmup\")": 8
+      }
+    },
+    {
+      "symbol": "BYDUSDT",
+      "quotes": 20,
+      "unique_midpoints": 2,
+      "second_buckets": 9,
+      "completed_midpoint_changes": 0,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 11,
+        "VOLATILITY_NOT_POSITIVE": 9
+      }
+    },
+    {
+      "symbol": "BZUSDT",
+      "quotes": 554,
+      "unique_midpoints": 7,
+      "second_buckets": 107,
+      "completed_midpoint_changes": 5,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 11,
+        "VOLATILITY_NOT_POSITIVE": 76,
+        "InvalidInput(\"VPIN warmup\")": 467
+      }
+    },
+    {
+      "symbol": "CLUSDT",
+      "quotes": 1635,
+      "unique_midpoints": 5,
+      "second_buckets": 148,
+      "completed_midpoint_changes": 2,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 96,
+        "VOLATILITY_NOT_POSITIVE": 811,
+        "InvalidInput(\"VPIN warmup\")": 150,
+        "portfolio admission unavailable: portfolio quote unavailable: IWMUSDT": 90,
+        "portfolio admission unavailable: portfolio volatility unready: IWMUSDT": 178,
+        "portfolio admission unavailable: portfolio quote unavailable: JPMUSDT": 213,
+        "portfolio admission unavailable: portfolio volatility unready: JPMUSDT": 97
+      }
+    },
+    {
+      "symbol": "EWJUSDT",
+      "quotes": 4,
+      "unique_midpoints": 1,
+      "second_buckets": 2,
+      "completed_midpoint_changes": 0,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 4
+      }
+    },
+    {
+      "symbol": "EWTUSDT",
+      "quotes": 41,
+      "unique_midpoints": 4,
+      "second_buckets": 37,
+      "completed_midpoint_changes": 34,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 3,
+        "InvalidInput(\"signal warmup\")": 38
+      }
+    },
+    {
+      "symbol": "GOOGLUSDT",
+      "quotes": 178,
+      "unique_midpoints": 7,
+      "second_buckets": 48,
+      "completed_midpoint_changes": 2,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 5,
+        "VOLATILITY_NOT_POSITIVE": 58,
+        "InvalidInput(\"VPIN warmup\")": 115
+      }
+    },
+    {
+      "symbol": "HK0700USDT",
+      "quotes": 18,
+      "unique_midpoints": 7,
+      "second_buckets": 7,
+      "completed_midpoint_changes": 1,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 3,
+        "VOLATILITY_NOT_POSITIVE": 12,
+        "InvalidInput(\"VPIN warmup\")": 3
+      }
+    },
+    {
+      "symbol": "HK0992USDT",
+      "quotes": 2,
+      "unique_midpoints": 1,
+      "second_buckets": 1,
+      "completed_midpoint_changes": 0,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 2
+      }
+    },
+    {
+      "symbol": "HK1810USDT",
+      "quotes": 89,
+      "unique_midpoints": 3,
+      "second_buckets": 41,
+      "completed_midpoint_changes": 1,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 6,
+        "VOLATILITY_NOT_POSITIVE": 55,
+        "InvalidInput(\"VPIN warmup\")": 28
+      }
+    },
+    {
+      "symbol": "HYUNDAIUSDT",
+      "quotes": 78,
+      "unique_midpoints": 17,
+      "second_buckets": 7,
+      "completed_midpoint_changes": 2,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 12,
+        "VOLATILITY_NOT_POSITIVE": 23,
+        "InvalidInput(\"VPIN warmup\")": 43
+      }
+    },
+    {
+      "symbol": "IWMUSDT",
+      "quotes": 94,
+      "unique_midpoints": 26,
+      "second_buckets": 7,
+      "completed_midpoint_changes": 5,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 20,
+        "InvalidInput(\"VPIN warmup\")": 74
+      }
+    },
+    {
+      "symbol": "JPMUSDT",
+      "quotes": 2,
+      "unique_midpoints": 1,
+      "second_buckets": 2,
+      "completed_midpoint_changes": 0,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 2
+      }
+    },
+    {
+      "symbol": "KODEX200USDT",
+      "quotes": 1,
+      "unique_midpoints": 1,
+      "second_buckets": 1,
+      "completed_midpoint_changes": 0,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 1
+      }
+    },
+    {
+      "symbol": "METAUSDT",
+      "quotes": 209,
+      "unique_midpoints": 20,
+      "second_buckets": 46,
+      "completed_midpoint_changes": 2,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 6,
+        "VOLATILITY_NOT_POSITIVE": 76,
+        "InvalidInput(\"VPIN warmup\")": 127
+      }
+    },
+    {
+      "symbol": "MSFTUSDT",
+      "quotes": 12,
+      "unique_midpoints": 1,
+      "second_buckets": 8,
+      "completed_midpoint_changes": 0,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 4,
+        "VOLATILITY_NOT_POSITIVE": 8
+      }
+    },
+    {
+      "symbol": "NAVERUSDT",
+      "quotes": 3,
+      "unique_midpoints": 1,
+      "second_buckets": 2,
+      "completed_midpoint_changes": 0,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 3
+      }
+    },
+    {
+      "symbol": "NVDAUSDT",
+      "quotes": 1080,
+      "unique_midpoints": 5,
+      "second_buckets": 176,
+      "completed_midpoint_changes": 2,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 14,
+        "VOLATILITY_NOT_POSITIVE": 801,
+        "InvalidInput(\"VPIN warmup\")": 265
+      }
+    },
+    {
+      "symbol": "QQQUSDT",
+      "quotes": 563,
+      "unique_midpoints": 6,
+      "second_buckets": 109,
+      "completed_midpoint_changes": 1,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 6,
+        "VOLATILITY_NOT_POSITIVE": 430,
+        "InvalidInput(\"VPIN warmup\")": 127
+      }
+    },
+    {
+      "symbol": "SAMSUNGUSDT",
+      "quotes": 112,
+      "unique_midpoints": 5,
+      "second_buckets": 37,
+      "completed_midpoint_changes": 1,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 6,
+        "VOLATILITY_NOT_POSITIVE": 74,
+        "InvalidInput(\"VPIN warmup\")": 32
+      }
+    },
+    {
+      "symbol": "SKHYNIXUSDT",
+      "quotes": 1004,
+      "unique_midpoints": 61,
+      "second_buckets": 125,
+      "completed_midpoint_changes": 8,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 20,
+        "VOLATILITY_NOT_POSITIVE": 176,
+        "InvalidInput(\"VPIN warmup\")": 808
+      }
+    },
+    {
+      "symbol": "SONYUSDT",
+      "quotes": 0,
+      "unique_midpoints": 0,
+      "second_buckets": 0,
+      "completed_midpoint_changes": 0,
+      "gate_reasons": {}
+    },
+    {
+      "symbol": "SPYUSDT",
+      "quotes": 365,
+      "unique_midpoints": 1,
+      "second_buckets": 150,
+      "completed_midpoint_changes": 0,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 5,
+        "VOLATILITY_NOT_POSITIVE": 360
+      }
+    },
+    {
+      "symbol": "STXXUSDT",
+      "quotes": 37,
+      "unique_midpoints": 14,
+      "second_buckets": 17,
+      "completed_midpoint_changes": 13,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 10,
+        "InvalidInput(\"VPIN warmup\")": 27
+      }
+    },
+    {
+      "symbol": "TSLAUSDT",
+      "quotes": 182,
+      "unique_midpoints": 3,
+      "second_buckets": 46,
+      "completed_midpoint_changes": 1,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 7,
+        "VOLATILITY_NOT_POSITIVE": 80,
+        "InvalidInput(\"VPIN warmup\")": 95
+      }
+    },
+    {
+      "symbol": "TSMUSDT",
+      "quotes": 18,
+      "unique_midpoints": 3,
+      "second_buckets": 10,
+      "completed_midpoint_changes": 3,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 6,
+        "VOLATILITY_NOT_POSITIVE": 5,
+        "InvalidInput(\"VPIN warmup\")": 7
+      }
+    },
+    {
+      "symbol": "XAGUSDT",
+      "quotes": 365,
+      "unique_midpoints": 3,
+      "second_buckets": 108,
+      "completed_midpoint_changes": 1,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 10,
+        "VOLATILITY_NOT_POSITIVE": 224,
+        "InvalidInput(\"VPIN warmup\")": 131
+      }
+    },
+    {
+      "symbol": "XAUUSDT",
+      "quotes": 5134,
+      "unique_midpoints": 1,
+      "second_buckets": 174,
+      "completed_midpoint_changes": 0,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 130,
+        "VOLATILITY_NOT_POSITIVE": 5004
+      }
+    }
+  ],
+  "latest_run": {
+    "receipt_sha256": "464eaebe84f1d1fb8bd8365314b0c2f9c28a6b3092f0b17a285b9815cee81bea",
+    "runner_exit_code": 1,
+    "orders_submitted": 3,
+    "orders_accepted": 0,
+    "orders_filled": 0,
+    "submitted_symbols": [
+      "CLUSDT",
+      "BZUSDT",
+      "XAGUSDT"
+    ],
+    "rejections": {
+      "Binance -2019 Margin is insufficient": 3
+    },
+    "portfolio_admission_reached": [
+      "CLUSDT",
+      "BZUSDT",
+      "XAGUSDT"
+    ],
+    "global_cache_residual": {
+      "inflight_orders": [],
+      "open_orders": [
+        {
+          "client_order_id": "O-20261011-051751-001-001-5",
+          "instrument_id": "LTCUSDT-PERP.BINANCE"
+        }
+      ],
+      "open_positions": [],
+      "per_symbol_clean": {
+        "AAPLUSDT": true,
+        "AMZNUSDT": true,
+        "ASMLUSDT": true,
+        "BYDUSDT": true,
+        "BZUSDT": true,
+        "CLUSDT": true,
+        "EWJUSDT": true,
+        "EWTUSDT": true,
+        "GOOGLUSDT": true,
+        "HK0700USDT": true,
+        "HK0992USDT": true,
+        "HK1810USDT": true,
+        "HYUNDAIUSDT": true,
+        "IWMUSDT": true,
+        "JPMUSDT": true,
+        "KODEX200USDT": true,
+        "METAUSDT": true,
+        "MSFTUSDT": true,
+        "NAVERUSDT": true,
+        "NVDAUSDT": true,
+        "QQQUSDT": true,
+        "SAMSUNGUSDT": true,
+        "SKHYNIXUSDT": true,
+        "SONYUSDT": true,
+        "SPYUSDT": true,
+        "STXXUSDT": true,
+        "TSLAUSDT": true,
+        "TSMUSDT": true,
+        "XAGUSDT": true,
+        "XAUUSDT": true
+      },
+      "snapshot_at_ns": 1791728642362555118
+    },
+    "scoped_readback_status": "PASS_TESTNET_NATIVE_REMOTE_READBACK",
+    "remote_zero_verified": true,
+    "trading_enabled_after_run": false
+  },
+  "stop_contradiction": "30 configured symbols are CLEAN; global cache snapshot has one historical LTCUSDT-PERP.BINANCE open order outside configured cohort. NT cancel returned Binance -2011 Unknown order sent; stop remains fail-closed.",
+  "files": {
+    "latest_order_receipt": "/root/lattice-native-integration/runtime/production-tradfi-gates-20261011/order.receipt.json",
+    "latest_order_stdout": "/root/lattice-native-integration/runtime/production-tradfi-gates-20261011/order.stdout.log",
+    "preflight_stdout": "/root/lattice-native-integration/runtime/production-tradfi-gates-20261011/nt.stdout.log"
+  },
+  "latest_per_symbol": [
+    {
+      "symbol": "AAPLUSDT",
+      "trade_count": 26,
+      "trade_volume": "19.51",
+      "completed_buckets_replayed": 3,
+      "partial_bucket_volume": "1.59",
+      "quote_updates": 268,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "AMZNUSDT",
+      "trade_count": 16,
+      "trade_volume": "86.67",
+      "completed_buckets_replayed": 2,
+      "partial_bucket_volume": "2.18",
+      "quote_updates": 159,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "ASMLUSDT",
+      "trade_count": 1,
+      "trade_volume": "0.33",
+      "completed_buckets_replayed": 0,
+      "partial_bucket_volume": "0.33",
+      "quote_updates": 90,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "BYDUSDT",
+      "trade_count": 0,
+      "trade_volume": "0",
+      "completed_buckets_replayed": 0,
+      "partial_bucket_volume": "0",
+      "quote_updates": 6,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "BZUSDT",
+      "trade_count": 238,
+      "trade_volume": "10256.41",
+      "completed_buckets_replayed": 173,
+      "partial_bucket_volume": "3.00",
+      "quote_updates": 6035,
+      "order_events": [
+        {
+          "event": "entry_submit",
+          "post_only": true,
+          "price": "102.24000",
+          "quantity": "0.05",
+          "reduce_only": false,
+          "role": "BID_ENTRY",
+          "side": "BUY"
+        },
+        {
+          "client_order_id": "O-20261011-142126-001-001-2",
+          "event": "order_submitted"
+        },
+        {
+          "client_order_id": "O-20261011-142126-001-001-2",
+          "event": "order_rejected",
+          "reason": "submit-order-error: Binance error -2019: Margin is insufficient."
+        }
+      ],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "CLUSDT",
+      "trade_count": 393,
+      "trade_volume": "68352.30",
+      "completed_buckets_replayed": 287,
+      "partial_bucket_volume": "2.19",
+      "quote_updates": 8163,
+      "order_events": [
+        {
+          "event": "entry_submit",
+          "post_only": true,
+          "price": "90.91000",
+          "quantity": "0.06",
+          "reduce_only": false,
+          "role": "BID_ENTRY",
+          "side": "BUY"
+        },
+        {
+          "client_order_id": "O-20261011-142119-001-001-1",
+          "event": "order_submitted"
+        },
+        {
+          "client_order_id": "O-20261011-142119-001-001-1",
+          "event": "order_rejected",
+          "reason": "submit-order-error: Binance error -2019: Margin is insufficient."
+        }
+      ],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "EWJUSDT",
+      "trade_count": 0,
+      "trade_volume": "0",
+      "completed_buckets_replayed": 0,
+      "partial_bucket_volume": "0",
+      "quote_updates": 0,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "EWTUSDT",
+      "trade_count": 3,
+      "trade_volume": "161.12",
+      "completed_buckets_replayed": 1,
+      "partial_bucket_volume": "0.71",
+      "quote_updates": 126,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "GOOGLUSDT",
+      "trade_count": 43,
+      "trade_volume": "189.75",
+      "completed_buckets_replayed": 11,
+      "partial_bucket_volume": "2.37",
+      "quote_updates": 522,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "HK0700USDT",
+      "trade_count": 0,
+      "trade_volume": "0",
+      "completed_buckets_replayed": 0,
+      "partial_bucket_volume": "0",
+      "quote_updates": 23,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "HK0992USDT",
+      "trade_count": 0,
+      "trade_volume": "0",
+      "completed_buckets_replayed": 0,
+      "partial_bucket_volume": "0",
+      "quote_updates": 0,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "HK1810USDT",
+      "trade_count": 3,
+      "trade_volume": "42.20",
+      "completed_buckets_replayed": 1,
+      "partial_bucket_volume": "2.79",
+      "quote_updates": 17,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "HYUNDAIUSDT",
+      "trade_count": 0,
+      "trade_volume": "0",
+      "completed_buckets_replayed": 0,
+      "partial_bucket_volume": "0",
+      "quote_updates": 43,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "IWMUSDT",
+      "trade_count": 0,
+      "trade_volume": "0",
+      "completed_buckets_replayed": 0,
+      "partial_bucket_volume": "0",
+      "quote_updates": 3,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "JPMUSDT",
+      "trade_count": 3,
+      "trade_volume": "0.28",
+      "completed_buckets_replayed": 0,
+      "partial_bucket_volume": "0.28",
+      "quote_updates": 39,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "KODEX200USDT",
+      "trade_count": 0,
+      "trade_volume": "0",
+      "completed_buckets_replayed": 0,
+      "partial_bucket_volume": "0",
+      "quote_updates": 6,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "METAUSDT",
+      "trade_count": 5,
+      "trade_volume": "0.82",
+      "completed_buckets_replayed": 0,
+      "partial_bucket_volume": "0.82",
+      "quote_updates": 75,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "MSFTUSDT",
+      "trade_count": 0,
+      "trade_volume": "0",
+      "completed_buckets_replayed": 0,
+      "partial_bucket_volume": "0",
+      "quote_updates": 147,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "NAVERUSDT",
+      "trade_count": 9,
+      "trade_volume": "3.19",
+      "completed_buckets_replayed": 0,
+      "partial_bucket_volume": "3.19",
+      "quote_updates": 22,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "NVDAUSDT",
+      "trade_count": 29,
+      "trade_volume": "1283.40",
+      "completed_buckets_replayed": 13,
+      "partial_bucket_volume": "2.56",
+      "quote_updates": 729,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "QQQUSDT",
+      "trade_count": 27,
+      "trade_volume": "35.15",
+      "completed_buckets_replayed": 5,
+      "partial_bucket_volume": "0.56",
+      "quote_updates": 341,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "SAMSUNGUSDT",
+      "trade_count": 3,
+      "trade_volume": "3.08",
+      "completed_buckets_replayed": 0,
+      "partial_bucket_volume": "3.08",
+      "quote_updates": 42,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "SKHYNIXUSDT",
+      "trade_count": 15,
+      "trade_volume": "3.19",
+      "completed_buckets_replayed": 0,
+      "partial_bucket_volume": "3.19",
+      "quote_updates": 1046,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "SONYUSDT",
+      "trade_count": 0,
+      "trade_volume": "0",
+      "completed_buckets_replayed": 0,
+      "partial_bucket_volume": "0",
+      "quote_updates": 0,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "SPYUSDT",
+      "trade_count": 4,
+      "trade_volume": "0.07",
+      "completed_buckets_replayed": 0,
+      "partial_bucket_volume": "0.07",
+      "quote_updates": 260,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "STXXUSDT",
+      "trade_count": 0,
+      "trade_volume": "0",
+      "completed_buckets_replayed": 0,
+      "partial_bucket_volume": "0",
+      "quote_updates": 23,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "TSLAUSDT",
+      "trade_count": 10,
+      "trade_volume": "11.19",
+      "completed_buckets_replayed": 1,
+      "partial_bucket_volume": "2.24",
+      "quote_updates": 119,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "TSMUSDT",
+      "trade_count": 8,
+      "trade_volume": "10.64",
+      "completed_buckets_replayed": 1,
+      "partial_bucket_volume": "0.22",
+      "quote_updates": 71,
+      "order_events": [],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "XAGUSDT",
+      "trade_count": 129,
+      "trade_volume": "15999.233",
+      "completed_buckets_replayed": 89,
+      "partial_bucket_volume": "4.877",
+      "quote_updates": 1926,
+      "order_events": [
+        {
+          "event": "entry_submit",
+          "post_only": true,
+          "price": "60.8400",
+          "quantity": "0.083",
+          "reduce_only": false,
+          "role": "BID_ENTRY",
+          "side": "BUY"
+        },
+        {
+          "client_order_id": "O-20261011-142317-001-001-3",
+          "event": "order_submitted"
+        },
+        {
+          "client_order_id": "O-20261011-142317-001-001-3",
+          "event": "order_rejected",
+          "reason": "submit-order-error: Binance error -2019: Margin is insufficient."
+        }
+      ],
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "XAUUSDT",
+      "trade_count": 141,
+      "trade_volume": "285.117",
+      "completed_buckets_replayed": 14,
+      "partial_bucket_volume": "4.978",
+      "quote_updates": 4935,
+      "order_events": [],
+      "readback": "CLEAN"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "project": "Lattice Native Integration",
+  "phase": "P8_PAPER_SHADOW_ATTRIBUTION_WIRED_WITH_DATA_DEPENDENCY_NT_QUOTE_CALLBACK",
+  "current_revision": "7be1805c751f361309837227fec462a64719686c",
+  "exercised_code_revision": "acc5d3d27410da97355c04519cb335127ab9c158",
+  "active_task": "P8_paper_shadow_attribution",
+  "next_task": "P8_paper_shadow_nt_orderfilled_positionclosed_event_cohort",
+  "worktree": "P10_LOCAL_PREPARATION_CODE_COMMITTED; P8/P9_DEPENDENCIES_UNCHANGED",
+  "order_gate": "CLOSED",
+  "orders_submitted": 0,
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "source_manifest": "evidence/SOURCE-MANIFEST.json",
+  "task_matrix": "evidence/TASK-MATRIX.json",
+  "current_receipt": "evidence/P8-Paper-Shadow-Attribution-20261006-orderfilled-positionclosed-cohort.json",
+  "historical_receipts_preserved": [
+    "evidence/P8-Paper-Shadow-Attribution-20261006-runtime-cohort-final.json",
+    "evidence/P8-Paper-Shadow-Attribution-20261006-layered-final.json",
+    "evidence/P8-Paper-Shadow-Attribution-20261006-owner-boundary.json",
+    "evidence/P8-Paper-Shadow-Attribution-20261004-current-wire.json"
+  ],
+  "owner_layers": {
+    "markout_series": "SIM",
+    "spread_capture": "SIM",
+    "adverse_selection": "SIM",
+    "fee": "NT_RAW_FIELD (OrderFilled.commission)",
+    "realized_net": "NT_RAW_FIELD (Position.realized_pnl)",
+    "execution_deviation": "NT_DERIVED_OBSERVATION (OrderFilled.last_px - QuoteTick midpoint)"
+  },
+  "runtime_event_source": "NT_LIVENODE_DATA_CLIENT_STRATEGY_ON_QUOTE_CALLBACK",
+  "latest_observation": {
+    "receipt": "evidence/P8-Paper-Shadow-Attribution-20261006-orderfilled-positionclosed-cohort.json",
+    "status": "PARTIAL_COHORT_OBSERVATION_ONLY",
+    "runner_status": "PARTIAL_PASS_TESTNET_MAKER_NO_FILL",
+    "runner_exit_code": 2,
+    "orders_submitted": 1,
+    "orderfilled_observed": false,
+    "positionclosed_observed": false,
+    "independent_readback_terminal_clean": true
+  },
+  "known_boundaries": [
+    "SIM fee/execution-deviation/realized-net owner gaps remain diagnostic and are not treated as blockers for the layered owner receipt.",
+    "Fresh bounded NT LiveNode/DataClient/Strategy callback run exercised QuoteTick delivery through the P8 bridge; no OrderFilled or PositionClosed event occurred, so fee, realized_net, and execution deviation remain NOT_APPLICABLE_NO_FILL.",
+    "No Testnet or Production attribution evidence is claimed; order gate remains CLOSED and Production remains NOT_READY.",
+    "V4 native microprice source/API remains BLOCKED_NATIVE_SOURCE_API; no self-implementation permitted.",
+    "P10 local preparation exercised at 7be1805c751f361309837227fec462a64719686c; formal P10 remains PENDING, full release and Production NOT_READY. P8 exercised_code_revision remains its historical value, not rebound."
+  ],
+  "p10_local_preparation": {
+    "status": "PASS_LOCAL_PREPARATION_ONLY",
+    "receipt": "evidence/P10-Local-Release-Ops-Preparation-20261006.json",
+    "exercised_code_revision": "7be1805c751f361309837227fec462a64719686c",
+    "formal_p10_state": "PENDING",
+    "full_release_baseline": "NOT_VERIFIED",
+    "testnet": "NOT_RUN",
+    "orders_submitted": 0,
+    "production_readiness": "NOT_READY",
+    "boundary": "Offline canonical run, local permission/watchdog/metrics contracts, default-off unit syntax and source-slot rollback only. No deployment, remote alert, production canary or phase advancement."
+  },
+  "latest_local_operations_receipt": "evidence/P10-Local-Release-Ops-Preparation-20261006.json",
+  "metadata_revision_resolution": "git log -1 --format=%H -- evidence/CHECKPOINT.json"
+}

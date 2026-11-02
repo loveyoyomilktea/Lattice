@@ -1,0 +1,408 @@
+[
+  {
+    "command": [
+      "cargo",
+      "test",
+      "--offline",
+      "--manifest-path",
+      "vendor/microstructure-sim/Cargo.toml",
+      "--target-dir",
+      "target",
+      "-j",
+      "1",
+      "-p",
+      "metrics-engine",
+      "--lib",
+      "horizons_mature_independently_exactly_once",
+      "--",
+      "--nocapture"
+    ],
+    "scope": "SIM metrics original crate, root target, debug, offline, single job",
+    "start": "2026-10-21T10:16:37.751054+00:00",
+    "end": "2026-10-21T10:17:19.873326+00:00",
+    "exit_code": 101,
+    "results": [
+      {
+        "passed": 0,
+        "failed": 1,
+        "ignored": 0,
+        "measured": 0,
+        "filtered": 2
+      }
+    ]
+  },
+  {
+    "command": [
+      "cargo",
+      "test",
+      "--offline",
+      "--manifest-path",
+      "vendor/microstructure-sim/Cargo.toml",
+      "--target-dir",
+      "target",
+      "-j",
+      "1",
+      "-p",
+      "metrics-engine",
+      "--lib",
+      "horizons_mature_independently_exactly_once",
+      "--",
+      "--nocapture"
+    ],
+    "scope": "SIM original metrics crate; root target; debug; offline; single job",
+    "start": "2026-10-21T10:18:02.944919+00:00",
+    "end": "2026-10-21T10:18:03.623534+00:00",
+    "exit_code": 0,
+    "results": [
+      {
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered": 2
+      }
+    ]
+  },
+  {
+    "command": [
+      "cargo",
+      "test",
+      "--offline",
+      "--manifest-path",
+      "vendor/microstructure-sim/Cargo.toml",
+      "--target-dir",
+      "target",
+      "-j",
+      "1",
+      "-p",
+      "metrics-engine",
+      "--lib",
+      "missing_quote_is_unavailable_and_cannot_be_backfilled",
+      "--",
+      "--nocapture"
+    ],
+    "scope": "SIM original metrics crate; root target; debug; offline; single job",
+    "start": "2026-10-21T10:18:23.411450+00:00",
+    "end": "2026-10-21T10:18:24.076681+00:00",
+    "exit_code": 101,
+    "results": [
+      {
+        "passed": 0,
+        "failed": 1,
+        "ignored": 0,
+        "measured": 0,
+        "filtered": 3
+      }
+    ]
+  },
+  {
+    "command": [
+      "cargo",
+      "test",
+      "--offline",
+      "--manifest-path",
+      "vendor/microstructure-sim/Cargo.toml",
+      "--target-dir",
+      "target",
+      "-j",
+      "1",
+      "-p",
+      "metrics-engine",
+      "--lib",
+      "missing_quote_is_unavailable_and_cannot_be_backfilled"
+    ],
+    "scope": "SIM original metrics crate; root target; debug; offline; single job",
+    "start": "2026-10-21T10:18:38.485124+00:00",
+    "end": "2026-10-21T10:18:39.005424+00:00",
+    "exit_code": 0,
+    "results": [
+      {
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered": 3
+      }
+    ]
+  },
+  {
+    "command": [
+      "cargo",
+      "test",
+      "--offline",
+      "--manifest-path",
+      "vendor/microstructure-sim/Cargo.toml",
+      "--target-dir",
+      "target",
+      "-j",
+      "1",
+      "-p",
+      "metrics-engine",
+      "--lib",
+      "pending_capacity_is_bounded"
+    ],
+    "scope": "SIM original metrics crate; root target; debug; offline; single job",
+    "start": "2026-10-21T10:18:59.333758+00:00",
+    "end": "2026-10-21T10:19:00.049494+00:00",
+    "exit_code": 101,
+    "results": [
+      {
+        "passed": 0,
+        "failed": 1,
+        "ignored": 0,
+        "measured": 0,
+        "filtered": 4
+      }
+    ]
+  },
+  {
+    "command": [
+      "cargo",
+      "test",
+      "--offline",
+      "--manifest-path",
+      "vendor/microstructure-sim/Cargo.toml",
+      "--target-dir",
+      "target",
+      "-j",
+      "1",
+      "-p",
+      "metrics-engine",
+      "--lib",
+      "pending_capacity_is_bounded"
+    ],
+    "scope": "SIM original metrics crate; root target; debug; offline; single job",
+    "start": "2026-10-21T10:19:13.064840+00:00",
+    "end": "2026-10-21T10:19:13.579924+00:00",
+    "exit_code": 0,
+    "results": [
+      {
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered": 4
+      }
+    ]
+  },
+  {
+    "command": [
+      "cargo",
+      "test",
+      "--offline",
+      "--manifest-path",
+      "vendor/microstructure-sim/Cargo.toml",
+      "--target-dir",
+      "target",
+      "-j",
+      "1",
+      "-p",
+      "metrics-engine",
+      "--lib",
+      "snapshot_exposes_unavailable_samples_and_capacity_rejection"
+    ],
+    "scope": "SIM original metrics crate; root target; debug; offline; single job",
+    "start": "2026-10-21T10:19:32.055480+00:00",
+    "end": "2026-10-21T10:19:33.097672+00:00",
+    "exit_code": 101,
+    "results": [
+      {
+        "passed": 0,
+        "failed": 1,
+        "ignored": 0,
+        "measured": 0,
+        "filtered": 5
+      }
+    ]
+  },
+  {
+    "command": [
+      "cargo",
+      "test",
+      "--offline",
+      "--manifest-path",
+      "vendor/microstructure-sim/Cargo.toml",
+      "--target-dir",
+      "target",
+      "-j",
+      "1",
+      "-p",
+      "metrics-engine",
+      "--lib",
+      "snapshot_exposes_unavailable_samples_and_capacity_rejection"
+    ],
+    "scope": "SIM original metrics crate; root target; debug; offline; single job",
+    "start": "2026-10-21T10:19:52.855671+00:00",
+    "end": "2026-10-21T10:19:53.803328+00:00",
+    "exit_code": 0,
+    "results": [
+      {
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered": 5
+      }
+    ]
+  },
+  {
+    "command": [
+      "cargo",
+      "test",
+      "--offline",
+      "--manifest-path",
+      "vendor/microstructure-sim/Cargo.toml",
+      "--target-dir",
+      "target",
+      "-j",
+      "1",
+      "-p",
+      "metrics-engine",
+      "--lib",
+      "retained_samples_and_queue_errors_are_bounded"
+    ],
+    "scope": "SIM original metrics crate; root target; debug; offline; single job",
+    "start": "2026-10-21T10:20:27.407510+00:00",
+    "end": "2026-10-21T10:20:28.168208+00:00",
+    "exit_code": 101,
+    "results": [
+      {
+        "passed": 0,
+        "failed": 1,
+        "ignored": 0,
+        "measured": 0,
+        "filtered": 6
+      }
+    ]
+  },
+  {
+    "command": [
+      "cargo",
+      "test",
+      "--offline",
+      "--manifest-path",
+      "vendor/microstructure-sim/Cargo.toml",
+      "--target-dir",
+      "target",
+      "-j",
+      "1",
+      "-p",
+      "metrics-engine",
+      "--lib",
+      "retained_samples_and_queue_errors_are_bounded"
+    ],
+    "scope": "SIM original metrics crate; root target; debug; offline; single job",
+    "start": "2026-10-21T10:20:44.535349+00:00",
+    "end": "2026-10-21T10:20:45.126951+00:00",
+    "exit_code": 0,
+    "results": [
+      {
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered": 6
+      }
+    ]
+  },
+  {
+    "command": [
+      "cargo",
+      "test",
+      "--offline",
+      "--manifest-path",
+      "vendor/microstructure-sim/Cargo.toml",
+      "--target-dir",
+      "target",
+      "-j",
+      "1",
+      "-p",
+      "metrics-engine",
+      "--lib",
+      "instrument_trackers_and_out_of_order_fills_are_isolated"
+    ],
+    "scope": "SIM original metrics crate; root target; debug; offline; single job",
+    "start": "2026-10-21T10:21:18.982905+00:00",
+    "end": "2026-10-21T10:21:19.839514+00:00",
+    "exit_code": 0,
+    "results": [
+      {
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered": 7
+      }
+    ]
+  },
+  {
+    "command": [
+      "cargo",
+      "test",
+      "--offline",
+      "--manifest-path",
+      "vendor/microstructure-sim/Cargo.toml",
+      "--target-dir",
+      "target",
+      "-j",
+      "1",
+      "-p",
+      "metrics-engine"
+    ],
+    "scope": "SIM original metrics crate; root target; debug; offline; single job",
+    "start": "2026-10-21T10:22:14.242518+00:00",
+    "end": "2026-10-21T10:22:16.206902+00:00",
+    "exit_code": 0,
+    "results": [
+      {
+        "passed": 8,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered": 0
+      },
+      {
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered": 0
+      }
+    ]
+  },
+  {
+    "command": [
+      "cargo",
+      "test",
+      "--offline",
+      "--manifest-path",
+      "vendor/microstructure-sim/Cargo.toml",
+      "--target-dir",
+      "target",
+      "-j",
+      "1",
+      "-p",
+      "metrics-engine"
+    ],
+    "scope": "SIM original metrics crate; root target; debug; offline; single job",
+    "start": "2026-10-21T10:22:37.479799+00:00",
+    "end": "2026-10-21T10:22:38.662012+00:00",
+    "exit_code": 0,
+    "results": [
+      {
+        "passed": 8,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered": 0
+      },
+      {
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered": 0
+      }
+    ]
+  }
+]

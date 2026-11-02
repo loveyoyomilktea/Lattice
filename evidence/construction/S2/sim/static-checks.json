@@ -1,0 +1,30 @@
+[
+  {
+    "command": [
+      "rustfmt",
+      "--check",
+      "--edition",
+      "2021",
+      "/root/lattice-native-integration/vendor/microstructure-sim/metrics/src/microstructure.rs"
+    ],
+    "start": "2026-10-21T10:23:17.519438+00:00",
+    "end": "2026-10-21T10:23:17.553389+00:00",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": [
+      "git",
+      "-C",
+      "/root/lattice-native-integration/vendor/microstructure-sim",
+      "diff",
+      "--check",
+      "--",
+      "metrics/src/microstructure.rs"
+    ],
+    "start": "2026-10-21T10:23:17.553408+00:00",
+    "end": "2026-10-21T10:23:17.556850+00:00",
+    "exit_code": 0,
+    "output": ""
+  }
+]

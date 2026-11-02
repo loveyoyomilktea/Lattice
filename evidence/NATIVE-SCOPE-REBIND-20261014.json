@@ -1,0 +1,52 @@
+{
+  "status": "PARTIAL_REBIND_FENCE_PROVEN_RETIREMENT_BLOCKED",
+  "code_revision": "6c681144fa73dafd20355bbde68f7405f961b096",
+  "native_revision": "90541bbfda8a5239e36ca0efad63e86346e9d2e7",
+  "runner_exit_code": 1,
+  "orders_submitted": 0,
+  "execution_client": true,
+  "errors": [
+    "membership interrupted by stop or deadline"
+  ],
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "acceptance": {
+    "native_scope_rebind_fence_live": true,
+    "callbacks_consumed": true,
+    "post_add_retirement_completed": false,
+    "independent_remote_zero_verified": true
+  },
+  "verification": {
+    "native_node_tests": "277 passed",
+    "python_tests": "667 passed,47 subtests passed",
+    "wheel_build_exit": 0,
+    "wheel_build_count": 1,
+    "exact_loaded_rebind_version": 1,
+    "readonly_cold_start_exit": 0,
+    "readonly_cold_start_external_timeout": false,
+    "gate_restored_false": true
+  },
+  "artifacts": {
+    "wheel": "/root/lattice-native-integration/runtime/nt-source-p9/dist-canonical/nautilus_trader-2.0.0rc4-cp312-cp312-manylinux_2_39_x86_64.whl",
+    "wheel_sha256": "cff6b32f3a5ece98afe55f6931da2b7f9cae15edce9541fb7cf206753a26f81e",
+    "native": "/root/lattice-native-integration/.venv-nt-wheel/lib/python3.12/site-packages/nautilus_trader/_libnautilus.cpython-312-x86_64-linux-gnu.so",
+    "native_sha256": "efd96587b7462a528e9a8a6b2c322d9b3db157204a93adba9a97629e77b0d554",
+    "native_size": 248720136,
+    "source_revision": "90541bbfda8a5239e36ca0efad63e86346e9d2e7"
+  },
+  "retirement_remaining_barriers": [
+    "owner_admission_command_fence",
+    "monotonic_proof_expiry",
+    "execution_ingress_barrier"
+  ],
+  "scenarios": {
+    "S1": "independent volatility/signal warmup unchanged",
+    "S2": "true add Active completed epoch3; entry/fill not observed",
+    "S3": "Recovery-first remove completed; post-add remove fence passed but retirement BLOCKED",
+    "S4": "NOT_EXERCISED no true position",
+    "S5": "readonly recovery zero-position autonomous exit0 proved before wheel; latest native run startup succeeded"
+  },
+  "evidence_dir": "/root/lattice-native-integration/runtime/native-rebind",
+  "disk": "authorized target/debug19GiB removed; release13GiB preserved; remaining approx22GiB",
+  "provenance_correction": "old baseline source/hash stale; loaded baseline updated to actual verified artifact; historical identity retained"
+}

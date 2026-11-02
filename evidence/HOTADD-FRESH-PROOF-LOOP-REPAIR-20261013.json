@@ -1,0 +1,60 @@
+{
+  "status": "LOCAL_FIX_PASS_PRODUCTION_REVALIDATION_BLOCKED",
+  "code_revision": "2d7f584",
+  "runner_exit_code": 1,
+  "orders_submitted": 0,
+  "execution_client": false,
+  "acceptance": {
+    "no_running_loop_root_cause_located": true,
+    "local_scheduling_regression_passed": true,
+    "hot_add_active_observed": false,
+    "entry_permit_open_observed": false
+  },
+  "errors": [
+    "canonical startup: recovery historical member identity mismatch"
+  ],
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "root_cause": {
+    "location": "app/lattice_live.py _request_membership_readiness (original line 3764)",
+    "caller": "native Clock -> membership progression -> _activate_ready_membership",
+    "thread": "LiveNode.run current owner thread, Tokio block_on; no Python asyncio running loop",
+    "failure_before": "native_handle.request_entry_preflight"
+  },
+  "change": "Single worker executes bounded asyncio native status/risk queries; owner callback alone consumes facts, requests native scope proof and activates membership. No vendor/wire/config schema changes.",
+  "verification": {
+    "red": "1 failed with exact RuntimeError: no running event loop",
+    "targeted_green": "23 passed",
+    "full_green": "643 passed, 47 subtests passed",
+    "initial_full_failure": "5 finalization fixture failures due to missing executor; retained /tmp/lattice-hotadd-loop-tests.log",
+    "preflight_exit_code": 0,
+    "independent_final_exit_code": 0,
+    "independent_final_scope_count": 31,
+    "independent_final_remote_zero_verified": true,
+    "trading_enabled_restored_false": true
+  },
+  "recovery_blocker": {
+    "manifest_version": 59,
+    "symbol": "ETHUSDT",
+    "persisted_state": "Cold",
+    "historical_identity": {},
+    "router_epoch": null,
+    "router_instrument_mapping_present": false,
+    "old_g1_memory_state": "Warming",
+    "redis_modified_by_this_task": false
+  },
+  "scenarios": {
+    "S1": "PARTIAL_HISTORICAL: SPY/QQQ Active; VPIN warmup independent blocker, unchanged",
+    "S2": "BLOCKED: local scheduling fixed; startup recovery gate prevents hot-add revalidation; Active/permit/entry NOT_EXERCISED",
+    "S3": "NOT_RUN: requires recovery gate repaired and S2 validation",
+    "S4": "NOT_EXERCISED: requires real fill; no forced fill or retry",
+    "S5": "FAIL_CLOSED: actual cold startup rejected incomplete ETH durable identity"
+  },
+  "logs": [
+    "/tmp/lattice-hotadd-loop-production.log",
+    "/tmp/lattice-hotadd-loop-preflight.log",
+    "/tmp/lattice-hotadd-loop-final-independent.log",
+    "/tmp/lattice-hotadd-loop-manifest-audit.log",
+    "/tmp/lattice-hotadd-loop-tests-green.log"
+  ]
+}

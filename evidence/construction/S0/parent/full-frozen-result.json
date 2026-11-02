@@ -1,0 +1,8 @@
+{
+  "exit_code": 0,
+  "passed": 1431,
+  "subtests_passed": 241,
+  "elapsed_seconds": 169.04,
+  "claim": "LOCAL_ONLY_CANDIDATE_BEFORE_REVIEW_FIXES",
+  "log": "full-frozen.log"
+}

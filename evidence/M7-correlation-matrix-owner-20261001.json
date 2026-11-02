@@ -1,0 +1,58 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "M7_native_correlation_matrix_owner_research",
+  "status": "PASS_LOCAL_CURRENT_REVISION",
+  "code_revision": "c17a6218697a0f6d7683a747a81d65e1ca446159",
+  "runner_exit_code": 0,
+  "environment": "LOCAL_CORRELATION_MATRIX_RESEARCH",
+  "owner": "market_maker_rs::risk::CorrelationMatrix",
+  "caller": "app/lattice_live.py --run-correlation-matrix-research -> lattice_py.vendor_correlation_matrix_py -> lattice-adapter::vendor_correlation_matrix",
+  "orders_submitted": 0,
+  "execution_client": false,
+  "acceptance": {
+    "native_correlation_owner_called": true,
+    "canonical_correlation_research_caller_wired": true,
+    "matrix_valid": true,
+    "correlation_semantics": true,
+    "invalid_input_fail_closed": true,
+    "default_quote_impact": false,
+    "orders_enabled": false
+  },
+  "correlation_matrix": {
+    "correlation": 0.5,
+    "matrix_valid": true,
+    "native_owner": "market_maker_rs::risk::CorrelationMatrix",
+    "default_quote_impact": false
+  },
+  "native_source": {
+    "name": "market-maker-rs",
+    "revision": "36899f3e910997400bc95c3a8f3606776c002fbe",
+    "api": "vendor/market-maker-rs/src/risk/portfolio.rs::CorrelationMatrix",
+    "semantic_contract": "validated symmetric asset correlation storage and lookup",
+    "portfolio_budget_admission_owner": false
+  },
+  "release_artifact": {
+    "path": "target/release/lattice_py.so",
+    "sha256": "12b8b41c4eff64440353db0e38a7fb05af7073efc8cb035783d1c300d60ace4d",
+    "exported_symbol": "vendor_correlation_matrix_py"
+  },
+  "local_gates": {
+    "red_subprocess_exit_code": 2,
+    "targeted_python_test_exit_code": 0,
+    "targeted_python_tests_passed": 1,
+    "python_tests_exit_code": 0,
+    "python_tests_passed": 14,
+    "python_compileall_exit_code": 0,
+    "rust_workspace_tests_exit_code": 0,
+    "cargo_clippy_workspace_all_targets_exit_code": 0,
+    "cargo_fmt_project_crates_exit_code": 0,
+    "self_containment_guard_exit_code": 0,
+    "git_diff_check_exit_code": 0
+  },
+  "errors": [],
+  "evidence_boundary": "Local pinned MMRS CorrelationMatrix owner/parity research only. Correlation observation is separate from portfolio budget/admission and does not alter default quotes/orders. No Testnet, profitability, or Production evidence.",
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "credentials_used": false,
+  "next_task": "M8_MultiUnderlyingManager"
+}

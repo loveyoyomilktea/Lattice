@@ -1,0 +1,40 @@
+{
+  "vendor_base": "9a34c92e8db532a0f463a76c0d65580ea8a4881a",
+  "vendor_revision": "8380258e20f8e4f2ba4840e2b823376589551b5d",
+  "patch_path": "docs/nt-native-readback/nautilus-native-readback.patch",
+  "patch_sha256": "ce66c44ff831ead5e7243c98e2ad818d652ee5fb3964fa3afdb7b69b783be449",
+  "files": [
+    "crates/adapters/binance/src/futures/execution.rs",
+    "crates/adapters/binance/tests/futures/exec_client.rs",
+    "crates/common/src/clients/execution.rs",
+    "crates/execution/src/client/mod.rs",
+    "crates/execution/src/engine/mod.rs",
+    "crates/live/src/execution/client.rs",
+    "crates/live/src/execution/manager.rs",
+    "crates/live/src/node/mod.rs",
+    "crates/live/src/node/state.rs",
+    "crates/live/src/python/node.rs",
+    "crates/model/src/reports/mass_status.rs"
+  ],
+  "restored_draft": "21999f06df0a12a650facb38df481d8b157480f0",
+  "canonical_wheel": {
+    "path": "/root/lattice-native-integration/runtime/nt-source-p9/dist-canonical/nautilus_trader-2.0.0rc4-cp312-cp312-manylinux_2_39_x86_64.whl",
+    "build_path": "/root/lattice-native-integration/runtime/readback-capability-20261009/dist-canonical/nautilus_trader-2.0.0rc4-cp312-cp312-manylinux_2_39_x86_64.whl",
+    "sha256": "f159c629211b4b1ec1d0dec32035a751492eed8cebee8bb0eccf9832118995df",
+    "build_exit_code": 0,
+    "install_exit_code": 0
+  },
+  "loaded_runtime": {
+    "detached_snapshot": true,
+    "entry_preflight_receipts_callable": true,
+    "module_path": "/root/lattice-native-integration/.venv-nt-wheel/lib/python3.12/site-packages/nautilus_trader/_libnautilus.cpython-312-x86_64-linux-gnu.so",
+    "module_sha256": "4d3bfa94cbbf58ad3c6460c80c5570d31cae27460de5a5e9e197dd005103ab56",
+    "orders_submitted": 0,
+    "reconciliation_receipts_callable": true,
+    "status": "PASS_LOCAL_CANONICAL_WHEEL_SURFACE",
+    "testnet": "NOT_RUN"
+  },
+  "receipt": "evidence/NT-Native-Readback-Capability-20261009.json",
+  "e2e": "NOT_RUN",
+  "artifacts_rolled_back": false
+}

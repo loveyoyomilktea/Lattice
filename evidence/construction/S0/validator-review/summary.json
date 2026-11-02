@@ -1,0 +1,65 @@
+{
+  "scope": "S0 offline receipt schema only; no native/venue provenance claim",
+  "interpreter": ".venv-py312/bin/python",
+  "cycles": [
+    {
+      "review": 3,
+      "selection": "review_action",
+      "red": {
+        "failed": 3,
+        "passed": 2,
+        "exit_code": 1
+      },
+      "green": {
+        "passed": 5,
+        "exit_code": 0
+      }
+    },
+    {
+      "review": 4,
+      "selection": "review_request",
+      "red": {
+        "failed": 8,
+        "passed": 7,
+        "exit_code": 1
+      },
+      "green": {
+        "passed": 15,
+        "exit_code": 0
+      }
+    },
+    {
+      "review": 5,
+      "selection": "review_predicate or review_q1",
+      "red": {
+        "failed": 4,
+        "passed": 3,
+        "exit_code": 1
+      },
+      "green": {
+        "passed": 7,
+        "exit_code": 0
+      }
+    }
+  ],
+  "focused": {
+    "command": ".venv-py312/bin/python -m pytest tests/test_construction_receipts.py -q",
+    "passed": 95,
+    "exit_code": 0
+  },
+  "semantics": [
+    "cancel_owned canonical; Q2 excludes target_update",
+    "new risk starts strictly before earliest withdrawal; already-inflight spans allowed until bounded end",
+    "all request spans bounded by min(expiry, optional OPEN_REQUESTED snapshot cleanup_deadline, RESTORED_CLOSED); no starts at closure",
+    "lease span capped at 86400 seconds from OPEN_REQUESTED",
+    "VENUE predicate name equals event kind; order_submitted never proves venue predicate",
+    "Q1 NATIVE predicate requires read action name matching request action"
+  ],
+  "restrictions_observed": [
+    "no commit",
+    "no native build",
+    "no network",
+    "no full suite"
+  ],
+  "initial_environment_issue": "bare python absent and python3/default .venv lacked pytest; existing .venv-py312 used without install"
+}

@@ -1,0 +1,419 @@
+diff --git a/metrics/src/microstructure.rs b/metrics/src/microstructure.rs
+index 03632c5..0486112 100644
+--- a/metrics/src/microstructure.rs
++++ b/metrics/src/microstructure.rs
+@@ -1,8 +1,164 @@
+ //! Market microstructure quality metrics.
+ 
+-use orderbook_core::types::{Price, Quantity, Side, OrderId};
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn missing_quote_is_unavailable_and_cannot_be_backfilled() {
++        let mut tracker = MicrostructureTracker::new();
++        tracker.on_fill(0, 99.0, 1.0, Side::Bid, 100.0, 2.0);
++        tracker.resolve_markouts(1_000_000_000, f64::NAN);
++        tracker.resolve_markouts(2_000_000_000, 101.0);
++        assert!(
++            tracker.markout_1s.is_empty(),
++            "missing quote must not create a sample"
++        );
++    }
++
++    #[test]
++    fn pending_capacity_is_bounded() {
++        let mut tracker = MicrostructureTracker::new();
++        for _ in 0..10_001 {
++            tracker.on_fill(0, 99.0, 1.0, Side::Bid, 100.0, 2.0);
++        }
++        assert!(tracker.pending_markouts.len() <= 10_000);
++    }
++
++    #[test]
++    fn snapshot_exposes_unavailable_samples_and_capacity_rejection() {
++        let mut tracker = MicrostructureTracker::new();
++        for _ in 0..10_001 {
++            tracker.on_fill(0, 99.0, 1.0, Side::Bid, 100.0, 2.0);
++        }
++        tracker.resolve_markouts(300_000_000_000, f64::NAN);
++        let wire = serde_json::to_value(tracker.snapshot()).unwrap();
++        assert_eq!(
++            wire["markout_sample_counts"],
++            serde_json::json!([0, 0, 0, 0])
++        );
++        assert_eq!(
++            wire["markout_unavailable_counts"],
++            serde_json::json!([10000, 10000, 10000, 10000])
++        );
++        assert_eq!(
++            wire["markout_values"],
++            serde_json::json!([null, null, null, null])
++        );
++        assert_eq!(wire["markout_capacity_rejections"], 1);
++    }
++
++    #[test]
++    fn retained_samples_and_queue_errors_are_bounded() {
++        let mut tracker = MicrostructureTracker::new();
++        for _ in 0..10_001 {
++            tracker.on_fill(0, 99.0, 1.0, Side::Bid, 100.0, 2.0);
++            tracker.resolve_markouts(300_000_000_000, 99.0);
++            tracker.on_queue_estimate(2.0, 1.0);
++        }
++        assert!(tracker.markout_1s.len() <= 10_000);
++        assert!(tracker.markout_5s.len() <= 10_000);
++        assert!(tracker.markout_30s.len() <= 10_000);
++        assert!(tracker.markout_5min.len() <= 10_000);
++        assert!(tracker.queue_est_errors.len() <= 10_000);
++        assert_eq!(tracker.snapshot().markout_sample_counts, [10_000; 4]);
++        assert_eq!(tracker.snapshot().markout_values, [Some(1.0); 4]);
++        assert_eq!(tracker.snapshot().queue_accuracy_rmse, 1.0);
++        assert_eq!(tracker.snapshot().pnl_adverse_selection, 10_001.0);
++    }
++
++    #[test]
++    fn instrument_trackers_and_out_of_order_fills_are_isolated() {
++        let mut a = MicrostructureTracker::new();
++        let mut b = MicrostructureTracker::new();
++        a.on_fill(10_000_000_000, 99.0, 1.0, Side::Bid, 100.0, 2.0);
++        a.on_fill(0, 99.0, 1.0, Side::Bid, 100.0, 2.0);
++        b.on_fill(0, 201.0, 3.0, Side::Ask, 200.0, 2.0);
++        a.resolve_markouts(999_999_999, 99.0);
++        assert_eq!(a.snapshot().markout_sample_counts, [0; 4]);
++        a.resolve_markouts(1_000_000_000, 99.0);
++        assert_eq!(a.snapshot().markout_values[0], Some(1.0));
++        assert_eq!(b.snapshot().markout_values, [None; 4]);
++        b.resolve_markouts(1_000_000_000, 202.0);
++        assert_eq!(b.snapshot().markout_values[0], Some(6.0));
++        assert_eq!(a.snapshot().markout_values[0], Some(1.0));
++    }
++
++    #[test]
++    fn horizons_mature_independently_exactly_once() {
++        let mut tracker = MicrostructureTracker::new();
++        tracker.on_fill(0, 99.0, 2.0, Side::Bid, 100.0, 2.0);
++        for (seconds, mid, expected) in [
++            (1, 99.0, [1, 0, 0, 0]),
++            (5, 98.0, [1, 1, 0, 0]),
++            (30, 97.0, [1, 1, 1, 0]),
++            (300, 96.0, [1, 1, 1, 1]),
++        ] {
++            tracker.resolve_markouts(seconds * 1_000_000_000, mid);
++            tracker.resolve_markouts(seconds * 1_000_000_000, mid);
++            assert_eq!(
++                [
++                    tracker.markout_1s.len(),
++                    tracker.markout_5s.len(),
++                    tracker.markout_30s.len(),
++                    tracker.markout_5min.len()
++                ],
++                expected
++            );
++        }
++        let snapshot = tracker.snapshot();
++        assert_eq!(
++            [
++                snapshot.markout_1s,
++                snapshot.markout_5s,
++                snapshot.markout_30s,
++                snapshot.markout_5min
++            ],
++            [2.0, 4.0, 6.0, 8.0]
++        );
++        assert_eq!(snapshot.pnl_adverse_selection, 8.0);
++        assert!(tracker.pending_markouts.is_empty());
++    }
++}
++
++use orderbook_core::types::Side;
+ use serde::{Deserialize, Serialize};
+-use std::collections::{HashMap, VecDeque};
++use std::collections::VecDeque;
++
++const CAPACITY: usize = 10_000;
++
++/// Fixed-memory rolling statistics; updates and snapshot averages are O(1).
++#[derive(Default)]
++struct Samples {
++    values: VecDeque<f64>,
++    sum: f64,
++}
++
++impl Samples {
++    fn new() -> Self {
++        Self::default()
++    }
++    fn push(&mut self, value: f64) {
++        if self.values.len() == CAPACITY {
++            self.sum -= self.values.pop_front().unwrap();
++        }
++        self.values.push_back(value);
++        self.sum += value;
++    }
++    fn len(&self) -> usize {
++        self.values.len()
++    }
++    fn is_empty(&self) -> bool {
++        self.values.is_empty()
++    }
++    fn average(&self) -> f64 {
++        if self.is_empty() {
++            0.0
++        } else {
++            self.sum / self.len() as f64
++        }
++    }
++}
+ 
+ #[derive(Debug, Clone, Serialize, Deserialize)]
+ pub struct MicrostructureSnapshot {
+@@ -11,6 +167,11 @@ pub struct MicrostructureSnapshot {
+     pub quoted_spread: f64,
+     pub price_improvement_rate: f64,
+     pub queue_accuracy_rmse: f64,
++    /// Horizon order: 1s, 5s, 30s, 300s. None means no usable sample.
++    pub markout_values: [Option<f64>; 4],
++    pub markout_sample_counts: [u64; 4],
++    pub markout_unavailable_counts: [u64; 4],
++    pub markout_capacity_rejections: u64,
+     pub markout_1s: f64,
+     pub markout_5s: f64,
+     pub markout_30s: f64,
+@@ -20,62 +181,70 @@ pub struct MicrostructureSnapshot {
+     pub pnl_adverse_selection: f64,
+ }
+ 
+-struct FillRecord {
+-    timestamp_ns: u64,
+-    price: f64,
+-    quantity: f64,
+-    side: Side,
+-    mid_at_fill: f64,
+-    quoted_spread_at_fill: f64,
+-}
+-
+ struct MarkoutRecord {
+-    fill_price: f64,
++    resolved: [bool; 4],
+     fill_side: Side,
+     fill_qty: f64,
+     mid_at_fill: f64,
+ }
+ 
++/// One instrument per instance. The caller must route only that instrument's fills
++/// and fresh quotes here; no instrument identity is inferred from prices.
+ pub struct MicrostructureTracker {
+     quotes_placed: u64,
+     fills_received: u64,
+     effective_spread_sum: f64,
+     quoted_spread_sum: f64,
+     price_improvements: u64,
+-    queue_est_errors: Vec<f64>,
++    queue_est_errors: Samples,
++    markout_unavailable_counts: [u64; 4],
++    markout_capacity_rejections: u64,
+     // Markout tracking
+     pending_markouts: VecDeque<(u64, MarkoutRecord)>,
+-    markout_1s: Vec<f64>,
+-    markout_5s: Vec<f64>,
+-    markout_30s: Vec<f64>,
+-    markout_5min: Vec<f64>,
++    markout_1s: Samples,
++    markout_5s: Samples,
++    markout_30s: Samples,
++    markout_5min: Samples,
+     // PnL attribution
+     spread_capture_pnl: f64,
+     inventory_pnl: f64,
+     adverse_selection_pnl: f64,
+-    // Recent fills for markout resolution
+-    recent_fills: VecDeque<FillRecord>,
+ }
+ 
+ impl MicrostructureTracker {
+     pub fn new() -> Self {
+         Self {
+-            quotes_placed: 0, fills_received: 0,
+-            effective_spread_sum: 0.0, quoted_spread_sum: 0.0,
+-            price_improvements: 0, queue_est_errors: Vec::new(),
++            quotes_placed: 0,
++            fills_received: 0,
++            effective_spread_sum: 0.0,
++            quoted_spread_sum: 0.0,
++            price_improvements: 0,
++            queue_est_errors: Samples::new(),
++            markout_unavailable_counts: [0; 4],
++            markout_capacity_rejections: 0,
+             pending_markouts: VecDeque::new(),
+-            markout_1s: Vec::new(), markout_5s: Vec::new(),
+-            markout_30s: Vec::new(), markout_5min: Vec::new(),
+-            spread_capture_pnl: 0.0, inventory_pnl: 0.0,
+-            adverse_selection_pnl: 0.0, recent_fills: VecDeque::new(),
++            markout_1s: Samples::new(),
++            markout_5s: Samples::new(),
++            markout_30s: Samples::new(),
++            markout_5min: Samples::new(),
++            spread_capture_pnl: 0.0,
++            inventory_pnl: 0.0,
++            adverse_selection_pnl: 0.0,
+         }
+     }
+ 
+-    pub fn on_quote_placed(&mut self) { self.quotes_placed += 1; }
++    pub fn on_quote_placed(&mut self) {
++        self.quotes_placed += 1;
++    }
+ 
+     pub fn on_fill(
+-        &mut self, timestamp_ns: u64, price: f64, quantity: f64,
+-        side: Side, mid_price: f64, quoted_spread: f64,
++        &mut self,
++        timestamp_ns: u64,
++        price: f64,
++        quantity: f64,
++        side: Side,
++        mid_price: f64,
++        quoted_spread: f64,
+     ) {
+         self.fills_received += 1;
+ 
+@@ -87,47 +256,74 @@ impl MicrostructureTracker {
+         self.quoted_spread_sum += quoted_spread;
+ 
+         let expected_half = quoted_spread / 2.0;
+-        if effective_half_spread < expected_half { self.price_improvements += 1; }
++        if effective_half_spread < expected_half {
++            self.price_improvements += 1;
++        }
+ 
+         // Spread capture = half_spread * qty (maker's edge)
+         self.spread_capture_pnl += effective_half_spread * quantity;
+ 
+         // Queue for markout computation
+-        self.pending_markouts.push_back((timestamp_ns, MarkoutRecord {
+-            fill_price: price, fill_side: side, fill_qty: quantity, mid_at_fill: mid_price,
+-        }));
+-
+-        self.recent_fills.push_back(FillRecord {
+-            timestamp_ns, price, quantity, side,
+-            mid_at_fill: mid_price, quoted_spread_at_fill: quoted_spread,
+-        });
+-        while self.recent_fills.len() > 10000 { self.recent_fills.pop_front(); }
++        if self.pending_markouts.len() < CAPACITY {
++            self.pending_markouts.push_back((
++                timestamp_ns,
++                MarkoutRecord {
++                    resolved: [false; 4],
++                    fill_side: side,
++                    fill_qty: quantity,
++                    mid_at_fill: mid_price,
++                },
++            ));
++        } else {
++            self.markout_capacity_rejections += 1;
++        }
+     }
+ 
+-    /// Call periodically with current mid to resolve markouts.
++    /// Resolve each horizon once at the first evaluation at/after its deadline.
++    /// Call on a timer even without a quote, passing NaN for missing/stale/gapped
++    /// quotes. Such a horizon becomes unavailable and cannot be backfilled.
++    /// This legacy entry point cannot infer quote freshness from a bare price.
+     pub fn resolve_markouts(&mut self, current_time_ns: u64, current_mid: f64) {
+-        while let Some(&(ts, _)) = self.pending_markouts.front() {
+-            let age_ns = current_time_ns.saturating_sub(ts);
+-            let age_secs = age_ns as f64 / 1e9;
+-
+-            if age_secs < 1.0 { break; }
+-
+-            let (_, record) = self.pending_markouts.pop_front().unwrap();
++        for (ts, record) in &mut self.pending_markouts {
++            let age_ns = current_time_ns.saturating_sub(*ts);
+             let mid_move = current_mid - record.mid_at_fill;
+             let signed_move = match record.fill_side {
+-                Side::Bid => -mid_move,  // Bought: adverse if price drops
+-                Side::Ask => mid_move,   // Sold: adverse if price rises
+-            };
+-
+-            if age_secs >= 1.0 { self.markout_1s.push(signed_move * record.fill_qty); }
+-            if age_secs >= 5.0 { self.markout_5s.push(signed_move * record.fill_qty); }
+-            if age_secs >= 30.0 { self.markout_30s.push(signed_move * record.fill_qty); }
+-            if age_secs >= 300.0 {
+-                self.markout_5min.push(signed_move * record.fill_qty);
+-                let adverse = signed_move * record.fill_qty;
+-                self.adverse_selection_pnl += adverse;
++                Side::Bid => -mid_move,
++                Side::Ask => mid_move,
++            } * record.fill_qty;
++            for (index, (seconds, samples)) in [
++                (1, &mut self.markout_1s),
++                (5, &mut self.markout_5s),
++                (30, &mut self.markout_30s),
++                (300, &mut self.markout_5min),
++            ]
++            .into_iter()
++            .enumerate()
++            {
++                if !record.resolved[index] && age_ns >= seconds * 1_000_000_000 {
++                    if current_mid.is_finite()
++                        && current_mid > 0.0
++                        && record.mid_at_fill.is_finite()
++                        && record.mid_at_fill > 0.0
++                    {
++                        samples.push(signed_move);
++                    } else {
++                        self.markout_unavailable_counts[index] += 1;
++                    }
++                    record.resolved[index] = true;
++                    if index == 3
++                        && current_mid.is_finite()
++                        && current_mid > 0.0
++                        && record.mid_at_fill.is_finite()
++                        && record.mid_at_fill > 0.0
++                    {
++                        self.adverse_selection_pnl += signed_move;
++                    }
++                }
+             }
+         }
++        self.pending_markouts
++            .retain(|(_, record)| !record.resolved[3]);
+     }
+ 
+     pub fn on_queue_estimate(&mut self, estimated: f64, actual: f64) {
+@@ -137,14 +333,29 @@ impl MicrostructureTracker {
+     pub fn snapshot(&self) -> MicrostructureSnapshot {
+         let fill_rate = if self.quotes_placed > 0 {
+             self.fills_received as f64 / self.quotes_placed as f64
+-        } else { 0.0 };
++        } else {
++            0.0
++        };
+ 
+         let n = self.fills_received.max(1) as f64;
+-        let avg = |v: &[f64]| if v.is_empty() { 0.0 } else { v.iter().sum::<f64>() / v.len() as f64 };
+-        let rmse = if self.queue_est_errors.is_empty() { 0.0 }
+-            else { (avg(&self.queue_est_errors)).sqrt() };
++        let avg = |v: &Samples| v.average();
++        let rmse = if self.queue_est_errors.is_empty() {
++            0.0
++        } else {
++            (avg(&self.queue_est_errors)).sqrt()
++        };
+ 
++        let samples = [
++            &self.markout_1s,
++            &self.markout_5s,
++            &self.markout_30s,
++            &self.markout_5min,
++        ];
+         MicrostructureSnapshot {
++            markout_values: samples.map(|v| if v.is_empty() { None } else { Some(avg(v)) }),
++            markout_sample_counts: samples.map(|v| v.len() as u64),
++            markout_unavailable_counts: self.markout_unavailable_counts,
++            markout_capacity_rejections: self.markout_capacity_rejections,
+             fill_rate,
+             effective_spread: self.effective_spread_sum / n,
+             quoted_spread: self.quoted_spread_sum / n,

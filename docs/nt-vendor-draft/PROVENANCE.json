@@ -1,0 +1,28 @@
+{
+  "base_pinned_commit": "9a34c92e8db532a0f463a76c0d65580ea8a4881a",
+  "canonical_evidence": false,
+  "coverage_complete": false,
+  "evidence_class": "NT_SOURCE_PATCH_DRAFT",
+  "loaded_runtime": false,
+  "modified_files": [
+    "crates/adapters/binance/src/futures/execution.rs",
+    "crates/live/src/execution/manager.rs",
+    "crates/live/src/node/mod.rs",
+    "crates/live/src/node/state.rs",
+    "crates/live/src/python/node.rs",
+    "crates/model/src/reports/mass_status.rs"
+  ],
+  "parent_project_head_at_capture": "331d9357f305372c9fddc3909146620a58c72eba",
+  "patch_path": "docs/nt-vendor-draft/nautilus-trader-9a34c92e-dirty.patch",
+  "patch_sha256": "0fc83e069ff8407b9cc84d7639d4fd5e4cb8b93ea8f2df77785fcf66e7066027",
+  "patch_size_bytes": 11437,
+  "scope_note": "Source-owner NT patch draft only; not part of the pinned vendor revision and not accepted as a task-1 dependency.",
+  "status": "NT_SOURCE_PATCH_DRAFT/COVERAGE_UNPROVEN/NOT_LOADED/NOT_CANONICAL_EVIDENCE",
+  "uncompleted_reasons": [
+    "coverage_complete=false",
+    "received_at_ns uses mass_status.ts_init rather than actual post-await receive time",
+    "receipt is aggregate rather than a complete per-instrument map",
+    "focused detached-snapshot test previously timed out; no native unit-test PASS established",
+    "no wheel build/install/import proof"
+  ]
+}

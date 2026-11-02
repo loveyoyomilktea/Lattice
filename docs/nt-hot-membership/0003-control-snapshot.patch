@@ -1,0 +1,589 @@
+From dd4b1e7a56849856c00735528704b867da82b566 Mon Sep 17 00:00:00 2001
+From: Local Development <local@localhost>
+Date: Mon, 12 Oct 2026 23:03:18 +0800
+Subject: [PATCH] Expose confirmed control snapshot CAS and Redis backend
+ readback
+
+---
+ crates/common/src/cache/database.rs           |  24 +++
+ crates/common/src/cache/mod.rs                |  36 ++++
+ crates/common/src/python/cache.rs             |  76 ++++++++
+ crates/common/tests/control_snapshot.rs       |  26 +++
+ crates/infrastructure/src/redis/cache.rs      | 177 ++++++++++++++++++
+ .../infrastructure/tests/control_snapshot.rs  | 139 ++++++++++++++
+ 6 files changed, 478 insertions(+)
+ create mode 100644 crates/common/tests/control_snapshot.rs
+ create mode 100644 crates/infrastructure/tests/control_snapshot.rs
+
+diff --git a/crates/common/src/cache/database.rs b/crates/common/src/cache/database.rs
+index aae63367b8..55689ce356 100644
+--- a/crates/common/src/cache/database.rs
++++ b/crates/common/src/cache/database.rs
+@@ -75,6 +75,30 @@ pub trait CacheDatabaseFactory: Debug + Send + Sync {
+ 
+ #[async_trait::async_trait]
+ pub trait CacheDatabaseAdapter {
++    /// Atomically persists a versioned control snapshot and its event.
++    /// `None` expects an absent snapshot; success means backend confirmation.
++    ///
++    /// # Errors
++    /// Returns an error for unsupported backends, conflicts or unconfirmed writes.
++    fn persist_control_snapshot(
++        &self,
++        _key: &str,
++        _expected_version: Option<u64>,
++        _version: u64,
++        _payload: Bytes,
++        _event: Bytes,
++    ) -> anyhow::Result<u64> {
++        anyhow::bail!("Control snapshots are unsupported by this cache database")
++    }
++
++    /// Reads the actual backend snapshot, bypassing the in-memory general cache.
++    ///
++    /// # Errors
++    /// Returns an error for unsupported backends or failed backend reads.
++    fn read_control_snapshot(&self, _key: &str) -> anyhow::Result<Option<(u64, Bytes)>> {
++        anyhow::bail!("Control snapshots are unsupported by this cache database")
++    }
++
+     /// Closes the cache database connection.
+     ///
+     /// # Errors
+diff --git a/crates/common/src/cache/mod.rs b/crates/common/src/cache/mod.rs
+index 37e1d5694b..d038d9b54e 100644
+--- a/crates/common/src/cache/mod.rs
++++ b/crates/common/src/cache/mod.rs
+@@ -2287,6 +2287,42 @@ impl Cache {
+         format!("{:?}", std::ptr::from_ref(self))
+     }
+ 
++    /// Persists a control snapshot through the database and returns its confirmed version.
++    /// `None` expects no existing snapshot. Versions must increase.
++    ///
++    /// # Errors
++    /// Returns an error for invalid input, absent/unsupported backends, conflicts or timeout.
++    pub fn persist_control_snapshot(
++        &self,
++        key: &str,
++        expected_version: Option<u64>,
++        version: u64,
++        payload: Bytes,
++        event: Bytes,
++    ) -> anyhow::Result<u64> {
++        check_valid_string_ascii(key, stringify!(key))?;
++        anyhow::ensure!(
++            version > expected_version.unwrap_or(0),
++            "Control snapshot version must increase"
++        );
++        self.database
++            .as_ref()
++            .ok_or_else(|| anyhow::anyhow!("Control snapshot requires a cache database"))?
++            .persist_control_snapshot(key, expected_version, version, payload, event)
++    }
++
++    /// Reads the confirmed backend snapshot without consulting `general`.
++    ///
++    /// # Errors
++    /// Returns an error for invalid input, absent/unsupported backends or failed reads.
++    pub fn read_control_snapshot(&self, key: &str) -> anyhow::Result<Option<(u64, Bytes)>> {
++        check_valid_string_ascii(key, stringify!(key))?;
++        self.database
++            .as_ref()
++            .ok_or_else(|| anyhow::anyhow!("Control snapshot requires a cache database"))?
++            .read_control_snapshot(key)
++    }
++
+     /// Sets the cache database adapter for persistence.
+     ///
+     /// This allows setting or replacing the database adapter after cache construction.
+diff --git a/crates/common/src/python/cache.rs b/crates/common/src/python/cache.rs
+index 6d892f8944..1feefe9822 100644
+--- a/crates/common/src/python/cache.rs
++++ b/crates/common/src/python/cache.rs
+@@ -155,6 +155,46 @@ impl PyCache {
+         }
+     }
+ 
++    #[pyo3(name = "persist_control_snapshot", signature = (key, expected_version, version, payload, event))]
++    fn py_persist_control_snapshot(
++        &self,
++        key: &str,
++        expected_version: Option<u64>,
++        version: u64,
++        payload: Vec<u8>,
++        event: Vec<u8>,
++    ) -> PyResult<u64> {
++        self.0
++            .borrow()
++            .persist_control_snapshot(
++                key,
++                expected_version,
++                version,
++                Bytes::from(payload),
++                Bytes::from(event),
++            )
++            .map_err(to_pyvalue_err)
++    }
++
++    #[pyo3(name = "read_control_snapshot")]
++    fn py_read_control_snapshot(
++        &self,
++        py: Python<'_>,
++        key: &str,
++    ) -> PyResult<Option<(u64, Py<pyo3::types::PyBytes>)>> {
++        Ok(self
++            .0
++            .borrow()
++            .read_control_snapshot(key)
++            .map_err(to_pyvalue_err)?
++            .map(|(version, payload)| {
++                (
++                    version,
++                    pyo3::types::PyBytes::new(py, payload.as_ref()).unbind(),
++                )
++            }))
++    }
++
+     #[pyo3(name = "add")]
+     fn py_add_general(&mut self, key: &str, value: Vec<u8>) -> PyResult<()> {
+         self.0
+@@ -2721,6 +2761,42 @@ impl Cache {
+     ///
+     /// # Errors
+     ///
++    #[pyo3(name = "persist_control_snapshot", signature = (key, expected_version, version, payload, event))]
++    fn py_persist_control_snapshot(
++        &self,
++        key: &str,
++        expected_version: Option<u64>,
++        version: u64,
++        payload: Vec<u8>,
++        event: Vec<u8>,
++    ) -> PyResult<u64> {
++        self.persist_control_snapshot(
++            key,
++            expected_version,
++            version,
++            Bytes::from(payload),
++            Bytes::from(event),
++        )
++        .map_err(to_pyvalue_err)
++    }
++
++    #[pyo3(name = "read_control_snapshot")]
++    fn py_read_control_snapshot(
++        &self,
++        py: Python<'_>,
++        key: &str,
++    ) -> PyResult<Option<(u64, Py<pyo3::types::PyBytes>)>> {
++        Ok(self
++            .read_control_snapshot(key)
++            .map_err(to_pyvalue_err)?
++            .map(|(version, payload)| {
++                (
++                    version,
++                    pyo3::types::PyBytes::new(py, payload.as_ref()).unbind(),
++                )
++            }))
++    }
++
+     /// Returns an error if the `key` is invalid.
+     #[pyo3(name = "get")]
+     fn py_get(&self, key: &str) -> PyResult<Option<Vec<u8>>> {
+diff --git a/crates/common/tests/control_snapshot.rs b/crates/common/tests/control_snapshot.rs
+new file mode 100644
+index 0000000000..b60226b8aa
+--- /dev/null
++++ b/crates/common/tests/control_snapshot.rs
+@@ -0,0 +1,26 @@
++use bytes::Bytes;
++use nautilus_common::cache::Cache;
++
++#[test]
++fn control_snapshot_requires_backend_even_when_general_cache_has_value() {
++    let mut cache = Cache::new(None, None);
++    cache
++        .add("control", Bytes::from_static(b"unconfirmed"))
++        .unwrap();
++    assert!(cache.read_control_snapshot("control").is_err());
++    assert!(
++        cache
++            .persist_control_snapshot(
++                "control",
++                None,
++                1,
++                Bytes::from_static(b"snapshot"),
++                Bytes::from_static(b"event")
++            )
++            .is_err()
++    );
++    assert_eq!(
++        cache.get("control").unwrap().unwrap().as_ref(),
++        b"unconfirmed"
++    );
++}
+diff --git a/crates/infrastructure/src/redis/cache.rs b/crates/infrastructure/src/redis/cache.rs
+index 096f159df6..fcdfcf3bca 100644
+--- a/crates/infrastructure/src/redis/cache.rs
++++ b/crates/infrastructure/src/redis/cache.rs
+@@ -254,6 +254,15 @@ pub enum DatabaseOperation {
+     ReplaceList,
+     Delete,
+     Flush(SyncSender<()>),
++    PersistControlSnapshot {
++        expected_version: Option<u64>,
++        version: u64,
++        payload: Bytes,
++        event: Bytes,
++        deadline: std::time::Instant,
++        reply: SyncSender<anyhow::Result<u64>>,
++    },
++    ReadControlSnapshot(SyncSender<anyhow::Result<Option<(u64, Bytes)>>>),
+     Close,
+ }
+ 
+@@ -652,6 +661,62 @@ fn blocking_recv<T>(rx: &mpsc::Receiver<T>) -> Result<T, mpsc::RecvError> {
+     }
+ }
+ 
++const CONTROL_TIMEOUT: Duration = Duration::from_secs(5);
++
++// Store version as a decimal string, never as a Lua number (u64 precision).
++// A single MSET avoids a snapshot-only write if a later Redis command fails.
++const CONTROL_SNAPSHOT_CAS: &str = r#"
++local current = redis.call('GET', KEYS[1])
++local actual = false
++if current then
++    actual = string.match(current, '^([0-9]+)\n')
++    if not actual then return redis.error_reply('Corrupt control snapshot') end
++end
++if (ARGV[1] == '' and current) or (ARGV[1] ~= '' and actual ~= ARGV[1]) then
++    return redis.error_reply('Control snapshot version conflict')
++end
++redis.call('MSET', KEYS[1], ARGV[2] .. '\n' .. ARGV[3], KEYS[2], ARGV[4])
++return ARGV[2]
++"#;
++
++fn reject_control_current_thread() -> anyhow::Result<()> {
++    anyhow::ensure!(
++        !tokio::runtime::Handle::try_current()
++            .is_ok_and(|h| h.runtime_flavor() == tokio::runtime::RuntimeFlavor::CurrentThread),
++        "Blocking control snapshot calls require a multi-thread runtime or a non-runtime thread"
++    );
++    Ok(())
++}
++
++fn control_recv<T>(rx: &mpsc::Receiver<anyhow::Result<T>>) -> anyhow::Result<T> {
++    let receive = || {
++        rx.recv_timeout(CONTROL_TIMEOUT)
++            .map_err(|e| anyhow::anyhow!("Control snapshot backend result unconfirmed: {e}"))?
++    };
++    match tokio::runtime::Handle::try_current() {
++        Ok(handle) if handle.runtime_flavor() == tokio::runtime::RuntimeFlavor::CurrentThread => {
++            anyhow::bail!(
++                "Blocking control snapshot calls require a multi-thread runtime or a non-runtime thread"
++            )
++        }
++        Ok(_) => tokio::task::block_in_place(receive),
++        Err(_) => receive(),
++    }
++}
++
++fn decode_control_snapshot(value: Option<Vec<u8>>) -> anyhow::Result<Option<(u64, Bytes)>> {
++    value
++        .map(|value| {
++            let split = value
++                .iter()
++                .position(|b| *b == b'\n')
++                .ok_or_else(|| anyhow::anyhow!("Corrupt control snapshot: missing version"))?;
++            let version = std::str::from_utf8(&value[..split])?.parse::<u64>()?;
++            Ok((version, Bytes::copy_from_slice(&value[split + 1..])))
++        })
++        .transpose()
++}
++
+ async fn process_commands(
+     mut rx: tokio::sync::mpsc::UnboundedReceiver<DatabaseCommand>,
+     trader_key: String,
+@@ -733,6 +798,72 @@ async fn handle_command(
+             }
+             return ControlFlow::Break(());
+         }
++        DatabaseOperation::PersistControlSnapshot {
++            expected_version,
++            version,
++            payload,
++            event,
++            deadline,
++            reply,
++        } => {
++            if !buffer.is_empty() {
++                drain_buffer(con, trader_key, encoding, buffer).await;
++            }
++            let result = async {
++                anyhow::ensure!(
++                    std::time::Instant::now() < deadline,
++                    "Control snapshot write expired before execution"
++                );
++                let key = cmd.key.as_deref().context("Missing control snapshot key")?;
++                let snapshot_key = format!("{trader_key}:control:{key}:snapshot");
++                let event_key = format!("{trader_key}:control:{key}:event:{version}");
++                let remaining = deadline.saturating_duration_since(std::time::Instant::now());
++                let confirmed: String = tokio::time::timeout(
++                    remaining,
++                    redis::cmd("EVAL")
++                        .arg(CONTROL_SNAPSHOT_CAS)
++                        .arg(2)
++                        .arg(snapshot_key)
++                        .arg(event_key)
++                        .arg(expected_version.map(|v| v.to_string()).unwrap_or_default())
++                        .arg(version.to_string())
++                        .arg(payload.as_ref())
++                        .arg(event.as_ref())
++                        .query_async(con),
++                )
++                .await
++                .context("Control snapshot write unconfirmed: backend timeout")??;
++                let confirmed = confirmed.parse::<u64>()?;
++                anyhow::ensure!(
++                    confirmed == version,
++                    "Unexpected backend control snapshot version"
++                );
++                Ok(confirmed)
++            }
++            .await;
++            let _ = reply.send(result);
++            return ControlFlow::Continue(());
++        }
++        DatabaseOperation::ReadControlSnapshot(reply) => {
++            if !buffer.is_empty() {
++                drain_buffer(con, trader_key, encoding, buffer).await;
++            }
++            let result = async {
++                let key = cmd.key.as_deref().context("Missing control snapshot key")?;
++                let value: Option<Vec<u8>> = tokio::time::timeout(
++                    CONTROL_TIMEOUT,
++                    redis::cmd("GET")
++                        .arg(format!("{trader_key}:control:{key}:snapshot"))
++                        .query_async(con),
++                )
++                .await
++                .context("Control snapshot read timeout")??;
++                decode_control_snapshot(value)
++            }
++            .await;
++            let _ = reply.send(result);
++            return ControlFlow::Continue(());
++        }
+         DatabaseOperation::Flush(reply_tx) => {
+             if !buffer.is_empty() {
+                 drain_buffer(con, trader_key, encoding, buffer).await;
+@@ -862,6 +993,10 @@ async fn drain_buffer(
+                     has_pending_ops = true;
+                 }
+             }
++            DatabaseOperation::PersistControlSnapshot { .. }
++            | DatabaseOperation::ReadControlSnapshot(_) => {
++                panic!("Control snapshot barrier should not be drained")
++            }
+             DatabaseOperation::Close => panic!("Close command should not be drained"),
+             DatabaseOperation::Flush(_) => panic!("Flush command should not be drained"),
+         }
+@@ -1314,6 +1449,48 @@ impl CacheDatabaseFactory for RedisCacheConfig {
+ 
+ #[async_trait::async_trait]
+ impl CacheDatabaseAdapter for RedisCacheDatabaseAdapter {
++    fn persist_control_snapshot(
++        &self,
++        key: &str,
++        expected_version: Option<u64>,
++        version: u64,
++        payload: Bytes,
++        event: Bytes,
++    ) -> anyhow::Result<u64> {
++        reject_control_current_thread()?;
++        nautilus_core::correctness::check_valid_string_ascii(key, "key")?;
++        anyhow::ensure!(
++            version > expected_version.unwrap_or(0),
++            "Control snapshot version must increase"
++        );
++        let (reply, rx) = mpsc::sync_channel(1);
++        self.send_command(
++            DatabaseOperation::PersistControlSnapshot {
++                expected_version,
++                version,
++                payload,
++                event,
++                deadline: std::time::Instant::now() + CONTROL_TIMEOUT,
++                reply,
++            },
++            key.to_owned(),
++            None,
++        )?;
++        control_recv(&rx)
++    }
++
++    fn read_control_snapshot(&self, key: &str) -> anyhow::Result<Option<(u64, Bytes)>> {
++        reject_control_current_thread()?;
++        nautilus_core::correctness::check_valid_string_ascii(key, "key")?;
++        let (reply, rx) = mpsc::sync_channel(1);
++        self.send_command(
++            DatabaseOperation::ReadControlSnapshot(reply),
++            key.to_owned(),
++            None,
++        )?;
++        control_recv(&rx)
++    }
++
+     fn close(&mut self) -> anyhow::Result<()> {
+         self.database.close();
+         Ok(())
+diff --git a/crates/infrastructure/tests/control_snapshot.rs b/crates/infrastructure/tests/control_snapshot.rs
+new file mode 100644
+index 0000000000..85e231a3f7
+--- /dev/null
++++ b/crates/infrastructure/tests/control_snapshot.rs
+@@ -0,0 +1,139 @@
++use bytes::Bytes;
++use nautilus_common::{
++    cache::{Cache, CacheConfig},
++    live::get_runtime,
++};
++use nautilus_core::UUID4;
++use nautilus_infrastructure::redis::cache::{
++    RedisCacheConfig, RedisCacheDatabase, RedisCacheDatabaseAdapter,
++};
++use nautilus_model::identifiers::TraderId;
++
++// Requires a disposable Redis on 127.0.0.1:16379; never connects to live Redis.
++#[test]
++#[ignore = "requires disposable local Redis on port 16379"]
++fn control_snapshot_cas_backend_read_and_event() {
++    let database = get_runtime()
++        .block_on(RedisCacheDatabase::new(
++            TraderId::from("CONTROL-TEST"),
++            UUID4::new(),
++            CacheConfig {
++                use_instance_id: true,
++                buffer_interval_ms: Some(60000),
++                ..Default::default()
++            },
++            RedisCacheConfig {
++                host: Some("127.0.0.1".into()),
++                port: Some(16379),
++                ..Default::default()
++            },
++        ))
++        .unwrap();
++    let prefix = database.trader_key.clone();
++    let mut con = database.con.clone();
++    let mut cache = Cache::new(None, Some(Box::new(RedisCacheDatabaseAdapter { database })));
++    cache.add("queued", Bytes::from_static(b"barrier")).unwrap();
++    assert_eq!(cache.read_control_snapshot("universe").unwrap(), None);
++    let payload = Bytes::from_static(b"\x00\xff\nsnapshot");
++    assert_eq!(
++        cache
++            .persist_control_snapshot(
++                "universe",
++                None,
++                1,
++                payload.clone(),
++                Bytes::from_static(b"added")
++            )
++            .unwrap(),
++        1
++    );
++    assert!(
++        cache
++            .persist_control_snapshot(
++                "universe",
++                None,
++                2,
++                Bytes::from_static(b"bad"),
++                Bytes::from_static(b"bad")
++            )
++            .is_err()
++    );
++    assert!(
++        cache
++            .persist_control_snapshot("universe", Some(9), 10, Bytes::new(), Bytes::new())
++            .is_err()
++    );
++    cache
++        .add("universe", Bytes::from_static(b"unconfirmed"))
++        .unwrap();
++    assert_eq!(
++        cache.read_control_snapshot("universe").unwrap(),
++        Some((1, payload))
++    );
++    assert_eq!(
++        cache
++            .persist_control_snapshot(
++                "universe",
++                Some(1),
++                2,
++                Bytes::from_static(b"removed"),
++                Bytes::from_static(b"removed-event")
++            )
++            .unwrap(),
++        2
++    );
++    assert_eq!(
++        cache.read_control_snapshot("universe").unwrap(),
++        Some((2, Bytes::from_static(b"removed")))
++    );
++    assert_eq!(
++        cache
++            .persist_control_snapshot(
++                "wide-version",
++                None,
++                u64::MAX,
++                Bytes::from_static(b"wide"),
++                Bytes::from_static(b"wide-event"),
++            )
++            .unwrap(),
++        u64::MAX,
++    );
++    assert_eq!(
++        cache.read_control_snapshot("wide-version").unwrap(),
++        Some((u64::MAX, Bytes::from_static(b"wide")))
++    );
++    get_runtime().block_on(async {
++        redis::cmd("SET")
++            .arg(format!("{prefix}:control:corrupt:snapshot"))
++            .arg("invalid")
++            .query_async::<()>(&mut con)
++            .await
++            .unwrap();
++    });
++    assert!(cache.read_control_snapshot("corrupt").is_err());
++    assert!(
++        cache
++            .persist_control_snapshot("corrupt", None, 1, Bytes::new(), Bytes::new())
++            .is_err()
++    );
++    get_runtime().block_on(async {
++        let event: Vec<u8> = redis::cmd("GET")
++            .arg(format!("{prefix}:control:universe:event:2"))
++            .query_async(&mut con)
++            .await
++            .unwrap();
++        assert_eq!(event, b"removed-event");
++        let absent: Option<Vec<u8>> = redis::cmd("GET")
++            .arg(format!("{prefix}:control:universe:event:10"))
++            .query_async(&mut con)
++            .await
++            .unwrap();
++        assert!(absent.is_none());
++        let queued: Vec<u8> = redis::cmd("GET")
++            .arg(format!("{prefix}:general:queued"))
++            .query_async(&mut con)
++            .await
++            .unwrap();
++        assert_eq!(queued, b"barrier");
++    });
++}
+-- 
+2.43.0
+

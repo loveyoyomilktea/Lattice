@@ -1,0 +1,41 @@
+{
+  "acceptance": {
+    "fail_closed_exit_code": 1,
+    "full_fill_terminal": "FILLED_AND_FLAT",
+    "no_fill_terminal": "NO_FILL_TERMINAL",
+    "orders_submitted": 0,
+    "partial_exit_code": 2,
+    "partial_fill_flat": "PARTIAL_FILL_FLAT",
+    "testnet_run": false,
+    "timer_channel_behavior_unchanged": true,
+    "unflat_failure": "FAIL_CLOSED_UNFLAT"
+  },
+  "caller": "app/lattice_live.py --run-order-lifecycle -> classify_lifecycle_cycle",
+  "canonical_path": "config -> RuntimeUniverse -> NT LiveNode/Data/Execution -> Strategy order callbacks -> cycle classifier -> reconciliation/readback",
+  "code_revision": "1661d2e0ab08a0c6984b9bf4788a4cb4947969bf",
+  "environment": "LOCAL_RECEIPT_ONLY",
+  "errors": [],
+  "evidence_boundary": "Local lifecycle classification regression only. This proves the canonical classifier distinguishes full-fill flat, terminal no-fill, partial-fill flat, and unflat/failure states. It does not prove Testnet order stability, venue rejection, reconnect, profitability, Paper, or Production.",
+  "execution_client": false,
+  "gate": "P1_Lifecycle_Classification_Regressions",
+  "next_task": "P2_Full_Fill_Multi_Cycle_Stability",
+  "order_gate": "CLOSED",
+  "orders_submitted": 0,
+  "owner": "Canonical Lattice lifecycle cycle classifier over NT typed order-event state",
+  "production_readiness": "NOT_READY",
+  "project": "Lattice Native Integration",
+  "red_green": {
+    "full_suite": "30 passed",
+    "full_suite_exit_code": 0,
+    "green_targeted_exit_code": 0,
+    "green_targeted_tests": "4 passed, 26 deselected",
+    "red_command": ".venv-nt-wheel/bin/pytest -q tests/test_canonical_entrypoint.py -k \"classifies_full_fill or classifies_terminal_no_fill or classifies_partial_fill_flat or classifies_unflat_cycle\"",
+    "red_exit_code": 1,
+    "red_failure": "AttributeError: module lattice_live has no attribute classify_lifecycle_cycle",
+    "red_observed": true
+  },
+  "runner_exit_code": 0,
+  "status": "PASS_LOCAL_CURRENT_REVISION",
+  "testnet": "NOT_RUN",
+  "trading_enabled": false
+}

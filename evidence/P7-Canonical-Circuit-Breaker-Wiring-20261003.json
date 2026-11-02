@@ -1,0 +1,52 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "P7_canonical_circuit_breaker_wiring",
+  "status": "PASS_LOCAL_CURRENT_REVISION",
+  "code_revision": "b8f22bca09eb71e6833bb8a425450e6b0da66270",
+  "runner_exit_code": 0,
+  "runner": ".venv-nt-wheel/bin/python app/lattice_live.py --run-circuit-breaker-canonical --config /tmp/p7-canonical-config.json",
+  "environment": "LOCAL_CANONICAL_CIRCUIT_BREAKER",
+  "owner": "market_maker_rs::risk::CircuitBreaker",
+  "caller": "app/lattice_live.py --run-circuit-breaker-canonical -> RuntimeUniverse/admission -> lattice_py.vendor_circuit_breaker_py",
+  "symbols": ["BTCUSDT"],
+  "orders_submitted": 0,
+  "execution_client": false,
+  "trading_enabled": false,
+  "credentials_used": false,
+  "acceptance": {
+    "runtime_universe_admission_attempted": true,
+    "runtime_universe_admission_allowed": true,
+    "native_circuit_breaker_owner_called": true,
+    "canonical_circuit_breaker_permission_caller_wired": true,
+    "normal_maker_allowed_before_trigger": true,
+    "normal_maker_denied_after_trigger": true,
+    "reduce_only_derisk_allowed_after_trigger": true,
+    "reset_restores_normal_maker": true,
+    "default_quote_impact": false,
+    "orders_enabled": false,
+    "unknown_state_rejected": true,
+    "duplicate_state_rejected": true,
+    "draining_state_rejected": true,
+    "foreign_state_rejected": true
+  },
+  "circuit_breaker": {
+    "active_allows_trading": true,
+    "loss_triggered_halt": true,
+    "reset_restores_active": true,
+    "native_owner": "market_maker_rs::risk::CircuitBreaker",
+    "default_quote_impact": false
+  },
+  "admission": {
+    "admitted": true,
+    "unknown_rejected": true,
+    "duplicate_rejected": true,
+    "draining_rejected": true,
+    "foreign_rejected": true
+  },
+  "errors": [],
+  "evidence_boundary": "Local canonical permission wiring only. Native market-maker-rs CircuitBreaker is the sole owner; normal maker permission is denied after the native trigger, reduce-only de-risking remains scoped as an exception, reset restores normal maker permission, and no quote/order/Testnet/Production path is enabled.",
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "order_gate": "CLOSED",
+  "authorization_scope": "Local-only P7 wiring; no Testnet or order authorization consumed."
+}

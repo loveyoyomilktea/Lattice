@@ -1,0 +1,11 @@
+{
+  "test": "stale_receipt_cannot_resolve_on_replacement_owner",
+  "red_log": "parent-owner-red.log",
+  "red_exit_code": 1,
+  "green_log": "parent-owner-green.log",
+  "green_exit_code": 0,
+  "green_tests": 4,
+  "change": "Process-unique checked receipt IDs prevent stale same-process DB-owner replacement collisions",
+  "boundary": "Standalone actual native mailbox module only; Redis/PyO3/caller not yet compiled/installed/accepted",
+  "cross_restart_receipts": "INVALID_BY_CONTRACT_DO_NOT_RESTORE_IDS"
+}

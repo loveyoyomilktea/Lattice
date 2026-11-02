@@ -1,0 +1,128 @@
+[
+  {
+    "event": "OrderSubmitted",
+    "instrument_id": "DOTUSDT-PERP.BINANCE",
+    "client_order_id": "O-20261011-050431-001-001-1",
+    "raw": "\u001b[1m2026-10-11T05:04:31.248606104Z\u001b[0m [INFO] LATTICE-001.nautilus_trading::strategy: LATTICE-ORDER-001 <--[EVT] OrderSubmitted(instrument_id=DOTUSDT-PERP.BINANCE, client_order_id=O-20261011-050431-001-001-1, account_id=BINANCE-001, ts_event=1791695071248547819)\u001b[0m"
+  },
+  {
+    "event": "OrderSubmitted",
+    "instrument_id": "XRPUSDT-PERP.BINANCE",
+    "client_order_id": "O-20261011-050431-001-001-2",
+    "raw": "\u001b[1m2026-10-11T05:04:31.277066268Z\u001b[0m [INFO] LATTICE-001.nautilus_trading::strategy: LATTICE-ORDER-001 <--[EVT] OrderSubmitted(instrument_id=XRPUSDT-PERP.BINANCE, client_order_id=O-20261011-050431-001-001-2, account_id=BINANCE-001, ts_event=1791695071277010704)\u001b[0m"
+  },
+  {
+    "event": "OrderAccepted",
+    "instrument_id": "DOTUSDT-PERP.BINANCE",
+    "client_order_id": "O-20261011-050431-001-001-1",
+    "raw": "\u001b[1m2026-10-11T05:04:31.321719635Z\u001b[0m [INFO] LATTICE-001.nautilus_trading::strategy: LATTICE-ORDER-001 <--[EVT] OrderAccepted(instrument_id=DOTUSDT-PERP.BINANCE, client_order_id=O-20261011-050431-001-001-1, venue_order_id=648529016, account_id=BINANCE-001, ts_event=1791695071320000000)\u001b[0m"
+  },
+  {
+    "event": "OrderAccepted",
+    "instrument_id": "XRPUSDT-PERP.BINANCE",
+    "client_order_id": "O-20261011-050431-001-001-2",
+    "raw": "\u001b[1m2026-10-11T05:04:31.329773243Z\u001b[0m [INFO] LATTICE-001.nautilus_trading::strategy: LATTICE-ORDER-001 <--[EVT] OrderAccepted(instrument_id=XRPUSDT-PERP.BINANCE, client_order_id=O-20261011-050431-001-001-2, venue_order_id=3518473681, account_id=BINANCE-001, ts_event=1791695071328000000)\u001b[0m"
+  },
+  {
+    "event": "OrderSubmitted",
+    "instrument_id": "AVAXUSDT-PERP.BINANCE",
+    "client_order_id": "O-20261011-050431-001-001-3",
+    "raw": "\u001b[1m2026-10-11T05:04:31.497309041Z\u001b[0m [INFO] LATTICE-001.nautilus_trading::strategy: LATTICE-ORDER-001 <--[EVT] OrderSubmitted(instrument_id=AVAXUSDT-PERP.BINANCE, client_order_id=O-20261011-050431-001-001-3, account_id=BINANCE-001, ts_event=1791695071497230705)\u001b[0m"
+  },
+  {
+    "event": "OrderSubmitted",
+    "instrument_id": "ADAUSDT-PERP.BINANCE",
+    "client_order_id": "O-20261011-050431-001-001-4",
+    "raw": "\u001b[1m2026-10-11T05:04:31.501770087Z\u001b[0m [INFO] LATTICE-001.nautilus_trading::strategy: LATTICE-ORDER-001 <--[EVT] OrderSubmitted(instrument_id=ADAUSDT-PERP.BINANCE, client_order_id=O-20261011-050431-001-001-4, account_id=BINANCE-001, ts_event=1791695071501702288)\u001b[0m"
+  },
+  {
+    "event": "OrderAccepted",
+    "instrument_id": "AVAXUSDT-PERP.BINANCE",
+    "client_order_id": "O-20261011-050431-001-001-3",
+    "raw": "\u001b[1m2026-10-11T05:04:31.550211897Z\u001b[0m [INFO] LATTICE-001.nautilus_trading::strategy: LATTICE-ORDER-001 <--[EVT] OrderAccepted(instrument_id=AVAXUSDT-PERP.BINANCE, client_order_id=O-20261011-050431-001-001-3, venue_order_id=541503611, account_id=BINANCE-001, ts_event=1791695071548000000)\u001b[0m"
+  },
+  {
+    "event": "OrderAccepted",
+    "instrument_id": "ADAUSDT-PERP.BINANCE",
+    "client_order_id": "O-20261011-050431-001-001-4",
+    "raw": "\u001b[1m2026-10-11T05:04:31.556685725Z\u001b[0m [INFO] LATTICE-001.nautilus_trading::strategy: LATTICE-ORDER-001 <--[EVT] OrderAccepted(instrument_id=ADAUSDT-PERP.BINANCE, client_order_id=O-20261011-050431-001-001-4, venue_order_id=1322164307, account_id=BINANCE-001, ts_event=1791695071554000000)\u001b[0m"
+  },
+  {
+    "event": "OrderSubmitted",
+    "instrument_id": "LINKUSDT-PERP.BINANCE",
+    "client_order_id": "O-20261011-050431-001-001-5",
+    "raw": "\u001b[1m2026-10-11T05:04:31.628505207Z\u001b[0m [INFO] LATTICE-001.nautilus_trading::strategy: LATTICE-ORDER-001 <--[EVT] OrderSubmitted(instrument_id=LINKUSDT-PERP.BINANCE, client_order_id=O-20261011-050431-001-001-5, account_id=BINANCE-001, ts_event=1791695071628433703)\u001b[0m"
+  },
+  {
+    "event": "OrderAccepted",
+    "instrument_id": "LINKUSDT-PERP.BINANCE",
+    "client_order_id": "O-20261011-050431-001-001-5",
+    "raw": "\u001b[1m2026-10-11T05:04:31.688436229Z\u001b[0m [INFO] LATTICE-001.nautilus_trading::strategy: LATTICE-ORDER-001 <--[EVT] OrderAccepted(instrument_id=LINKUSDT-PERP.BINANCE, client_order_id=O-20261011-050431-001-001-5, venue_order_id=1055311466, account_id=BINANCE-001, ts_event=1791695071686000000)\u001b[0m"
+  },
+  {
+    "event": "OrderSubmitted",
+    "instrument_id": "BNBUSDT-PERP.BINANCE",
+    "client_order_id": "O-20261011-050431-001-001-6",
+    "raw": "\u001b[1m2026-10-11T05:04:31.725541369Z\u001b[0m [INFO] LATTICE-001.nautilus_trading::strategy: LATTICE-ORDER-001 <--[EVT] OrderSubmitted(instrument_id=BNBUSDT-PERP.BINANCE, client_order_id=O-20261011-050431-001-001-6, account_id=BINANCE-001, ts_event=1791695071725478707)\u001b[0m"
+  },
+  {
+    "event": "OrderAccepted",
+    "instrument_id": "BNBUSDT-PERP.BINANCE",
+    "client_order_id": "O-20261011-050431-001-001-6",
+    "raw": "\u001b[1m2026-10-11T05:04:31.742079160Z\u001b[0m [INFO] LATTICE-001.nautilus_trading::strategy: LATTICE-ORDER-001 <--[EVT] OrderAccepted(instrument_id=BNBUSDT-PERP.BINANCE, client_order_id=O-20261011-050431-001-001-6, venue_order_id=2659559015, account_id=BINANCE-001, ts_event=1791695071739000000)\u001b[0m"
+  },
+  {
+    "event": "OrderCanceled",
+    "instrument_id": "LINKUSDT-PERP.BINANCE",
+    "client_order_id": "O-20261011-050431-001-001-5",
+    "raw": "\u001b[1m2026-10-11T05:04:32.502122074Z\u001b[0m [INFO] LATTICE-001.nautilus_trading::strategy: LATTICE-ORDER-001 <--[EVT] OrderCanceled(instrument_id=LINKUSDT-PERP.BINANCE, client_order_id=O-20261011-050431-001-001-5, venue_order_id=1055311466, account_id=BINANCE-001, ts_event=1791695072499000000)\u001b[0m"
+  },
+  {
+    "event": "OrderCanceled",
+    "instrument_id": "DOTUSDT-PERP.BINANCE",
+    "client_order_id": "O-20261011-050431-001-001-1",
+    "raw": "\u001b[1m2026-10-11T05:04:32.506068301Z\u001b[0m [INFO] LATTICE-001.nautilus_trading::strategy: LATTICE-ORDER-001 <--[EVT] OrderCanceled(instrument_id=DOTUSDT-PERP.BINANCE, client_order_id=O-20261011-050431-001-001-1, venue_order_id=648529016, account_id=BINANCE-001, ts_event=1791695072504000000)\u001b[0m"
+  },
+  {
+    "event": "OrderCanceled",
+    "instrument_id": "AVAXUSDT-PERP.BINANCE",
+    "client_order_id": "O-20261011-050431-001-001-3",
+    "raw": "\u001b[1m2026-10-11T05:04:32.718969302Z\u001b[0m [INFO] LATTICE-001.nautilus_trading::strategy: LATTICE-ORDER-001 <--[EVT] OrderCanceled(instrument_id=AVAXUSDT-PERP.BINANCE, client_order_id=O-20261011-050431-001-001-3, venue_order_id=541503611, account_id=BINANCE-001, ts_event=1791695072716000000)\u001b[0m"
+  },
+  {
+    "event": "OrderCanceled",
+    "instrument_id": "BNBUSDT-PERP.BINANCE",
+    "client_order_id": "O-20261011-050431-001-001-6",
+    "raw": "\u001b[1m2026-10-11T05:04:34.969352677Z\u001b[0m [INFO] LATTICE-001.nautilus_trading::strategy: LATTICE-ORDER-001 <--[EVT] OrderCanceled(instrument_id=BNBUSDT-PERP.BINANCE, client_order_id=O-20261011-050431-001-001-6, venue_order_id=2659559015, account_id=BINANCE-001, ts_event=1791695074966000000)\u001b[0m"
+  },
+  {
+    "event": "OrderCanceled",
+    "instrument_id": "ADAUSDT-PERP.BINANCE",
+    "client_order_id": "O-20261011-050431-001-001-4",
+    "raw": "\u001b[1m2026-10-11T05:04:36.050032445Z\u001b[0m [INFO] LATTICE-001.nautilus_trading::strategy: LATTICE-ORDER-001 <--[EVT] OrderCanceled(instrument_id=ADAUSDT-PERP.BINANCE, client_order_id=O-20261011-050431-001-001-4, venue_order_id=1322164307, account_id=BINANCE-001, ts_event=1791695076048000000)\u001b[0m"
+  },
+  {
+    "event": "OrderCanceled",
+    "instrument_id": "XRPUSDT-PERP.BINANCE",
+    "client_order_id": "O-20261011-050431-001-001-2",
+    "raw": "\u001b[1m2026-10-11T05:04:45.396760967Z\u001b[0m [INFO] LATTICE-001.nautilus_trading::strategy: LATTICE-ORDER-001 <--[EVT] OrderCanceled(instrument_id=XRPUSDT-PERP.BINANCE, client_order_id=O-20261011-050431-001-001-2, venue_order_id=3518473681, account_id=BINANCE-001, ts_event=1791695085394000000)\u001b[0m"
+  },
+  {
+    "event": "OrderSubmitted",
+    "instrument_id": "BCHUSDT-PERP.BINANCE",
+    "client_order_id": "O-20261011-050507-001-001-7",
+    "raw": "\u001b[1m2026-10-11T05:05:07.074850259Z\u001b[0m [INFO] LATTICE-001.nautilus_trading::strategy: LATTICE-ORDER-001 <--[EVT] OrderSubmitted(instrument_id=BCHUSDT-PERP.BINANCE, client_order_id=O-20261011-050507-001-001-7, account_id=BINANCE-001, ts_event=1791695107074768992)\u001b[0m"
+  },
+  {
+    "event": "OrderAccepted",
+    "instrument_id": "BCHUSDT-PERP.BINANCE",
+    "client_order_id": "O-20261011-050507-001-001-7",
+    "raw": "\u001b[1m2026-10-11T05:05:07.105270775Z\u001b[0m [INFO] LATTICE-001.nautilus_trading::strategy: LATTICE-ORDER-001 <--[EVT] OrderAccepted(instrument_id=BCHUSDT-PERP.BINANCE, client_order_id=O-20261011-050507-001-001-7, venue_order_id=2591350934, account_id=BINANCE-001, ts_event=1791695107103000000)\u001b[0m"
+  },
+  {
+    "event": "OrderCanceled",
+    "instrument_id": "BCHUSDT-PERP.BINANCE",
+    "client_order_id": "O-20261011-050507-001-001-7",
+    "raw": "\u001b[1m2026-10-11T05:05:07.208403702Z\u001b[0m [INFO] LATTICE-001.nautilus_trading::strategy: LATTICE-ORDER-001 <--[EVT] OrderCanceled(instrument_id=BCHUSDT-PERP.BINANCE, client_order_id=O-20261011-050507-001-001-7, venue_order_id=2591350934, account_id=BINANCE-001, ts_event=1791695107206000000)\u001b[0m"
+  }
+]

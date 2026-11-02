@@ -1,0 +1,89 @@
+{
+  "caller": "tests/test_canonical_entrypoint.py -> app/lattice_live.py::run_mock_lifecycle_observation",
+  "canonical_path": "local mock venue events -> canonical lifecycle classifier -> actual-quantity flatten/state cleanup",
+  "code_revision": "f840c7337d9680dcd7faece5f886c3498f69e718",
+  "environment": "LOCAL_MOCK_VENUE_RECEIPT_ONLY",
+  "errors": [],
+  "evidence_boundary": "Deterministic local mock-venue lifecycle matrix only. Full-fill, no-fill, and partial-fill paths are reproducible and verify canonical classification, actual-quantity flatten, terminal event ordering, and state cleanup. This does not prove NT venue behavior, Testnet execution, profitability, or Production.",
+  "execution_client": false,
+  "gate": "P1_Local_Mock_Venue_Lifecycle_Matrix",
+  "local_gates": {
+    "compileall": "PASS",
+    "full_python_suite": "36 passed",
+    "self_containment": "PASS",
+    "targeted_mock_tests": "3 passed"
+  },
+  "acceptance": {
+    "full_fill_path": true,
+    "no_fill_path": true,
+    "partial_fill_path": true,
+    "actual_quantity_flatten": true,
+    "state_cleanup": true,
+    "deterministic_event_sequences": true,
+    "orders_submitted": 0
+  },
+  "mock_cases": [
+    {
+      "classification": "FILLED_AND_FLAT",
+      "entry_filled_qty": "0.001",
+      "events": [
+        "entry_submit",
+        "entry_accept",
+        "entry_fill",
+        "flatten_submit",
+        "flatten_accept",
+        "flatten_fill"
+      ],
+      "exit_code": 0,
+      "flatten_filled_qty": "0.001",
+      "flatten_submitted": true,
+      "name": "FULL_FILL",
+      "remote_terminal_clean": true
+    },
+    {
+      "classification": "NO_FILL_TERMINAL",
+      "entry_filled_qty": "0",
+      "events": [
+        "entry_submit",
+        "entry_accept",
+        "entry_cancel_requested",
+        "entry_canceled"
+      ],
+      "exit_code": 0,
+      "flatten_filled_qty": "0",
+      "flatten_submitted": false,
+      "name": "NO_FILL",
+      "remote_terminal_clean": true
+    },
+    {
+      "classification": "PARTIAL_FILL_FLAT",
+      "entry_filled_qty": "0.0008",
+      "events": [
+        "entry_submit",
+        "entry_accept",
+        "entry_fill",
+        "entry_cancel_requested",
+        "entry_canceled",
+        "flatten_submit",
+        "flatten_accept",
+        "flatten_fill"
+      ],
+      "exit_code": 2,
+      "flatten_filled_qty": "0.0008",
+      "flatten_submitted": true,
+      "name": "PARTIAL_FILL",
+      "remote_terminal_clean": true
+    }
+  ],
+  "next_task": "P4_Order_Rejection_Gates",
+  "order_gate": "CLOSED",
+  "orders_submitted": 0,
+  "owner": "Canonical Lattice lifecycle classifier plus deterministic local mock venue",
+  "production_readiness": "NOT_READY",
+  "project": "Lattice Native Integration",
+  "runner_exit_code": 0,
+  "status": "PASS_LOCAL_CURRENT_REVISION",
+  "testnet": "NOT_RUN",
+  "testnet_observation_policy": "P2/P3 Testnet attempts are observations of actual venue outcomes, not expected-outcome PASS/FAIL gates.",
+  "trading_enabled": false
+}

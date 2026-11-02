@@ -1,0 +1,357 @@
+{
+  "matching_revision_count": 0,
+  "prior_formal_receipt_count": 70,
+  "receipts": [
+    {
+      "code_revision": "c876627b53f829f5dc1047ead1e80ce7af0d98f4",
+      "path": "evidence/Local-PartialEntry-TerminalFinalization-20261003.json",
+      "sha256": "6e7736d95cf7e11acc14b40530ed28e79da671231050d70be14bffac742b823d"
+    },
+    {
+      "code_revision": "25eca6801d3f660dc5ca91ea6495dac3672c82ea",
+      "path": "evidence/M1-nt-cache-database-boundary-20261001.json",
+      "sha256": "73d5c3d8f200b20477ef8a20978c581d706b90918ca0f9212bca4ef228d519b8"
+    },
+    {
+      "code_revision": "d3f426d4f425219816139df14e0f64d0dc86e0a6",
+      "path": "evidence/M10-hedge-calculator-owner-20261001.json",
+      "sha256": "7cb49a3da28f6fcd01165596e94d7311928a699189063c2657cacb2492f8b760"
+    },
+    {
+      "code_revision": "fc55d4645953901fbab22f9091b1f516f9ae181e",
+      "path": "evidence/M2-adaptive-spread-owner-20261001.json",
+      "sha256": "998ce359b16c1da646083d4b50c6714e4f31019fdf67bba3760017329f9e8c90"
+    },
+    {
+      "code_revision": "fa28db75874d9ea24e18b61d32d65306fbf411b5",
+      "path": "evidence/M3-vpin-owner-20261001.json",
+      "sha256": "22a906f0e18bff17270231443e59bc50e5657a78cba120b68bc71f4c78e88b2a"
+    },
+    {
+      "code_revision": "ec8f7caaf3a0d2c1dca39d0149578d6a083e4540",
+      "path": "evidence/M4-circuit-breaker-owner-20261001.json",
+      "sha256": "be29f7fa527c33aa532ec81c60e056ab405320c5d96c21540af7d1f1543d3cd0"
+    },
+    {
+      "code_revision": "0172b8f3f54342e722bbdc568f4d7613888bb0a2",
+      "path": "evidence/M5-drawdown-tracker-owner-20261001.json",
+      "sha256": "1a6e0bc50357d3031c74517912dbeca9d500437886dfbd5d1da4055c93073511"
+    },
+    {
+      "code_revision": "568dd9fe74dfb417a02cb69fadf8ba98f0d3bfcc",
+      "path": "evidence/M6-portfolio-risk-owner-20261001.json",
+      "sha256": "cf70bd8f033ce463d6214b335ac7660676f0172f8114c0c5214a98a0eaddd697"
+    },
+    {
+      "code_revision": "c17a6218697a0f6d7683a747a81d65e1ca446159",
+      "path": "evidence/M7-correlation-matrix-owner-20261001.json",
+      "sha256": "c110caabf3ccaf93f9716d69a4f8a4c4b526824d88f541354ed9df1fc7eedf11"
+    },
+    {
+      "code_revision": "82ede5cb2f7e2431915aa0531ebe2c4572602d64",
+      "path": "evidence/M8-multi-underlying-owner-20261001.json",
+      "sha256": "aad4421816c7d1c28a982d14124f0567d0a05784cd9558ed22ecb68852d6083d"
+    },
+    {
+      "code_revision": "a2ad0081054d1b0abc1d79b1722382d8ee4e830d",
+      "path": "evidence/M9-portfolio-position-owner-20261001.json",
+      "sha256": "68599876d8188f75043f5024f6ec78ecabd097d8afb888a3c2f6cfdac8f1aa9b"
+    },
+    {
+      "code_revision": "01ca64b968cdf23601b0c453fb149c136f5fae51",
+      "path": "evidence/P0-Provenance-Source-Build-Cleanup-20261003.json",
+      "sha256": "48ba531778b799b6b7b47fe9aedd8b09478726a209152d0b07b5373e2a21c4d8"
+    },
+    {
+      "code_revision": "1661d2e0ab08a0c6984b9bf4788a4cb4947969bf",
+      "path": "evidence/P1-Lifecycle-Classification-Regressions-20261003.json",
+      "sha256": "8c6f37ce09f54b53f6814845f51e16b1672c439c3085852c0021a455641c1df7"
+    },
+    {
+      "code_revision": "f840c7337d9680dcd7faece5f886c3498f69e718",
+      "path": "evidence/P1-Local-Mock-Venue-Lifecycle-Matrix-20261003.json",
+      "sha256": "3753672e5c28f116489d3510b27c6d8413a322095d78dbcd79550bc25557f480"
+    },
+    {
+      "code_revision": "3ffc3f877ba340f30891d8a0b5f41517b4c72c0b",
+      "path": "evidence/P2-Full-Fill-Multi-Cycle-Stability-Fail-Closed-20261003.json",
+      "sha256": "3e96fb6f6d25443e5b52891faa065a052274e53c74798383648dbaa2163278bb"
+    },
+    {
+      "code_revision": "ebf99c88858b4b88e2052bb95cc6ce3fabf7b77c",
+      "path": "evidence/P3-Maker-No-Fill-Fixture-Divergence-20261003.json",
+      "sha256": "eb837b25008eaa92950f4734cb1f2fdfc4e9b9cb2b0867573895d8897b75b7e3"
+    },
+    {
+      "code_revision": "0e60522f47a4e5fadb83b98c741d65011071d2cb",
+      "path": "evidence/P3-current-nt-data-only-builder-20260930.json",
+      "sha256": "9f7d4333a84c7953d1712d787a38984dd9fe47e8edac11dddd582ff925577fab"
+    },
+    {
+      "code_revision": "b89dd3bd4ae64ed8e0638ae6fa54d308373b1b8e",
+      "path": "evidence/P4-Local-Rejection-Gates-20261003.json",
+      "sha256": "39c13ae44ee8d0b509f780a43b90d6de589c384acaf7be37c3581bee35f2cecb"
+    },
+    {
+      "code_revision": "74beffb61e039c12139c6c05bfc6e53262d60665",
+      "path": "evidence/P4-Testnet-Provider-Rejection-Observation-20261003.json",
+      "sha256": "0e984f63736a76c803dedf116e658abe651938688f213953ade81b5d811cef3a"
+    },
+    {
+      "code_revision": "abfba42226efca8f1c3bb00e3f17173db386e71d",
+      "path": "evidence/P4-runtime-universe-admission-20261001.json",
+      "sha256": "757e24b493e5a13a741691dfcf5b4bb4922f99aaa895e730e07f1b8c5cfb859d"
+    },
+    {
+      "code_revision": "ea07622c70fd2522d71501f9ba0e9a678538e5b9",
+      "path": "evidence/P4-scoped-sim-source-reaudit-20261001.json",
+      "sha256": "960e8a6e0742f13c353feeaa4cd1aeb37f9c129281756e0b73313b4b298d3db2"
+    },
+    {
+      "code_revision": "611559a5d485021e639794b7c18f89859d99be32",
+      "path": "evidence/P5-Multi-Instrument-Isolation-20261003.json",
+      "sha256": "74e8996d80248360ceb56a7c4f63341e402a06e450bd8ac1efb8fd8a93e657b7"
+    },
+    {
+      "code_revision": "e90564a11aa6c6211eb868b30acedc2589a961a6",
+      "path": "evidence/P5-nt-data-only-callback-20261001.json",
+      "sha256": "c755a20a8642cb89ac11f45a7c467acc491fefbb8c25bb053ef27af83f1dcebe"
+    },
+    {
+      "code_revision": "ed802e51ee038346e8ef9d825cdd04b1ad5be988",
+      "path": "evidence/P6-Local-Active-Position-Reconnect-Contract-20261003.json",
+      "sha256": "c202ba21af6d92e0e5d6f965c134eb947c340d0ff46b77eee7758340361f19a7"
+    },
+    {
+      "code_revision": "a51c9c3a6bf627367d4a729532ba74ddd6fa1cf0",
+      "path": "evidence/P6-Testnet-Active-Position-Reconnect-20261003.json",
+      "sha256": "f528e2a452491a1ac21964ffff94144edae10868236aacabec850beced965c3a"
+    },
+    {
+      "code_revision": "a0451b1c719a87ff624c5d7a3bc26fa0fc09eeb7",
+      "path": "evidence/P6-Testnet-Active-Position-Reconnect-No-Fill-20261003.json",
+      "sha256": "39dae8bc819cb1e63eb0c26a29ba13cc1a2a30102ffc8ae3080f3e9788bcb5b5"
+    },
+    {
+      "code_revision": "b8f22bca09eb71e6833bb8a425450e6b0da66270",
+      "path": "evidence/P7-Canonical-Circuit-Breaker-Wiring-20261003.json",
+      "sha256": "bfb9190186e89d3d50b106d653aa5eeada419bd1f0697ea26882cc09523eb322"
+    },
+    {
+      "code_revision": "551761f9c5d961500ead91d045b1ad34079f3bee",
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261003-current.json",
+      "sha256": "d8972654dc1290d54ba5ee62ea12b288da64dc30415d24c57a8972d515b8105d"
+    },
+    {
+      "code_revision": "b3e2c0b88840ca2224056c64774e62f9ce72563b",
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261003-partial.json",
+      "sha256": "83410f8af6567bd0adf887f370c0975d345ebe1a9f8febd6b8181e87541a95c2"
+    },
+    {
+      "code_revision": "175799948c672ac19c4cfecc1ccb65cece25fe92",
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261003.json",
+      "sha256": "df3b82e06f2da1baa21e5c8cc2c75dbbcc42117213540f61a1cb3deaada4e7e9"
+    },
+    {
+      "code_revision": "2eaa7d8db213eb79d0eb558cc5378dcde102dfaf",
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261004-current-wire.json",
+      "sha256": "e222686f3e07c24a69bad4451004a12308607ee5069e6933106dd5c3b654bc7a"
+    },
+    {
+      "code_revision": "8d580d997f83098839b54247d135c11523fe84f8",
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261004-current.json",
+      "sha256": "c1f82cb2084d43e1e656bb3aac3a3f4dfad14b1adbaed078b4fb880b43b3b280"
+    },
+    {
+      "code_revision": "62952beb5a5ec736fc6aaf5d2f1d228c57770cf1",
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261004-horizon-current.json",
+      "sha256": "77db5c55c66b26981a762888743a365120a5d0916ba2c642887aa6cd27c39da0"
+    },
+    {
+      "code_revision": "740bf803d1e71f4de55c7dae2979edb79178738c",
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261004-lint-current.json",
+      "sha256": "6743003de238dd34c4c9a011766cafb01bf6602b8f0b9d70db0c2d14dee95fce"
+    },
+    {
+      "code_revision": "01efac1fdeb8c8f5efb331b107c84233aada4cf1",
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261004-owner-caller-audit.json",
+      "sha256": "6d995a9ad11d846c2d0ddf081bb5ad3bc2feadd5bfa71b10c66713b2fc89dccb"
+    },
+    {
+      "code_revision": "31aae3c90b7c6ccb9506560ee197e62bec7453d4",
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261006-layered-final.json",
+      "sha256": "82ff5bf20b4666ddcf91f238908a560ca71f1725fa971885a77067b1b5384887"
+    },
+    {
+      "code_revision": "acc5d3d27410da97355c04519cb335127ab9c158",
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261006-nt-callback-final.json",
+      "sha256": "2a88234f5a6610ee157671209627931c865d84f075afac9394fb695bde167047"
+    },
+    {
+      "code_revision": "d98d1567aad72ccc9c47fffa3e565a42782356d2",
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261006-orderfilled-positionclosed-cohort.json",
+      "sha256": "9841610f7aaadb178f7ab42764ab8ba8cdbe934ab3c256b3a672b2a9243c45ee"
+    },
+    {
+      "code_revision": "0c62a0b89dc585787f3a194725b63193824c6a05",
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261006-owner-boundary.json",
+      "sha256": "4e28edcda64e93ac9da689647bb2248a192a5f6ec34a757009a98df59a7f498e"
+    },
+    {
+      "code_revision": "70190049e5e5b95c2bf42e730a787d5ff61fc3d2",
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261006-runtime-cohort-final.json",
+      "sha256": "816fb03da74a8c203a7209d414e3d9acc3d5eed50cf40301a00d5b07f4213d91"
+    },
+    {
+      "code_revision": "033da31ccacca5ae3d6a6b4cf27bdcf7c4a7dfb5",
+      "path": "evidence/P9-Fresh-Testnet-Lifecycle-20261004-cache-fallback-blocker.json",
+      "sha256": "7c669cbff9b23dd8a18a8ebb5b57d1da194236502ecccb5b0d3d2c7bf0cdc221"
+    },
+    {
+      "code_revision": "335c1632165ba938c39cc1a628e5cbbcf21b588c",
+      "path": "evidence/P9-Fresh-Testnet-Lifecycle-20261004-fail-closed.json",
+      "sha256": "35a731eacd6ea65a4ea88de458d6102c9d3d62906da081dc2c6d0d17aca832e3"
+    },
+    {
+      "code_revision": "335c1632165ba938c39cc1a628e5cbbcf21b588c",
+      "path": "evidence/P9-Fresh-Testnet-Lifecycle-20261004-instrument-status-blocker.json",
+      "sha256": "ca6f594ec71c17ec25ffbc5c6103ca04982d155d1c2419ef3f0bc9403c94189c"
+    },
+    {
+      "code_revision": "7460093dc0980625f2a006e910b2baa5a778d4a5",
+      "path": "evidence/P9-Fresh-Testnet-Lifecycle-20261005-current.json",
+      "sha256": "a97d293f196babf2e6725aa58884d055ec935a128caef58d7f4dfd4dc2cb575f"
+    },
+    {
+      "code_revision": "1070299e701a15dc84a928b60d60738a4bfe9c6c",
+      "path": "evidence/P9-Native-Instrument-Status-Initial-Emission-20261005-blocked-build.json",
+      "sha256": "17c8fa7b87ba69f959d9cb6341d99186b8bc82f9cddb9450ab4c3e663ca5ca95"
+    },
+    {
+      "code_revision": "a9d4f374de13fdbbda8a4f0926b44afb5303f0cb",
+      "path": "evidence/P9-Native-Status-Query-20261005-runtime-unavailable.json",
+      "sha256": "99937b0d1b1b4c5e37ee0967b4c0499e404456123b36b3c5ea2c60abb08df4b2"
+    },
+    {
+      "code_revision": "07394ae8dd6a3a90ca4aaf12fb57ad93a14b69ed",
+      "path": "evidence/P9-Stability-20261005-current.json",
+      "sha256": "259da17efb6de4485deeab4d8abea09bf8fa187a58dbd123036537ba73671e5d"
+    },
+    {
+      "code_revision": "a39264272b9ec7c604d28ed8fdc567919c8ca8c2",
+      "path": "evidence/P9-Stability-20261005-pre-fix-late-fill.json",
+      "sha256": "4a71b080a32241bbf30640f92442b4c52651675e1a998564ea9d58fffc58def0"
+    },
+    {
+      "code_revision": "19910bd8dbbec38b9187432951b27bed4fa3cdc9",
+      "path": "evidence/P9-Stability-20261006-no-fill-fail-closed.json",
+      "sha256": "978d00f2ad6ed906eb0c186b1d8673ec5273f6a310dd9180827ca2c43cb453ee"
+    },
+    {
+      "code_revision": "ec9d0c12c8a1e0a89474762a3d2d361d08ae873b",
+      "path": "evidence/R1-current-head-receipt-20261001-203917.json",
+      "sha256": "e73c7379171475bb9ea2d2a12b57633db312d12a4a8c0515ef6993f98636f575"
+    },
+    {
+      "code_revision": "3e8899a5cb5aa4e37cc9c043332720cc1d72ac17",
+      "path": "evidence/R1-current-head-receipt-rebind-20261001.json",
+      "sha256": "a794be74f657803e2d8277c182a0e03baccd36cb6a503504732a40c9db81994a"
+    },
+    {
+      "code_revision": "c9f416c3eeb92763d04761ccc0de30b6d6f2d6cf",
+      "path": "evidence/SIM-scoped-metrics-orderbook-20261001.json",
+      "sha256": "fba61db990bf344775d572c7f92a82476a134b0516fab314d576d4e17c277392"
+    },
+    {
+      "code_revision": "66cca2c48ebd396a1a19b59f3a52fc5bc66a36e7",
+      "path": "evidence/Testnet-ExecutionClient-Reconnect-ReadOnly-20261003.json",
+      "sha256": "51a1bb4b703413f9557a27e6a104542fa54c7756d07fe70f453de74d15e69dd8"
+    },
+    {
+      "code_revision": "198072e77b7732815b9c68b61f15333da702d1bf",
+      "path": "evidence/Testnet-OrderLifecycle-current-20261003.json",
+      "sha256": "31cdeaf93ace5a24174dc531eb3cb727eeede54dc49b6533a3aceeb1cc4738ff"
+    },
+    {
+      "code_revision": "83acdf9c034bf1cf879df05cc9ae614fb6ba6cae",
+      "path": "evidence/Testnet-OrderLifecycle-failed-no-market-quote-20261002.json",
+      "sha256": "f02c61a87a2246d2d8a65123cdc81a015ac9c1fb85fc29afd7e9da103b3ecbe9"
+    },
+    {
+      "code_revision": "d8c356704c102710e17f01bdb930e84d404d0fdb",
+      "path": "evidence/Testnet-OrderLifecycle-stability-fail-closed-20261003.json",
+      "sha256": "4a2a615bf0ab3da55c951c6069d96475ade53319f02c14539b72256ecba34990"
+    },
+    {
+      "code_revision": "e9a9c3d113da8819dfe5c0a871fbffa50d11b0dc",
+      "path": "evidence/Testnet-OrderLifecycle-stability-partial-20261003.json",
+      "sha256": "5758bdd52b26a3e78ad6d687b7d37756171882920fcc185d89388b6a2561d5db"
+    },
+    {
+      "code_revision": "9087d367c1c08e2dc116f3c8aa4a86f5ded629ea",
+      "path": "evidence/Testnet-ReadOnly-blocked-20261001.json",
+      "sha256": "1bff57d5ec5a4f579445387622043e43c4b937c31649c16bf3cbea7ed1c2a9fa"
+    },
+    {
+      "code_revision": "9aadebcb77a510b6435660e975a7e622bc3574ed",
+      "path": "evidence/Testnet-ReadOnly-callback-minimal-20261002.json",
+      "sha256": "8449c5085682e3809b7e5aef254f83173c3ea91ad64d194abb1478898287cf33"
+    },
+    {
+      "code_revision": "32d4263d80c54de5239355dcd430b5ada08261e5",
+      "path": "evidence/Testnet-ReadOnly-current-20261001.json",
+      "sha256": "f96be19a263cef7d4536590f304b7f062655a4d8a744a5f3caa82b7c88470cb1"
+    },
+    {
+      "code_revision": "19b9cac2134342a51571fdaa298289aea5971f2e",
+      "path": "evidence/Testnet-ReadOnly-current-20261002.json",
+      "sha256": "d7771c3e5f257d49e71ebaaaff23d4d4f6062655260bcdb76d9687131f537a27"
+    },
+    {
+      "code_revision": "158d7eff91e5f0ffbe64ed8007208c03a68551ae",
+      "path": "evidence/Testnet-ReadOnly-current-20261003.json",
+      "sha256": "07aeca7098e96cca78b0536dc2ea27cac3d60c8bf0860916ca9a9c163dfcd087"
+    },
+    {
+      "code_revision": "aa826279a366b953a6a302a635d7a29bc166b4c9",
+      "path": "evidence/Testnet-ReadOnly-long-soak-20261003.json",
+      "sha256": "0012985d2bd6c823ccfa1cd312a602d158c7a9d6eb966e78ae7c10eb4c352107"
+    },
+    {
+      "code_revision": "4be6f19cb6628ee9d8219a06bed811d1cf173ba8",
+      "path": "evidence/Testnet-ReadOnly-wheel-runtime-20261002.json",
+      "sha256": "7c321d16dc7ffdbba0cb8e1bfd3f3c4199934125ec41a2f54aa095dffe41dcc9"
+    },
+    {
+      "code_revision": "8ac9ce0eafec4a72165ed8a2e9679547cf331387",
+      "path": "evidence/V1-native-default-as-quote-owner-20261001.json",
+      "sha256": "fc2fe79547828558b2f3a92363bce3264006343e5b72dceb518bd19382e420c0"
+    },
+    {
+      "code_revision": "160127966eeca97d97a5e6830a530e4f98873382",
+      "path": "evidence/V2-native-obi-owner-20261001.json",
+      "sha256": "3ef88d5b7f3d29e75a3160b33044ad258123b1ba9b068de49e234c162db9111a"
+    },
+    {
+      "code_revision": "c4cb1c8f943c51d37b4fa9f3b0af53c4dd20d9c2",
+      "path": "evidence/V3-native-trade-flow-ofi-owner-20261001.json",
+      "sha256": "ea9975e68f0831f4c3c3acb0ef08f10592f3f3de4f67a12cedd0a7fceabe4dbe"
+    },
+    {
+      "code_revision": "d93f15d17252e7cab5ee6efbfbf6054abf7d8eda",
+      "path": "evidence/V4-microprice-source-api-audit-20261001.json",
+      "sha256": "912b9caff99da3e6386d209855ebf5b665961a7c86486fff7cb009c7c15e22a8"
+    },
+    {
+      "code_revision": "3086a32a472fbca794bfecf17fb445d8650b02a9",
+      "path": "evidence/V5-sim-scoped-orderbook-metrics-20261001.json",
+      "sha256": "91f1ddcb50fa7c7adac08abc861967f22b73eb76d1aedde8f7f0de0359998be8"
+    },
+    {
+      "code_revision": "9c00c479293ecd8ef5685ea65b2e41619b5ad791",
+      "path": "evidence/V6-native-sim-orderbook-attribution-20261001.json",
+      "sha256": "7591ace696136fb44c8fceefdc8a86182635f30080408a87e7d6eb57e3ccdd91"
+    }
+  ],
+  "stale_revision_count": 70
+}

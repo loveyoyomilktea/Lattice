@@ -1,0 +1,235 @@
+{
+  "acceptance": {
+    "admission_allowed": true,
+    "admission_attempted": true,
+    "attribution_commission_events": [
+      "0.01204890 USDT",
+      "0.00516381 USDT",
+      "0.02409778 USDT"
+    ],
+    "attribution_fill_updates": 3,
+    "attribution_flatten_execution_deviation": -1.0,
+    "attribution_maker_entry_execution_deviation": -0.9249999999956344,
+    "attribution_native_owner": "NT event fields + microstructure-sim::metrics-engine",
+    "attribution_quote_updates": 695,
+    "attribution_realized_net": null,
+    "bounded_shutdown": false,
+    "config_validated": true,
+    "current_position_notional": "0",
+    "cycle_classification": "FAIL_CLOSED_UNFLAT",
+    "cycle_classification_exit_code": 1,
+    "cycles_completed": 0,
+    "cycles_configured": 2,
+    "entry_filled": true,
+    "entry_filled_qty": "0.0010",
+    "entry_submitted": true,
+    "entry_terminal": true,
+    "expected_outcome": "ANY",
+    "expected_outcome_classification": "UNSCOPED",
+    "expected_outcome_exit_code": 0,
+    "expected_outcome_pass": false,
+    "external_timeout": true,
+    "flat_after_flatten": false,
+    "flatten_filled_qty": "0.0007",
+    "flatten_submitted": true,
+    "fresh_nt_preflight_clean": true,
+    "fresh_nt_reconciliation_clean": true,
+    "hold_after_flatten_completed": false,
+    "hold_after_flatten_secs": 30,
+    "hold_after_flatten_started": false,
+    "independent_remote_readback": true,
+    "independent_remote_readback_open_orders_count": 0,
+    "independent_remote_readback_open_positions_count": 0,
+    "independent_remote_readback_terminal_clean": true,
+    "instrument_status_source": "NATIVE_BINANCE_STATUS_QUERY",
+    "instrument_trading": true,
+    "market_quote_updates": 695,
+    "native_position_risk_max_notional": "500000000",
+    "native_position_risk_max_notional_source": "BINANCE_FAPI_POSITION_RISK",
+    "native_position_risk_query_attempted": true,
+    "native_status_query_action": "TRADING",
+    "native_status_query_attempted": true,
+    "native_status_query_symbol": "BTCUSDT",
+    "nt_cache_open_orders_count": 0,
+    "nt_cache_open_positions_count": 0,
+    "nt_cache_terminal_clean": true,
+    "observation_mode": "NONE",
+    "order_event_count": 3,
+    "order_submit_count": 2,
+    "p6_active_position_seen": true,
+    "p6_active_position_sources": [
+      "OrderFilled",
+      "PositionChanged",
+      "PositionOpened"
+    ],
+    "p6_flatten_request_count": 1,
+    "p6_flatten_waited_for_reconnect": false,
+    "p6_position_event_count": 5,
+    "p6_reconnect_enabled": false,
+    "p6_reconnect_ready": false,
+    "p6_reconnect_requested_endpoints": [],
+    "p6_socket_states_by_endpoint": {
+      "binance-futures-market-streams": [],
+      "binance-futures-user-streams": []
+    },
+    "partial_entry_observed": true,
+    "pending_notional": "0",
+    "position_mode_mismatch": false,
+    "rejection_error_code": null,
+    "rejection_error_message": null,
+    "rejection_event_observed": false,
+    "rejection_observation_stage": null,
+    "rejection_observation_status": "OBSERVATION_ONLY_REJECTION_NOT_TRIGGERED",
+    "runner_autonomous_shutdown": false,
+    "runtime_universe_initialized": true,
+    "venue_rule_admission": {
+      "admitted": true,
+      "notional": "86.06360",
+      "reason": null
+    },
+    "venue_rule_admission_allowed": true,
+    "venue_rule_admission_attempted": true,
+    "venue_rule_source": "NT_CACHE_INSTRUMENT_METADATA"
+  },
+  "attempt_status": "FAIL_CLOSED_UNFLAT_LATE_FILL_RACE",
+  "caller": "app/lattice_live.py --run-order-lifecycle -> NT LiveNode/Data/Execution -> Strategy order callbacks -> native reconciliation/readback",
+  "code_revision": "a39264272b9ec7c604d28ed8fdc567919c8ca8c2",
+  "config_path": "config/testnet.json",
+  "credentials_used": true,
+  "environment": "TESTNET_ORDER_ENABLED",
+  "errors": [
+    "entry lifecycle exceeded bounded runtime"
+  ],
+  "events": [
+    {
+      "event": "entry_submit",
+      "post_only": true,
+      "price": "86063.60",
+      "quantity": "0.001",
+      "reduce_only": false,
+      "side": "BUY"
+    },
+    {
+      "client_order_id": "O-20261005-121045-001-001-1",
+      "event": "order_submitted"
+    },
+    {
+      "client_order_id": "O-20261005-121045-001-001-1",
+      "event": "order_accepted"
+    },
+    {
+      "event": "active_position_observed",
+      "position_id": "BTCUSDT-PERP.BINANCE-LONG",
+      "source": "OrderFilled"
+    },
+    {
+      "client_order_id": "O-20261005-121045-001-001-1",
+      "event": "entry_fill",
+      "price": "86063.60",
+      "quantity": "0.0007"
+    },
+    {
+      "event": "active_position_observed",
+      "position_id": "BTCUSDT-PERP.BINANCE-LONG",
+      "source": "PositionOpened"
+    },
+    {
+      "event": "flatten_submit",
+      "position_id": "BTCUSDT-PERP.BINANCE-LONG",
+      "quantity": "0.0007",
+      "reduce_only": true,
+      "side": "SELL"
+    },
+    {
+      "event": "active_position_observed",
+      "position_id": "BTCUSDT-PERP.BINANCE-LONG",
+      "source": "OrderFilled"
+    },
+    {
+      "client_order_id": "O-20261005-121045-001-001-1",
+      "event": "entry_fill",
+      "price": "86063.60",
+      "quantity": "0.0003"
+    },
+    {
+      "event": "active_position_observed",
+      "position_id": "BTCUSDT-PERP.BINANCE-LONG",
+      "source": "PositionChanged"
+    },
+    {
+      "client_order_id": "O-20261005-121048-001-001-2",
+      "event": "order_submitted"
+    },
+    {
+      "client_order_id": "O-20261005-121048-001-001-2",
+      "event": "order_accepted"
+    },
+    {
+      "client_order_id": "O-20261005-121048-001-001-2",
+      "event": "flatten_fill",
+      "price": "86063.50",
+      "quantity": "0.0007"
+    },
+    {
+      "event": "active_position_observed",
+      "position_id": "BTCUSDT-PERP.BINANCE-LONG",
+      "source": "PositionChanged"
+    }
+  ],
+  "evidence_boundary": "Historical pre-fix current-canonical stability incident. A partial entry fill of 0.0007 triggered an early reduce-only flatten; a late 0.0003 entry fill then arrived, leaving the observed flatten quantity below actual entry quantity. Runner exited fail-closed. Clean readback is terminal-state evidence only and does not upgrade this lifecycle.",
+  "execution_client": true,
+  "failure": "entry lifecycle exceeded bounded runtime",
+  "gate": "LongDuration_Testnet_Stability_SeparateGate",
+  "independent_readback": {
+    "independent_remote_readback_open_orders_count": 0,
+    "independent_remote_readback_open_positions_count": 0,
+    "independent_remote_readback_terminal_clean": true,
+    "nt_cache_open_orders_count": 0,
+    "nt_cache_open_positions_count": 0
+  },
+  "observed_lifecycle": {
+    "bounded_shutdown": false,
+    "cycle_classification": "FAIL_CLOSED_UNFLAT",
+    "cycles_completed": 0,
+    "cycles_configured": 2,
+    "entry_filled": true,
+    "entry_filled_qty": "0.0010",
+    "entry_submitted": true,
+    "entry_terminal": true,
+    "flat_after_flatten": false,
+    "flatten_filled_qty": "0.0007",
+    "flatten_submitted": true,
+    "order_event_count": 3,
+    "order_submit_count": 2,
+    "partial_entry_observed": true,
+    "runner_autonomous_shutdown": false
+  },
+  "order_contract": {
+    "entry_order_type": "LIMIT",
+    "entry_post_only": true,
+    "entry_reduce_only": false,
+    "flatten_order_type": "MARKET",
+    "flatten_post_only": false,
+    "flatten_reduce_only": true,
+    "normal_entry_taker_exception": false
+  },
+  "orders_submitted": 2,
+  "owner": "NautilusTrader Binance Futures ExecutionClient + canonical Lattice lifecycle strategy",
+  "phase": "P9_FRESH_BOUNDED_TESTNET_LIFECYCLE",
+  "position_mode": "HEDGE",
+  "production_readiness": "NOT_READY",
+  "project": "Lattice Native Integration",
+  "raw_log": "evidence/raw/P9-Stability-20261005-pre-fix-late-fill.log",
+  "repair_boundary": {
+    "fixed_in_code_revision": "07394ae8dd6a3a90ca4aaf12fb57ad93a14b69ed",
+    "local_full_suite": "74 passed",
+    "local_regression": "lifecycle_flatten_ready requires entry_terminal before flatten"
+  },
+  "runner_exit_code": 1,
+  "status": "FAIL_CLOSED_TESTNET_ORDER_LIFECYCLE_LATE_FILL_RACE",
+  "symbols": [
+    "BTCUSDT"
+  ],
+  "testnet": "FAIL_CLOSED",
+  "trading_enabled": true
+}

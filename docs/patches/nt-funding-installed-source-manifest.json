@@ -1,0 +1,14 @@
+{
+  "status": "LOADED_LOCAL_VERIFIED_NOT_PRODUCTION",
+  "wheel_sha256": "32d92212dc8ec66e4768b214103c93538844c1ef4aa6d70c1c8db0f5f26c9b9f",
+  "extension_sha256": "92e48d502b8c9fe861349343f3b56a92fefa427d2c207e84c91bed2f13dffb6d",
+  "native_tests": 1034,
+  "files": {
+    "crates/adapters/binance/src/data_types.rs": "f8cdbe36c17c241b8cfbad00a108ee0c22229633d27b64cfa67372b9a36f3618",
+    "crates/adapters/binance/src/futures/data.rs": "378ca2785d569a8246dac9c4351021663f3f5fe8d064adc335dbcedf0880bcaf",
+    "crates/adapters/binance/src/futures/http/client.rs": "023e1e2661ccfeb1d1cfbd6d711e5f9a1799cd01c20fdc1539a8be88df71e5c8",
+    "crates/adapters/binance/src/python/types.rs": "19eda6a304d2010427e6b017467e7385f83d735869f1c29aedbff6671b54261d",
+    "crates/adapters/binance/src/python/mod.rs": "3f7737d695f6db51bad765b8fa1a5786ada9dcc7fefdf7575f82706cdb0da3a4",
+    "python/nautilus_trader/adapters/binance/__init__.py": "5a8b266591d9669604e6f487088d791f10e0e7fbcdc75981f8e423a399593f9c"
+  }
+}

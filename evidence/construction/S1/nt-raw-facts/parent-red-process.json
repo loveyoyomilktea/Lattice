@@ -1,0 +1,27 @@
+{
+  "purpose": "targeted current-source parser RED test compilation, not B1 wheel build",
+  "process_session": "proc_1f5bc98191e2",
+  "pid": 165401,
+  "target": "runtime/nt-source-p9/target",
+  "profile": "existing release profile",
+  "test_filter": "test_parse_account_update_preserves_explicit_zero_wallet",
+  "warning": "--exact short filter must be replaced by full module-qualified name after build; zero-test exit never accepted as RED/GREEN",
+  "build_exit_code": 0,
+  "short_exact_run": {
+    "tests_executed": 0,
+    "claim": "NOT_ACCEPTANCE"
+  },
+  "actual_red": {
+    "command": "nautilus_binance-8e8f8a51b71f2280 --exact futures::websocket::streams::parse_exec::tests::test_parse_account_update_preserves_explicit_zero_wallet --nocapture",
+    "executed": 1,
+    "passed": 0,
+    "failed": 1,
+    "exit_code": 101,
+    "log": "parent-red-exact.log"
+  },
+  "green_process": {
+    "session": "proc_07508dcb4bc6",
+    "pid": 172579,
+    "log": "parent-green-cargo.log"
+  }
+}

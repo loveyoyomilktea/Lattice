@@ -1,0 +1,23 @@
+{
+  "command": [
+    "cargo",
+    "test",
+    "--offline",
+    "--manifest-path",
+    "vendor/microstructure-sim/Cargo.toml",
+    "--target-dir",
+    "target",
+    "-j",
+    "1",
+    "-p",
+    "metrics-engine",
+    "--lib",
+    "horizons_mature_independently_exactly_once",
+    "--",
+    "--nocapture"
+  ],
+  "scope": "SIM original metrics crate; root target; debug; offline; single job",
+  "start": "2026-10-21T10:18:02.944919+00:00",
+  "end": "2026-10-21T10:18:03.623534+00:00",
+  "exit_code": 0
+}

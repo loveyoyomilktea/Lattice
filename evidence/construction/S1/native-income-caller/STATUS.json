@@ -1,0 +1,27 @@
+{
+  "source_status": "PARTIAL",
+  "helper_tests": {
+    "red_exit": 1,
+    "green_exit": 0,
+    "passed": 2
+  },
+  "caller": "QueryAccount.params.income_interval_v2 explicit five integer bounds \u2192 original adapter \u2192 original HTTP governor",
+  "loaded_status": "NOT_LOADED",
+  "production_status": "NOT_RUN",
+  "watermark_advanced": false,
+  "no_late_arrivals_proof": false,
+  "compile_status": "PENDING_CURRENT_COMMON_TEST_BUILD",
+  "remaining": [
+    "actual serialized Params validation tests",
+    "command correlation in publication",
+    "canonical protection owner interval producer",
+    "full continuous account fact proof"
+  ],
+  "schema_fields": [
+    "start_ms",
+    "end_ms",
+    "max_requests",
+    "max_elapsed_ms",
+    "capacity"
+  ]
+}

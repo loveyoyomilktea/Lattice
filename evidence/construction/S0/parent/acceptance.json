@@ -1,0 +1,70 @@
+{
+  "schema": "CONSTRUCTION_RECEIPT_V1",
+  "run_id": "S0-parent-reviewed",
+  "stage": "S0",
+  "q_level": "Q0",
+  "environment": "OFFLINE",
+  "status": "SOURCE_LOCAL_ACCEPTED",
+  "source_status": "PASS",
+  "loaded_status": "NOT_REQUIRED",
+  "production_status": "NOT_EXERCISED",
+  "recovery_status": "NOT_REQUIRED",
+  "source": {
+    "parent_revision": "27e9021eeaa5d824a53131f23ee826c409d07b29",
+    "contract_version": "CONSTRUCTION_RECEIPT_V1",
+    "owner": "tools/verify_production_lifecycle.py;tools/receipt_validator.py",
+    "caller": "CLI and actual local subprocess regression"
+  },
+  "tests": [
+    {
+      "phase": "GREEN",
+      "command": "PYTHONPATH=target/release .venv-nt-wheel/bin/python -m pytest -q tests",
+      "started_at": "2026-10-20T15:20:13.507766+00:00",
+      "ended_at": "2026-10-20T15:22:59.101986+00:00",
+      "exit_code": 0,
+      "passed": 1460,
+      "failed": 0,
+      "skipped": 1,
+      "subtests_passed": 241,
+      "log": "full-review-fixed.log"
+    }
+  ],
+  "runner_exit_code": 0,
+  "actual_process_exit_code": 0,
+  "orders_submitted": 0,
+  "venue_requests": 0,
+  "scope": {
+    "symbols": [],
+    "allowed_actions": []
+  },
+  "required_predicates": [],
+  "runtime_predicates": [],
+  "activation": [],
+  "native_build": "NOT_REQUIRED_S0_PYTHON_ONLY",
+  "native_install": "NOT_PERFORMED",
+  "baseline_loaded_artifacts": [
+    {
+      "module": "nautilus_trader._libnautilus",
+      "path": "/root/lattice-native-integration/.venv-nt-wheel/lib/python3.12/site-packages/nautilus_trader/_libnautilus.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "1122b58739a9441372edf2471bf31d28e17dc398f3eda57776857d9456ab3f26"
+    },
+    {
+      "module": "lattice_py",
+      "path": "/root/lattice-native-integration/target/release/lattice_py.so",
+      "sha256": "8850298f2b86476255abc9078204461b30a3b21e98a948ff91872243c396af4e"
+    }
+  ],
+  "real_activation": "NOT_ATTEMPTED_INTERFACE_DEFERRED_S3",
+  "protected_files_unchanged": true,
+  "remote_historical_state": "UNKNOWN",
+  "vendor_commits": {
+    "nautilus-trader": "6c913ef07430376acf2f78512e6ea95b22b4e525",
+    "market-maker-rs": "48e746debdd09644f56edfc953b25bcf1ca3ee71",
+    "microstructure-sim": "ca9fe4c1dd0b14587e0658ad23d41b7ba836d447"
+  },
+  "source_commit": "27e9021eeaa5d824a53131f23ee826c409d07b29",
+  "artifact_input_commit": "27e9021eeaa5d824a53131f23ee826c409d07b29",
+  "evidence_commit": "RECORDED_BY_NEXT_CHECKPOINT",
+  "free_bytes": 5973172224,
+  "note": "One S1 V2 loaded test skipped because B1 has not been built; no loaded V2 claim. Previous interrupted/live-input runs retained, not final acceptance."
+}

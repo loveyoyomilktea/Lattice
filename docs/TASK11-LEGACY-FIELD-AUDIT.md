@@ -1,0 +1,160 @@
+# Task 11 Legacy Field Reference Inventory
+
+Scope: tracked and nonignored main-repository text files, excluding vendor.
+Ignored runtime/build caches and private values are excluded; private key paths were checked separately.
+Snapshot: post-cleanup, before task 11 metadata commit.
+
+Canonical order_lifecycle configuration consumers: NONE (AST regression).
+Schema order_lifecycle definition: REMOVED.
+Private Testnet order_lifecycle/children: ABSENT.
+Private runtime.max_runtime_secs: PRESENT, retained for data-only runner; no private configuration writes authorized.
+
+Classification:
+- Documents with dated migration/audit results describe their exercised revision, not current caller wiring; retained legacy descriptions are historical. In particular AUTHORITATIVE-PLAN-NT-AUDIT, CURRENT-PROJECT-STATUS-20261008, QUOTE-CONSUMER-STEP2, NT-CACHE-DATABASE-INTEGRATION and MULTISYMBOL-LIFECYCLE-STEP1/STEP2 are superseded for legacy configuration consumption by this task 11 audit.
+- evidence/, historical docs/plans/ledger: immutable historical records, retained.
+- function/CLI names and receipt lifecycle labels: interface/results, not configuration consumers, retained.
+- test token references: negative regressions or lifecycle outcome classification, not old config fixtures.
+- runtime.max_runtime_secs in data-only caller/parser and ops fixture: live data-only control, retained outside canonical order-enabled config consumption.
+- cycles in outcome classification: observed lifecycle counts, not order_lifecycle config reads.
+
+## Reference locations
+
+- `evidence/Order-Enabled-Testnet-E2E-20261009.json:372`: order_lifecycle
+- `evidence/Order-Enabled-Testnet-E2E-20261009.json:1064`: order_lifecycle
+- `evidence/Order-Enabled-Testnet-E2E-20261009.json:5527`: order_lifecycle
+- `.hermes/plans/2026-10-07_195017-config-native-consumers.md:11`: order_lifecycle
+- `.hermes/plans/2026-10-07_195017-config-native-consumers.md:33`: order_lifecycle
+- `.hermes/plans/2026-10-07_195017-config-native-consumers.md:35`: max_runtime_secs
+- `.hermes/plans/2026-10-07_195017-config-native-consumers.md:51`: entry_qty,entry_side,reconnect_after_position,entry_timeout_secs,flatten_timeout_secs,max_runtime_secs,cycles,expected_outcome,observation_mode,hold_after_flatten_secs
+- `.hermes/plans/2026-10-07_205025-task0-runner-consumption.md:18`: order_lifecycle
+- `.hermes/plans/2026-10-07_205025-task0-runner-consumption.md:19`: entry_qty,entry_side,reconnect_after_position
+- `.hermes/plans/2026-10-07_205025-task0-runner-consumption.md:20`: entry_timeout_secs,flatten_timeout_secs,max_runtime_secs
+- `.hermes/plans/2026-10-07_205025-task0-runner-consumption.md:23`: expected_outcome,observation_mode
+- `.hermes/plans/2026-10-07_205025-task0-runner-consumption.md:24`: cycles,expected_outcome,observation_mode
+- `.hermes/plans/2026-10-07_205025-task0-runner-consumption.md:27`: order_lifecycle
+- `.hermes/plans/2026-10-07_205025-task0-runner-consumption.md:37`: cycles
+- `LATTICE_REFORM_TASKS.md:18`: order_lifecycle
+- `LATTICE_REFORM_TASKS.md:24`: order_lifecycle
+- `LATTICE_REFORM_TASKS.md:26`: entry_timeout_secs,flatten_timeout_secs,max_runtime_secs,cycles,expected_outcome,observation_mode
+- `LATTICE_REFORM_TASKS.md:42`: order_lifecycle
+- `LATTICE_REFORM_TASKS.md:45`: cycles
+- `LATTICE_REFORM_TASKS.md:47`: order_lifecycle
+- `LATTICE_REFORM_TASKS.md:52`: order_lifecycle
+- `LATTICE_REFORM_TASKS.md:57`: order_lifecycle
+- `LATTICE_REFORM_TASKS.md:76`: order_lifecycle
+- `LATTICE_REFORM_TASKS.md:126`: order_lifecycle
+- `app/lattice_live.py:630`: max_runtime_secs
+- `app/lattice_live.py:631`: max_runtime_secs
+- `app/lattice_live.py:632`: max_runtime_secs
+- `app/lattice_live.py:842`: max_runtime_secs
+- `app/lattice_live.py:850`: max_runtime_secs
+- `app/lattice_live.py:1147`: max_runtime_secs
+- `app/lattice_live.py:1407`: max_runtime_secs
+- `app/lattice_live.py:1460`: max_runtime_secs
+- `app/lattice_live.py:3613`: order_lifecycle
+- `crates/lattice-runtime/src/lifecycle.rs:8`: cycles
+- `crates/lattice-runtime/src/lifecycle.rs:45`: cycles
+- `crates/lattice-runtime/src/lifecycle.rs:112`: cycles
+- `crates/lattice-runtime/src/lifecycle.rs:161`: cycles
+- `docs/AUTHORITATIVE-PLAN-NT-AUDIT.md:31`: reconnect_after_position
+- `docs/AUTHORITATIVE-PLAN-NT-AUDIT.md:38`: order_lifecycle
+- `docs/CLEAN-ROOM-HANDOFF.md:279`: cycles
+- `docs/CLEAN-ROOM-HANDOFF.md:312`: cycles
+- `docs/CLEAN-ROOM-HANDOFF.md:338`: entry_qty
+- `docs/CLEAN-ROOM-HANDOFF.md:348`: max_runtime_secs
+- `docs/CLEAN-ROOM-HANDOFF.md:359`: max_runtime_secs,cycles,hold_after_flatten_secs
+- `docs/CLEAN-ROOM-HANDOFF.md:384`: max_runtime_secs,cycles,hold_after_flatten_secs
+- `docs/CLEAN-ROOM-HANDOFF.md:388`: order_lifecycle
+- `docs/CLEAN-ROOM-HANDOFF.md:410`: max_runtime_secs,cycles,hold_after_flatten_secs
+- `docs/CLEAN-ROOM-HANDOFF.md:418`: order_lifecycle,expected_outcome
+- `docs/CLEAN-ROOM-HANDOFF.md:419`: expected_outcome
+- `docs/CLEAN-ROOM-HANDOFF.md:527`: order_lifecycle
+- `docs/CLEAN-ROOM-HANDOFF.md:568`: expected_outcome
+- `docs/CLEAN-ROOM-HANDOFF.md:571`: order_lifecycle
+- `docs/CLEAN-ROOM-HANDOFF.md:582`: order_lifecycle
+- `docs/CLEAN-ROOM-HANDOFF.md:591`: max_runtime_secs,cycles,hold_after_flatten_secs
+- `docs/CLEAN-ROOM-HANDOFF.md:593`: order_lifecycle
+- `docs/CLEAN-ROOM-HANDOFF.md:602`: order_lifecycle
+- `docs/CURRENT-PROJECT-STATUS-20261008.md:34`: expected_outcome
+- `docs/CURRENT-PROJECT-STATUS-20261008.md:35`: observation_mode
+- `docs/CURRENT-PROJECT-STATUS-20261008.md:36`: hold_after_flatten_secs
+- `docs/CURRENT-PROJECT-STATUS-20261008.md:40`: entry_side
+- `docs/CURRENT-PROJECT-STATUS-20261008.md:41`: reconnect_after_position
+- `docs/CURRENT-PROJECT-STATUS-20261008.md:42`: entry_timeout_secs
+- `docs/CURRENT-PROJECT-STATUS-20261008.md:43`: flatten_timeout_secs
+- `docs/CURRENT-PROJECT-STATUS-20261008.md:44`: max_runtime_secs
+- `docs/CURRENT-PROJECT-STATUS-20261008.md:45`: cycles
+- `docs/MULTISYMBOL-LIFECYCLE-STEP2.md:168`: entry_qty
+- `docs/NT-CACHE-DATABASE-INTEGRATION.md:42`: order_lifecycle
+- `docs/NT-NATIVE-READBACK-CAPABILITY.md:19`: cycles
+- `docs/PRE-LAUNCH-CROSS-AUDIT-20261006.md:198`: cycles
+- `docs/QUOTE-CONSUMER-STEP2.md:31`: order_lifecycle
+- `docs/QUOTE-CONSUMER-STEP2.md:35`: order_lifecycle,entry_side,cycles
+- `docs/REDIS-SERVER-SETUP.md:30`: order_lifecycle
+- `evidence/Canonical-Zero-Position-Termination-20261009.json:18`: order_lifecycle
+- `evidence/Canonical-Zero-Position-Termination-20261009.json:46`: order_lifecycle
+- `evidence/Canonical-Zero-Position-Termination-20261009.json:244`: order_lifecycle
+- `evidence/P2-Full-Fill-Multi-Cycle-Stability-Fail-Closed-20261003.json:22`: hold_after_flatten_secs
+- `evidence/P3-Maker-No-Fill-Fixture-Divergence-20261003.json:15`: expected_outcome
+- `evidence/P3-Maker-No-Fill-Fixture-Divergence-20261003.json:26`: hold_after_flatten_secs
+- `evidence/P3-Maker-No-Fill-Fixture-Divergence-20261003.json:42`: expected_outcome
+- `evidence/P3-Maker-No-Fill-Fixture-Divergence-20261003.json:98`: expected_outcome
+- `evidence/P4-Testnet-Provider-Rejection-Observation-20261003.json:2`: observation_mode
+- `evidence/P4-Testnet-Provider-Rejection-Observation-20261003.json:60`: observation_mode
+- `evidence/P4-Testnet-Provider-Rejection-Observation-20261003.json:99`: observation_mode
+- `evidence/P8-Paper-Shadow-Attribution-20261006-orderfilled-positionclosed-cohort.json:23`: expected_outcome
+- `evidence/P8-Paper-Shadow-Attribution-20261006-orderfilled-positionclosed-cohort.json:34`: hold_after_flatten_secs
+- `evidence/P8-Paper-Shadow-Attribution-20261006-orderfilled-positionclosed-cohort.json:52`: observation_mode
+- `evidence/P9-Fresh-Testnet-Lifecycle-20261004-cache-fallback-blocker.json:23`: expected_outcome
+- `evidence/P9-Fresh-Testnet-Lifecycle-20261004-cache-fallback-blocker.json:34`: hold_after_flatten_secs
+- `evidence/P9-Fresh-Testnet-Lifecycle-20261004-cache-fallback-blocker.json:46`: observation_mode
+- `evidence/P9-Fresh-Testnet-Lifecycle-20261004-fail-closed.json:23`: expected_outcome
+- `evidence/P9-Fresh-Testnet-Lifecycle-20261004-fail-closed.json:34`: hold_after_flatten_secs
+- `evidence/P9-Fresh-Testnet-Lifecycle-20261004-fail-closed.json:45`: observation_mode
+- `evidence/P9-Fresh-Testnet-Lifecycle-20261004-instrument-status-blocker.json:23`: expected_outcome
+- `evidence/P9-Fresh-Testnet-Lifecycle-20261004-instrument-status-blocker.json:34`: hold_after_flatten_secs
+- `evidence/P9-Fresh-Testnet-Lifecycle-20261004-instrument-status-blocker.json:45`: observation_mode
+- `evidence/P9-Fresh-Testnet-Lifecycle-20261005-current.json:23`: expected_outcome
+- `evidence/P9-Fresh-Testnet-Lifecycle-20261005-current.json:44`: hold_after_flatten_secs
+- `evidence/P9-Fresh-Testnet-Lifecycle-20261005-current.json:62`: observation_mode
+- `evidence/P9-Stability-20261005-current.json:23`: expected_outcome
+- `evidence/P9-Stability-20261005-current.json:36`: hold_after_flatten_secs
+- `evidence/P9-Stability-20261005-current.json:55`: observation_mode
+- `evidence/P9-Stability-20261005-current.json:197`: hold_after_flatten_secs
+- `evidence/P9-Stability-20261005-pre-fix-late-fill.json:27`: expected_outcome
+- `evidence/P9-Stability-20261005-pre-fix-late-fill.json:38`: hold_after_flatten_secs
+- `evidence/P9-Stability-20261005-pre-fix-late-fill.json:56`: observation_mode
+- `evidence/P9-Stability-20261006-no-fill-fail-closed.json:24`: expected_outcome
+- `evidence/P9-Stability-20261006-no-fill-fail-closed.json:38`: hold_after_flatten_secs
+- `evidence/P9-Stability-20261006-no-fill-fail-closed.json:57`: observation_mode
+- `evidence/PHASE-PROGRESS.json:120`: reconnect_after_position
+- `evidence/Per-Symbol-Entry-Gate-20261009.json:139`: order_lifecycle
+- `evidence/Testnet-ExecutionClient-Reconnect-ReadOnly-20261003.json:83`: order_lifecycle
+- `evidence/Testnet-OrderLifecycle-current-20261003.json:33`: entry_qty
+- `evidence/Testnet-OrderLifecycle-stability-fail-closed-20261003.json:20`: hold_after_flatten_secs
+- `evidence/Testnet-OrderLifecycle-stability-partial-20261003.json:28`: hold_after_flatten_secs
+- `evidence/Testnet-OrderLifecycle-stability-partial-20261003.json:29`: max_runtime_secs
+- `evidence/Testnet-OrderLifecycle-stability-partial-20261003.json:30`: entry_timeout_secs
+- `evidence/Testnet-OrderLifecycle-stability-partial-20261003.json:31`: flatten_timeout_secs
+- `evidence/Testnet-OrderLifecycle-stability-partial-20261003.json:32`: entry_qty
+- `evidence/Testnet-OrderLifecycle-stability-partial-20261003.json:122`: cycles
+- `evidence/Testnet-ReadOnly-current-20261001.json:88`: cycles
+- `evidence/raw/P8-Paper-Shadow-Attribution-20261006-orderfilled-positionclosed-cohort.out:909`: expected_outcome,observation_mode,hold_after_flatten_secs
+- `evidence/raw/P9-Fresh-Testnet-Lifecycle-20261005-current.log:909`: expected_outcome,observation_mode,hold_after_flatten_secs
+- `evidence/raw/P9-Stability-20261005-fixed-insufficient-balance.log:3061`: expected_outcome,observation_mode,hold_after_flatten_secs
+- `evidence/raw/P9-Stability-20261005-pre-fix-late-fill.log:1570`: expected_outcome,observation_mode,hold_after_flatten_secs
+- `tests/test_canonical_entrypoint.py:16`: order_lifecycle
+- `tests/test_canonical_entrypoint.py:19`: order_lifecycle
+- `tests/test_canonical_entrypoint.py:20`: order_lifecycle
+- `tests/test_canonical_entrypoint.py:21`: order_lifecycle
+- `tests/test_canonical_entrypoint.py:22`: order_lifecycle
+- `tests/test_canonical_entrypoint.py:209`: max_runtime_secs
+- `tests/test_canonical_entrypoint.py:210`: cycles
+- `tests/test_canonical_entrypoint.py:289`: order_lifecycle
+- `tests/test_canonical_entrypoint.py:1003`: reconnect_after_position
+- `tests/test_canonical_entrypoint.py:1028`: entry_timeout_secs
+- `tests/test_canonical_entrypoint.py:1029`: flatten_timeout_secs
+- `tests/test_canonical_entrypoint.py:1034`: order_lifecycle
+- `tests/test_canonical_entrypoint.py:2086`: order_lifecycle
+- `tests/test_canonical_entrypoint.py:2087`: order_lifecycle
+- `tests/test_ops_control.py:15`: max_runtime_secs

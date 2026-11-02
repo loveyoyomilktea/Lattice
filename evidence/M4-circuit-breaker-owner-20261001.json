@@ -1,0 +1,60 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "M4_native_circuit_breaker_owner_research",
+  "status": "PASS_LOCAL_CURRENT_REVISION",
+  "code_revision": "ec8f7caaf3a0d2c1dca39d0149578d6a083e4540",
+  "runner_exit_code": 0,
+  "environment": "LOCAL_CIRCUIT_BREAKER_RESEARCH",
+  "owner": "market_maker_rs::risk::CircuitBreaker",
+  "caller": "app/lattice_live.py --run-circuit-breaker-research -> lattice_py.vendor_circuit_breaker_py -> lattice-adapter::vendor_circuit_breaker",
+  "orders_submitted": 0,
+  "execution_client": false,
+  "acceptance": {
+    "native_circuit_breaker_owner_called": true,
+    "canonical_circuit_breaker_research_caller_wired": true,
+    "active_allows_trading": true,
+    "loss_triggered_halt": true,
+    "reset_restores_active": true,
+    "invalid_input_fail_closed": true,
+    "default_quote_impact": false,
+    "orders_enabled": false
+  },
+  "circuit_breaker": {
+    "active_allows_trading": true,
+    "loss_triggered_halt": true,
+    "reset_restores_active": true,
+    "native_owner": "market_maker_rs::risk::CircuitBreaker",
+    "default_quote_impact": false
+  },
+  "native_source": {
+    "name": "market-maker-rs",
+    "revision": "36899f3e910997400bc95c3a8f3606776c002fbe",
+    "api": "vendor/market-maker-rs/src/risk/circuit_breaker.rs::CircuitBreaker",
+    "config_api": "vendor/market-maker-rs/src/risk/circuit_breaker.rs::CircuitBreakerConfig",
+    "semantic_contract": "active -> triggered on consecutive losses -> reset restores active"
+  },
+  "release_artifact": {
+    "path": "target/release/lattice_py.so",
+    "sha256": "01e7d0d9e5204ddfdbb387de4e33b03552af8cdaf476499c855fbe8dab455a72",
+    "exported_symbol": "vendor_circuit_breaker_py"
+  },
+  "local_gates": {
+    "red_subprocess_exit_code": 2,
+    "targeted_python_test_exit_code": 0,
+    "targeted_python_tests_passed": 1,
+    "python_tests_exit_code": 0,
+    "python_tests_passed": 11,
+    "python_compileall_exit_code": 0,
+    "rust_workspace_tests_exit_code": 0,
+    "cargo_clippy_workspace_all_targets_exit_code": 0,
+    "cargo_fmt_project_crates_exit_code": 0,
+    "self_containment_guard_exit_code": 0,
+    "git_diff_check_exit_code": 0
+  },
+  "errors": [],
+  "evidence_boundary": "Local pinned MMRS generic CircuitBreaker owner/parity research only. Circuit breaker is observation-only and does not alter default quotes, admission, or orders. No Testnet, profitability, or Production evidence.",
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "credentials_used": false,
+  "next_task": "M5_DrawdownTracker"
+}

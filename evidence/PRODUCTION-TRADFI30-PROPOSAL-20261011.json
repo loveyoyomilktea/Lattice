@@ -1,0 +1,576 @@
+{
+  "status": "PROPOSAL_NOT_CONFIGURED",
+  "venue_eligible_count": 217,
+  "rows": [
+    {
+      "symbol": "SPYUSDT",
+      "market_exposure": "US",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.01",
+      "bid": "779.87000",
+      "price_floor_snapshot": "775.97065000",
+      "min_notional": "5",
+      "notional_at_floor": "7.7597065000",
+      "lot_size": {
+        "filterType": "LOT_SIZE",
+        "maxQty": "20000",
+        "stepSize": "0.01",
+        "minQty": "0.01"
+      },
+      "book_time": 1791724373136
+    },
+    {
+      "symbol": "QQQUSDT",
+      "market_exposure": "US",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.01",
+      "bid": "751.85000",
+      "price_floor_snapshot": "748.09075000",
+      "min_notional": "5",
+      "notional_at_floor": "7.4809075000",
+      "lot_size": {
+        "minQty": "0.01",
+        "stepSize": "0.01",
+        "filterType": "LOT_SIZE",
+        "maxQty": "20000"
+      },
+      "book_time": 1791724374397
+    },
+    {
+      "symbol": "IWMUSDT",
+      "market_exposure": "US",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.02",
+      "bid": "279.44000",
+      "price_floor_snapshot": "278.04280000",
+      "min_notional": "5",
+      "notional_at_floor": "5.5608560000",
+      "lot_size": {
+        "stepSize": "0.01",
+        "maxQty": "30000",
+        "filterType": "LOT_SIZE",
+        "minQty": "0.01"
+      },
+      "book_time": 1791724331668
+    },
+    {
+      "symbol": "AAPLUSDT",
+      "market_exposure": "US",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.02",
+      "bid": "336.47000",
+      "price_floor_snapshot": "334.78765000",
+      "min_notional": "5",
+      "notional_at_floor": "6.6957530000",
+      "lot_size": {
+        "filterType": "LOT_SIZE",
+        "minQty": "0.01",
+        "stepSize": "0.01",
+        "maxQty": "20000"
+      },
+      "book_time": 1791724370647
+    },
+    {
+      "symbol": "MSFTUSDT",
+      "market_exposure": "US",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.01",
+      "bid": "534.96000",
+      "price_floor_snapshot": "532.28520000",
+      "min_notional": "5",
+      "notional_at_floor": "5.3228520000",
+      "lot_size": {
+        "maxQty": "20000",
+        "filterType": "LOT_SIZE",
+        "stepSize": "0.01",
+        "minQty": "0.01"
+      },
+      "book_time": 1791724346526
+    },
+    {
+      "symbol": "NVDAUSDT",
+      "market_exposure": "US",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.03",
+      "bid": "230.96000",
+      "price_floor_snapshot": "229.80520000",
+      "min_notional": "5",
+      "notional_at_floor": "6.8941560000",
+      "lot_size": {
+        "minQty": "0.01",
+        "stepSize": "0.01",
+        "maxQty": "30000",
+        "filterType": "LOT_SIZE"
+      },
+      "book_time": 1791724374959
+    },
+    {
+      "symbol": "AMZNUSDT",
+      "market_exposure": "US",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.02",
+      "bid": "262.86000",
+      "price_floor_snapshot": "261.54570000",
+      "min_notional": "5",
+      "notional_at_floor": "5.2309140000",
+      "lot_size": {
+        "maxQty": "20000",
+        "filterType": "LOT_SIZE",
+        "minQty": "0.01",
+        "stepSize": "0.01"
+      },
+      "book_time": 1791724346068
+    },
+    {
+      "symbol": "GOOGLUSDT",
+      "market_exposure": "US",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.02",
+      "bid": "351.41000",
+      "price_floor_snapshot": "349.65295000",
+      "min_notional": "5",
+      "notional_at_floor": "6.9930590000",
+      "lot_size": {
+        "minQty": "0.01",
+        "filterType": "LOT_SIZE",
+        "maxQty": "20000",
+        "stepSize": "0.01"
+      },
+      "book_time": 1791724374961
+    },
+    {
+      "symbol": "METAUSDT",
+      "market_exposure": "US",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.01",
+      "bid": "719.29000",
+      "price_floor_snapshot": "715.69355000",
+      "min_notional": "5",
+      "notional_at_floor": "7.1569355000",
+      "lot_size": {
+        "minQty": "0.01",
+        "maxQty": "4000",
+        "stepSize": "0.01",
+        "filterType": "LOT_SIZE"
+      },
+      "book_time": 1791724363659
+    },
+    {
+      "symbol": "TSLAUSDT",
+      "market_exposure": "US",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.02",
+      "bid": "383.12000",
+      "price_floor_snapshot": "381.20440000",
+      "min_notional": "5",
+      "notional_at_floor": "7.6240880000",
+      "lot_size": {
+        "minQty": "0.01",
+        "filterType": "LOT_SIZE",
+        "maxQty": "20000",
+        "stepSize": "0.01"
+      },
+      "book_time": 1791724367339
+    },
+    {
+      "symbol": "JPMUSDT",
+      "market_exposure": "US",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.02",
+      "bid": "334.45000",
+      "price_floor_snapshot": "332.77775000",
+      "min_notional": "5",
+      "notional_at_floor": "6.6555550000",
+      "lot_size": {
+        "filterType": "LOT_SIZE",
+        "maxQty": "4000",
+        "stepSize": "0.01",
+        "minQty": "0.01"
+      },
+      "book_time": 1791724261140
+    },
+    {
+      "symbol": "HK0700USDT",
+      "market_exposure": "HK",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.02",
+      "bid": "427.90000",
+      "price_floor_snapshot": "425.76050000",
+      "min_notional": "5",
+      "notional_at_floor": "8.5152100000",
+      "lot_size": {
+        "stepSize": "0.01",
+        "minQty": "0.01",
+        "maxQty": "30000",
+        "filterType": "LOT_SIZE"
+      },
+      "book_time": 1791724365032
+    },
+    {
+      "symbol": "HK1810USDT",
+      "market_exposure": "HK",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.20",
+      "bid": "25.85000",
+      "price_floor_snapshot": "25.72075000",
+      "min_notional": "5",
+      "notional_at_floor": "5.1441500000",
+      "lot_size": {
+        "minQty": "0.01",
+        "stepSize": "0.01",
+        "filterType": "LOT_SIZE",
+        "maxQty": "150000"
+      },
+      "book_time": 1791724371032
+    },
+    {
+      "symbol": "HK0992USDT",
+      "market_exposure": "HK",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.16",
+      "bid": "32.92000",
+      "price_floor_snapshot": "32.75540000",
+      "min_notional": "5",
+      "notional_at_floor": "5.2408640000",
+      "lot_size": {
+        "stepSize": "0.01",
+        "maxQty": "100000",
+        "filterType": "LOT_SIZE",
+        "minQty": "0.01"
+      },
+      "book_time": 1791724353914
+    },
+    {
+      "symbol": "BYDUSDT",
+      "market_exposure": "HK",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.53",
+      "bid": "9.63000",
+      "price_floor_snapshot": "9.58185000",
+      "min_notional": "5",
+      "notional_at_floor": "5.0783805000",
+      "lot_size": {
+        "stepSize": "0.01",
+        "filterType": "LOT_SIZE",
+        "maxQty": "300000",
+        "minQty": "0.01"
+      },
+      "book_time": 1791724325461
+    },
+    {
+      "symbol": "KODEX200USDT",
+      "market_exposure": "KR",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.07",
+      "bid": "78.59000",
+      "price_floor_snapshot": "78.19705000",
+      "min_notional": "5",
+      "notional_at_floor": "5.4737935000",
+      "lot_size": {
+        "minQty": "0.01",
+        "stepSize": "0.01",
+        "filterType": "LOT_SIZE",
+        "maxQty": "50000"
+      },
+      "book_time": 1791723792859
+    },
+    {
+      "symbol": "SAMSUNGUSDT",
+      "market_exposure": "KR",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.03",
+      "bid": "193.35000",
+      "price_floor_snapshot": "192.38325000",
+      "min_notional": "5",
+      "notional_at_floor": "5.7714975000",
+      "lot_size": {
+        "stepSize": "0.01",
+        "filterType": "LOT_SIZE",
+        "maxQty": "20000",
+        "minQty": "0.01"
+      },
+      "book_time": 1791724365938
+    },
+    {
+      "symbol": "SKHYNIXUSDT",
+      "market_exposure": "KR",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.01",
+      "bid": "1229.58000",
+      "price_floor_snapshot": "1223.43210000",
+      "min_notional": "5",
+      "notional_at_floor": "12.2343210000",
+      "lot_size": {
+        "filterType": "LOT_SIZE",
+        "maxQty": "20000",
+        "minQty": "0.01",
+        "stepSize": "0.01"
+      },
+      "book_time": 1791724370295
+    },
+    {
+      "symbol": "HYUNDAIUSDT",
+      "market_exposure": "KR",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.03",
+      "bid": "239.79000",
+      "price_floor_snapshot": "238.59105000",
+      "min_notional": "5",
+      "notional_at_floor": "7.1577315000",
+      "lot_size": {
+        "maxQty": "20000",
+        "filterType": "LOT_SIZE",
+        "minQty": "0.01",
+        "stepSize": "0.01"
+      },
+      "book_time": 1791723993037
+    },
+    {
+      "symbol": "NAVERUSDT",
+      "market_exposure": "KR",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.04",
+      "bid": "135.93000",
+      "price_floor_snapshot": "135.25035000",
+      "min_notional": "5",
+      "notional_at_floor": "5.4100140000",
+      "lot_size": {
+        "filterType": "LOT_SIZE",
+        "minQty": "0.01",
+        "maxQty": "30000",
+        "stepSize": "0.01"
+      },
+      "book_time": 1791724353859
+    },
+    {
+      "symbol": "EWJUSDT",
+      "market_exposure": "JP",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.06",
+      "bid": "98.09000",
+      "price_floor_snapshot": "97.59955000",
+      "min_notional": "5",
+      "notional_at_floor": "5.8559730000",
+      "lot_size": {
+        "maxQty": "200000",
+        "filterType": "LOT_SIZE",
+        "stepSize": "0.01",
+        "minQty": "0.01"
+      },
+      "book_time": 1791724223638
+    },
+    {
+      "symbol": "SONYUSDT",
+      "market_exposure": "JP",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.21",
+      "bid": "24.09000",
+      "price_floor_snapshot": "23.96955000",
+      "min_notional": "5",
+      "notional_at_floor": "5.0336055000",
+      "lot_size": {
+        "stepSize": "0.01",
+        "maxQty": "200000",
+        "minQty": "0.01",
+        "filterType": "LOT_SIZE"
+      },
+      "book_time": 1791724213619
+    },
+    {
+      "symbol": "STXXUSDT",
+      "market_exposure": "EU",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.01",
+      "bid": "784.26000",
+      "price_floor_snapshot": "780.33870000",
+      "min_notional": "5",
+      "notional_at_floor": "7.8033870000",
+      "lot_size": {
+        "filterType": "LOT_SIZE",
+        "minQty": "0.01",
+        "stepSize": "0.01",
+        "maxQty": "30000"
+      },
+      "book_time": 1791724016033
+    },
+    {
+      "symbol": "ASMLUSDT",
+      "market_exposure": "EU",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.01",
+      "bid": "1789.75000",
+      "price_floor_snapshot": "1780.80125000",
+      "min_notional": "5",
+      "notional_at_floor": "17.8080125000",
+      "lot_size": {
+        "maxQty": "30000",
+        "stepSize": "0.01",
+        "minQty": "0.01",
+        "filterType": "LOT_SIZE"
+      },
+      "book_time": 1791724320033
+    },
+    {
+      "symbol": "EWTUSDT",
+      "market_exposure": "TW",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.05",
+      "bid": "114.38000",
+      "price_floor_snapshot": "113.80810000",
+      "min_notional": "5",
+      "notional_at_floor": "5.6904050000",
+      "lot_size": {
+        "minQty": "0.01",
+        "filterType": "LOT_SIZE",
+        "maxQty": "40000",
+        "stepSize": "0.01"
+      },
+      "book_time": 1791724369940
+    },
+    {
+      "symbol": "TSMUSDT",
+      "market_exposure": "TW",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.02",
+      "bid": "454.15000",
+      "price_floor_snapshot": "451.87925000",
+      "min_notional": "5",
+      "notional_at_floor": "9.0375850000",
+      "lot_size": {
+        "maxQty": "20000",
+        "filterType": "LOT_SIZE",
+        "minQty": "0.01",
+        "stepSize": "0.01"
+      },
+      "book_time": 1791724367983
+    },
+    {
+      "symbol": "XAUUSDT",
+      "market_exposure": "COMMODITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.002",
+      "bid": "4199.20",
+      "price_floor_snapshot": "4178.20400",
+      "min_notional": "5",
+      "notional_at_floor": "8.35640800",
+      "lot_size": {
+        "minQty": "0.001",
+        "filterType": "LOT_SIZE",
+        "maxQty": "10000",
+        "stepSize": "0.001"
+      },
+      "book_time": 1791724375132
+    },
+    {
+      "symbol": "XAGUSDT",
+      "market_exposure": "COMMODITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.083",
+      "bid": "60.8200",
+      "price_floor_snapshot": "60.5159000",
+      "min_notional": "5",
+      "notional_at_floor": "5.0228197000",
+      "lot_size": {
+        "minQty": "0.001",
+        "maxQty": "1000000",
+        "filterType": "LOT_SIZE",
+        "stepSize": "0.001"
+      },
+      "book_time": 1791724375206
+    },
+    {
+      "symbol": "CLUSDT",
+      "market_exposure": "COMMODITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.06",
+      "bid": "91.46000",
+      "price_floor_snapshot": "91.00270000",
+      "min_notional": "5",
+      "notional_at_floor": "5.4601620000",
+      "lot_size": {
+        "filterType": "LOT_SIZE",
+        "stepSize": "0.01",
+        "minQty": "0.01",
+        "maxQty": "500000"
+      },
+      "book_time": 1791724371118
+    },
+    {
+      "symbol": "BZUSDT",
+      "market_exposure": "COMMODITY",
+      "contractType": "TRADIFI_PERPETUAL",
+      "status": "TRADING",
+      "base_qty": "0.05",
+      "bid": "102.80000",
+      "price_floor_snapshot": "102.28600000",
+      "min_notional": "5",
+      "notional_at_floor": "5.1143000000",
+      "lot_size": {
+        "minQty": "0.01",
+        "stepSize": "0.01",
+        "filterType": "LOT_SIZE",
+        "maxQty": "300000"
+      },
+      "book_time": 1791724373890
+    }
+  ],
+  "crypto_quantity_review": [
+    {
+      "symbol": "LINKUSDT",
+      "configured_qty": "0.39",
+      "bid": "12.932",
+      "notional": "5.04348",
+      "min_notional": "20",
+      "notional_pass": false,
+      "step_pass": true
+    },
+    {
+      "symbol": "LTCUSDT",
+      "configured_qty": "0.079",
+      "bid": "63.46",
+      "notional": "5.01334",
+      "min_notional": "20",
+      "notional_pass": false,
+      "step_pass": true
+    },
+    {
+      "symbol": "BCHUSDT",
+      "configured_qty": "0.019",
+      "bid": "277.94",
+      "notional": "5.28086",
+      "min_notional": "20",
+      "notional_pass": false,
+      "step_pass": true
+    }
+  ],
+  "boundary": "Public snapshot only; submission requires fresh native venue admission. ETF/ADR market exposure is not direct local exchange listing."
+}

@@ -1,0 +1,93 @@
+{
+  "environment": "PRODUCTION",
+  "api_endpoint": "https://fapi.binance.com",
+  "credentials": {
+    "api_key": "NOT_CONFIGURED",
+    "api_secret": "NOT_CONFIGURED"
+  },
+  "trading_enabled": false,
+  "symbols": [
+    "BTCUSDT"
+  ],
+  "runtime": {},
+  "risk": {},
+  "quote": {
+    "model": "GLFT",
+    "risk_aversion": 0.1,
+    "inventory_horizon_ms": 3600000,
+    "vol_lookback_ms": 3600000,
+    "terminal_penalty": 0,
+    "dynamic_gamma": false,
+    "min_spread_bps": 5,
+    "max_spread_bps": 50,
+    "parameter_sources": {
+      "inventory_horizon_ms": "INITIAL_DEFAULT"
+    },
+    "unit_contract": {
+      "contract_version": "RELATIVE_MID_V1",
+      "model_price_unit": "RELATIVE_TO_MID",
+      "gamma_unit": "INVERSE_RELATIVE_PRICE",
+      "kappa_unit": "INVERSE_RELATIVE_PRICE",
+      "sigma_unit": "ANNUALIZED_LOG_RETURN",
+      "inventory_unit": "BASE_UNITS",
+      "time_unit": "YEARS",
+      "scale_source": "OBSERVED_MID",
+      "quantity_scale_source": "ORDER_BASE_QTY_PER_SYMBOL"
+    }
+  },
+  "opening_policy": {
+    "version": "OPENING_BUDGET_V1",
+    "account_id": "BINANCE-001",
+    "currency": "USDT",
+    "margin_reserve": "10",
+    "utilization": "0.5",
+    "buy_fraction": "0.5",
+    "sell_fraction": "0.5",
+    "inventory_risk_fraction": "0.05",
+    "per_symbol": {
+      "BTCUSDT": {
+        "inventory": {
+          "target_notional": "0",
+          "soft_band_notional": "100",
+          "hard_min_notional": "-500",
+          "hard_max_notional": "500",
+          "buy_weight_at_target": "0.5",
+          "sell_weight_at_target": "0.5",
+          "max_gross_notional": "1000"
+        },
+        "levels": [
+          {
+            "extra_distance_bps": "0",
+            "weight": "1"
+          },
+          {
+            "extra_distance_bps": "10",
+            "weight": "1"
+          },
+          {
+            "extra_distance_bps": "20",
+            "weight": "1"
+          }
+        ]
+      }
+    }
+  },
+  "order": {
+    "base_qty_per_symbol": {
+      "BTCUSDT": "0.001"
+    }
+  },
+  "portfolio_risk": {
+    "max_total_delta_multiplier": 1,
+    "per_symbol_max_position_multiplier": 1,
+    "max_gross_exposure_multiplier": 1,
+    "max_net_exposure_multiplier": 1,
+    "allocation_strategy": "RiskParity",
+    "correlation_threshold": 0.8,
+    "hedge_calculator_enabled": false
+  },
+  "signals": {
+    "ofi_window_ms": 5000,
+    "live_parameters": {}
+  }
+}

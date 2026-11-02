@@ -1,0 +1,70 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "M10_native_hedge_calculator_owner_research",
+  "status": "PASS_LOCAL_CURRENT_REVISION",
+  "code_revision": "d3f426d4f425219816139df14e0f64d0dc86e0a6",
+  "runner_exit_code": 0,
+  "environment": "LOCAL_HEDGE_CALCULATOR_RESEARCH",
+  "owner": "market_maker_rs::risk::HedgeCalculator",
+  "caller": "app/lattice_live.py --run-hedge-calculator-research -> lattice_py.vendor_hedge_calculator_py -> lattice-adapter::vendor_hedge_calculator",
+  "orders_submitted": 0,
+  "execution_client": false,
+  "acceptance": {
+    "native_hedge_calculator_owner_called": true,
+    "canonical_hedge_calculator_research_caller_wired": true,
+    "hedge_ratio_semantics": true,
+    "best_hedge_semantics": true,
+    "residual_risk_semantics": true,
+    "invalid_input_fail_closed": true,
+    "default_quote_impact": false,
+    "orders_enabled": false
+  },
+  "hedge_calculator": {
+    "target_asset": "BTC",
+    "hedge_asset": "ETH",
+    "correlation": 0.8,
+    "target_volatility": 0.05,
+    "hedge_volatility": 0.1,
+    "hedge_ratio": -0.4,
+    "best_hedge_asset": "ETH",
+    "best_hedge_ratio": -0.5,
+    "residual_risk": 0.03,
+    "invalid_input_rejected": true,
+    "native_owner": "market_maker_rs::risk::HedgeCalculator",
+    "default_quote_impact": false
+  },
+  "native_source": {
+    "name": "market-maker-rs",
+    "revision": "36899f3e910997400bc95c3a8f3606776c002fbe",
+    "api": "vendor/market-maker-rs/src/risk/portfolio.rs::HedgeCalculator",
+    "semantic_contract": "cross-asset hedge ratio, best hedge selection by absolute correlation, and residual risk"
+  },
+  "release_artifact": {
+    "path": "target/release/lattice_py.so",
+    "sha256": "9e877f62f0879f3af75700b3ea3aa79d17131f313ce5caa404af72529376a250",
+    "exported_symbol": "vendor_hedge_calculator_py"
+  },
+  "local_gates": {
+    "red_subprocess_exit_code": 2,
+    "targeted_python_test_exit_code": 0,
+    "targeted_python_tests_passed": 1,
+    "python_tests_exit_code": 1,
+    "python_tests_passed": 13,
+    "python_tests_failed": 4,
+    "python_tests_failure_scope": "pre-existing environment/runtime issues: missing nautilus_trader dependency in uv isolated test environment; existing OBI/OFI subprocess segfaults",
+    "python_compileall_exit_code": 0,
+    "rust_adapter_tests_exit_code": 0,
+    "rust_adapter_tests_passed": 5,
+    "rust_py_tests_exit_code": 0,
+    "cargo_clippy_workspace_all_targets_exit_code": 0,
+    "cargo_fmt_project_crates_exit_code": 0,
+    "self_containment_guard_exit_code": 0,
+    "git_diff_check_exit_code": 0
+  },
+  "errors": [],
+  "evidence_boundary": "Local pinned MMRS HedgeCalculator owner/parity research only. Hedge calculations are observation-only; default quote path, RuntimeUniverse admission, NT portfolio authority, and orders are unchanged. No credentials, Testnet, or Production evidence.",
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "credentials_used": false,
+  "next_task": "T1_L59"
+}

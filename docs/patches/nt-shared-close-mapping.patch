@@ -1,0 +1,420 @@
+--- a/crates/adapters/binance/src/futures/conversions.rs
++++ b/crates/adapters/binance/src/futures/conversions.rs
+@@ -16,10 +16,95 @@
+ //! Value conversions between Nautilus domain types and Binance Futures venue types.
+ 
+ use nautilus_core::UnixNanos;
+-use nautilus_model::{enums::OrderSide, types::Currency};
++use nautilus_model::{
++    enums::{OrderSide, OrderType, TimeInForce},
++    identifiers::{ClientOrderId, InstrumentId},
++    types::{Currency, Price, Quantity},
++};
+ use rust_decimal::Decimal;
+ 
+-use crate::common::{enums::BinancePositionSide, parse::parse_millis};
++use crate::{
++    common::{
++        consts::BINANCE_NAUTILUS_FUTURES_BROKER_ID,
++        encoder::encode_broker_id,
++        enums::{
++            BinancePositionSide, BinancePriceMatch, BinanceSide, BinanceTimeInForce,
++            BinanceWorkingType,
++        },
++        parse::parse_millis,
++        symbol::format_binance_symbol,
++    },
++    futures::http::{client::order_type_to_binance_futures, query::BinanceNewOrderParams},
++};
++
++/// Pure new-order wire mapping shared by live WS execution and offline inspection.
++/// Does not resolve close intent, mutate state, or send a request.
++#[expect(clippy::too_many_arguments)]
++pub(crate) fn build_futures_new_order_params(
++    instrument_id: InstrumentId,
++    client_order_id: ClientOrderId,
++    order_side: OrderSide,
++    order_type: OrderType,
++    quantity: Quantity,
++    time_in_force: TimeInForce,
++    price: Option<Price>,
++    trigger_price: Option<Price>,
++    reduce_only: bool,
++    post_only: bool,
++    position_side: Option<BinancePositionSide>,
++    activation_price: Option<Price>,
++    callback_rate: Option<String>,
++    working_type: Option<BinanceWorkingType>,
++    good_till_date: Option<i64>,
++    price_match: Option<BinancePriceMatch>,
++) -> anyhow::Result<BinanceNewOrderParams> {
++    let symbol = format_binance_symbol(&instrument_id);
++    let binance_side = BinanceSide::try_from(order_side)?;
++    let binance_order_type = order_type_to_binance_futures(order_type)?;
++    let binance_tif = if post_only {
++        BinanceTimeInForce::Gtx
++    } else {
++        BinanceTimeInForce::try_from(time_in_force)?
++    };
++
++    let requires_time_in_force = matches!(
++        order_type,
++        OrderType::Limit | OrderType::StopLimit | OrderType::LimitIfTouched
++    );
++
++    let client_id_str = encode_broker_id(&client_order_id, BINANCE_NAUTILUS_FUTURES_BROKER_ID);
++
++    Ok(BinanceNewOrderParams {
++        symbol,
++        side: binance_side,
++        order_type: binance_order_type,
++        time_in_force: if requires_time_in_force {
++            Some(binance_tif)
++        } else {
++            None
++        },
++        quantity: Some(quantity.to_string()),
++        price: if price_match.is_some() {
++            None
++        } else {
++            price.map(|p| p.to_string())
++        },
++        new_client_order_id: Some(client_id_str),
++        stop_price: trigger_price.map(|p| p.to_string()),
++        reduce_only: reduce_only_param(reduce_only, position_side),
++        position_side,
++        close_position: None,
++        activation_price: activation_price.map(|p| p.to_string()),
++        callback_rate,
++        working_type,
++        price_protect: None,
++        new_order_resp_type: None,
++        good_till_date,
++        recv_window: None,
++        price_match,
++        self_trade_prevention_mode: None,
++    })
++}
+ 
+ const BNFCR_ASSET: &str = "BNFCR";
+ 
+@@ -137,10 +222,55 @@
+ 
+ #[cfg(test)]
+ mod tests {
++    use crate::common::enums::BinanceFuturesOrderType;
+     use nautilus_model::enums::CurrencyType;
+     use rstest::rstest;
+ 
+     use super::*;
++
++    // RED-first regression: exercises the same pure mapping used by live execution.
++    #[rstest]
++    #[case::close_long(OrderSide::Sell, Some(BinancePositionSide::Long), None)]
++    #[case::close_short(OrderSide::Buy, Some(BinancePositionSide::Short), None)]
++    #[case::one_way_reduce(OrderSide::Sell, None, Some(true))]
++    fn test_new_order_mapping_preserves_close_wire_semantics(
++        #[case] side: OrderSide,
++        #[case] position_side: Option<BinancePositionSide>,
++        #[case] expected_reduce_only: Option<bool>,
++    ) {
++        let params = build_futures_new_order_params(
++            InstrumentId::from("BTCUSDT-PERP.BINANCE"),
++            ClientOrderId::from("close-probe"),
++            side,
++            OrderType::Limit,
++            Quantity::from("0.001"),
++            TimeInForce::Gtc,
++            Some(Price::from("50000.00")),
++            None,
++            true,
++            true,
++            position_side,
++            None,
++            None,
++            None,
++            None,
++            None,
++        )
++        .unwrap();
++        assert_eq!(params.order_type, BinanceFuturesOrderType::Limit);
++        assert_eq!(params.time_in_force, Some(BinanceTimeInForce::Gtx));
++        assert_eq!(params.side, BinanceSide::try_from(side).unwrap());
++        assert_eq!(params.position_side, position_side);
++        assert_eq!(params.reduce_only, expected_reduce_only);
++        assert_eq!(params.quantity.as_deref(), Some("0.001"));
++        assert_eq!(params.price.as_deref(), Some("50000.00"));
++        let wire = serde_json::to_value(&params).unwrap();
++        assert_eq!(
++            wire.get("reduceOnly").and_then(serde_json::Value::as_bool),
++            expected_reduce_only
++        );
++        assert!(wire.get("closePosition").is_none());
++    }
+ 
+     #[rstest]
+     fn test_trailing_offset_to_callback_rate_preserves_precision() {
+--- a/crates/adapters/binance/src/futures/execution.rs
++++ b/crates/adapters/binance/src/futures/execution.rs
+@@ -125,15 +125,15 @@
+     config::BinanceExecutionClientConfig,
+     futures::{
+         conversions::{
+-            determine_position_side, normalize_futures_asset, reduce_only_param,
+-            trailing_offset_to_callback_rate, trailing_offset_to_callback_rate_string,
++            build_futures_new_order_params, determine_position_side, normalize_futures_asset,
++            reduce_only_param, trailing_offset_to_callback_rate,
++            trailing_offset_to_callback_rate_string,
+         },
+         http::{
+             client::order_type_to_binance_futures,
+             models::BinanceFuturesAccountInfo,
+             query::{
+                 BatchOrderItem, BinanceCancelOrderParamsBuilder, BinanceModifyOrderParamsBuilder,
+-                BinanceNewOrderParams,
+             },
+         },
+     },
+@@ -851,53 +851,24 @@
+             let ws_client = self.ws_trading_client.as_ref().unwrap().clone();
+             let dispatch_state = self.dispatch_state.clone();
+ 
+-            let symbol = format_binance_symbol(&instrument_id);
+-            let binance_side = BinanceSide::try_from(order_side)?;
+-            let binance_order_type = order_type_to_binance_futures(order_type)?;
+-            let binance_tif = if post_only {
+-                BinanceTimeInForce::Gtx
+-            } else {
+-                BinanceTimeInForce::try_from(time_in_force)?
+-            };
+-
+-            let requires_time_in_force = matches!(
++            let params = build_futures_new_order_params(
++                instrument_id,
++                client_order_id,
++                order_side,
+                 order_type,
+-                OrderType::Limit | OrderType::StopLimit | OrderType::LimitIfTouched
+-            );
+-
+-            let client_id_str =
+-                encode_broker_id(&client_order_id, BINANCE_NAUTILUS_FUTURES_BROKER_ID);
+-
+-            let params = BinanceNewOrderParams {
+-                symbol,
+-                side: binance_side,
+-                order_type: binance_order_type,
+-                time_in_force: if requires_time_in_force {
+-                    Some(binance_tif)
+-                } else {
+-                    None
+-                },
+-                quantity: Some(quantity.to_string()),
+-                price: if price_match.is_some() {
+-                    None
+-                } else {
+-                    price.map(|p| p.to_string())
+-                },
+-                new_client_order_id: Some(client_id_str),
+-                stop_price: trigger_price.map(|p| p.to_string()),
+-                reduce_only: reduce_only_param(reduce_only, position_side),
++                quantity,
++                time_in_force,
++                price,
++                trigger_price,
++                reduce_only,
++                post_only,
+                 position_side,
+-                close_position: None,
+-                activation_price: activation_price.map(|p| p.to_string()),
++                activation_price,
+                 callback_rate,
+                 working_type,
+-                price_protect: None,
+-                new_order_resp_type: None,
+                 good_till_date,
+-                recv_window: None,
+                 price_match,
+-                self_trade_prevention_mode: None,
+-            };
++            )?;
+ 
+             // Pre-register before sending to avoid response racing the insert
+             let request_id = ws_client.next_request_id();
+@@ -1620,7 +1591,7 @@
+     }
+ }
+ 
+-fn resolve_order_position_identity(
++pub(crate) fn resolve_order_position_identity(
+     is_hedge_mode: bool,
+     use_position_ids: bool,
+     order: &OrderAny,
+@@ -1641,7 +1612,7 @@
+     Ok((position_side, venue_position_id))
+ }
+ 
+-fn validate_submit_position_id(
++pub(crate) fn validate_submit_position_id(
+     submitted_position_id: Option<PositionId>,
+     venue_position_id: Option<PositionId>,
+ ) -> anyhow::Result<()> {
+--- /dev/null
++++ b/crates/adapters/binance/src/python/close_probe.rs
+@@ -0,0 +1,156 @@
++// -------------------------------------------------------------------------------------------------
++//  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
++//  https://nautechsystems.io
++//
++//  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
++//  You may not use this file except in compliance with the License.
++//  You may obtain a copy of the License at https://www.gnu.org/licenses/lgpl-3.0.en.html
++// -------------------------------------------------------------------------------------------------
++
++//! Offline close-mapping inspection. No client, runtime, credentials, or send path.
++//! Parent owns module/function registration and loaded-extension acceptance tests.
++
++use nautilus_core::python::to_pyvalue_err;
++use nautilus_model::{
++    enums::{OrderType, TimeInForce},
++    identifiers::PositionId,
++    orders::{LimitOrder, MarketOrder, Order, OrderAny},
++};
++use pyo3::prelude::*;
++use serde_json::{Value, json};
++
++use crate::futures::{
++    conversions::build_futures_new_order_params,
++    execution::{resolve_order_position_identity, validate_submit_position_id},
++};
++
++/// Inspects explicit-quantity hedge closes only, using real order flags and venue identity.
++fn close_mapping_facts(
++    order: &OrderAny,
++    submitted_position_id: PositionId,
++) -> anyhow::Result<Value> {
++    anyhow::ensure!(
++        order.is_reduce_only(),
++        "close probe requires an actual reduce-only order"
++    );
++    anyhow::ensure!(
++        matches!(order.order_type(), OrderType::Market | OrderType::Limit),
++        "close probe supports Market and Limit orders only"
++    );
++    anyhow::ensure!(
++        order.time_in_force() != TimeInForce::Gtd,
++        "close probe does not resolve GTD lifetime policy"
++    );
++    let (position_side, venue_position_id) =
++        resolve_order_position_identity(true, true, order, false)?;
++    validate_submit_position_id(Some(submitted_position_id), venue_position_id)?;
++    let params = build_futures_new_order_params(
++        order.instrument_id(),
++        order.client_order_id(),
++        order.order_side(),
++        order.order_type(),
++        order.quantity(),
++        order.time_in_force(),
++        order.price(),
++        order.trigger_price(),
++        order.is_reduce_only(),
++        order.is_post_only(),
++        position_side,
++        order.activation_price(),
++        None,
++        None,
++        None,
++        None,
++    )?;
++    Ok(json!({
++        "source": "binance_futures_execution_new_order_mapping",
++        "venue_position_id": venue_position_id.map(|id| id.to_string()),
++        "is_reduce_only": order.is_reduce_only(),
++        "is_post_only": order.is_post_only(),
++        "wire": serde_json::to_value(params)?,
++    }))
++}
++
++/// Offline observation only. Never creates a client or changes an order's flags.
++/// Accepts native PyO3 MarketOrder/LimitOrder objects, not arbitrary duck-typed inputs.
++#[pyfunction]
++#[pyo3(name = "_probe_binance_futures_close_mapping")]
++pub(super) fn py_probe_binance_futures_close_mapping<'py>(
++    py: Python<'py>,
++    order: &Bound<'py, PyAny>,
++    position_id: PositionId,
++) -> PyResult<Bound<'py, PyAny>> {
++    let order = if let Ok(order) = order.extract::<PyRef<'_, LimitOrder>>() {
++        OrderAny::Limit((*order).clone())
++    } else if let Ok(order) = order.extract::<PyRef<'_, MarketOrder>>() {
++        OrderAny::Market((*order).clone())
++    } else {
++        return Err(to_pyvalue_err(
++            "close probe requires a native MarketOrder or LimitOrder",
++        ));
++    };
++    let facts = close_mapping_facts(&order, position_id).map_err(to_pyvalue_err)?;
++    py.import("json")?
++        .call_method1("loads", (facts.to_string(),))
++}
++
++#[cfg(test)]
++mod tests {
++    use nautilus_model::{
++        enums::{OrderSide, OrderType},
++        identifiers::{InstrumentId, PositionId},
++        orders::OrderTestBuilder,
++        types::{Price, Quantity},
++    };
++    use rstest::rstest;
++
++    use super::*;
++
++    #[rstest]
++    #[case::long(OrderSide::Sell, "LONG", "SELL")]
++    #[case::short(OrderSide::Buy, "SHORT", "BUY")]
++    fn close_probe_uses_real_reduce_order_and_canonical_identity(
++        #[case] side: OrderSide,
++        #[case] leg: &str,
++        #[case] wire_side: &str,
++    ) {
++        let order = OrderTestBuilder::new(OrderType::Limit)
++            .instrument_id(InstrumentId::from("BTCUSDT-PERP.BINANCE"))
++            .side(side)
++            .quantity(Quantity::from("0.001"))
++            .price(Price::from("50000.00"))
++            .reduce_only(true)
++            .post_only(true)
++            .build();
++        let position_id = PositionId::new(format!("BTCUSDT-PERP.BINANCE-{leg}"));
++        let facts = close_mapping_facts(&order, position_id).unwrap();
++        assert_eq!(facts["wire"]["side"], wire_side);
++        assert_eq!(facts["wire"]["positionSide"], leg);
++        assert_eq!(facts["wire"]["timeInForce"], "GTX");
++        assert_eq!(facts["wire"]["type"], "LIMIT");
++        assert!(facts["wire"].get("reduceOnly").is_none());
++        assert!(facts["wire"].get("closePosition").is_none());
++        assert!(close_mapping_facts(&order, PositionId::from("P-VIRTUAL")).is_err());
++        let opposite = if leg == "LONG" { "SHORT" } else { "LONG" };
++        assert!(
++            close_mapping_facts(
++                &order,
++                PositionId::new(format!("BTCUSDT-PERP.BINANCE-{opposite}"))
++            )
++            .is_err()
++        );
++    }
++
++    #[rstest]
++    fn close_probe_rejects_non_reduce_order_without_inventing_close_intent() {
++        let order = OrderTestBuilder::new(OrderType::Market)
++            .instrument_id(InstrumentId::from("BTCUSDT-PERP.BINANCE"))
++            .side(OrderSide::Sell)
++            .quantity(Quantity::from("0.001"))
++            .reduce_only(false)
++            .build();
++        assert!(
++            close_mapping_facts(&order, PositionId::from("BTCUSDT-PERP.BINANCE-LONG")).is_err()
++        );
++    }
++}

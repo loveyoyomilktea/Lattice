@@ -1,0 +1,313 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "NT_native_readback_provenance_capability",
+  "status": "PASS_TESTNET_NATIVE_READBACK_CAPABILITY",
+  "code_revision": "eed8babb79b1c684fdc5e7a27002eeb446154b4c",
+  "runner_exit_code": 0,
+  "environment": "TESTNET_READONLY",
+  "owner": "NT LiveNode -> shared LiveExecutionClient -> ExecutionEngine/client adapter -> BinanceFuturesExecutionClient signed HTTP",
+  "caller": "app/lattice_live.py --run-data-only --verify-native-readback; canonical entry on_quote consumes same native PRE_ENTRY surface",
+  "orders_submitted": 0,
+  "execution_client": true,
+  "acceptance": {
+    "receipt_surfaces_callable": true,
+    "detached_snapshot": true,
+    "native_signed_pre_entry_clean": true,
+    "native_signed_terminal_clean": true,
+    "exact_multisymbol_coverage": true,
+    "private_config_unchanged": true,
+    "order_enabled_e2e_not_run": true
+  },
+  "errors": [],
+  "evidence_boundary": "Read-only Testnet signed query capability. Canonical entry gate wired and locally exercised; actual order submission and order lifecycle E2E not run. Startup snapshot expires after five seconds; no per-cycle refresh API.",
+  "testnet": "PASS_TESTNET_NATIVE_READBACK_CAPABILITY",
+  "production_readiness": "DEFERRED",
+  "order_gate": "CLOSED",
+  "lifecycle": "NOT_RUN",
+  "e2e_dependencies": [
+    "bounded termination",
+    "on_stop reduce-only flatten guarantee"
+  ],
+  "vendor_base": "9a34c92e8db532a0f463a76c0d65580ea8a4881a",
+  "restored_vendor_draft": "21999f06df0a12a650facb38df481d8b157480f0",
+  "vendor_revision": "8380258e20f8e4f2ba4840e2b823376589551b5d",
+  "vendor_patch_sha256": "ce66c44ff831ead5e7243c98e2ad818d652ee5fb3964fa3afdb7b69b783be449",
+  "vendor_patch_files": [
+    "crates/adapters/binance/src/futures/execution.rs",
+    "crates/adapters/binance/tests/futures/exec_client.rs",
+    "crates/common/src/clients/execution.rs",
+    "crates/execution/src/client/mod.rs",
+    "crates/execution/src/engine/mod.rs",
+    "crates/live/src/execution/client.rs",
+    "crates/live/src/execution/manager.rs",
+    "crates/live/src/node/mod.rs",
+    "crates/live/src/node/state.rs",
+    "crates/live/src/python/node.rs",
+    "crates/model/src/reports/mass_status.rs"
+  ],
+  "wheel": {
+    "path": "/root/lattice-native-integration/runtime/nt-source-p9/dist-canonical/nautilus_trader-2.0.0rc4-cp312-cp312-manylinux_2_39_x86_64.whl",
+    "build_path": "/root/lattice-native-integration/runtime/readback-capability-20261009/dist-canonical/nautilus_trader-2.0.0rc4-cp312-cp312-manylinux_2_39_x86_64.whl",
+    "sha256": "f159c629211b4b1ec1d0dec32035a751492eed8cebee8bb0eccf9832118995df",
+    "build_exit_code": 0,
+    "install_exit_code": 0
+  },
+  "loaded_runtime": {
+    "detached_snapshot": true,
+    "entry_preflight_receipts_callable": true,
+    "module_path": "/root/lattice-native-integration/.venv-nt-wheel/lib/python3.12/site-packages/nautilus_trader/_libnautilus.cpython-312-x86_64-linux-gnu.so",
+    "module_sha256": "4d3bfa94cbbf58ad3c6460c80c5570d31cae27460de5a5e9e197dd005103ab56",
+    "orders_submitted": 0,
+    "reconciliation_receipts_callable": true,
+    "status": "PASS_LOCAL_CANONICAL_WHEEL_SURFACE",
+    "testnet": "NOT_RUN"
+  },
+  "native_entry_preflight": {
+    "captured_at_ns": 1791518130836705053,
+    "errors": [],
+    "partial_reasons": [],
+    "per_symbol": {
+      "ETHUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "ETHUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "ETHUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791518130836681346
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791518130836294368,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791518130780304466,
+        "source": "NT_NATIVE_PRE_ENTRY_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "SOLUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "SOLUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "SOLUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791518130836681346
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791518130836294368,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791518130780304466,
+        "source": "NT_NATIVE_PRE_ENTRY_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "raw_receipts": {
+      "BINANCE": {
+        "account_id": "BINANCE-001",
+        "clean": true,
+        "client_id": "BINANCE",
+        "coverage_complete": true,
+        "error": null,
+        "expected_instruments": [
+          "ETHUSDT-PERP.BINANCE",
+          "SOLUSDT-PERP.BINANCE"
+        ],
+        "missing_instruments": [],
+        "native_query_source": "BINANCE_FUTURES_SIGNED_HTTP",
+        "per_instrument": {
+          "ETHUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "SOLUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          }
+        },
+        "phase": "PRE_ENTRY",
+        "queried_instruments": [
+          "ETHUSDT-PERP.BINANCE",
+          "SOLUSDT-PERP.BINANCE"
+        ],
+        "query_failures": {},
+        "received": true,
+        "received_at_ns": 1791518130836294368,
+        "report_id": "10524f93-ef99-490d-902c-5dcb5bd69d0d",
+        "reports_complete": true,
+        "requested_at_ns": 1791518130780304466,
+        "status": "COMPLETE",
+        "unexpected_instruments": []
+      }
+    },
+    "remote_zero_verified": true,
+    "requested_after_ns": 1791518130138173058,
+    "status": "PASS_TESTNET_NATIVE_ENTRY_PREFLIGHT"
+  },
+  "native_terminal_readback": {
+    "captured_at_ns": 1791518171316692770,
+    "errors": [],
+    "partial_reasons": [],
+    "per_symbol": {
+      "ETHUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "ETHUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "ETHUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791518171316678541
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791518170300068093,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791518170240065475,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "SOLUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "SOLUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "SOLUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791518171316678541
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791518170300068093,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791518170240065475,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "raw_receipts": {
+      "BINANCE": {
+        "account_id": "BINANCE-001",
+        "clean": true,
+        "client_id": "BINANCE",
+        "coverage_complete": true,
+        "error": null,
+        "expected_instruments": [
+          "ETHUSDT-PERP.BINANCE",
+          "SOLUSDT-PERP.BINANCE"
+        ],
+        "missing_instruments": [],
+        "native_query_source": "BINANCE_FUTURES_SIGNED_HTTP",
+        "per_instrument": {
+          "ETHUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "SOLUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          }
+        },
+        "phase": "TERMINAL",
+        "queried_instruments": [
+          "ETHUSDT-PERP.BINANCE",
+          "SOLUSDT-PERP.BINANCE"
+        ],
+        "query_failures": {},
+        "received": true,
+        "received_at_ns": 1791518170300068093,
+        "report_id": "5f27bf77-2a94-4977-a516-e7cd89b24c25",
+        "reports_complete": true,
+        "requested_at_ns": 1791518170240065475,
+        "status": "COMPLETE",
+        "unexpected_instruments": []
+      }
+    },
+    "remote_zero_verified": true,
+    "requested_after_ns": 1791518130144049242,
+    "status": "PASS_TESTNET_NATIVE_REMOTE_READBACK"
+  },
+  "local_tests": {
+    "project": {
+      "passed": 210,
+      "exit_code": 0
+    },
+    "native_receipt": {
+      "passed": 9,
+      "exit_code": 0
+    },
+    "native_shared_wrapper_callers": {
+      "passed": 10,
+      "exit_code": 0
+    },
+    "binance_scoped": {
+      "passed": 6,
+      "exit_code": 0
+    },
+    "native_node_broad": {
+      "passed": 236,
+      "failed": 1,
+      "exit_code": 101,
+      "failure": "global logger installation collision"
+    },
+    "logger_isolated": {
+      "passed": 1,
+      "exit_code": 0
+    }
+  },
+  "earlier_attempt": {
+    "surface_load": "PASS_LOCAL",
+    "readonly_exit_code": 1,
+    "status": "PARTIAL_UNFORWARDED_SHARED_LIVE_CLIENT",
+    "repair_commit": "8380258e20f8e4f2ba4840e2b823376589551b5d",
+    "compiled_artifacts_rolled_back": false
+  },
+  "raw_evidence_directory": "/root/lattice-native-integration/runtime/readback-capability-20261009"
+}

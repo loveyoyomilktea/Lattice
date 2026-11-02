@@ -1,0 +1,46 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "SIM_scoped_metrics_engine_orderbook_core",
+  "status": "PASS_LOCAL_SCOPED_VENDOR_SOURCE",
+  "code_revision": "c9f416c3eeb92763d04761ccc0de30b6d6f2d6cf",
+  "runner_exit_code": 0,
+  "environment": "LOCAL_SCOPED_SIM_SOURCE",
+  "owner": "vendor/microstructure-sim::{orderbook-core,metrics-engine}",
+  "caller": "cargo test --manifest-path vendor/microstructure-sim/{orderbook-core,metrics}/Cargo.toml --all-targets",
+  "orders_submitted": 0,
+  "execution_client": false,
+  "acceptance": {
+    "orderbook_core_source_present": true,
+    "metrics_engine_source_present": true,
+    "metrics_engine_depends_on_orderbook_core": true,
+    "orderbook_core_tests_exit_code": 0,
+    "orderbook_core_tests_passed": 24,
+    "metrics_engine_tests_exit_code": 0,
+    "metrics_engine_tests_passed": 2,
+    "declared_lattice_sim_scope_complete": true,
+    "full_sim_tree_license_file_verified": false,
+    "full_sim_tree_release_status_verified": false,
+    "full_sim_tree_verification_required_for_declared_scope": false,
+    "canonical_lattice_caller_wired": false
+  },
+  "native_source": {
+    "name": "microstructure-sim",
+    "revision": "ca9fe4c1dd0b14587e0658ad23d41b7ba836d447",
+    "workspace_license_metadata": "MIT",
+    "included_crates": [
+      "orderbook-core",
+      "metrics-engine"
+    ],
+    "excluded_crates": [
+      "market-maker",
+      "simulator",
+      "exchange-feed",
+      "stat-arb"
+    ]
+  },
+  "errors": [],
+  "evidence_boundary": "Declared Lattice SIM scope source ownership and vendor unit/test execution only. No full SIM-tree release/legal claim, no current Lattice Rust/PyO3 canonical caller wiring, no Testnet, and no Production evidence.",
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "credentials_used": false
+}

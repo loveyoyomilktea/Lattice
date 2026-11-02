@@ -1,0 +1,9 @@
+[submodule "vendor/nautilus-trader"]
+	path = vendor/nautilus-trader
+	url = https://github.com/nautechsystems/nautilus_trader.git
+[submodule "vendor/market-maker-rs"]
+	path = vendor/market-maker-rs
+	url = https://github.com/joaquinbejar/market-maker-rs.git
+[submodule "vendor/microstructure-sim"]
+	path = vendor/microstructure-sim
+	url = https://github.com/mwaleedta/microstructure-sim.git

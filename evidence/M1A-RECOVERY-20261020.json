@@ -1,0 +1,30 @@
+{
+  "status": "PARTIAL_M1A_NOT_CLOSED",
+  "code_revision": "4aba9e4750669a9726d0e04d22ba4f1f82c3b3bf",
+  "runner_exit_code": 1,
+  "orders_submitted": 0,
+  "execution_client": true,
+  "production_readiness": "NOT_READY",
+  "testnet": "NOT_RUN",
+  "acceptance": {
+    "nonempty_entry": false,
+    "fill": false,
+    "nonempty_close": false,
+    "remote_terminal_clean": false,
+    "local_stop_clean": true
+  },
+  "errors": [
+    "RuntimeError: Failed to disconnect execution clients: Binance Futures shutdown failed: failed to close listen key",
+    "lifecycle observation remains fail closed"
+  ],
+  "provider_quarantine": {
+    "http_status": 429,
+    "clearance": "NOT_GRANTED"
+  },
+  "evidence_logs": [
+    "/root/lattice-recovery-production-lifecycle.log",
+    "/root/lattice-recovery-production-preflight.log"
+  ],
+  "native_terminal_status": "FAIL_CLOSED_NATIVE_REMOTE_READBACK",
+  "boundary": "Canonical Production run failed before any submit; local cache clean is not remote proof"
+}

@@ -1,0 +1,926 @@
+{
+  "task": 19,
+  "status": "PARTIAL_OPERATOR_STOPPED",
+  "evidence_class": "OBSERVATION_ONLY",
+  "requested_duration_seconds": 86400,
+  "observed_process_duration_seconds": 8833.829659825,
+  "source_revision": "7424bc4673db18b26f7a6ce4636eb2e77a1a79c4",
+  "process_exit": 1,
+  "signal_owner": "GNU timeout SIGINT at 180s preflight / 86400s order observation; SIGKILL only after 20s grace",
+  "raw_receipt_status": "FAIL_CLOSED_TESTNET_ORDER_LIFECYCLE",
+  "errors": [
+    "lifecycle observation remains fail closed"
+  ],
+  "remote_zero_verified": true,
+  "isolation": {
+    "configured_symbols": [
+      "ETHUSDT",
+      "SOLUSDT",
+      "BNBUSDT",
+      "XRPUSDT",
+      "ADAUSDT",
+      "LINKUSDT",
+      "AVAXUSDT",
+      "LTCUSDT",
+      "DOTUSDT",
+      "BCHUSDT"
+    ],
+    "foreign_symbols": [],
+    "missing_symbols": [],
+    "quote_blocked_symbols": [],
+    "readback_bad_symbols": [],
+    "routing_errors": [],
+    "status": "INCOMPLETE",
+    "terminal_symbols": [
+      "BCHUSDT",
+      "BNBUSDT",
+      "ETHUSDT"
+    ]
+  },
+  "protected_unchanged": true,
+  "stderr_bytes": 0,
+  "per_symbol": {
+    "ADAUSDT": {
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "entry_filled_qty": "0",
+      "flatten_filled_qty": "0",
+      "terminal": false,
+      "terminal_reason": null,
+      "failure": null,
+      "quote_updates": 25743,
+      "quote_block_reason": "VOLATILITY_WARMUP",
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "ADAUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "ADAUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791631296812885804
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791631295799312560,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791631295521525938,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "fee": {
+        "owner": "NT",
+        "source": "OrderFilled.commission",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "realized_net": {
+        "owner": "NT",
+        "source": "Position.realized_pnl",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "maker_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "flatten_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "markout": {
+        "owner": "SIM",
+        "source": "SIM metrics-engine",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "block_reasons": {
+        "VOLATILITY_WARMUP": 13389,
+        "VOLATILITY_NOT_POSITIVE": 4169,
+        "non-monotonic NT quote timestamp": 5936,
+        "invalid quote generation: bid price must be positive": 2249
+      }
+    },
+    "AVAXUSDT": {
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "entry_filled_qty": "0",
+      "flatten_filled_qty": "0",
+      "terminal": false,
+      "terminal_reason": null,
+      "failure": null,
+      "quote_updates": 22204,
+      "quote_block_reason": "non-monotonic NT quote timestamp",
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "AVAXUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "AVAXUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791631296812885804
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791631295799312560,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791631295521525938,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "fee": {
+        "owner": "NT",
+        "source": "OrderFilled.commission",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "realized_net": {
+        "owner": "NT",
+        "source": "Position.realized_pnl",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "maker_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "flatten_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "markout": {
+        "owner": "SIM",
+        "source": "SIM metrics-engine",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "block_reasons": {
+        "VOLATILITY_WARMUP": 13567,
+        "VOLATILITY_NOT_POSITIVE": 1294,
+        "QUOTE_SPREAD_EXCEEDS_MAX": 1943,
+        "non-monotonic NT quote timestamp": 5400
+      }
+    },
+    "BCHUSDT": {
+      "entry": {
+        "client_order_id": "O-20261010-085516-001-001-2",
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "2591003470"
+      },
+      "entry_filled_qty": "0.000",
+      "flatten_filled_qty": "0",
+      "terminal": true,
+      "terminal_reason": "entry_canceled_no_fill",
+      "failure": null,
+      "quote_updates": 28331,
+      "quote_block_reason": "non-monotonic NT quote timestamp",
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "BCHUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "BCHUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791631296812885804
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791631295799312560,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791631295521525938,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "fee": {
+        "owner": "NT",
+        "source": "OrderFilled.commission",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "realized_net": {
+        "owner": "NT",
+        "source": "Position.realized_pnl",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "maker_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "flatten_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "markout": {
+        "owner": "SIM",
+        "source": "SIM metrics-engine",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "block_reasons": {
+        "VOLATILITY_WARMUP": 36,
+        "non-monotonic NT quote timestamp": 5558,
+        "VOLATILITY_NOT_POSITIVE": 23
+      }
+    },
+    "BNBUSDT": {
+      "entry": {
+        "client_order_id": "O-20261010-085945-001-001-3",
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "2659148554"
+      },
+      "entry_filled_qty": "0.00",
+      "flatten_filled_qty": "0",
+      "terminal": true,
+      "terminal_reason": "entry_canceled_no_fill",
+      "failure": null,
+      "quote_updates": 26426,
+      "quote_block_reason": "non-monotonic NT quote timestamp",
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "BNBUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "BNBUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791631296812885804
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791631295799312560,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791631295521525938,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "fee": {
+        "owner": "NT",
+        "source": "OrderFilled.commission",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "realized_net": {
+        "owner": "NT",
+        "source": "Position.realized_pnl",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "maker_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "flatten_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "markout": {
+        "owner": "SIM",
+        "source": "SIM metrics-engine",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "block_reasons": {
+        "VOLATILITY_WARMUP": 348,
+        "VOLATILITY_NOT_POSITIVE": 195,
+        "non-monotonic NT quote timestamp": 5084
+      }
+    },
+    "DOTUSDT": {
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "entry_filled_qty": "0",
+      "flatten_filled_qty": "0",
+      "terminal": false,
+      "terminal_reason": null,
+      "failure": null,
+      "quote_updates": 24781,
+      "quote_block_reason": "VOLATILITY_WARMUP",
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "DOTUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "DOTUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791631296812885804
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791631295799312560,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791631295521525938,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "fee": {
+        "owner": "NT",
+        "source": "OrderFilled.commission",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "realized_net": {
+        "owner": "NT",
+        "source": "Position.realized_pnl",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "maker_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "flatten_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "markout": {
+        "owner": "SIM",
+        "source": "SIM metrics-engine",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "block_reasons": {
+        "VOLATILITY_WARMUP": 11820,
+        "non-monotonic NT quote timestamp": 7039,
+        "QUOTE_SPREAD_EXCEEDS_MAX": 3372,
+        "VOLATILITY_NOT_POSITIVE": 2550
+      }
+    },
+    "ETHUSDT": {
+      "entry": {
+        "client_order_id": "O-20261010-085502-001-001-1",
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "16818937096"
+      },
+      "entry_filled_qty": "0.00",
+      "flatten_filled_qty": "0",
+      "terminal": true,
+      "terminal_reason": "entry_canceled_no_fill",
+      "failure": null,
+      "quote_updates": 30777,
+      "quote_block_reason": "non-monotonic NT quote timestamp",
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "ETHUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "ETHUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791631296812885804
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791631295799312560,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791631295521525938,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "fee": {
+        "owner": "NT",
+        "source": "OrderFilled.commission",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "realized_net": {
+        "owner": "NT",
+        "source": "Position.realized_pnl",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "maker_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "flatten_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "markout": {
+        "owner": "SIM",
+        "source": "SIM metrics-engine",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "block_reasons": {
+        "VOLATILITY_WARMUP": 32,
+        "non-monotonic NT quote timestamp": 6745,
+        "VOLATILITY_NOT_POSITIVE": 15
+      }
+    },
+    "LINKUSDT": {
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "entry_filled_qty": "0",
+      "flatten_filled_qty": "0",
+      "terminal": false,
+      "terminal_reason": null,
+      "failure": null,
+      "quote_updates": 21778,
+      "quote_block_reason": "VOLATILITY_NOT_POSITIVE",
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "LINKUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "LINKUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791631296812885804
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791631295799312560,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791631295521525938,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "fee": {
+        "owner": "NT",
+        "source": "OrderFilled.commission",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "realized_net": {
+        "owner": "NT",
+        "source": "Position.realized_pnl",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "maker_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "flatten_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "markout": {
+        "owner": "SIM",
+        "source": "SIM metrics-engine",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "block_reasons": {
+        "VOLATILITY_WARMUP": 11930,
+        "non-monotonic NT quote timestamp": 5679,
+        "VOLATILITY_NOT_POSITIVE": 2305,
+        "QUOTE_SPREAD_EXCEEDS_MAX": 1864
+      }
+    },
+    "LTCUSDT": {
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "entry_filled_qty": "0",
+      "flatten_filled_qty": "0",
+      "terminal": false,
+      "terminal_reason": null,
+      "failure": null,
+      "quote_updates": 20458,
+      "quote_block_reason": "non-monotonic NT quote timestamp",
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "LTCUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "LTCUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791631296812885804
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791631295799312560,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791631295521525938,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "fee": {
+        "owner": "NT",
+        "source": "OrderFilled.commission",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "realized_net": {
+        "owner": "NT",
+        "source": "Position.realized_pnl",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "maker_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "flatten_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "markout": {
+        "owner": "SIM",
+        "source": "SIM metrics-engine",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "block_reasons": {
+        "VOLATILITY_WARMUP": 11805,
+        "VOLATILITY_NOT_POSITIVE": 3050,
+        "non-monotonic NT quote timestamp": 4777,
+        "QUOTE_SPREAD_EXCEEDS_MAX": 826
+      }
+    },
+    "SOLUSDT": {
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "entry_filled_qty": "0",
+      "flatten_filled_qty": "0",
+      "terminal": false,
+      "terminal_reason": null,
+      "failure": null,
+      "quote_updates": 24706,
+      "quote_block_reason": "VOLATILITY_WARMUP",
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "SOLUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "SOLUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791631296812885804
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791631295799312560,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791631295521525938,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "fee": {
+        "owner": "NT",
+        "source": "OrderFilled.commission",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "realized_net": {
+        "owner": "NT",
+        "source": "Position.realized_pnl",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "maker_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "flatten_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "markout": {
+        "owner": "SIM",
+        "source": "SIM metrics-engine",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "block_reasons": {
+        "VOLATILITY_WARMUP": 11747,
+        "VOLATILITY_NOT_POSITIVE": 3671,
+        "non-monotonic NT quote timestamp": 6447,
+        "QUOTE_SPREAD_EXCEEDS_MAX": 2841
+      }
+    },
+    "XRPUSDT": {
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "entry_filled_qty": "0",
+      "flatten_filled_qty": "0",
+      "terminal": false,
+      "terminal_reason": null,
+      "failure": null,
+      "quote_updates": 28778,
+      "quote_block_reason": "non-monotonic NT quote timestamp",
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "XRPUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "XRPUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791631296812885804
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791631295799312560,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791631295521525938,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "fee": {
+        "owner": "NT",
+        "source": "OrderFilled.commission",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "realized_net": {
+        "owner": "NT",
+        "source": "Position.realized_pnl",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "maker_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "flatten_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "markout": {
+        "owner": "SIM",
+        "source": "SIM metrics-engine",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "block_reasons": {
+        "VOLATILITY_WARMUP": 14633,
+        "non-monotonic NT quote timestamp": 6332,
+        "QUOTE_SPREAD_EXCEEDS_MAX": 2702,
+        "VOLATILITY_NOT_POSITIVE": 5111
+      }
+    }
+  },
+  "scope": "Selected ten-symbol pool, one canonical LiveNode, no lifecycle repetition; terminal symbols cease trading",
+  "raw_receipt_path": "runtime/task19-soak/orders.receipt.json",
+  "raw_receipt_sha256": "b383896714b8c42c3dac177308fdd5784f2c53ae24bbc0f4ff9345601bac09f9",
+  "stop_reason": "User canceled 24h observation to prioritize portfolio risk, venue quantity floors and signals",
+  "completed_24h": false
+}

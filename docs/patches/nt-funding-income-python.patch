@@ -1,0 +1,279 @@
+--- a/crates/adapters/binance/src/python/mod.rs
++++ b/crates/adapters/binance/src/python/mod.rs
+@@ -22,6 +22,7 @@
+ pub mod types;
+ 
+ mod data;
++mod income;
+ mod instruments;
+ 
+ use nautilus_common::factories::{ClientConfig, DataClientFactory, ExecutionClientFactory};
+@@ -177,6 +178,7 @@
+         py_decode_binance_futures_client_order_id,
+         m
+     )?)?;
++    m.add_function(wrap_pyfunction!(income::py_load_binance_funding_income, m)?)?;
+     m.add_function(wrap_pyfunction!(
+         instruments::py_load_binance_instruments,
+         m
+--- a/python/nautilus_trader/adapters/binance/__init__.py
++++ b/python/nautilus_trader/adapters/binance/__init__.py
+@@ -53,6 +53,7 @@
+     "decode_binance_futures_client_order_id",
+     "decode_binance_spot_client_order_id",
+     "get_binance_arrow_schema_map",
++    "load_binance_funding_income",
+     "load_binance_instrument_statuses",
+     "load_binance_instruments",
+     "load_binance_position_risk_facts",
+--- /dev/null
++++ b/crates/adapters/binance/src/python/income.rs
+@@ -0,0 +1,216 @@
++// -------------------------------------------------------------------------------------------------
++//  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
++//  https://nautechsystems.io
++//
++//  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
++//  You may not use this file except in compliance with the License.
++//  You may obtain a copy of the License at https://www.gnu.org/licenses/lgpl-3.0.en.html
++//
++//  Unless required by applicable law or agreed to in writing, software
++//  distributed under the License is distributed on an "AS IS" BASIS,
++//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++//  See the License for the specific language governing permissions and
++//  limitations under the License.
++// -------------------------------------------------------------------------------------------------
++
++#[path = "funding_error.rs"]
++mod funding_error;
++use funding_error::public_funding_error;
++
++use nautilus_common::live::get_runtime;
++use nautilus_core::{
++    python::{params::value_to_pyobject, to_pyvalue_err},
++    time::get_atomic_clock_realtime,
++};
++use pyo3::prelude::*;
++use serde_json::{Value, json};
++
++use crate::{
++    common::enums::{BinanceIncomeType, BinanceProductType},
++    config::BinanceDataClientConfig,
++    futures::http::{
++        client::BinanceFuturesHttpClient, models::BinanceIncomeRecord,
++        query::BinanceIncomeHistoryParams,
++    },
++};
++
++fn funding_params(
++    start_time_ms: i64,
++    end_time_ms: i64,
++    limit: u32,
++) -> Result<BinanceIncomeHistoryParams, &'static str> {
++    if start_time_ms < 0 || end_time_ms < start_time_ms {
++        return Err("Funding income requires 0 <= start_time_ms <= end_time_ms");
++    }
++    if !(1..=1000).contains(&limit) {
++        return Err("Funding income limit must be between 1 and 1000");
++    }
++    Ok(BinanceIncomeHistoryParams {
++        income_type: Some(BinanceIncomeType::FundingFee),
++        start_time: Some(start_time_ms),
++        end_time: Some(end_time_ms),
++        limit: Some(limit),
++        ..Default::default()
++    })
++}
++
++fn funding_page(
++    rows: Vec<BinanceIncomeRecord>,
++    params: &BinanceIncomeHistoryParams,
++    requested_at_ns: u64,
++    received_at_ns: u64,
++) -> Result<Value, &'static str> {
++    if rows
++        .iter()
++        .any(|row| row.income_type != BinanceIncomeType::FundingFee)
++    {
++        return Err("Funding income response contains a non-FUNDING_FEE category");
++    }
++    Ok(json!({
++        "source": "BINANCE_NATIVE_FUNDING_INCOME",
++        "request": params,
++        "requested_at_ns": requested_at_ns,
++        "received_at_ns": received_at_ns,
++        "completeness": "UNPROVEN",
++        "rows": rows,
++    }))
++}
++
++/// Reads one bounded page of signed Binance Futures funding income through native HTTP.
++///
++/// This synchronous function releases the GIL while requesting data. Async callers may use
++/// `asyncio.to_thread`. All bounds are required; the category is fixed to `FUNDING_FEE`.
++/// `rows` retains the native camelCase wire schema: `income` is the original decimal string,
++/// `time` is signed milliseconds, and absent `tranId`, `symbol`, `info`, or `tradeId` is None.
++/// Request/receipt timestamps are local nanoseconds, not venue event times.
++///
++/// The result includes product/environment context but does not establish account identity or
++/// strategy ownership. Callers must retain their configured account scope separately. Neither an
++/// empty response nor a full page proves completeness; no pagination or watermark is inferred.
++/// Explicit config credentials are required; this boundary does not discover credentials.
++///
++/// # Errors
++///
++/// Returns an error for invalid config, bounds, missing credentials, unsupported products,
++/// native HTTP failures, unexpected response categories, or Python conversion failures.
++#[pyfunction]
++#[pyo3_stub_gen::derive::gen_stub_pyfunction(module = "nautilus_trader.adapters.binance")]
++#[pyo3(name = "load_binance_funding_income", signature = (config, *, start_time_ms, end_time_ms, limit))]
++pub(super) fn py_load_binance_funding_income(
++    py: Python<'_>,
++    config: BinanceDataClientConfig,
++    start_time_ms: i64,
++    end_time_ms: i64,
++    limit: u32,
++) -> PyResult<Py<PyAny>> {
++    config
++        .validate()
++        .map_err(public_funding_error)
++        .map_err(to_pyvalue_err)?;
++    let params = funding_params(start_time_ms, end_time_ms, limit).map_err(to_pyvalue_err)?;
++    if !matches!(
++        config.product_type,
++        BinanceProductType::UsdM | BinanceProductType::CoinM
++    ) {
++        return Err(to_pyvalue_err("Funding income supports UsdM or CoinM"));
++    }
++    if config.api_key.as_ref().is_none_or(|value| value.is_empty())
++        || config
++            .api_secret
++            .as_ref()
++            .is_none_or(|value| value.is_empty())
++    {
++        return Err(to_pyvalue_err(
++            "Funding income requires explicit config credentials",
++        ));
++    }
++    let page = py
++        .detach(|| {
++            get_runtime().block_on(async move {
++                let clock = get_atomic_clock_realtime();
++                let client = BinanceFuturesHttpClient::new(
++                    config.product_type,
++                    config.environment,
++                    clock,
++                    config.api_key.clone(),
++                    config.api_secret.clone(),
++                    config.base_url_http.clone(),
++                    Some(config.recv_window_ms),
++                    None,
++                    config.proxy_url.clone(),
++                    false,
++                )
++                .map_err(public_funding_error)?;
++                let requested_at_ns = clock.get_time_ns().as_u64();
++                let rows = client
++                    .query_income_history(&params)
++                    .await
++                    .map_err(public_funding_error)?;
++                let received_at_ns = clock.get_time_ns().as_u64();
++                let mut page = funding_page(rows, &params, requested_at_ns, received_at_ns)
++                    .map_err(str::to_string)?;
++                page["product_type"] = json!(config.product_type);
++                page["configured_environment"] = json!(config.environment);
++                page["endpoint_override_used"] = json!(config.base_url_http.is_some());
++                // Configured environment is not proof of the actual remote venue.
++                page["venue_environment_verified"] = json!(false);
++                Ok::<_, String>(page)
++            })
++        })
++        .map_err(to_pyvalue_err)?;
++    value_to_pyobject(py, &page)
++}
++
++#[cfg(test)]
++mod tests {
++    use rstest::rstest;
++
++    use super::*;
++
++    #[rstest]
++    #[case(-1, 2, 1)]
++    #[case(2, 1, 1)]
++    #[case(0, 2, 0)]
++    #[case(0, 2, 1001)]
++    fn funding_bounds_reject_invalid_requests(
++        #[case] start: i64,
++        #[case] end: i64,
++        #[case] limit: u32,
++    ) {
++        assert!(funding_params(start, end, limit).is_err());
++    }
++
++    #[rstest]
++    fn funding_page_preserves_exact_wire_fields_and_request_provenance() {
++        let wire = json!([
++            {"incomeType": "FUNDING_FEE", "income": "-0.0000000000000012300",
++             "asset": "BNFCR", "time": -1, "tranId": 9223372036854775807_i64,
++             "symbol": "BTCUSDT", "info": "original", "tradeId": 17},
++            {"incomeType": "FUNDING_FEE", "income": "+1.2300", "asset": "BTC",
++             "time": 9223372036854775807_i64, "tranId": null, "symbol": null,
++             "info": null, "tradeId": null}
++        ]);
++        let rows = serde_json::from_value(wire.clone()).unwrap();
++        let params = funding_params(0, 2, 1000).unwrap();
++        let page = funding_page(rows, &params, 11, 12).unwrap();
++        assert_eq!(page["rows"], wire);
++        assert_eq!(page["request"]["incomeType"], "FUNDING_FEE");
++        assert_eq!(page["request"]["startTime"], 0);
++        assert_eq!(page["request"]["endTime"], 2);
++        assert_eq!(page["request"]["limit"], 1000);
++        assert!(page["request"].get("recvWindow").is_none());
++        assert_eq!(page["requested_at_ns"], 11);
++        assert_eq!(page["received_at_ns"], 12);
++        assert_eq!(page["completeness"], "UNPROVEN");
++        assert!(page.get("strategy_id").is_none());
++    }
++
++    #[rstest]
++    fn funding_page_rejects_non_funding_rows() {
++        let rows = serde_json::from_value(json!([
++            {"incomeType": "COMMISSION", "income": "-1", "asset": "USDT", "time": 1}
++        ]))
++        .unwrap();
++        assert!(funding_page(rows, &funding_params(0, 2, 1).unwrap(), 1, 2).is_err());
++    }
++}
+--- /dev/null
++++ b/crates/adapters/binance/src/python/funding_error.rs
+@@ -0,0 +1,29 @@
++//! Public funding errors never format upstream responses or credentials.
++
++pub(crate) fn public_funding_error<T>(_error: T) -> &'static str {
++    "Funding income native operation failed"
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    struct MustNotFormat;
++    impl std::fmt::Display for MustNotFormat {
++        fn fmt(&self, _: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++            panic!("upstream error must not be formatted")
++        }
++    }
++
++    #[test]
++    fn upstream_text_is_never_formatted_or_returned() {
++        assert_eq!(
++            public_funding_error(MustNotFormat),
++            "Funding income native operation failed"
++        );
++        assert_eq!(
++            public_funding_error("dummy-auth-marker response body"),
++            "Funding income native operation failed"
++        );
++    }
++}

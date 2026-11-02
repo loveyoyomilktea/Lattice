@@ -1,0 +1,48 @@
+{
+  "status": "STATUS_REPAIR_PASS_PRODUCTION_S3_BLOCKED_S2_NOT_RUN",
+  "code_revision": "35b5dc69205b22a26844b9244dd048958d394b9f",
+  "runner_exit_code": 1,
+  "orders_submitted": 0,
+  "execution_client": true,
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "acceptance": {
+    "status_complete_31": true,
+    "status_page_count": 1,
+    "status_bytes_default_json": [
+      31632,
+      31922,
+      31621,
+      31511
+    ],
+    "status_transport_limit": 49152,
+    "independent_remote_zero_verified": true
+  },
+  "errors": [
+    "S3 native removal prepare: membership epoch reused or stale"
+  ],
+  "changes": [
+    "Small authoritative STATUS_V2 from complete RuntimeUniverse snapshot",
+    "Immutable bounded paged summary and base64 diagnostic snapshots with SHA256; TTL30s max8 max8MiB",
+    "All outgoing Unix datagrams bounded48KiB; explicit oversized errors; MSG_TRUNC retained",
+    "Clients merge and verify all members/progress pages; flatremove observer requires fresh account/owned triple-zero"
+  ],
+  "verification": {
+    "full_suite_log": "/tmp/lattice-status-f-final-tests.log",
+    "earlier_full_suite": "662 passed,47 subtests passed",
+    "post_scope_refinement_targeted": "26 passed",
+    "managed_stop_clean": true,
+    "final_independent_exit_code": 0,
+    "final_scope_count": 31,
+    "gate_restored_false": true
+  },
+  "scenarios": {
+    "S1": "VOLATILITY_NOT_POSITIVE historical independent blocker; unchanged; this bounded run no new exercise",
+    "S2": "NOT_RUN: re-add not sent because retirement did not complete",
+    "S3": "FAIL_CLOSED: actual remove attempted with fresh account/owned triple-zero; recovery had consumed epoch1, new removal prepare same epoch rejected; ETH Draining",
+    "S4": "NOT_EXERCISED: zero orders/fills in this run",
+    "S5": "Historical recovery PASS remains; current process recovery permits exercised before pause/remove; no promotion of runner exit1"
+  },
+  "blocker_owner": "NT membership epoch gate state.rs470; canonical removal caller repeats prepare at existing epoch after Recovery prepare; no vendor/caller fix applied",
+  "evidence_dir": "/root/lattice-native-integration/runtime/status-f-hot-membership"
+}

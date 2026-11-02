@@ -1,0 +1,384 @@
+From 689ba10d88ffb468660c147907534b36cb4097bd Mon Sep 17 00:00:00 2001
+From: Local Development <local@localhost>
+Date: Tue, 13 Oct 2026 00:27:27 +0800
+Subject: [PATCH] Fix stale bootstrap cleanup and retain active membership
+ receipts
+
+---
+ crates/adapters/binance/src/futures/data.rs   | 111 +++++++++++++++++-
+ .../src/futures/websocket/streams/client.rs   |  87 +++++++++++++-
+ .../src/futures/websocket/streams/outcome.rs  |  68 +++++++++--
+ 3 files changed, 248 insertions(+), 18 deletions(-)
+
+diff --git a/crates/adapters/binance/src/futures/data.rs b/crates/adapters/binance/src/futures/data.rs
+index 62b4db3576..148453477a 100644
+--- a/crates/adapters/binance/src/futures/data.rs
++++ b/crates/adapters/binance/src/futures/data.rs
+@@ -1536,7 +1536,11 @@ impl BinanceFuturesDataClient {
+                     "Failed to request order book snapshot for {instrument_id} after \
+                     {MAX_SNAPSHOT_RETRIES} retries: {e}"
+                 );
+-                buffers.remove(&instrument_id);
++                buffers.rcu(|m| {
++                    if m.get(&instrument_id).is_some_and(|buffer| buffer.epoch == epoch) {
++                        m.remove(&instrument_id);
++                    }
++                });
+             }
+         }
+     }
+@@ -1576,11 +1580,17 @@ fn diff_and_emit_statuses(
+             None,
+             None,
+         );
+-        if let Err(e) = sender.send(DataEvent::InstrumentStatus(status)) {
+-            log::debug!("Instrument status delivery rejected for {id}: {e:?}");
++        match sender.send(DataEvent::InstrumentStatus(status)) {
++            Ok(()) => {
++                if new_statuses.contains_key(&id) {
++                    cached_statuses.insert(id, action);
++                } else {
++                    cached_statuses.remove(&id);
++                }
++            }
++            Err(e) => log::debug!("Instrument status delivery rejected for {id}: {e:?}"),
+         }
+     }
+-    *cached_statuses = new_statuses.clone();
+ }
+ 
+ fn upsert_instrument(
+@@ -3992,6 +4002,99 @@ mod tests {
+ 
+     use super::*;
+ 
++    #[test]
++    fn rejected_status_delivery_replays_after_replacement_producer_starts() {
++        let id = InstrumentId::from("BTCUSDT-PERP.BINANCE");
++        let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();
++        let registry = ProducerRegistry::new(tx);
++        let generation = DataEventGeneration { instrument_id: id, membership_epoch: 1 };
++        registry.start(generation).unwrap();
++        let stale = registry.snapshot();
++        registry.fence(generation).unwrap();
++        while rx.try_recv().is_ok() {}
++        let mut cached = AHashMap::from_iter([(id, MarketStatusAction::NotAvailableForTrading)]);
++        let current = AHashMap::from_iter([(id, MarketStatusAction::Trading)]);
++
++        // Catalogue refresh occurs while the old producer is retired, before re-add starts.
++        diff_and_emit_statuses(&current, &mut cached, &registry, 1.into(), 1.into());
++        assert_eq!(cached.get(&id), Some(&MarketStatusAction::NotAvailableForTrading),
++            "rejected catalogue status must not be cached as delivered");
++        registry.start(DataEventGeneration { instrument_id: id, membership_epoch: 2 }).unwrap();
++        // An in-flight poll captured the old producer before the replacement.
++        diff_and_emit_statuses(&current, &mut cached, &stale, 2.into(), 2.into());
++        assert_eq!(cached.get(&id), Some(&MarketStatusAction::NotAvailableForTrading));
++        assert!(rx.try_recv().is_err());
++        diff_and_emit_statuses(&current, &mut cached, &registry, 3.into(), 3.into());
++        assert_eq!(cached.get(&id), Some(&MarketStatusAction::Trading));
++        assert!(matches!(rx.try_recv().unwrap(), DataEvent::InstrumentStatus(status)
++            if status.instrument_id == id));
++        diff_and_emit_statuses(&current, &mut cached, &registry, 4.into(), 4.into());
++        assert!(rx.try_recv().is_err(), "successful status must not replay twice");
++
++        // A rejected removal must likewise remain pending until it can be delivered.
++        diff_and_emit_statuses(&AHashMap::new(), &mut cached, &stale, 5.into(), 5.into());
++        assert_eq!(cached.get(&id), Some(&MarketStatusAction::Trading));
++        diff_and_emit_statuses(&AHashMap::new(), &mut cached, &registry, 6.into(), 6.into());
++        assert!(!cached.contains_key(&id));
++        assert!(rx.try_recv().is_ok());
++    }
++
++    #[tokio::test]
++    async fn stale_http_final_failure_preserves_replacement_book_buffer() {
++        use axum::{Router, http::StatusCode, routing::get};
++        use nautilus_core::time::get_atomic_clock_realtime;
++
++        let entered = Arc::new(tokio::sync::Notify::new());
++        let release = Arc::new(tokio::sync::Notify::new());
++        let handler_entered = entered.clone();
++        let handler_release = release.clone();
++        let router = Router::new().route("/fapi/v1/depth", get(move || {
++            let entered = handler_entered.clone();
++            let release = handler_release.clone();
++            async move {
++                entered.notify_one();
++                release.notified().await;
++                (StatusCode::BAD_REQUEST, r#"{"code":-1121,"msg":"Invalid symbol."}"#)
++            }
++        }));
++        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
++        let address = listener.local_addr().unwrap();
++        let server = tokio::spawn(async move { axum::serve(listener, router).await.unwrap(); });
++        let clock = get_atomic_clock_realtime();
++        let http = BinanceFuturesHttpClient::new(
++            BinanceProductType::UsdM, BinanceEnvironment::Live, clock,
++            None, None, Some(format!("http://{address}")), None, Some(3), None, false,
++        ).unwrap();
++        let id = InstrumentId::from("BTCUSDT-PERP.BINANCE");
++        let update = BufferedDepthUpdate {
++            deltas: OrderBookDeltas::new(id, vec![OrderBookDelta::clear(id, 10, 0.into(), 0.into())]),
++            first_update_id: 10,
++            final_update_id: 10,
++            prev_final_update_id: 9,
++        };
++        let buffers = Arc::new(AtomicMap::new());
++        buffers.insert(id, BookBuffer { epoch: 1, updates: vec![update.clone()] });
++        let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();
++        let task_buffers = buffers.clone();
++        let task = tokio::spawn(async move {
++            BinanceFuturesDataClient::fetch_and_emit_snapshot_inner(
++                http, ProducerRegistry::new(tx), task_buffers, Arc::new(AtomicMap::new()),
++                id, 100, 1, clock, MAX_SNAPSHOT_RETRIES,
++            ).await;
++        });
++        tokio::time::timeout(Duration::from_secs(3), entered.notified()).await.unwrap();
++        buffers.insert(id, BookBuffer { epoch: 2, updates: vec![update] });
++        release.notify_one();
++        tokio::time::timeout(Duration::from_secs(3), task).await.unwrap().unwrap();
++        server.abort();
++        let guard = buffers.load();
++        let replacement = guard.get(&id).expect("stale final failure deleted replacement buffer");
++        assert_eq!(replacement.epoch, 2);
++        assert_eq!(replacement.updates.len(), 1);
++        assert_eq!(replacement.updates[0].final_update_id, 10);
++        assert!(rx.try_recv().is_err());
++    }
++
+     #[tokio::test]
+     async fn typed_membership_prepare_fence_readd_uses_both_native_pools() {
+         use axum::{
+diff --git a/crates/adapters/binance/src/futures/websocket/streams/client.rs b/crates/adapters/binance/src/futures/websocket/streams/client.rs
+index 318d4df55a..b246d63b68 100644
+--- a/crates/adapters/binance/src/futures/websocket/streams/client.rs
++++ b/crates/adapters/binance/src/futures/websocket/streams/client.rs
+@@ -615,7 +615,10 @@ impl BinanceFuturesWebSocketClient {
+     ) -> BinanceWsResult<Vec<SubscriptionReceipt>> {
+         use super::outcome::{SubscriptionOutcome, verified_coverage};
+         loop {
+-            let snapshot = self.subscription_receipts(std::time::Duration::MAX);
++            let snapshot = self
++                .subscription_receipts
++                .lock()
++                .membership_snapshot(std::time::Duration::MAX);
+             let native = admitted
+                 .iter()
+                 .map(|a| snapshot.iter().find(|n| n.same_request(a)).cloned())
+@@ -1089,6 +1092,88 @@ mod tests {
+         ));
+     }
+ 
++    #[tokio::test]
++    async fn membership_loopback_receipt_survives_diagnostic_history_eviction() {
++        use futures_util::{SinkExt, StreamExt};
++        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
++        let address = listener.local_addr().unwrap();
++        let server = tokio::spawn(async move {
++            let (socket, _) = listener.accept().await.unwrap();
++            let mut socket = tokio_tungstenite::accept_async(socket).await.unwrap();
++            while let Some(Ok(message)) = socket.next().await {
++                if !message.is_text() {
++                    continue;
++                }
++                let request: serde_json::Value =
++                    serde_json::from_str(message.to_text().unwrap()).unwrap();
++                socket
++                    .send(tokio_tungstenite::tungstenite::Message::Text(
++                        serde_json::json!({"id": request["id"], "result": null})
++                            .to_string()
++                            .into(),
++                    ))
++                    .await
++                    .unwrap();
++            }
++        });
++        let mut client = BinanceFuturesWebSocketClient::new(
++            BinanceProductType::UsdM,
++            BinanceEnvironment::Testnet,
++            None,
++            None,
++            Some(format!("ws://{address}")),
++            None,
++            TransportBackend::default(),
++        )
++        .unwrap();
++        client.connect().await.unwrap();
++        let mut output = Box::pin(client.stream());
++        let drain = tokio::spawn(async move { while output.next().await.is_some() {} });
++        let original = client
++            .membership_command(vec!["btc@trade".into()], "btc".into(), 7, true)
++            .await
++            .unwrap();
++        tokio::time::timeout(
++            std::time::Duration::from_secs(2),
++            client.wait_membership(&original, "btc", 7, true),
++        )
++        .await
++        .unwrap()
++        .unwrap();
++
++        // Actual later commands and ACKs overflow the bounded diagnostic history
++        for _ in 0..257 {
++            let admitted = client
++                .membership_command(vec!["eth@trade".into()], "eth".into(), 9, true)
++                .await
++                .unwrap();
++            tokio::time::timeout(
++                std::time::Duration::from_secs(2),
++                client.wait_membership(&admitted, "eth", 9, true),
++            )
++            .await
++            .unwrap()
++            .unwrap();
++        }
++        let diagnostics = client.subscription_receipts(std::time::Duration::MAX);
++        assert_eq!(diagnostics.len(), 256);
++        assert!(diagnostics.iter().all(|r| !r.same_request(&original[0])));
++        let result = tokio::time::timeout(
++            std::time::Duration::from_secs(2),
++            client.wait_membership(&original, "btc", 7, true),
++        )
++        .await
++        .unwrap();
++        client.close().await.unwrap();
++        drain.abort();
++        server.abort();
++        let retained = result.expect("active membership receipt must outlive diagnostic history");
++        assert!(retained[0].same_request(&original[0]));
++        assert_eq!(retained[0].connection_epoch, original[0].connection_epoch);
++        assert!(retained[0].acknowledged_for("btc", 7));
++        assert!(!retained[0].acknowledged_for("btc", 8));
++    }
++
+     #[tokio::test]
+     async fn membership_loopback_waits_for_ack_and_fifo_drain() {
+         use futures_util::{SinkExt, StreamExt};
+diff --git a/crates/adapters/binance/src/futures/websocket/streams/outcome.rs b/crates/adapters/binance/src/futures/websocket/streams/outcome.rs
+index d6df35834c..9a7f835f81 100644
+--- a/crates/adapters/binance/src/futures/websocket/streams/outcome.rs
++++ b/crates/adapters/binance/src/futures/websocket/streams/outcome.rs
+@@ -83,6 +83,9 @@ pub struct SubscriptionReceipt {
+ #[derive(Debug, Default)]
+ pub struct SubscriptionReceipts {
+     entries: VecDeque<SubscriptionReceipt>,
++    // Membership authority outlives the bounded diagnostic history while an
++    // admitted receipt is retained by its native operation owner.
++    membership_entries: Vec<SubscriptionReceipt>,
+ }
+ 
+ /// Command identity and generation are fixed before entering the handler queue.
+@@ -143,16 +146,22 @@ impl SubscriptionReceipts {
+                 && e.status == SubscriptionOutcome::Pending
+         }) {
+             entry.memberships = memberships;
++            self.membership_entries.push(entry.clone());
+         }
+     }
+ 
+     pub(crate) fn consume_ack(&mut self, id: u64, connection: u64, sequence: u64) {
+-        if let Some(entry) = self.entries.iter_mut().find(|e| {
+-            e.request_id == id
+-                && e.connection_epoch == connection
+-                && e.status == SubscriptionOutcome::Acknowledged
+-                && e.ack_sequence == Some(sequence)
+-        }) {
++        for entry in self
++            .entries
++            .iter_mut()
++            .chain(self.membership_entries.iter_mut())
++            .filter(|e| {
++                e.request_id == id
++                    && e.connection_epoch == connection
++                    && e.status == SubscriptionOutcome::Acknowledged
++                    && e.ack_sequence == Some(sequence)
++            })
++        {
+             entry.consumed_sequence = Some(sequence);
+         }
+     }
+@@ -163,6 +172,10 @@ impl SubscriptionReceipts {
+         subscribe: bool,
+         streams: Vec<String>,
+     ) {
++        // Keep proof identities retained by native operations or live diagnostics.
++        // Once both release them, they are no longer authority for a transition.
++        self.membership_entries
++            .retain(|entry| std::sync::Arc::strong_count(&entry.identity) > 1);
+         if self.entries.len() == 256 {
+             self.entries.pop_front();
+         }
+@@ -186,23 +199,33 @@ impl SubscriptionReceipts {
+         result: Result<(), String>,
+         sequence: u64,
+     ) {
+-        if let Some(entry) = self.entries.iter_mut().find(|entry| {
+-            entry.request_id == request_id && entry.connection_epoch == connection_epoch
+-        }) && entry.status == SubscriptionOutcome::Pending
++        for entry in self
++            .entries
++            .iter_mut()
++            .chain(self.membership_entries.iter_mut())
++            .filter(|entry| {
++                entry.request_id == request_id
++                    && entry.connection_epoch == connection_epoch
++                    && entry.status == SubscriptionOutcome::Pending
++            })
+         {
+-            match result {
++            match &result {
+                 Ok(()) => {
+                     entry.status = SubscriptionOutcome::Acknowledged;
+                     entry.ack_sequence = Some(sequence);
+                 }
+                 Err(error) => {
+-                    entry.status = SubscriptionOutcome::Failed(error);
++                    entry.status = SubscriptionOutcome::Failed(error.clone());
+                 }
+             }
+         }
+     }
+     pub fn invalidate_epoch(&mut self, connection_epoch: u64) {
+-        for entry in &mut self.entries {
++        for entry in self
++            .entries
++            .iter_mut()
++            .chain(self.membership_entries.iter_mut())
++        {
+             if entry.connection_epoch == connection_epoch {
+                 entry.status = SubscriptionOutcome::Invalidated;
+                 entry.ack_sequence = None;
+@@ -211,11 +234,30 @@ impl SubscriptionReceipts {
+     }
+ 
+     pub fn invalidate(&mut self) {
+-        for entry in &mut self.entries {
++        for entry in self
++            .entries
++            .iter_mut()
++            .chain(self.membership_entries.iter_mut())
++        {
+             entry.status = SubscriptionOutcome::Invalidated;
+             entry.ack_sequence = None;
+         }
+     }
++    pub(crate) fn membership_snapshot(&self, deadline: Duration) -> Vec<SubscriptionReceipt> {
++        self.membership_entries
++            .iter()
++            .cloned()
++            .map(|mut entry| {
++                if entry.status == SubscriptionOutcome::Pending
++                    && entry.started.elapsed() >= deadline
++                {
++                    entry.status = SubscriptionOutcome::TimedOut;
++                }
++                entry
++            })
++            .collect()
++    }
++
+     /// Deadline is caller supplied. Timing out never fabricates venue confirmation.
+     pub fn snapshot(&self, deadline: Duration) -> Vec<SubscriptionReceipt> {
+         self.entries
+-- 
+2.43.0
+

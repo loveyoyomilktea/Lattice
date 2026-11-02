@@ -1,0 +1,9 @@
+# Target-spread initial values — NOT CALIBRATED
+
+User explicitly authorized analytical target inversion to break zero-order-exposure dependency. gamma remains 0.5. MMRS full fixed spread is (2/gamma)*ln(1+gamma/kappa); fixed half spread h=ln(1+gamma/kappa)/gamma. Therefore kappa=gamma/(exp(gamma*bps/10000)-1). One-sided 2bps => 4999.7500041667; 3bps => 3333.0833395833; 5bps => 1999.7500104167.
+
+This run selects fixed HALF spread 5bps, matching the existing min_spread_bps=5, while preserving max_spread_bps=50. It does not guarantee final 2–5bps quotes: volatility/inventory risk, signal adjustment, tick rounding and passive best prices can widen final distances. The fee input (2bps) is a user target assumption, not measured venue commission or a profitability proof. No fees are subtracted from the model to force entry.
+
+All ten configured symbols receive gamma=0.5 and the same relative kappa analytic value. Provenance is TARGET_SPREAD_INITIAL_UNCALIBRATED, fitted order_exposure_seconds=0, fill_count=0, method and evidence_ref explicit. This is not fitted per-symbol calibration; current global old defaults remain legacy metadata but native constructor reads exact per-symbol overrides. Actual experiment exposure/fills are retained in the separate receipt, not retroactively credited to this initial value.
+
+A single canonical 300s observation follows fresh signed preflight, with maker-only entry and native independent terminal readback. No change to portfolio limits, caller timing, wire, vendor, credentials or quantity baselines. Risk admission may allow, scale or reject depending on actual headroom; no manufactured risk rejection. MMRS fill calibration is deferred until real exposure at distinct distances and adequate positive-rate samples exists. If the finite sample is insufficient, report NOT_IDENTIFIABLE rather than fitting fake kappa.

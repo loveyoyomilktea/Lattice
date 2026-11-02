@@ -1,0 +1,451 @@
+{
+  "time": "2026-10-21T10:58:36.639060+00:00",
+  "reason": "old debug test executables only; no cargo/rustc using Lattice target; running NT target separate; preserve release/source/evidence",
+  "files": [
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_exposure_repair-9444257de2640d20",
+      "size": 28379232,
+      "sha256": "cf2e14cbbb233a69a2200622e8f04cec4d13e22cc27127928801ebead39d98c6"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/quote_sampling_v2-d55252195c1ef47a",
+      "size": 39082576,
+      "sha256": "5f33b70005845efe45f6505394ff402bfe7e42cc15cadde8265cce55fdd56ee3"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/sim_attribution_v2-5f142834a8fcaea6",
+      "size": 38273416,
+      "sha256": "614139225fac52629cb84dc75325da5a177568b5b9852b3cdbde331011c5c646"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/integration_tests-91b52aa7ad5a724e",
+      "size": 1060880,
+      "sha256": "27e90bd2fa74ec436d849fc72418c7f06aa8e8b947a23ef5098ba2fa1cc0976d"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_exposure_repair-f0189a87d01b931d",
+      "size": 28195592,
+      "sha256": "a9810969cf117a3c01bc2bed69fbe2a2c0dde8748aa378ac297c04eac93924ed"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_economics-e56568b6d833ef97",
+      "size": 28174536,
+      "sha256": "ca720faddd7ab53be70de2641fe0decb87a80587d6d832943e5a914481f73856"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_exposure-30cc3e4890b40d68",
+      "size": 27964584,
+      "sha256": "4108af2e78255a38fef62c085cd39f18b818424a942ddab39e15d8a5e20099fa"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/target_regime_history-32c1a5f59e5a3afa",
+      "size": 39064000,
+      "sha256": "4a658965193391a4e0875d342cc99eea8e45f0799ed51145cc6bce16eec9cdca"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/upstream_obi-1df94ef1f0516899",
+      "size": 38896240,
+      "sha256": "18a8014d5ad89ff230d956f53ee4d37f83eb111899f8c0425e9a059de952f9bd"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/target_vol_shadow-e712d7e5f0f3a6c1",
+      "size": 38224192,
+      "sha256": "412a05aefcfab1fa1ccf8cccdb5dbc3f8c4210860acc41511964effb3aa7101b"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/upstream_ofi-67c92aa0c393a265",
+      "size": 38916440,
+      "sha256": "c28f59d0464a80a7d05107447c85f49151a98db3a3ff3156ced8cc0b2bf5250b"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/production_capital-690a2e9e23050ebc",
+      "size": 39145776,
+      "sha256": "26f22f46207403237a95d4fa0766b85c08340a603115f13106fc555318f2dec4"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/upstream_hedge-e6b8e9b51d8c72e3",
+      "size": 39006680,
+      "sha256": "a22a95a8ae6fa64cca9f6a281fc5a0039bbce859258d952eed1a42e624729ebe"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/sim_attribution_v2-b6eb2fb8527280ec",
+      "size": 38885488,
+      "sha256": "ab8c721abc9374556933322547c31d09136533a6ec439cff6f54770940aee56d"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_pending_dispatch-14530ea50619f158",
+      "size": 38780544,
+      "sha256": "ba61fd0e52e001eaf2ff0e42298bb2c83cc4771a3378985f0aa6ef99d1d20d2c"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/protection_permission-64452a4df6654177",
+      "size": 38297336,
+      "sha256": "b610664307c6a4a391e73d6fc8367f64514a833159e09859927501ce7214a850"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/target_inventory-2af1406d80c0795d",
+      "size": 38978368,
+      "sha256": "3651052c67f33baf2c90695df1877daa03909b67e1de9490726e97e226bc2ed4"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/quote_zero_volatility-f98cc5bd20c783e0",
+      "size": 38500576,
+      "sha256": "ae3b88ac85e07b5751f249275c61c8e57250d46e79d753fe13116bfb4484295f"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_pending_dispatch-ec46c3c77a91e069",
+      "size": 38291232,
+      "sha256": "39c05820120f0ab9363f9b3cb3bc19f8a9d3cecf69af3b62ab1cdd7b463ba6a6"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_exposure_identity-5d4f444503b001ed",
+      "size": 27538904,
+      "sha256": "5e29e421d99ce883416962c0c3d432dbf6ab89b7586bd6d0dd4a00a00df9f33b"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/target_regime-46e795e8f7a58b6e",
+      "size": 38511600,
+      "sha256": "cae3b4042cf8c6204a4744cf2808c647ef8746ca8861fef7bb1a5b204112c229"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/upstream_as-d8bd574f32f20acc",
+      "size": 39841072,
+      "sha256": "a223af694a1e92d96b09cc215e7237759250b27091c1f530e3839386167d6cf9"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_opening_headroom-533538fea7c0dafb",
+      "size": 28745520,
+      "sha256": "6a330bd898c017825f22ab14110c3776cc2be7fb745b6ecaf45607251d2fff00"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/target_regime-1e35b3e9dd30a37e",
+      "size": 39015808,
+      "sha256": "ada946f38138c7f6f0b4474f9802c7af70be74b415e4d6fab1a1f87bf432298f"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_close-b8f2a5d7d2f51bd2",
+      "size": 39136472,
+      "sha256": "1e476c3031f96fee322c9f194417e8b96e96416c8246052430cafd9178b0b94a"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_exposure_bins-b7a5da43e74ce4ce",
+      "size": 39178744,
+      "sha256": "b2a254ddb31301ad4b24a11a6b394be9c3155cfd9747b1f56a023ebd6d0b223b"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/market_maker_rs-855417697a35ebe3",
+      "size": 7148056,
+      "sha256": "eec61ec10cbf40f25ca8e36766eee4abafd4575e83cf6612d6f572057979af56"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/dynamic_signal_producer-a99ba65111e6626c",
+      "size": 38555136,
+      "sha256": "346404ef0b87150125005e4eee6cbd55142ca3e9be5be2a33d1fd8c72114c0dc"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/financing_envelope-aac6379f8e814810",
+      "size": 38379192,
+      "sha256": "8942538ca8acf06e9fe2f834a0034416c5972e05457af080f1a6f448a798e53b"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_exposure_bins_integration-b2af6773fcfc19d2",
+      "size": 39570512,
+      "sha256": "330fb42371702aca2143febd39fd85ea7061c637d46c4ce8bbf4be6409cc8e67"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/financing_envelope-8c75e950e112af77",
+      "size": 38884656,
+      "sha256": "dda5f8ded32389a0d480f2312eac94e2589bdcb2ea5ed80e25741f36d5900710"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/lattice_adapter-c7d3d44a7320a6eb",
+      "size": 6980032,
+      "sha256": "4ede70775662e6ac0ea38e0f12a82d08ca90fc361ce713b5fa238293f9385b34"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/quote_order_v2-6a2afe9219f738ab",
+      "size": 38320608,
+      "sha256": "757dbbe5aea87ff86908cbacdec720c4e62c69ee8f81c7622f836714c170140b"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/exchange_clock-7197aa01ede2bf2d",
+      "size": 7282336,
+      "sha256": "7b5e979cdc728c85e3ec7c80445bbdc9fdde24c1eb5078f480dc045da5b47cb4"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/dynamic_signal_producer-2c30f1102999c466",
+      "size": 39049576,
+      "sha256": "a1ebfe3035fa7a6f3c67b6836e3289904308baef5e4afdd361d6252c836d4f3b"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/quote_sampling_v2-01b266edeb0f7aec",
+      "size": 38524360,
+      "sha256": "ed34367828a62e75359aa59970dd77badd5956959363393bbe9f664c193ffedf"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/quote_order_v2-7bad4fc4340048d8",
+      "size": 38875416,
+      "sha256": "afe215d92cefa50b3c09773b7d42aee1f634ee39f79d68b924eadc5d29e273cb"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/financing_snapshot_provenance-3e7a0ee6ea293821",
+      "size": 39589896,
+      "sha256": "59ff1a83dade2f5bd02fb95eb620da934f52b19bee23627f29086e8c2e1f7a70"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_quote_state-470d3253ddb569e7",
+      "size": 8375016,
+      "sha256": "80b6856816a77e88f8aaf09ff3573be9a8d27cb0c0121d5bb6eef36d6440c46f"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/financing_envelope-d81fdb4ffff38d94",
+      "size": 1624976,
+      "sha256": "c4a642d1f254093fe936c8ea7b6bec63ec0a8d78497d1278ba0ba3ee07926524"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/live_signals-23afe3ece7f76f8a",
+      "size": 38311352,
+      "sha256": "4326edcf8536c0aef60c6fa36b4dc9b4c8ef0f3c5bcc0cea298d4265b0318b89"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_opening_financing-337a68e9e1e9986d",
+      "size": 25646152,
+      "sha256": "2ac2647b62ae30dfe3df9ac885d2c762f20e6bbd0b5809c33c06553c5ce17393"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/income_interval_v2-91354e76dab33e28",
+      "size": 1672352,
+      "sha256": "a626c0c6015a7cfab6bf66b73bbb2519ab78a56e015f0b4ca2c6d82b1fce52f4"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_batch_risk-bd3e66e7e32142e2",
+      "size": 30801048,
+      "sha256": "7d13cfd22c12f3ac7752a17032d28a1fc3e6c07ea63d97f808106afff6a6ee7c"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/target_vol_reference-25fb8a4f82529186",
+      "size": 25916640,
+      "sha256": "6bdf0d80df7d6b76cf4222d7caa1c2116f8ab0979f63a5353a54977ec456b3d9"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_exposure-1e1b953681fb9528",
+      "size": 28137920,
+      "sha256": "92f250b78294d9f9a3acabe9655ad430afae374510d339570d6ce178b2af4ae7"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/protection_permission-5e5dcf44b42ec472",
+      "size": 38902992,
+      "sha256": "28a99c68caa44781c29dacdb29bdbb2a47f2b4a8800ee2a5ab54adb460125c32"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_exposure_bins_integration-b6423c7b68648cae",
+      "size": 39035024,
+      "sha256": "611fd22834d9abba50a6ba159b91b56a5b2ca6fb16a1814a161fe4d756646e98"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/upstream_obi-a3a43cced30158d2",
+      "size": 38292256,
+      "sha256": "4b7920334ffd65d9ca2ae92abbd6e36276e7fb6a2a21b4361d026d009aa2ed88"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_opening_headroom-5b36e7aaa34fec5d",
+      "size": 28570368,
+      "sha256": "211a08571ae369f0fdaec4af26a282c08983a0cacfc3f7c22f7ec5c13c28363a"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_slot_retirement-b657b6d756d33bb8",
+      "size": 38416176,
+      "sha256": "b92e12891909c47e10d976f6dec1555d4b18e436aa641a76c1d8ad0975c3f5f2"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/live_quote_vol_observation-00f66c503ba56b0b",
+      "size": 39307344,
+      "sha256": "abbc60a382fbed49be7933c4d3b1d43da84bf8607a71d838c9ca19dbca53e46b"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_quote_state-e9e64d8af8f76e09",
+      "size": 8503320,
+      "sha256": "bb74adfad2ef303d2a2d249cc6d000d780f21c5b268dabd8f18e6f0f202dfb6b"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_inventory-c83918357420d099",
+      "size": 26033408,
+      "sha256": "8a4802ec7e36063cbeb5094f2f1852e7292b3efc95e5fb4ed02c6c2f4d7c5001"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_batch_risk-2480298ae2389343",
+      "size": 31055072,
+      "sha256": "871d70b8d261f9adec97ca43ca5a47d306c5f0e45a343caf3afaee50f2cd9522"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_inventory-ea7e206035d962c3",
+      "size": 25942192,
+      "sha256": "7c21b0cc2d8b812de4b4660e29badf8fbdeb65106a8080d959a9d1742633802f"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_opening_financing-4df378a65ad850ac",
+      "size": 25563640,
+      "sha256": "83034664b55273191da00aa34dba625cf58d7b1443ed9194afc26e0dc0cdc63a"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_exposure_bins-e74672f58640869a",
+      "size": 38650312,
+      "sha256": "5043fab4abc5bb744489fa13fdc0d06ca6ea3778c5d90f58feb4046355155138"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/lattice_adapter-f431c0184fc8df57",
+      "size": 6978208,
+      "sha256": "0e59326b7aca933cdcf8eb38f7a14c7a03963cf905683f827a977f4b9eaeae47"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/live_quote_units-56a1a6bb9f372417",
+      "size": 39297336,
+      "sha256": "ffcb745ab653574aeaae269aaca521fdb94906bb765e6fa6482a86073e1229ff"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/quote_zero_volatility-0e44608f0897adae",
+      "size": 39060024,
+      "sha256": "bb4b743d105b77416ef2c72a81ef35e0721e251cc6e8b4194ef65767c957a205"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/live_quote_diagnostics-53e1881431ad0d4b",
+      "size": 39110512,
+      "sha256": "548091753bc076b11b0aa78396441bcf489400991b731cf577a0d725a40f4153"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/income_interval_v2-9d3daec2ebf9e78a",
+      "size": 38309720,
+      "sha256": "7783c9b1b5a4dd2fa97d2395a3c556d1572adde3e9b34a60cb9dea0b3761f4d0"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/target_vol_reference-4b1ddb54bee85483",
+      "size": 25796360,
+      "sha256": "69ec4f9b6a44153b884ace11fc2a457259c9bd4c5091e2ffdd81b27524db4782"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/income_interval_v2-38f4511feccb7e5c",
+      "size": 38786040,
+      "sha256": "8a9e4db57b6ca11ae4e2e68000f65a606f8a7a1be06697dceb86e2a282207fb1"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/upstream_hedge-c6fc26adb089d6a7",
+      "size": 38406304,
+      "sha256": "2172e3c7cb20c3189afd9ae1efe503733b6e8e8092ab5cc0ac557d10a89955e6"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/live_quote_units-12e82f3ba16a8fd2",
+      "size": 39949960,
+      "sha256": "ba3918eeb22c81354f53b53ede696e7aab93ac2b38e275b437265efe3e59f5dc"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/upstream_as-35e2d28841a84ce3",
+      "size": 40462968,
+      "sha256": "9d8483dae529d6a32f2dd40c53fb300fc89bea6cac5af2877692b8998a3c0f33"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/live_portfolio-50c40fdb9939d3f6",
+      "size": 28594968,
+      "sha256": "ea94208ec77f961bcbee67a78abc1255e64b2e4c989640b379a6f7f699d710fc"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/financing_snapshot_provenance-fcabd8ef560a9b7e",
+      "size": 40206472,
+      "sha256": "65b758efe313432b2382cebd0a68a15fa7a3210af8954c66782f81ae8a57c09d"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/target_vol_shadow-b90c364b80dc2049",
+      "size": 38699400,
+      "sha256": "e94ee70b2a69e2046ffd5f18898e9850a38c388d22bafc4689666ab861a032a9"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_slot_retirement-b2037e9ed054eae2",
+      "size": 38896328,
+      "sha256": "5e6dd2453b634ed079602f59b90356ad5c4b69a1e3e1c11fca0ad99788197c08"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/market_maker_rs-84f8c64563803c6a",
+      "size": 8735848,
+      "sha256": "24e77a9751707fb23b999a63761d47c3e6e6e9cf6b98903b617d2adeebff5fab"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/live_portfolio-fdda4ca77915b9f9",
+      "size": 28360352,
+      "sha256": "b9b4481a593954344fdf80662adea36b1d0a22d26f3716c7a6fb2e617fe1b1ea"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/exchange_clock-32ead16909f20885",
+      "size": 7234096,
+      "sha256": "00af9a3e4a642b0e732699643eed80915817339ca3fda3645d96ac511a02ac75"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_ladder-cd33d0174fcf6cbb",
+      "size": 26331608,
+      "sha256": "f276112e493d002089c015d0ecd4308e1a57109a7afc017d2dd1cda4cd01466b"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_economics-bd4b4814fce87c7e",
+      "size": 28040928,
+      "sha256": "600fd4e9456a319df483a209fd6b7c6b77267dadd26a14e62ce47410ecad0249"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_ladder-6708ca02bd8bc58b",
+      "size": 26463416,
+      "sha256": "d4ecc6246b56d21a50cb1eab4366da5ad54681f493b4b329b4cf41f18d3b232d"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/production_capital-625a9f20ea976c77",
+      "size": 39647656,
+      "sha256": "1ea15e884b40f1b90d7162208cafff9a0b884cc65a5d299ad607c5b053a94eb3"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/target_inventory-de7d8117c8120e56",
+      "size": 39482016,
+      "sha256": "6f3416ccb67a8565d3e5456fd3542a6fcbfccfebe65109ac63d1a6a441340994"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/target_regime_history-63895a5f2b90c6ae",
+      "size": 38563960,
+      "sha256": "fa2bd215c1d452904de3c79367d3146662bb243a71497037f98fcd549a15912c"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/live_quote_vol_observation-8b58235ddc8de845",
+      "size": 38720520,
+      "sha256": "b4a297c6497a22373048baaf2614cf55d464f6d54017061dd2697857af2517d8"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/exchange_clock-b77baf71bccf9217",
+      "size": 1157976,
+      "sha256": "be9c4bbe620b3939532004933243e8b3d8bd8cbcaf5a1903f429cb58d1c9c0ed"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/live_signals-b5c4ccc1d8dcb95e",
+      "size": 38792072,
+      "sha256": "1ba11f03526e472de328019817ee21cd3f02150199a0c28653ca7af61ea2ed5a"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_exposure_identity-530aa0bb3d216d37",
+      "size": 27374568,
+      "sha256": "5f92ab5dc341f106c94feeaa2650a5943a1c1962e6be70e6251b2182a38ea8e4"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/maker_close-8d5b88ddee36adae",
+      "size": 38623488,
+      "sha256": "4fd97c5aafbc209d98edfabcbbcf7534d609799be02b9e8a2be917acaf02da55"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/metrics_engine-ec7c1fa1ec998f92",
+      "size": 9508272,
+      "sha256": "753d72cabb059149cfeb01c63996937aeef77895eccf791bc7a3f1b3b56e360e"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/live_quote_diagnostics-89e6a1b8a16f3b0d",
+      "size": 38545992,
+      "sha256": "91c670bb278340dc80457f352cefe62ab87e6b06196e5bb0e2b55e9d7a99db26"
+    },
+    {
+      "path": "/root/lattice-native-integration/target/debug/deps/upstream_ofi-e0858360f13fa092",
+      "size": 38300280,
+      "sha256": "98cc30e9daa868a1a5735dcc724ec97a4d6746b918fbc56417df7955376743e5"
+    }
+  ]
+}

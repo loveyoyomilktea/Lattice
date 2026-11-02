@@ -1,0 +1,7 @@
+test_v3_delayed_cut_uses_account_cut_watermark (test_protection_restore_v2.ProtectionRestoreV2Tests.test_v3_delayed_cut_uses_account_cut_watermark) ... ok
+test_v3_wire_api_available (test_protection_restore_v2.ProtectionRestoreV2Tests.test_v3_wire_api_available) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.004s
+
+OK

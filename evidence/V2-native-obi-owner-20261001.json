@@ -1,0 +1,58 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "V2_native_obi_owner_research",
+  "status": "PASS_LOCAL_CURRENT_REVISION",
+  "code_revision": "160127966eeca97d97a5e6830a530e4f98873382",
+  "runner_exit_code": 0,
+  "environment": "LOCAL_OBI_RESEARCH",
+  "owner": "market_maker_rs::strategy::adaptive_spread::AdaptiveSpreadCalculator::calculate_orderbook_imbalance",
+  "caller": "app/lattice_live.py --run-obi-research -> lattice_py.vendor_orderbook_imbalance_py -> lattice-adapter::vendor_orderbook_imbalance",
+  "orders_submitted": 0,
+  "execution_client": false,
+  "acceptance": {
+    "native_obi_owner_called": true,
+    "canonical_obi_research_caller_wired": true,
+    "vendor_obi_semantics": true,
+    "default_quote_impact": false,
+    "orders_enabled": false,
+    "invalid_input_fail_closed": true
+  },
+  "orderbook_imbalance": {
+    "bid_depth": 30.0,
+    "ask_depth": 40.0,
+    "imbalance": -0.14285714285714285,
+    "levels": 2,
+    "native_owner": "market_maker_rs::strategy::adaptive_spread::AdaptiveSpreadCalculator::calculate_orderbook_imbalance",
+    "default_quote_impact": false
+  },
+  "native_source": {
+    "name": "market-maker-rs",
+    "revision": "36899f3e910997400bc95c3a8f3606776c002fbe",
+    "api": "vendor/market-maker-rs/src/strategy/adaptive_spread.rs::AdaptiveSpreadCalculator::calculate_orderbook_imbalance",
+    "semantic_contract": "total bid depth versus total ask depth over the requested level count"
+  },
+  "release_artifact": {
+    "path": "target/release/lattice_py.so",
+    "sha256": "39ee2ae15994ad9ae73379d7a9eb01c37fbd9ed75e0ceaf9af94b8d7473bdb73",
+    "exported_symbol": "vendor_orderbook_imbalance_py"
+  },
+  "local_gates": {
+    "red_subprocess_exit_code": 2,
+    "targeted_python_test_exit_code": 0,
+    "targeted_python_tests_passed": 1,
+    "rust_adapter_obi_tests_passed": 2,
+    "rust_adapter_obi_tests_exit_code": 0,
+    "rust_workspace_tests_exit_code": 0,
+    "cargo_fmt_check_exit_code": 0,
+    "cargo_clippy_workspace_all_targets_exit_code": 0,
+    "python_tests_exit_code": 0,
+    "python_tests_passed": 5,
+    "python_compileall_exit_code": 0,
+    "git_diff_check_exit_code": 0
+  },
+  "errors": [],
+  "evidence_boundary": "Local pinned MMRS AdaptiveSpread OBI owner/parity research only. OBI is observation-only and does not alter default quotes, admission, or orders. No real-data Paper, Testnet lifecycle, orders, profitability, or Production evidence.",
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "credentials_used": false
+}

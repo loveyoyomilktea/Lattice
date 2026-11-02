@@ -1,0 +1,10 @@
+[Unit]
+Description=Lattice local watchdog candidate (default off)
+
+[Timer]
+OnActiveSec=5s
+OnUnitActiveSec=5s
+AccuracySec=1s
+Unit=lattice-watchdog.service
+
+# No [Install] section: not enabled or installed by local preparation.

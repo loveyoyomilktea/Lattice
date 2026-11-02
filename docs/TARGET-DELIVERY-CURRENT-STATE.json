@@ -1,0 +1,25 @@
+{
+  "audit_source_head": "3452aca57b7dd6fd62c74c6bf7d6c7b55c22dc26",
+  "evidence_boundary": "CURRENT_METADATA_NOT_VENUE_RECEIPT",
+  "production_authorized": true,
+  "production_run": "NOT_RUN",
+  "orders_submitted_this_work": 0,
+  "artifacts": {
+    "nt": {
+      "path": "/root/lattice-native-integration/.venv-nt-wheel/lib/python3.12/site-packages/nautilus_trader/_libnautilus.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "92e48d502b8c9fe861349343f3b56a92fefa427d2c207e84c91bed2f13dffb6d"
+    },
+    "lattice": {
+      "path": "/root/lattice-native-integration/target/release/lattice_py.so",
+      "sha256": "20a3d3c2278351b4d0c2966ddb48cb1b0091b0478f9229b16ef0a618e300eb60"
+    }
+  },
+  "historical_receipts": "PRESERVE_ORIGINAL_REVISION_AND_BYTES",
+  "implementation_head": "6ba1f051c45f061b00f9caef6abacdf39b684ea9",
+  "local_checks": {
+    "python_passed": 1342,
+    "python_subtests": 266,
+    "rust_passed": 291
+  },
+  "whole_chain": "PARTIAL_NOT_DELIVERED"
+}

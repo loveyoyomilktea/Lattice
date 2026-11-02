@@ -1,0 +1,300 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "PRE_ENTRY_REFRESH_WHEEL_AND_SINGLE_TESTNET_OBSERVATION",
+  "status": "BLOCKED_TESTNET_ENTRY_CALLER_GENERATION_AND_REEXPIRY",
+  "code_revision": "f50559cac179908efa3b9726d868e0ab599bb514",
+  "runner_exit_code": 1,
+  "environment": "TESTNET_ORDER_LIFECYCLE",
+  "owner": "NT LiveNode scoped Binance signed report owner",
+  "caller": "app/lattice_live.py canonical multi-symbol strategy",
+  "orders_submitted": 0,
+  "execution_client": true,
+  "acceptance": {
+    "disk_cleanup": true,
+    "shutdown_race_green": true,
+    "wheel_built_and_loaded": true,
+    "request_entry_preflight_callable": true,
+    "both_symbols_entered": false,
+    "independent_remote_readback_clean": true
+  },
+  "errors": [
+    "native entry preflight unavailable, stale, incomplete or nonzero",
+    "native entry preflight unavailable, stale, incomplete or nonzero",
+    "lifecycle observation remains fail closed"
+  ],
+  "evidence_boundary": "Loaded native and fresh signed refresh verified; real entry acceptance FAILED. No repeated order run. Production deferred.",
+  "testnet": "FAIL_CLOSED_WITH_CLEAN_INDEPENDENT_READBACK",
+  "production_readiness": "NOT_READY",
+  "vendor_revision": "4578d5f7da8cc2041a893599f7159c469aeee791",
+  "per_symbol": {
+    "ETHUSDT": {
+      "entry_submitted": false,
+      "expected_request_id": 1,
+      "observed_generation": 2,
+      "final_proof_age_ms": 253.389017,
+      "errors": [
+        "native PRE_ENTRY request generation mismatch"
+      ],
+      "first_verified_age_ms": 194.909688
+    },
+    "SOLUSDT": {
+      "entry_submitted": false,
+      "expected_request_id": 2,
+      "observed_generation": 2,
+      "final_proof_age_ms": 5160.026372,
+      "errors": [
+        "entry proof exceeds fixed five-second validity window",
+        "invalid PRE_ENTRY request/receive freshness boundary"
+      ],
+      "first_verified_age_ms": 167.532265
+    }
+  },
+  "new_blockers": {
+    "classification": "KNOWN_OUTSIDE_CURRENT_STOP_RACE_AND_WHEEL_SCOPE",
+    "owner": "canonical per-symbol refresh caller / shared latest receipt generation",
+    "details": [
+      "ETH expected generation 1 but shared receipt replaced by generation 2",
+      "SOL generation 2 valid after refresh but exceeded 5 seconds while awaiting usable quote",
+      "Redis Unknown currency errors preserved, no Redis change"
+    ]
+  },
+  "wheel": {
+    "path": "/root/lattice-native-integration/runtime/pre-entry-refresh-20261009/dist-canonical/nautilus_trader-2.0.0rc4-cp312-cp312-manylinux_2_39_x86_64.whl",
+    "sha256": "0619c77e8838c899d26c41fada013d2404fe92d1e85543776167920036e60021"
+  },
+  "native": {
+    "path": "/root/lattice-native-integration/.venv-nt-wheel/lib/python3.12/site-packages/nautilus_trader/_libnautilus.cpython-312-x86_64-linux-gnu.so",
+    "sha256": "ea5219d5b86cdf177ad7c946aff6ca47ac15b6f1ba5a6241bd3165d691613103",
+    "size": 246992776
+  },
+  "build": {
+    "completed_before_this_session": true,
+    "log_reports_release_duration": "83m 29s",
+    "first_interrupted_exit_code": 130,
+    "second_completion": "wheel artifact, complete build log, loaded revision and API independently verified",
+    "target_preserved": true
+  },
+  "disk_cleanup": {
+    "pip": "20 files purged; pre-clean cache du 2.1M",
+    "journal_archived_freed": "233.3M",
+    "old_wheels_deleted_bytes": 328461515,
+    "tmp_native_copy_deleted_bytes": 246810304,
+    "docker_reclaimed_bytes": 0,
+    "docker_networks_removed": [
+      "hummingbot-net",
+      "hummingbot-api_emqx-bridge"
+    ],
+    "cargo_targets": "both debug and release retained because debug regression and release packaging are active",
+    "var_tmp": "retained system private files and historical evidence; no proven inactive disposable candidate",
+    "known_cleanup_freed_bytes_approx": 822106608,
+    "current_available_bytes": 5357420544
+  },
+  "independent_readback": {
+    "process": {
+      "pid": 520434,
+      "command": [
+        ".venv-nt-wheel/bin/python",
+        "app/lattice_live.py",
+        "--config",
+        "config/testnet.json",
+        "--run-order-lifecycle",
+        "--verify-zero-position-termination"
+      ],
+      "code_revision": "f50559cac179908efa3b9726d868e0ab599bb514",
+      "started_at_ns": 1791543124147399389,
+      "ended_at_ns": 1791543137025146500,
+      "elapsed_secs": 12.87774766102666,
+      "exit_code": 0,
+      "observation_limit_secs": 180,
+      "external_safety_stop": null,
+      "config_before_sha256": "538f80517ab24522f1696e78f24de8ef474f32766037aa7a879ca8fec46f7c5b",
+      "config_after_sha256": "538f80517ab24522f1696e78f24de8ef474f32766037aa7a879ca8fec46f7c5b"
+    },
+    "native_terminal_readback": {
+      "captured_at_ns": 1791543136888513465,
+      "errors": [],
+      "partial_reasons": [],
+      "per_symbol": {
+        "ETHUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "ETHUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "ETHUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791543136888496013
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791543135878747339,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791543135718679727,
+          "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+          "status": "CLEAN"
+        },
+        "SOLUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "SOLUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "SOLUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791543136888496013
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791543135878747339,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791543135718679727,
+          "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+          "status": "CLEAN"
+        }
+      },
+      "raw_receipts": {
+        "BINANCE": {
+          "account_id": "BINANCE-001",
+          "clean": true,
+          "client_id": "BINANCE",
+          "coverage_complete": true,
+          "error": null,
+          "expected_instruments": [
+            "ETHUSDT-PERP.BINANCE",
+            "SOLUSDT-PERP.BINANCE"
+          ],
+          "missing_instruments": [],
+          "native_query_source": "BINANCE_FUTURES_SIGNED_HTTP",
+          "per_instrument": {
+            "ETHUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "SOLUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            }
+          },
+          "phase": "TERMINAL",
+          "queried_instruments": [
+            "ETHUSDT-PERP.BINANCE",
+            "SOLUSDT-PERP.BINANCE"
+          ],
+          "query_failures": {},
+          "received": true,
+          "received_at_ns": 1791543135878747339,
+          "report_id": "93bca58d-ddf4-43a7-82a2-228b17a0a371",
+          "reports_complete": true,
+          "requested_at_ns": 1791543135718679727,
+          "status": "COMPLETE",
+          "unexpected_instruments": []
+        }
+      },
+      "remote_zero_verified": true,
+      "requested_after_ns": 1791543124515745608,
+      "status": "PASS_TESTNET_NATIVE_REMOTE_READBACK"
+    }
+  },
+  "preserved_private_config_sha256": "538f80517ab24522f1696e78f24de8ef474f32766037aa7a879ca8fec46f7c5b",
+  "preserved_old_evidence_sha256": "8b180cb50b53cf525f30f2b21c8a9f81e2bef73d26ec85071368f5e49875a36b",
+  "artifacts": {
+    "/root/lattice-native-integration/runtime/pre-entry-refresh-20261009/wheel-build-final.log": {
+      "sha256": "92af0e035abc61a14009bc124d79164703f83158f535c065580743a4c2e7e813",
+      "size": 3956
+    },
+    "/root/lattice-native-integration/runtime/pre-entry-refresh-20261009/shutdown-reverified.log": {
+      "sha256": "e07325a295d206ad68435bd4403edab4bf76d3e2d90c555af3fee1fba5127503",
+      "size": 9545
+    },
+    "/root/lattice-native-integration/runtime/pre-entry-refresh-20261009/native-shutdown-red.log": {
+      "sha256": "b82631183578d9923884162edcde5020e9e45b1c30fb0295c8de5ca1c733a9f1",
+      "size": 10082
+    },
+    "/root/lattice-native-integration/runtime/pre-entry-refresh-20261009/native-shutdown-green-full.log": {
+      "sha256": "f01a3c6bc2e3862d5c364771de21be781268d1c458090bc29dc42269dac21f63",
+      "size": 748096
+    },
+    "/root/lattice-native-integration/runtime/pre-entry-refresh-20261009/project-reverified.log": {
+      "sha256": "a61263ef38f861f975ab5bcf45cc706ac6e47617177b0b947deeccb24137d475",
+      "size": 341
+    },
+    "/root/lattice-native-integration/runtime/pre-entry-refresh-20261009/install-reverified.log": {
+      "sha256": "e77be40221476d941aba982da93321e14c6e95bc9ee3f63fd56629e0c3adc34f",
+      "size": 543
+    },
+    "/root/lattice-native-integration/runtime/pre-entry-refresh-20261009/load-reverified.log": {
+      "sha256": "c7d91f791028a5b517208067539a358b2ab470e2943a95e369602e484c736b79",
+      "size": 10601
+    },
+    "/root/lattice-native-integration/runtime/pre-entry-refresh-20261009/preflight.process.json": {
+      "sha256": "a3e3d026e1262e5e8a879c4ea687d34f86727e3614327a32375ecdf75b9e8334",
+      "size": 662
+    },
+    "/root/lattice-native-integration/runtime/pre-entry-refresh-20261009/preflight.receipt.json": {
+      "sha256": "d061fe1e8f49ef03424d5fbea95bacc0eaba967b31c4edfa2c3145a297151ee1",
+      "size": 35380
+    },
+    "/root/lattice-native-integration/runtime/pre-entry-refresh-20261009/preflight.stdout.log": {
+      "sha256": "85fb4821d373290cfdaf1c6427788c0520272722fdcfc888daf4393596f8fe80",
+      "size": 112253
+    },
+    "/root/lattice-native-integration/runtime/pre-entry-refresh-20261009/preflight.stderr.log": {
+      "sha256": "a6045f96f685ad558f802d76f336092afe7dcf427459381f64b92dbfc4c4555e",
+      "size": 219697
+    },
+    "/root/lattice-native-integration/runtime/pre-entry-refresh-20261009/order.process.json": {
+      "sha256": "47ffc229ee80edb1281d2cde81f76e51312e93527affc7a98318c670b66006f9",
+      "size": 661
+    },
+    "/root/lattice-native-integration/runtime/pre-entry-refresh-20261009/order.receipt.json": {
+      "sha256": "0e760c3660c591906bf9394707c8a0fe21c8e22f9802798d88680d93edd537f7",
+      "size": 198752
+    },
+    "/root/lattice-native-integration/runtime/pre-entry-refresh-20261009/order.stdout.log": {
+      "sha256": "9a32a219348db39d9d0d4bc9753c0f8f728817785a8dbdc62a27491955df7ae5",
+      "size": 212783
+    },
+    "/root/lattice-native-integration/runtime/pre-entry-refresh-20261009/order.stderr.log": {
+      "sha256": "48bfcf4c10de5a184cf6d6e53cc00ebad692e2b78732654489b4258003686caf",
+      "size": 219697
+    },
+    "/root/lattice-native-integration/runtime/pre-entry-refresh-20261009/independent-readback.process.json": {
+      "sha256": "93c345b8982ae99b231e931c0e987907c59dfaee7ca3c5e4b1fcfe7aaaefbe55",
+      "size": 661
+    },
+    "/root/lattice-native-integration/runtime/pre-entry-refresh-20261009/independent-readback.receipt.json": {
+      "sha256": "40cddcfc51121975f57aebdd94583c480d3940612961c4ebe7646283dd4a78ba",
+      "size": 35380
+    },
+    "/root/lattice-native-integration/runtime/pre-entry-refresh-20261009/independent-readback.stdout.log": {
+      "sha256": "567b8ccf3e47f87a7b4f7a4405e93cc3800718c1e0eb4f6d83cca159cc77d353",
+      "size": 112379
+    },
+    "/root/lattice-native-integration/runtime/pre-entry-refresh-20261009/independent-readback.stderr.log": {
+      "sha256": "8f07c4ee47a61ef457ec35ff6342339ba4b438fb4cec5d9179cf088ec3cf3285",
+      "size": 219697
+    }
+  }
+}

@@ -1,0 +1,1751 @@
+{
+  "status": "PARTIAL_FAIL_CLOSED",
+  "runner_exit": 1,
+  "supervisor": "SIGINT_AFTER_180S",
+  "orders_submitted": 0,
+  "raw_status": "FAIL_CLOSED_TESTNET_ORDER_LIFECYCLE",
+  "errors": [
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "native market exit completed with nonzero cache",
+    "lifecycle observation remains fail closed"
+  ],
+  "shutdown": {
+    "managed_stop_clean": false,
+    "market_exit_interval_ms": 100,
+    "market_exit_max_attempts": 50,
+    "market_exit_reduce_only": true,
+    "native_market_exit_requested": true,
+    "native_on_stop_observed": true,
+    "node_delay_post_stop_secs": 10,
+    "terminate_on_lifecycle_terminal": true
+  },
+  "per_symbol": [
+    {
+      "symbol": "SPYUSDT",
+      "quote_updates": 365,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 5,
+        "VOLATILITY_NOT_POSITIVE": 360
+      },
+      "event_counts": {
+        "quote_observation_decision": 365,
+        "position_state_comparison": 365,
+        "native_quote_blocked": 365
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "QQQUSDT",
+      "quote_updates": 563,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 6,
+        "VOLATILITY_NOT_POSITIVE": 430,
+        "InvalidInput(\"VPIN warmup\")": 127
+      },
+      "event_counts": {
+        "quote_observation_decision": 563,
+        "position_state_comparison": 563,
+        "native_quote_blocked": 563
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "IWMUSDT",
+      "quote_updates": 94,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 20,
+        "InvalidInput(\"VPIN warmup\")": 74
+      },
+      "event_counts": {
+        "quote_observation_decision": 94,
+        "position_state_comparison": 94,
+        "native_quote_blocked": 94
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "AAPLUSDT",
+      "quote_updates": 60,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 4,
+        "VOLATILITY_NOT_POSITIVE": 56
+      },
+      "event_counts": {
+        "quote_observation_decision": 60,
+        "position_state_comparison": 60,
+        "native_quote_blocked": 60
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "MSFTUSDT",
+      "quote_updates": 12,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 4,
+        "VOLATILITY_NOT_POSITIVE": 8
+      },
+      "event_counts": {
+        "quote_observation_decision": 12,
+        "position_state_comparison": 12,
+        "native_quote_blocked": 12
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "NVDAUSDT",
+      "quote_updates": 1080,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 14,
+        "VOLATILITY_NOT_POSITIVE": 801,
+        "InvalidInput(\"VPIN warmup\")": 265
+      },
+      "event_counts": {
+        "quote_observation_decision": 1080,
+        "position_state_comparison": 1080,
+        "native_quote_blocked": 1080
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "AMZNUSDT",
+      "quote_updates": 78,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 5,
+        "VOLATILITY_NOT_POSITIVE": 73
+      },
+      "event_counts": {
+        "quote_observation_decision": 78,
+        "position_state_comparison": 78,
+        "native_quote_blocked": 78
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "GOOGLUSDT",
+      "quote_updates": 178,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 5,
+        "VOLATILITY_NOT_POSITIVE": 58,
+        "InvalidInput(\"VPIN warmup\")": 115
+      },
+      "event_counts": {
+        "quote_observation_decision": 178,
+        "position_state_comparison": 178,
+        "native_quote_blocked": 178
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "METAUSDT",
+      "quote_updates": 209,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 6,
+        "VOLATILITY_NOT_POSITIVE": 76,
+        "InvalidInput(\"VPIN warmup\")": 127
+      },
+      "event_counts": {
+        "quote_observation_decision": 209,
+        "position_state_comparison": 209,
+        "native_quote_blocked": 209
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "TSLAUSDT",
+      "quote_updates": 182,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 7,
+        "VOLATILITY_NOT_POSITIVE": 80,
+        "InvalidInput(\"VPIN warmup\")": 95
+      },
+      "event_counts": {
+        "quote_observation_decision": 182,
+        "position_state_comparison": 182,
+        "native_quote_blocked": 182
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "JPMUSDT",
+      "quote_updates": 2,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 2
+      },
+      "event_counts": {
+        "quote_observation_decision": 2,
+        "position_state_comparison": 2,
+        "native_quote_blocked": 2
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "HK0700USDT",
+      "quote_updates": 18,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 3,
+        "VOLATILITY_NOT_POSITIVE": 12,
+        "InvalidInput(\"VPIN warmup\")": 3
+      },
+      "event_counts": {
+        "quote_observation_decision": 18,
+        "position_state_comparison": 18,
+        "native_quote_blocked": 18
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "HK1810USDT",
+      "quote_updates": 89,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 6,
+        "VOLATILITY_NOT_POSITIVE": 55,
+        "InvalidInput(\"VPIN warmup\")": 28
+      },
+      "event_counts": {
+        "quote_observation_decision": 89,
+        "position_state_comparison": 89,
+        "native_quote_blocked": 89
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "HK0992USDT",
+      "quote_updates": 2,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 2
+      },
+      "event_counts": {
+        "quote_observation_decision": 2,
+        "position_state_comparison": 2,
+        "native_quote_blocked": 2
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "BYDUSDT",
+      "quote_updates": 20,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 11,
+        "VOLATILITY_NOT_POSITIVE": 9
+      },
+      "event_counts": {
+        "quote_observation_decision": 20,
+        "position_state_comparison": 20,
+        "native_quote_blocked": 20
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "KODEX200USDT",
+      "quote_updates": 1,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 1
+      },
+      "event_counts": {
+        "quote_observation_decision": 1,
+        "position_state_comparison": 1,
+        "native_quote_blocked": 1
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "SAMSUNGUSDT",
+      "quote_updates": 112,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 6,
+        "VOLATILITY_NOT_POSITIVE": 74,
+        "InvalidInput(\"VPIN warmup\")": 32
+      },
+      "event_counts": {
+        "quote_observation_decision": 112,
+        "position_state_comparison": 112,
+        "native_quote_blocked": 112
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "SKHYNIXUSDT",
+      "quote_updates": 1004,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 20,
+        "VOLATILITY_NOT_POSITIVE": 176,
+        "InvalidInput(\"VPIN warmup\")": 808
+      },
+      "event_counts": {
+        "quote_observation_decision": 1004,
+        "position_state_comparison": 1004,
+        "native_quote_blocked": 1004
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "HYUNDAIUSDT",
+      "quote_updates": 78,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 12,
+        "VOLATILITY_NOT_POSITIVE": 23,
+        "InvalidInput(\"VPIN warmup\")": 43
+      },
+      "event_counts": {
+        "quote_observation_decision": 78,
+        "position_state_comparison": 78,
+        "native_quote_blocked": 78
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "NAVERUSDT",
+      "quote_updates": 3,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 3
+      },
+      "event_counts": {
+        "quote_observation_decision": 3,
+        "position_state_comparison": 3,
+        "native_quote_blocked": 3
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "EWJUSDT",
+      "quote_updates": 4,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 4
+      },
+      "event_counts": {
+        "quote_observation_decision": 4,
+        "position_state_comparison": 4,
+        "native_quote_blocked": 4
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "SONYUSDT",
+      "quote_updates": 0,
+      "gate_reasons": {},
+      "event_counts": {},
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "STXXUSDT",
+      "quote_updates": 37,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 10,
+        "InvalidInput(\"VPIN warmup\")": 27
+      },
+      "event_counts": {
+        "quote_observation_decision": 37,
+        "position_state_comparison": 37,
+        "native_quote_blocked": 37
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "ASMLUSDT",
+      "quote_updates": 12,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 3,
+        "VOLATILITY_NOT_POSITIVE": 1,
+        "InvalidInput(\"VPIN warmup\")": 8
+      },
+      "event_counts": {
+        "quote_observation_decision": 12,
+        "position_state_comparison": 12,
+        "native_quote_blocked": 12
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "EWTUSDT",
+      "quote_updates": 41,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 3,
+        "InvalidInput(\"signal warmup\")": 38
+      },
+      "event_counts": {
+        "quote_observation_decision": 41,
+        "position_state_comparison": 41,
+        "native_quote_blocked": 41
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "TSMUSDT",
+      "quote_updates": 18,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 6,
+        "VOLATILITY_NOT_POSITIVE": 5,
+        "InvalidInput(\"VPIN warmup\")": 7
+      },
+      "event_counts": {
+        "quote_observation_decision": 18,
+        "position_state_comparison": 18,
+        "native_quote_blocked": 18
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "XAUUSDT",
+      "quote_updates": 5134,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 130,
+        "VOLATILITY_NOT_POSITIVE": 5004
+      },
+      "event_counts": {
+        "quote_observation_decision": 5134,
+        "position_state_comparison": 5134,
+        "native_quote_blocked": 5134
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "XAGUSDT",
+      "quote_updates": 365,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 10,
+        "VOLATILITY_NOT_POSITIVE": 224,
+        "InvalidInput(\"VPIN warmup\")": 131
+      },
+      "event_counts": {
+        "quote_observation_decision": 365,
+        "position_state_comparison": 365,
+        "native_quote_blocked": 365
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "CLUSDT",
+      "quote_updates": 1635,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 96,
+        "VOLATILITY_NOT_POSITIVE": 811,
+        "InvalidInput(\"VPIN warmup\")": 150
+      },
+      "event_counts": {
+        "quote_observation_decision": 1635,
+        "position_state_comparison": 1635,
+        "native_quote_blocked": 1057,
+        "native_signal_quote_impact": 578,
+        "native_quote_plan": 578,
+        "venue_quantity_selected": 578,
+        "portfolio_admission_blocked": 578
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": [
+        "5.0031593570768162140410960000"
+      ],
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    },
+    {
+      "symbol": "BZUSDT",
+      "quote_updates": 554,
+      "gate_reasons": {
+        "VOLATILITY_WARMUP": 11,
+        "VOLATILITY_NOT_POSITIVE": 76,
+        "InvalidInput(\"VPIN warmup\")": 467
+      },
+      "event_counts": {
+        "quote_observation_decision": 554,
+        "position_state_comparison": 554,
+        "native_quote_blocked": 554
+      },
+      "entry_submitted": false,
+      "entry_filled_qty": "0",
+      "flatten_submitted": false,
+      "quote_distance_bps": null,
+      "position_mismatches": 0,
+      "terminal": false,
+      "readback": "CLEAN"
+    }
+  ],
+  "native_terminal_readback": {
+    "captured_at_ns": 1791725710389904365,
+    "errors": [],
+    "partial_reasons": [],
+    "per_symbol": {
+      "AAPLUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "AAPLUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "AAPLUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "AMZNUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "AMZNUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "AMZNUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "ASMLUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "ASMLUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "ASMLUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "BYDUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "BYDUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "BYDUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "BZUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "BZUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "BZUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "CLUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "CLUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "CLUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "EWJUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "EWJUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "EWJUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "EWTUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "EWTUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "EWTUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "GOOGLUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "GOOGLUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "GOOGLUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "HK0700USDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "HK0700USDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "HK0700USDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "HK0992USDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "HK0992USDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "HK0992USDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "HK1810USDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "HK1810USDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "HK1810USDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "HYUNDAIUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "HYUNDAIUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "HYUNDAIUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "IWMUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "IWMUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "IWMUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "JPMUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "JPMUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "JPMUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "KODEX200USDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "KODEX200USDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "KODEX200USDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "METAUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "METAUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "METAUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "MSFTUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "MSFTUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "MSFTUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "NAVERUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "NAVERUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "NAVERUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "NVDAUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "NVDAUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "NVDAUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "QQQUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "QQQUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "QQQUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "SAMSUNGUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "SAMSUNGUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "SAMSUNGUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "SKHYNIXUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "SKHYNIXUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "SKHYNIXUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "SONYUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "SONYUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "SONYUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "SPYUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "SPYUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "SPYUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "STXXUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "STXXUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "STXXUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "TSLAUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "TSLAUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "TSLAUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "TSMUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "TSMUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "TSMUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "XAGUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "XAGUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "XAGUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "XAUUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "XAUUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "XAUUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791725710389842988
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791725709379760100,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791725708959540122,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "raw_receipts": {
+      "BINANCE": {
+        "account_id": "BINANCE-001",
+        "clean": true,
+        "client_id": "BINANCE",
+        "coverage_complete": true,
+        "error": null,
+        "expected_instruments": [
+          "SPYUSDT-PERP.BINANCE",
+          "QQQUSDT-PERP.BINANCE",
+          "IWMUSDT-PERP.BINANCE",
+          "AAPLUSDT-PERP.BINANCE",
+          "MSFTUSDT-PERP.BINANCE",
+          "NVDAUSDT-PERP.BINANCE",
+          "AMZNUSDT-PERP.BINANCE",
+          "GOOGLUSDT-PERP.BINANCE",
+          "METAUSDT-PERP.BINANCE",
+          "TSLAUSDT-PERP.BINANCE",
+          "JPMUSDT-PERP.BINANCE",
+          "HK0700USDT-PERP.BINANCE",
+          "HK1810USDT-PERP.BINANCE",
+          "HK0992USDT-PERP.BINANCE",
+          "BYDUSDT-PERP.BINANCE",
+          "KODEX200USDT-PERP.BINANCE",
+          "SAMSUNGUSDT-PERP.BINANCE",
+          "SKHYNIXUSDT-PERP.BINANCE",
+          "HYUNDAIUSDT-PERP.BINANCE",
+          "NAVERUSDT-PERP.BINANCE",
+          "EWJUSDT-PERP.BINANCE",
+          "SONYUSDT-PERP.BINANCE",
+          "STXXUSDT-PERP.BINANCE",
+          "ASMLUSDT-PERP.BINANCE",
+          "EWTUSDT-PERP.BINANCE",
+          "TSMUSDT-PERP.BINANCE",
+          "XAUUSDT-PERP.BINANCE",
+          "XAGUSDT-PERP.BINANCE",
+          "CLUSDT-PERP.BINANCE",
+          "BZUSDT-PERP.BINANCE"
+        ],
+        "missing_instruments": [],
+        "native_query_source": "BINANCE_FUTURES_SIGNED_HTTP",
+        "per_instrument": {
+          "AAPLUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "AMZNUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "ASMLUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "BYDUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "BZUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "CLUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "EWJUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "EWTUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "GOOGLUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "HK0700USDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "HK0992USDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "HK1810USDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "HYUNDAIUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "IWMUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "JPMUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "KODEX200USDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "METAUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "MSFTUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "NAVERUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "NVDAUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "QQQUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "SAMSUNGUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "SKHYNIXUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "SONYUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "SPYUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "STXXUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "TSLAUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "TSMUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "XAGUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "XAUUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          }
+        },
+        "phase": "TERMINAL",
+        "queried_instruments": [
+          "SPYUSDT-PERP.BINANCE",
+          "QQQUSDT-PERP.BINANCE",
+          "IWMUSDT-PERP.BINANCE",
+          "AAPLUSDT-PERP.BINANCE",
+          "MSFTUSDT-PERP.BINANCE",
+          "NVDAUSDT-PERP.BINANCE",
+          "AMZNUSDT-PERP.BINANCE",
+          "GOOGLUSDT-PERP.BINANCE",
+          "METAUSDT-PERP.BINANCE",
+          "TSLAUSDT-PERP.BINANCE",
+          "JPMUSDT-PERP.BINANCE",
+          "HK0700USDT-PERP.BINANCE",
+          "HK1810USDT-PERP.BINANCE",
+          "HK0992USDT-PERP.BINANCE",
+          "BYDUSDT-PERP.BINANCE",
+          "KODEX200USDT-PERP.BINANCE",
+          "SAMSUNGUSDT-PERP.BINANCE",
+          "SKHYNIXUSDT-PERP.BINANCE",
+          "HYUNDAIUSDT-PERP.BINANCE",
+          "NAVERUSDT-PERP.BINANCE",
+          "EWJUSDT-PERP.BINANCE",
+          "SONYUSDT-PERP.BINANCE",
+          "STXXUSDT-PERP.BINANCE",
+          "ASMLUSDT-PERP.BINANCE",
+          "EWTUSDT-PERP.BINANCE",
+          "TSMUSDT-PERP.BINANCE",
+          "XAUUSDT-PERP.BINANCE",
+          "XAGUSDT-PERP.BINANCE",
+          "CLUSDT-PERP.BINANCE",
+          "BZUSDT-PERP.BINANCE"
+        ],
+        "query_failures": {},
+        "received": true,
+        "received_at_ns": 1791725709379760100,
+        "report_id": "87242dbe-caf4-4640-950a-0249a10e21c3",
+        "reports_complete": true,
+        "requested_at_ns": 1791725708959540122,
+        "status": "COMPLETE",
+        "unexpected_instruments": []
+      }
+    },
+    "remote_zero_verified": true,
+    "requested_after_ns": 1791725519423535363,
+    "status": "PASS_TESTNET_NATIVE_REMOTE_READBACK"
+  },
+  "boundary": "No fills, flatten, order persistence or nonzero restart recovery exercised. Legacy TESTNET receipt label retained; native clients are Live. Clean readback does not promote failed run.",
+  "order.stdout.log_sha256": "04295116da9e3ac8aa3122f97c6f7f5ffb511243ef811947437c7f3d1e5dfc69",
+  "order.stderr.log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

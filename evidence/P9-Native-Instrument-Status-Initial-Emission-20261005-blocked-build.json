@@ -1,0 +1,60 @@
+{
+  "attempt_status": "SOURCE_FIX_RUNTIME_ARTIFACT_UNPROVEN",
+  "acceptance": {
+    "source_api_present": true,
+    "source_initial_status_emission_fix_present": true,
+    "vendor_unit_test_passed": true,
+    "typed_wire_exposed": true,
+    "runtime_artifact_built": false,
+    "runtime_artifact_loaded": false,
+    "canonical_runtime_status_exercised": false,
+    "orders_enabled": false,
+    "order_gate": "CLOSED"
+  },
+  "caller": "vendor/nautilus-trader/crates/adapters/binance/src/futures/data.rs::connect -> refresh_instrument_catalogue(emit_status_changes=true) -> diff_and_emit_statuses -> NT DataEvent::InstrumentStatus -> NT Cache/Strategy",
+  "canonical_caller_wired_source": true,
+  "code_revision": "1070299e701a15dc84a928b60d60738a4bfe9c6c",
+  "credentials_used": false,
+  "default_true_substitution": false,
+  "environment": "LOCAL_SOURCE_RUNTIME_BUILD",
+  "errors": [
+    "source runtime artifact was not built/installed; Testnet runtime did not load NT source fix"
+  ],
+  "evidence_boundary": "Source-level native owner repair and vendor unit test only. The project canonical runner still uses the retained prebuilt nautilus-trader==2.0.0rc4 wheel, so the initial InstrumentStatus fix was not runtime-exercised and no Testnet order retry was made.",
+  "evidence_revision": "9fcfffc41c867673009a7c47b99e6814eace11d5",
+  "execution_client": false,
+  "gate": "P9_native_initial_instrument_status_delivery",
+  "next_gate": "Build/install the NT source runtime artifact successfully, verify the project interpreter imports it, run the canonical read-only status delivery check, then perform a fresh signed bounded Testnet lifecycle.",
+  "order_gate": "CLOSED",
+  "orders_submitted": 0,
+  "owner": "NautilusTrader Binance Futures DataClient initial exchange-info status emission",
+  "phase": "P9_FRESH_BOUNDED_TESTNET_LIFECYCLE",
+  "production_readiness": "NOT_READY",
+  "project": "Lattice Native Integration",
+  "rest_bypass_added": false,
+  "runner": "CARGO_BUILD_JOBS=1 CARGO_PROFILE_RELEASE_LTO=thin CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 CARGO_PROFILE_RELEASE_OPT_LEVEL=2 make -C vendor/nautilus-trader build",
+  "runner_exit_code": 143,
+  "runtime_build": {
+    "artifact_installed": false,
+    "artifact_loaded_by_project_wheel": false,
+    "exit_code": 143,
+    "prebuilt_wheel_replaced": false,
+    "profile": "CARGO_BUILD_JOBS=1, thin LTO, 16 codegen units, opt-level=2",
+    "termination": "bounded source build terminated after approximately 100 minutes during full pyo3 dependency compilation; no successful source runtime artifact",
+    "tool": "make -C vendor/nautilus-trader build via maturin develop --release"
+  },
+  "runtime_initial_status_exercised": false,
+  "source_api_present": true,
+  "source_fix": {
+    "change": "Initial Binance Futures catalogue refresh now calls diff_and_emit_statuses with emit_status_changes=true.",
+    "file": "vendor/nautilus-trader/crates/adapters/binance/src/futures/data.rs:1571-1582",
+    "vendor_unit_test": "common::status::tests::test_diff_emits_for_new_symbol",
+    "vendor_unit_test_exit_code": 0,
+    "vendor_unit_test_result": "1 passed; 961 filtered out"
+  },
+  "source_revision": "nautilus-trader:1070299e701a15dc84a928b60d60738a4bfe9c6c",
+  "status": "BLOCKED_BUILD_TIMEOUT",
+  "testnet": "NOT_RUN",
+  "trading_enabled": false,
+  "typed_wire_exposed": true
+}

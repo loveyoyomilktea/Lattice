@@ -1,0 +1,69 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "M8_native_multi_underlying_manager_owner_research",
+  "status": "PASS_LOCAL_CURRENT_REVISION",
+  "code_revision": "82ede5cb2f7e2431915aa0531ebe2c4572602d64",
+  "runner_exit_code": 0,
+  "environment": "LOCAL_MULTI_UNDERLYING_RESEARCH",
+  "owner": "market_maker_rs::multi_underlying::MultiUnderlyingManager",
+  "caller": "app/lattice_live.py --run-multi-underlying-research -> lattice_py.vendor_multi_underlying_py -> lattice-adapter::vendor_multi_underlying",
+  "orders_submitted": 0,
+  "execution_client": false,
+  "acceptance": {
+    "native_multi_underlying_owner_called": true,
+    "canonical_multi_underlying_research_caller_wired": true,
+    "unified_risk_semantics": true,
+    "explicit_risk_parity_semantics": true,
+    "invalid_input_fail_closed": true,
+    "default_allocation_promoted": false,
+    "canonical_admission_caller_wired": false,
+    "duplicate_live_position_store": false,
+    "default_quote_impact": false,
+    "orders_enabled": false
+  },
+  "multi_underlying": {
+    "underlying_count": 2,
+    "unified_risk_underlyings": 2,
+    "default_target_weight": 600000.0,
+    "risk_parity_weight": 666666.6666666666,
+    "native_owner": "market_maker_rs::multi_underlying::MultiUnderlyingManager",
+    "default_allocation_promoted": false,
+    "canonical_admission_caller_wired": false,
+    "duplicate_live_position_store": false,
+    "default_quote_impact": false
+  },
+  "native_source": {
+    "name": "market-maker-rs",
+    "revision": "36899f3e910997400bc95c3a8f3606776c002fbe",
+    "feature": "multi-underlying",
+    "api": "vendor/market-maker-rs/src/multi_underlying/manager.rs::MultiUnderlyingManager",
+    "risk_api": "get_unified_risk",
+    "allocation_api": "reallocate_capital",
+    "allocation_semantics": "RiskParity uses inverse vega as the vendor's simplified volatility proxy",
+    "portfolio_admission_owner_complete": false
+  },
+  "release_artifact": {
+    "path": "target/release/lattice_py.so",
+    "sha256": "ef7523eb301ac38886f0b66f068189309f0e968145a5dc06b5bbf1f4b4c93af0",
+    "exported_symbol": "vendor_multi_underlying_py"
+  },
+  "local_gates": {
+    "red_subprocess_exit_code": 2,
+    "targeted_python_test_exit_code": 0,
+    "targeted_python_tests_passed": 1,
+    "python_tests_exit_code": 0,
+    "python_tests_passed": 15,
+    "python_compileall_exit_code": 0,
+    "rust_workspace_tests_exit_code": 0,
+    "cargo_clippy_workspace_all_targets_exit_code": 0,
+    "cargo_fmt_project_crates_exit_code": 0,
+    "self_containment_guard_exit_code": 0,
+    "git_diff_check_exit_code": 0
+  },
+  "errors": [],
+  "evidence_boundary": "Local pinned MMRS MultiUnderlyingManager unified-risk and explicit RiskParity observation only. Portfolio admission, NT live position authority, default quotes, orders, Testnet, and Production remain separate/closed.",
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "credentials_used": false,
+  "next_task": "M9_PortfolioPosition"
+}

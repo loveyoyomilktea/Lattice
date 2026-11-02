@@ -1,0 +1,7 @@
+{
+  "source_sha256": "d993e02070845a1f754e6d61f967cf42d3f65f7d4b4cecbfc54d0b195b1c9a7c",
+  "green_process": "proc_07508dcb4bc6",
+  "source_delta": "retain explicit zero balances; test current exact qualified name",
+  "wheel_build": false,
+  "installed_artifacts_unchanged": true
+}

@@ -1,0 +1,48 @@
+{
+  "status": "PARTIAL_PRODUCTION_S2_S3_TRANSITIONS_VERIFIED_FULL_ACCEPTANCE_INCOMPLETE",
+  "code_revision": "d45e05e",
+  "runner_exit_code": null,
+  "orders_submitted": null,
+  "execution_client": true,
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "errors": [
+    "original runner exit/receipt unavailable after execution environment switch and tmp loss",
+    "S4 no real position observed",
+    "same-process add->remove needs native trusted preparation scope rebind",
+    "readonly restart receipt: control blocked UnknownInstrument, exit1"
+  ],
+  "acceptance": {
+    "S3_native_retirement_applied": true,
+    "S3_removed_persisted": true,
+    "S2_completed_active": true,
+    "S2_epoch": 2,
+    "S2_warming_observed": true,
+    "status_complete": true,
+    "independent_remote_zero_verified": true
+  },
+  "verification": {
+    "parent_full_tests": "664 passed,47 subtests passed (original tmp log lost)",
+    "current_removal_tests": "15 passed, project runtime log retained",
+    "S3_manifest_version": 71,
+    "S2_manifest_version": 74,
+    "restart_runner_exit_code": 1,
+    "restart_ETH_state": [
+      "ETHUSDT",
+      "Active",
+      2,
+      75
+    ],
+    "restart_managed_stop_clean": true,
+    "gate_restored_false": true
+  },
+  "scenarios": {
+    "S1": "historical Active subset and independent volatility/signal blockers unchanged",
+    "S2": "transition scoped PASS: same-node true add Cold->Warming->Active epoch2, persistence74; entry NOT_EXERCISED signalwarmup; full run exit UNKNOWN",
+    "S3": "transition scoped PASS: native retirement Applied, Removed persisted71; tombstone/history retained; original run exit UNKNOWN",
+    "S4": "NOT_EXERCISED no true position; no forcedfill/repeatedentry",
+    "S5": "epoch2 cold restart recovered Active, but readonly termination FAIL_CLOSED UnknownInstrument exit1; not whole-runPASS"
+  },
+  "next_required_native_change": "trusted membership preparation rebind across owner-applied scope change without new membership epoch, preserving session/client/instrument/epoch, fencing and trusted receipt checks. Requires explicit vendor/wheel boundary approval before implementation under previous user constraints.",
+  "evidence_dir": "/root/lattice-native-integration/runtime/hot-complete-acceptance"
+}

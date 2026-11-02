@@ -1,0 +1,43 @@
+{
+  "contract": "PRODUCTION_ACTIVATION_V1",
+  "native_effective": "UNKNOWN",
+  "trading_gate_restored": false,
+  "external_timeout": false,
+  "runner_exit": null,
+  "signal": null,
+  "activation_nodes": {
+    "CLOSED_SNAPSHOT": {
+      "status": "UNPROVEN",
+      "reason": "ACTIVATION_NATIVE_ENFORCEMENT_UNAVAILABLE"
+    },
+    "OPEN_REQUESTED": {
+      "status": "NOT_ATTEMPTED",
+      "reason": "ACTIVATION_NATIVE_ENFORCEMENT_UNAVAILABLE"
+    },
+    "OPEN_EFFECTIVE": {
+      "status": "FAILED",
+      "reason": "ACTIVATION_NATIVE_ENFORCEMENT_UNAVAILABLE"
+    },
+    "EVIDENCE_CAPTURED": {
+      "status": "NOT_ATTEMPTED",
+      "reason": "ACTIVATION_NATIVE_ENFORCEMENT_UNAVAILABLE"
+    },
+    "REVOKE_REQUESTED": {
+      "status": "NOT_ATTEMPTED",
+      "reason": "ACTIVATION_NATIVE_ENFORCEMENT_UNAVAILABLE"
+    },
+    "REVOKE_EFFECTIVE": {
+      "status": "UNPROVEN",
+      "reason": "ACTIVATION_NATIVE_ENFORCEMENT_UNAVAILABLE"
+    },
+    "TERMINAL_OBSERVED": {
+      "status": "UNPROVEN",
+      "reason": "ACTIVATION_NATIVE_ENFORCEMENT_UNAVAILABLE"
+    },
+    "RESTORED_CLOSED": {
+      "status": "UNPROVEN",
+      "reason": "ACTIVATION_NATIVE_ENFORCEMENT_UNAVAILABLE"
+    }
+  },
+  "failure_reason": "ACTIVATION_NATIVE_ENFORCEMENT_UNAVAILABLE"
+}

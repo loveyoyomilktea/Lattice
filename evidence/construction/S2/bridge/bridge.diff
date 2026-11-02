@@ -1,0 +1,262 @@
+diff --git a/crates/lattice-adapter/src/lib.rs b/crates/lattice-adapter/src/lib.rs
+index f759470..4ab04a4 100644
+--- a/crates/lattice-adapter/src/lib.rs
++++ b/crates/lattice-adapter/src/lib.rs
+@@ -275,6 +275,14 @@ pub struct SimAttributionMetrics {
+     pub adverse_selection: f64,
+ }
+ 
++#[derive(Debug, Clone, PartialEq)]
++pub struct SimAttributionMetricsV2 {
++    pub markout_values: [Option<f64>; 4],
++    pub markout_sample_counts: [u64; 4],
++    pub markout_unavailable_counts: [u64; 4],
++    pub markout_capacity_rejections: u64,
++}
++
+ #[derive(Debug, Clone, PartialEq)]
+ pub struct SimQuoteObservation {
+     pub instrument_id: String,
+@@ -284,6 +292,7 @@ pub struct SimQuoteObservation {
+     pub quoted_spread: f64,
+     pub ts_event: u64,
+     pub metrics: SimAttributionMetrics,
++    pub metrics_v2: SimAttributionMetricsV2,
+ }
+ 
+ #[derive(Debug, Clone, PartialEq)]
+@@ -301,9 +310,12 @@ pub struct SimFillObservation {
+ 
+ #[derive(Debug, Clone, PartialEq)]
+ pub struct SimAttributionSnapshot {
++    pub fail_closed: bool,
++    pub history_capacity_rejections: u64,
+     pub quote_updates: u64,
+     pub fill_updates: u64,
+     pub metrics: SimAttributionMetrics,
++    pub metrics_v2: SimAttributionMetricsV2,
+     pub nt_derived_maker_entry_execution_deviation: Option<f64>,
+     pub nt_derived_flatten_execution_deviation: Option<f64>,
+     pub nt_derived_maker_entry_execution_deviation_samples: u64,
+@@ -315,7 +327,9 @@ pub struct SimAttributionSnapshot {
+ }
+ 
+ pub struct SimAttributionBridge {
+-    tracker: MicrostructureTracker,
++    fail_closed: bool,
++    history_capacity_rejections: u64,
++    trackers: HashMap<String, MicrostructureTracker>,
+     latest_quotes: HashMap<String, (f64, f64)>,
+     quote_updates: u64,
+     fill_updates: u64,
+@@ -329,7 +343,9 @@ impl SimAttributionBridge {
+     #[must_use]
+     pub fn new() -> Self {
+         Self {
+-            tracker: MicrostructureTracker::new(),
++            fail_closed: false,
++            history_capacity_rejections: 0,
++            trackers: HashMap::new(),
+             latest_quotes: HashMap::new(),
+             quote_updates: 0,
+             fill_updates: 0,
+@@ -357,12 +373,24 @@ impl SimAttributionBridge {
+                 "SIM quote fields must be non-empty, finite, positive, and bid < ask".to_string(),
+             ));
+         }
++        if instrument_id.len() > 4096
++            || (!self.trackers.contains_key(instrument_id) && self.trackers.len() >= 256)
++        {
++            self.fail_closed = true;
++            self.history_capacity_rejections += 1;
++            return Err(QuotePlanError::InvalidInput(
++                "SIM_HISTORY_CAPACITY: instrument observation rejected; fail closed".to_string(),
++            ));
++        }
+         let midpoint = (bid_price + ask_price) / 2.0;
+         let quoted_spread = ask_price - bid_price;
+         self.latest_quotes
+             .insert(instrument_id.to_string(), (midpoint, quoted_spread));
+         self.quote_updates += 1;
+-        self.tracker.resolve_markouts(ts_event, midpoint);
++        self.trackers
++            .entry(instrument_id.to_string())
++            .or_insert_with(MicrostructureTracker::new)
++            .resolve_markouts(ts_event, midpoint);
+         Ok(SimQuoteObservation {
+             instrument_id: instrument_id.to_string(),
+             bid_price,
+@@ -370,7 +398,8 @@ impl SimAttributionBridge {
+             midpoint,
+             quoted_spread,
+             ts_event,
+-            metrics: self.metrics(),
++            metrics: self.metrics_for(Some(instrument_id)),
++            metrics_v2: self.metrics_v2_for(Some(instrument_id)),
+         })
+     }
+ 
+@@ -404,20 +433,31 @@ impl SimAttributionBridge {
+                 ));
+             }
+         };
++        if self.fail_closed
++            || self.fill_updates >= 10_000
++            || commission.is_some_and(|value| value.len() > 4096)
++        {
++            self.fail_closed = true;
++            self.history_capacity_rejections += 1;
++            return Err(QuotePlanError::InvalidInput("SIM_HISTORY_CAPACITY: observation rejected; fail closed; preserve native event externally".to_string()));
++        }
+         let (quote_midpoint, quoted_spread) =
+             self.latest_quotes.get(instrument_id).ok_or_else(|| {
+                 QuotePlanError::InvalidInput(
+                     "SIM fill requires a prior QuoteTick for the instrument".to_string(),
+                 )
+             })?;
+-        self.tracker.on_fill(
+-            ts_event,
+-            last_px,
+-            last_qty,
+-            side,
+-            *quote_midpoint,
+-            *quoted_spread,
+-        );
++        self.trackers
++            .get_mut(instrument_id)
++            .expect("prior quote owns tracker")
++            .on_fill(
++                ts_event,
++                last_px,
++                last_qty,
++                side,
++                *quote_midpoint,
++                *quoted_spread,
++            );
+         self.fill_updates += 1;
+         let execution_deviation = last_px - *quote_midpoint;
+         match role {
+@@ -453,6 +493,14 @@ impl SimAttributionBridge {
+                     "NT realized_pnl must not be empty".to_string(),
+                 ));
+             }
++            if self.fail_closed
++                || self.nt_realized_pnl_events.len() >= 10_000
++                || realized_pnl.len() > 4096
++            {
++                self.fail_closed = true;
++                self.history_capacity_rejections += 1;
++                return Err(QuotePlanError::InvalidInput("SIM_HISTORY_CAPACITY: observation rejected; fail closed; preserve native event externally".to_string()));
++            }
+             self.nt_realized_pnl_events.push(realized_pnl.to_string());
+         }
+         Ok(())
+@@ -461,9 +509,12 @@ impl SimAttributionBridge {
+     #[must_use]
+     pub fn snapshot(&self) -> SimAttributionSnapshot {
+         SimAttributionSnapshot {
++            fail_closed: self.fail_closed,
++            history_capacity_rejections: self.history_capacity_rejections,
+             quote_updates: self.quote_updates,
+             fill_updates: self.fill_updates,
+             metrics: self.metrics(),
++            metrics_v2: self.metrics_v2(),
+             nt_derived_maker_entry_execution_deviation: average(
+                 &self.nt_derived_maker_entry_execution_deviation,
+             ),
+@@ -484,15 +535,88 @@ impl SimAttributionBridge {
+         }
+     }
+ 
++    pub fn resolve_markouts(
++        &mut self,
++        instrument_id: &str,
++        ts_event: u64,
++        current_mid: Option<f64>,
++    ) -> Result<(), QuotePlanError> {
++        let tracker = self
++            .trackers
++            .get_mut(instrument_id)
++            .ok_or_else(|| QuotePlanError::InvalidInput("SIM unknown instrument".to_string()))?;
++        tracker.resolve_markouts(ts_event, current_mid.unwrap_or(f64::NAN));
++        Ok(())
++    }
++
++    fn metrics_v2(&self) -> SimAttributionMetricsV2 {
++        self.metrics_v2_for(None)
++    }
++
++    fn metrics_v2_for(&self, instrument_id: Option<&str>) -> SimAttributionMetricsV2 {
++        let mut result = SimAttributionMetricsV2 {
++            markout_values: [None; 4],
++            markout_sample_counts: [0; 4],
++            markout_unavailable_counts: [0; 4],
++            markout_capacity_rejections: 0,
++        };
++        let mut sums = [0.0; 4];
++        for (id, tracker) in &self.trackers {
++            if instrument_id.is_some_and(|requested| requested != id) {
++                continue;
++            }
++            let metrics = tracker.snapshot();
++            for i in 0..4 {
++                sums[i] += metrics.markout_values[i].unwrap_or(0.0)
++                    * metrics.markout_sample_counts[i] as f64;
++                result.markout_sample_counts[i] += metrics.markout_sample_counts[i];
++                result.markout_unavailable_counts[i] += metrics.markout_unavailable_counts[i];
++            }
++            result.markout_capacity_rejections += metrics.markout_capacity_rejections;
++        }
++        result.markout_values = std::array::from_fn(|i| {
++            (result.markout_sample_counts[i] > 0)
++                .then(|| sums[i] / result.markout_sample_counts[i] as f64)
++        });
++        result
++    }
++
+     fn metrics(&self) -> SimAttributionMetrics {
+-        let metrics = self.tracker.snapshot();
++        self.metrics_for(None)
++    }
++
++    fn metrics_for(&self, instrument_id: Option<&str>) -> SimAttributionMetrics {
++        let mut sums = [0.0; 4];
++        let mut counts = [0; 4];
++        let mut spread_capture = 0.0;
++        let mut adverse_selection = 0.0;
++        for (id, tracker) in &self.trackers {
++            if instrument_id.is_some_and(|requested| requested != id) {
++                continue;
++            }
++            let metrics = tracker.snapshot();
++            for i in 0..4 {
++                sums[i] += metrics.markout_values[i].unwrap_or(0.0)
++                    * metrics.markout_sample_counts[i] as f64;
++                counts[i] += metrics.markout_sample_counts[i];
++            }
++            spread_capture += metrics.pnl_spread_capture;
++            adverse_selection += metrics.pnl_adverse_selection;
++        }
++        let values: [f64; 4] = std::array::from_fn(|i| {
++            if counts[i] == 0 {
++                0.0
++            } else {
++                sums[i] / counts[i] as f64
++            }
++        });
+         SimAttributionMetrics {
+-            markout_1s: metrics.markout_1s,
+-            markout_5s: metrics.markout_5s,
+-            markout_30s: metrics.markout_30s,
+-            markout_5min: metrics.markout_5min,
+-            spread_capture: metrics.pnl_spread_capture,
+-            adverse_selection: metrics.pnl_adverse_selection,
++            markout_1s: values[0],
++            markout_5s: values[1],
++            markout_30s: values[2],
++            markout_5min: values[3],
++            spread_capture,
++            adverse_selection,
+         }
+     }
+ }

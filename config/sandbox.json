@@ -1,0 +1,63 @@
+{
+  "environment": "SANDBOX",
+  "api_endpoint": "https://fapi.binance.com",
+  "trading_enabled": true,
+  "symbols": [
+    "SPYUSDT",
+    "QQQUSDT",
+    "IWMUSDT",
+    "AAPLUSDT",
+    "MSFTUSDT",
+    "NVDAUSDT",
+    "AMZNUSDT",
+    "GOOGLUSDT",
+    "METAUSDT",
+    "TSLAUSDT",
+    "JPMUSDT",
+    "HK0700USDT",
+    "SAMSUNGUSDT",
+    "EWJUSDT",
+    "SONYUSDT",
+    "STXXUSDT",
+    "ASMLUSDT",
+    "TSMUSDT",
+    "XAUUSDT",
+    "CLUSDT"
+  ],
+  "risk": {
+    "gross": 2.0,
+    "net": 1.0,
+    "dollar_delta": 1.5,
+    "RiskParity": 0.15,
+    "inventory_risk_fraction": 0.05,
+    "utilization": 0.5
+  },
+  "execution": {
+    "leverage": 10,
+    "num_levels": 3,
+    "baseline_multiplier": 4,
+    "managed_stop": "CANCEL_ONLY_KEEP_POSITIONS"
+  },
+  "persistence": {
+    "venue_cap": "NOT_APPLICABLE",
+    "event_store": "NOT_ENABLED",
+    "redis": {
+      "host": "127.0.0.1",
+      "port": 6379,
+      "ssl": false,
+      "connection_timeout": 5,
+      "response_timeout": 5,
+      "password_env": "LATTICE_REDIS_PASSWORD"
+    },
+    "load_cache": true,
+    "purge_closed_orders_interval_mins": 10,
+    "purge_closed_orders_buffer_mins": 60,
+    "purge_closed_positions_interval_mins": 10,
+    "purge_closed_positions_buffer_mins": 60
+  },
+  "sink": {
+    "mode": "ROLLING_RECENT",
+    "max_file_bytes": 536870912,
+    "max_files": 3
+  }
+}

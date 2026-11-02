@@ -1,0 +1,398 @@
+diff --git a/src/risk/circuit_breaker.rs b/src/risk/circuit_breaker.rs
+index ad05a4a..8c5fea4 100644
+--- a/src/risk/circuit_breaker.rs
++++ b/src/risk/circuit_breaker.rs
+@@ -255,6 +255,8 @@ pub struct CircuitBreaker {
+     peak_equity: Decimal,
+     /// Current equity.
+     current_equity: Decimal,
++    /// Once selected, only authoritative snapshots may change equity (even after reset).
++    authoritative_equity: bool,
+ }
+ 
+ impl CircuitBreaker {
+@@ -288,6 +290,7 @@ impl CircuitBreaker {
+             equity_history: VecDeque::new(),
+             peak_equity: Decimal::ZERO,
+             current_equity: Decimal::ZERO,
++            authoritative_equity: false,
+         }
+     }
+ 
+@@ -354,8 +357,97 @@ impl CircuitBreaker {
+         self.state.is_active()
+     }
+ 
++    /// Updates authoritative account equity, independently of trade-loss accounting.
++    ///
++    /// `equity` is an absolute account value, including any already-realized PnL.
++    /// The first successful call permanently selects authoritative equity input:
++    /// subsequent `record_trade` calls only update trade-loss counters, not equity
++    /// or equity history. Initialize this input before processing trades in that mode.
++    /// Existing trade-only callers retain their legacy equity tracking.
++    ///
++    /// `external_cashflow` is explicit net external capital movement since the last
++    /// snapshot (positive deposit, negative withdrawal). M1b supports zero only;
++    /// nonzero flows are rejected rather than inferred or misclassified as PnL.
++    /// Exact same-timestamp replays are idempotent; conflicting/reversed snapshots reject.
++    /// The caller must supply monotonically nondecreasing timestamps in milliseconds.
++    /// This method does not infer a trading day or reset any trade-loss counters.
++    ///
++    /// Valid snapshots update current equity, all-time peak, and rolling history even
++    /// while halted; they never clear or replace a Triggered/Cooldown state.
++    ///
++    /// # Errors
++    ///
++    /// Nonzero flow returns `MMError::InvalidMarketState`; unrepresentable drawdown
++    /// arithmetic returns `MMError::NumericalError`. Either error leaves equity,
++    /// history, counters and input mode unchanged, but halts an Active breaker with
++    /// `Manual` at `timestamp`. An existing halt/cooldown is preserved. Callers must
++    /// propagate errors and must not automatically acknowledge/reset this halt.
++    pub fn update_equity(
++        &mut self,
++        equity: Decimal,
++        external_cashflow: Decimal,
++        timestamp: u64,
++    ) -> MMResult<CircuitBreakerState> {
++        if external_cashflow != Decimal::ZERO {
++            self.halt_on_input_error(timestamp);
++            return Err(MMError::InvalidMarketState(
++                "nonzero external cashflow is unsupported by authoritative equity input"
++                    .to_string(),
++            ));
++        }
++
++        if let Some(last) = self.equity_history.back() {
++            if timestamp < last.timestamp || (timestamp == last.timestamp && equity != last.equity) {
++                self.halt_on_input_error(timestamp);
++                return Err(MMError::InvalidMarketState("conflicting or regressed equity observation".to_owned()));
++            }
++            if timestamp == last.timestamp && self.authoritative_equity {
++                return Ok(self.state.clone());
++            }
++        }
++        let cutoff = timestamp.saturating_sub(self.config.rapid_drawdown_window_ms);
++        let window_peak = self
++            .equity_history
++            .iter()
++            .filter(|snapshot| snapshot.timestamp >= cutoff)
++            .map(|snapshot| snapshot.equity)
++            .chain(std::iter::once(equity))
++            .max()
++            .unwrap_or(equity);
++        // Validate before mutating: arithmetic failure must not partially accept a snapshot.
++        if let Err(error) =
++            Self::drawdown_breached(window_peak, equity, self.config.rapid_drawdown_threshold)
++        {
++            self.halt_on_input_error(timestamp);
++            return Err(error);
++        }
++
++        self.authoritative_equity = true;
++        self.current_equity = equity;
++        self.peak_equity = self.peak_equity.max(equity);
++        self.prune_equity_history(timestamp);
++        self.equity_history
++            .push_back(EquitySnapshot { equity, timestamp });
++        if self.state.is_active() {
++            self.check_triggers(timestamp);
++        }
++        Ok(self.state.clone())
++    }
++
++    /// Halts on invalid input without overwriting an existing halt or cooldown.
++    fn halt_on_input_error(&mut self, timestamp: u64) {
++        if self.state.is_active() {
++            self.trigger_manual(timestamp);
++        }
++    }
++
+     /// Records a trade result and checks for trigger conditions.
+     ///
++    /// After `update_equity` selects authoritative input, this never changes equity.
++    /// Daily loss remains cumulative negative trade PnL until explicit `reset`;
++    /// winning trades do not offset it. Arithmetic overflow halts with `Manual`
++    /// without partially recording a trade (this legacy API cannot return errors).
++    ///
+     /// # Arguments
+     ///
+     /// * `pnl` - Profit/loss from the trade (negative = loss)
+@@ -390,29 +482,35 @@ impl CircuitBreaker {
+             return self.state.clone();
+         }
+ 
+-        // Update daily loss
+-        if pnl < Decimal::ZERO {
+-            self.daily_loss += pnl.abs();
+-            self.consecutive_losses += 1;
++        // Compute all fallible updates before committing any accounting state.
++        let counters = if pnl < Decimal::ZERO {
++            Decimal::ZERO
++                .checked_sub(pnl)
++                .and_then(|loss| self.daily_loss.checked_add(loss))
++                .zip(self.consecutive_losses.checked_add(1))
+         } else {
+-            self.consecutive_losses = 0;
+-        }
+-
+-        // Update equity
+-        self.current_equity += pnl;
+-        if self.current_equity > self.peak_equity {
+-            self.peak_equity = self.current_equity;
++            Some((self.daily_loss, 0))
++        };
++        let equity = if self.authoritative_equity {
++            Some(self.current_equity)
++        } else {
++            self.current_equity.checked_add(pnl)
++        };
++        let (Some((daily_loss, consecutive_losses)), Some(equity)) = (counters, equity) else {
++            self.halt_on_input_error(timestamp);
++            return self.state.clone();
++        };
++        self.daily_loss = daily_loss;
++        self.consecutive_losses = consecutive_losses;
++
++        if !self.authoritative_equity {
++            self.current_equity = equity;
++            self.peak_equity = self.peak_equity.max(equity);
++            self.equity_history
++                .push_back(EquitySnapshot { equity, timestamp });
++            self.prune_equity_history(timestamp);
+         }
+ 
+-        // Add to equity history
+-        self.equity_history.push_back(EquitySnapshot {
+-            equity: self.current_equity,
+-            timestamp,
+-        });
+-
+-        // Prune old equity history
+-        self.prune_equity_history(timestamp);
+-
+         // Check triggers
+         self.check_triggers(timestamp);
+ 
+@@ -490,7 +588,9 @@ impl CircuitBreaker {
+ 
+     /// Resets the circuit breaker to initial state.
+     ///
+-    /// Typically called at the start of a new trading day.
++    /// Explicit operator-approved period transition; never called automatically
++    /// based on a timestamp or timezone. Clears halt and trade-loss counters.
++    /// The authoritative equity input mode, once selected, remains selected.
+     ///
+     /// # Arguments
+     ///
+@@ -568,12 +668,32 @@ impl CircuitBreaker {
+             .max()
+             .unwrap_or(self.current_equity);
+ 
++        Self::drawdown_breached(
++            window_peak,
++            self.current_equity,
++            self.config.rapid_drawdown_threshold,
++        )
++        .unwrap_or(true) // Legacy callers must halt rather than panic on overflow.
++    }
++
++    /// Checked drawdown arithmetic shared by trade-only and authoritative inputs.
++    fn drawdown_breached(
++        window_peak: Decimal,
++        equity: Decimal,
++        threshold: Decimal,
++    ) -> MMResult<bool> {
+         if window_peak <= Decimal::ZERO {
+-            return false;
++            return Ok(false);
+         }
+-
+-        let drawdown = (window_peak - self.current_equity) / window_peak;
+-        drawdown >= self.config.rapid_drawdown_threshold
++        window_peak
++            .checked_sub(equity)
++            .and_then(|loss| loss.checked_div(window_peak))
++            .map(|drawdown| drawdown >= threshold)
++            .ok_or_else(|| {
++                MMError::NumericalError(
++                    "equity drawdown arithmetic is not representable".to_string(),
++                )
++            })
+     }
+ 
+     /// Removes equity snapshots older than the drawdown window.
+@@ -606,6 +726,174 @@ mod tests {
+         .unwrap()
+     }
+ 
++    #[test]
++    fn test_authoritative_equity_triggers_without_trade_losses() {
++        let mut breaker = CircuitBreaker::with_initial_equity(default_config(), dec!(1000), 0);
++        let state = breaker.update_equity(dec!(900), Decimal::ZERO, 1).unwrap();
++        assert_eq!(
++            state,
++            CircuitBreakerState::Triggered {
++                reason: TriggerReason::RapidDrawdown,
++                triggered_at: 1,
++            }
++        );
++        assert_eq!(breaker.current_equity, dec!(900));
++        assert_eq!(breaker.peak_equity, dec!(1000));
++        assert_eq!(breaker.daily_loss(), Decimal::ZERO);
++        assert_eq!(breaker.consecutive_losses(), 0);
++    }
++
++    #[test]
++    fn test_authoritative_equity_does_not_double_count_trades() {
++        let mut breaker = CircuitBreaker::with_initial_equity(default_config(), dec!(10000), 0);
++        breaker.update_equity(dec!(9900), Decimal::ZERO, 1).unwrap();
++        let history_len = breaker.equity_history.len();
++        breaker.record_trade(dec!(-100), 2);
++        assert_eq!(breaker.current_equity, dec!(9900));
++        assert_eq!(breaker.equity_history.len(), history_len);
++        assert_eq!(breaker.daily_loss(), dec!(100));
++        assert_eq!(breaker.consecutive_losses(), 1);
++        breaker.update_equity(dec!(9900), Decimal::ZERO, 3).unwrap();
++        breaker.record_trade(dec!(50), 4);
++        assert_eq!(breaker.current_equity, dec!(9900));
++        assert_eq!(breaker.daily_loss(), dec!(100));
++        assert_eq!(breaker.consecutive_losses(), 0);
++    }
++
++    #[test]
++    fn test_authoritative_equity_preserves_halt_and_cooldown() {
++        let mut breaker = CircuitBreaker::with_initial_equity(default_config(), dec!(1000), 0);
++        breaker.trigger_manual(1);
++        let halted = breaker.state().clone();
++        assert_eq!(
++            breaker.update_equity(dec!(1200), Decimal::ZERO, 2).unwrap(),
++            halted
++        );
++        assert_eq!(breaker.current_equity, dec!(1200));
++        assert_eq!(breaker.peak_equity, dec!(1200));
++        breaker.start_cooldown(3);
++        let cooldown = breaker.state().clone();
++        assert_eq!(
++            breaker.update_equity(dec!(800), Decimal::ZERO, 4).unwrap(),
++            cooldown
++        );
++    }
++
++    #[test]
++    fn test_authoritative_equity_rejects_cashflows_fail_closed() {
++        for flow in [dec!(-100), dec!(100)] {
++            let mut breaker = CircuitBreaker::with_initial_equity(default_config(), dec!(1000), 0);
++            assert!(matches!(
++                breaker.update_equity(dec!(1000), flow, 1),
++                Err(MMError::InvalidMarketState(_))
++            ));
++            assert!(!breaker.is_trading_allowed());
++            assert_eq!(breaker.current_equity, dec!(1000));
++            assert_eq!(breaker.peak_equity, dec!(1000));
++            assert_eq!(breaker.equity_history.len(), 1);
++            assert_eq!(breaker.daily_loss(), Decimal::ZERO);
++            let halted = breaker.state().clone();
++            assert!(breaker.update_equity(dec!(1000), flow, 2).is_err());
++            assert_eq!(breaker.state(), &halted);
++        }
++    }
++
++    #[test]
++    fn test_authoritative_equity_checked_drawdown_fails_closed() {
++        let mut breaker = CircuitBreaker::with_initial_equity(default_config(), Decimal::MAX, 0);
++        assert!(matches!(
++            breaker.update_equity(Decimal::MIN, Decimal::ZERO, 1),
++            Err(MMError::NumericalError(_))
++        ));
++        assert!(!breaker.is_trading_allowed());
++        assert_eq!(breaker.current_equity, Decimal::MAX);
++        assert_eq!(breaker.equity_history.len(), 1);
++    }
++
++    #[test]
++    fn test_authoritative_equity_window_boundary_and_peak() {
++        let mut config = default_config();
++        config.rapid_drawdown_window_ms = 100;
++        let mut breaker = CircuitBreaker::with_initial_equity(config.clone(), dec!(1000), 0);
++        assert!(
++            breaker
++                .update_equity(dec!(900), Decimal::ZERO, 100)
++                .unwrap()
++                .is_triggered()
++        );
++        let mut breaker = CircuitBreaker::with_initial_equity(config, dec!(1000), 0);
++        assert!(
++            breaker
++                .update_equity(dec!(900), Decimal::ZERO, 101)
++                .unwrap()
++                .is_active()
++        );
++        assert_eq!(breaker.equity_history.len(), 1);
++        breaker
++            .update_equity(dec!(1100), Decimal::ZERO, 102)
++            .unwrap();
++        assert_eq!(breaker.peak_equity, dec!(1100));
++    }
++
++    #[test]
++    fn authoritative_conflicting_or_regressed_snapshot_halts_without_accounting_mutation() {
++        for (value, timestamp) in [(dec!(900), 101), (dec!(1000), 100)] {
++            let mut breaker = CircuitBreaker::with_initial_equity(default_config(), dec!(1000), 100);
++            breaker.update_equity(dec!(1000), Decimal::ZERO, 101).unwrap();
++            let count = breaker.equity_history.len();
++            assert!(breaker.update_equity(value, Decimal::ZERO, timestamp).is_err());
++            assert_eq!(breaker.current_equity, dec!(1000));
++            assert_eq!(breaker.equity_history.len(), count);
++            assert!(matches!(breaker.state, CircuitBreakerState::Triggered { reason: TriggerReason::Manual, .. }));
++        }
++    }
++
++    #[test]
++    fn authoritative_same_timestamp_replay_does_not_grow_history() {
++        let config = CircuitBreakerConfig::new(dec!(100), dec!(3), 3, dec!(0.1), 1000, 1000).unwrap();
++        let mut breaker = CircuitBreaker::with_initial_equity(config, dec!(1000), 100);
++        breaker.update_equity(dec!(1000), Decimal::ZERO, 101).unwrap();
++        let count = breaker.equity_history.len();
++        for _ in 0..100 {
++            breaker.update_equity(dec!(1000), Decimal::ZERO, 101).unwrap();
++        }
++        assert_eq!(breaker.equity_history.len(), count);
++        assert!(breaker.update_equity(dec!(999), Decimal::ZERO, 101).is_err());
++        assert_eq!(breaker.current_equity, dec!(1000));
++    }
++
++    #[test]
++    fn test_authoritative_equity_no_implicit_period_transition() {
++        let mut breaker = CircuitBreaker::with_initial_equity(default_config(), dec!(10000), 0);
++        breaker
++            .update_equity(dec!(10000), Decimal::ZERO, 1)
++            .unwrap();
++        breaker.record_trade(dec!(-100), 2);
++        breaker
++            .update_equity(dec!(9900), Decimal::ZERO, 86_400_001)
++            .unwrap();
++        assert_eq!(breaker.daily_loss(), dec!(100));
++        assert_eq!(breaker.consecutive_losses(), 1);
++        breaker.reset(dec!(10000), 86_400_002);
++        assert_eq!(breaker.daily_loss(), Decimal::ZERO);
++        breaker.record_trade(dec!(-10), 86_400_003);
++        assert_eq!(breaker.current_equity, dec!(10000));
++        assert_eq!(breaker.daily_loss(), dec!(10));
++    }
++
++    #[test]
++    fn test_trade_arithmetic_overflow_halts_without_partial_accounting() {
++        let mut breaker = CircuitBreaker::with_initial_equity(default_config(), Decimal::MAX, 0);
++        assert!(breaker.record_trade(Decimal::ONE, 1).is_triggered());
++        assert_eq!(breaker.current_equity, Decimal::MAX);
++        assert_eq!(breaker.daily_loss(), Decimal::ZERO);
++        let mut breaker = CircuitBreaker::new(default_config());
++        breaker.daily_loss = Decimal::MAX;
++        assert!(breaker.record_trade(-Decimal::ONE, 1).is_triggered());
++        assert_eq!(breaker.daily_loss(), Decimal::MAX);
++        assert_eq!(breaker.consecutive_losses(), 0);
++    }
++
+     #[test]
+     fn test_config_valid() {
+         let config = default_config();

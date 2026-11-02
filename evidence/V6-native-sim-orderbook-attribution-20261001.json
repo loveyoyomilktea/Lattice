@@ -1,0 +1,72 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "V6_native_sim_orderbook_attribution_owner_research",
+  "status": "PASS_LOCAL_CURRENT_REVISION",
+  "code_revision": "9c00c479293ecd8ef5685ea65b2e41619b5ad791",
+  "runner_exit_code": 0,
+  "environment": "LOCAL_SIM_ATTRIBUTION_RESEARCH",
+  "owner": "microstructure-sim::{orderbook-core,metrics-engine}",
+  "caller": "app/lattice_live.py --run-sim-attribution-research -> lattice_py.vendor_sim_attribution_py -> lattice-adapter::vendor_sim_attribution",
+  "orders_submitted": 0,
+  "execution_client": false,
+  "acceptance": {
+    "scoped_source_present": true,
+    "canonical_sim_attribution_caller_wired": true,
+    "orderbook_semantics_exercised": true,
+    "metrics_attribution_semantics_exercised": true,
+    "default_quote_impact": false,
+    "orders_enabled": false,
+    "invalid_input_fail_closed": true
+  },
+  "sim_attribution": {
+    "best_bid": 0.0,
+    "best_ask": 101.0,
+    "midpoint": 0.0,
+    "crossing_fill_observed": true,
+    "post_only_rejection_observed": true,
+    "partial_fill_observed": true,
+    "fifo_fill_observed": true,
+    "markout_1s": -0.75,
+    "pnl_spread_capture": 1.5,
+    "pnl_adverse_selection": 0.0,
+    "native_owner": "microstructure-sim::{orderbook-core,metrics-engine}",
+    "default_quote_impact": false
+  },
+  "native_source": {
+    "name": "microstructure-sim",
+    "revision": "ca9fe4c1dd0b14587e0658ad23d41b7ba836d447",
+    "included_crates": ["orderbook-core", "metrics-engine"],
+    "excluded_crates": ["market-maker", "simulator", "exchange-feed", "stat-arb"],
+    "dependency_edge": "metrics-engine -> ../orderbook-core",
+    "orderbook_owner": "orderbook-core::OrderBook / MatchingEngine",
+    "metrics_owner": "metrics-engine::MicrostructureTracker"
+  },
+  "release_artifact": {
+    "path": "target/release/lattice_py.so",
+    "sha256": "a54ca2a6b21fde41f4423d133ab475c930bbe063d488a4065c5b62567779ff7a",
+    "exported_symbol": "vendor_sim_attribution_py"
+  },
+  "local_gates": {
+    "red_subprocess_exit_code": 2,
+    "targeted_python_test_exit_code": 0,
+    "targeted_python_tests_passed": 1,
+    "python_tests_exit_code": 0,
+    "python_tests_passed": 7,
+    "python_compileall_exit_code": 0,
+    "rust_workspace_tests_exit_code": 0,
+    "cargo_clippy_workspace_all_targets_exit_code": 0,
+    "cargo_fmt_project_crates_exit_code": 0,
+    "self_containment_guard_exit_code": 0,
+    "git_diff_check_exit_code": 0
+  },
+  "artifact_hygiene": {
+    "vendor_target_removed": true,
+    "vendor_cargo_lock_removed": true
+  },
+  "errors": [],
+  "evidence_boundary": "Local pinned scoped SIM orderbook-core/metrics-engine owner and observation-only caller research. No default quote impact, admission impact, orders, Testnet lifecycle, profitability, or Production evidence.",
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "credentials_used": false,
+  "next_independent_task": "M1_NT_CacheDatabase"
+}

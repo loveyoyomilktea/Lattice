@@ -1,0 +1,1665 @@
+From 56ea5bffcbd5419e871b604523a468b380842c6d Mon Sep 17 00:00:00 2001
+From: Local Development <local@localhost>
+Date: Mon, 12 Oct 2026 22:49:55 +0800
+Subject: [PATCH] Fence retirement entry and preserve scoped query fail-closed
+ contracts
+
+---
+ crates/live/src/execution/manager.rs     |  75 ++-
+ crates/live/src/node/mod.rs              | 697 ++++++++++++++++++++++-
+ crates/live/src/node/state.rs            | 488 +++++++++++++++-
+ crates/live/tests/retirement_contract.rs |  44 ++
+ 4 files changed, 1258 insertions(+), 46 deletions(-)
+ create mode 100644 crates/live/tests/retirement_contract.rs
+
+diff --git a/crates/live/src/execution/manager.rs b/crates/live/src/execution/manager.rs
+index 0f76f92c68..8b2fb3d9ad 100644
+--- a/crates/live/src/execution/manager.rs
++++ b/crates/live/src/execution/manager.rs
+@@ -18,9 +18,33 @@
+ //! This module provides the execution manager for reconciling execution state between
+ //! the local cache and connected venues, as well as purging old state during live trading.
+ 
++/// Distinguishes legacy all-account reconciliation from explicit runtime membership.
++#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
++pub(crate) enum ScopeMode {
++    All,
++    Explicit,
++}
++
++/// A coherent snapshot published by the node owner.
++#[derive(Clone, Debug, serde::Serialize)]
++pub(crate) struct ReconciliationScope {
++    pub session: String,
++    pub version: u64,
++    pub mode: ScopeMode,
++    pub ids: IndexSet<InstrumentId>,
++    pub operation_id: Option<String>,
++}
++
+ #[cfg(feature = "node")]
+ use std::collections::HashSet;
+-use std::{cell::RefCell, fmt::Debug, rc::Rc, str::FromStr, sync::LazyLock, time::Duration};
++use std::{
++    cell::RefCell,
++    fmt::Debug,
++    rc::Rc,
++    str::FromStr,
++    sync::{Arc, LazyLock},
++    time::Duration,
++};
+ 
+ use indexmap::{IndexMap, IndexSet};
+ #[cfg(feature = "node")]
+@@ -82,6 +106,7 @@ use nautilus_model::{
+     reports::{ExecutionMassStatus, FillReport, OrderStatusReport, PositionStatusReport},
+     types::{Money, Price, Quantity},
+ };
++use parking_lot::Mutex;
+ use rust_decimal::Decimal;
+ use ustr::Ustr;
+ 
+@@ -530,6 +555,8 @@ pub struct ExecutionManager {
+     clock: Rc<RefCell<dyn Clock>>,
+     cache: Rc<RefCell<Cache>>,
+     config: ExecutionManagerConfig,
++    reconciliation_scope: Arc<Mutex<ReconciliationScope>>,
++
+     inflight_checks: IndexMap<ClientOrderId, InflightCheck>,
+     external_order_claims: IndexMap<InstrumentId, StrategyId>,
+     processed_fills: RecencyMap<FillKey>,
+@@ -576,7 +603,19 @@ impl ExecutionManager {
+         Ok(Self {
+             clock,
+             cache,
+-            config,
++            config: config.clone(),
++            reconciliation_scope: Arc::new(Mutex::new(ReconciliationScope {
++                session: UUID4::new().to_string(),
++                version: 0,
++                mode: if config.reconciliation_instrument_ids.is_empty() {
++                    ScopeMode::All
++                } else {
++                    ScopeMode::Explicit
++                },
++                ids: config.reconciliation_instrument_ids.clone(),
++                operation_id: None,
++            })),
++
+             inflight_checks: IndexMap::new(),
+             external_order_claims: IndexMap::new(),
+             processed_fills: RecencyMap::default(),
+@@ -595,11 +634,17 @@ impl ExecutionManager {
+         })
+     }
+ 
+-    /// Returns the configured startup reconciliation instrument scope.
+-    #[cfg(feature = "node")]
+-    #[must_use]
+-    pub(crate) fn reconciliation_instrument_ids(&self) -> &IndexSet<InstrumentId> {
+-        &self.config.reconciliation_instrument_ids
++    /// Returns a detached, coherent reconciliation scope.
++    pub(crate) fn reconciliation_scope_snapshot(&self) -> ReconciliationScope {
++        self.reconciliation_scope.lock().clone()
++    }
++
++    pub(crate) fn reconciliation_instrument_ids(&self) -> IndexSet<InstrumentId> {
++        self.reconciliation_scope.lock().ids.clone()
++    }
++
++    pub(crate) fn reconciliation_scope_handle(&self) -> Arc<Mutex<ReconciliationScope>> {
++        Arc::clone(&self.reconciliation_scope)
+     }
+ 
+     pub(crate) fn set_position_reconciliation_tolerance(
+@@ -2002,16 +2047,13 @@ impl ExecutionManager {
+             let mut seen_client_order_ids = IndexSet::new();
+             orders.retain(|order| seen_client_order_ids.insert(order.client_order_id()));
+ 
+-            if self.config.reconciliation_instrument_ids.is_empty() {
++            let scope = self.reconciliation_scope_snapshot();
++            if scope.mode == ScopeMode::All {
+                 orders.iter().map(|o| (*o).clone()).collect()
+             } else {
+                 orders
+                     .iter()
+-                    .filter(|o| {
+-                        self.config
+-                            .reconciliation_instrument_ids
+-                            .contains(&o.instrument_id())
+-                    })
++                    .filter(|o| scope.ids.contains(&o.instrument_id()))
+                     .map(|o| (*o).clone())
+                     .collect()
+             }
+@@ -3722,11 +3764,8 @@ impl ExecutionManager {
+     }
+ 
+     fn should_reconcile_instrument(&self, instrument_id: &InstrumentId) -> bool {
+-        self.config.reconciliation_instrument_ids.is_empty()
+-            || self
+-                .config
+-                .reconciliation_instrument_ids
+-                .contains(instrument_id)
++        let scope = self.reconciliation_scope_snapshot();
++        scope.mode == ScopeMode::All || scope.ids.contains(instrument_id)
+     }
+ 
+     fn prepare_missing_order_query(&mut self, client_order_id: ClientOrderId) -> Option<OrderAny> {
+diff --git a/crates/live/src/node/mod.rs b/crates/live/src/node/mod.rs
+index b0f7434d68..47f56ef5df 100644
+--- a/crates/live/src/node/mod.rs
++++ b/crates/live/src/node/mod.rs
+@@ -155,7 +155,20 @@ pub use metrics::{RunnerChannelMetricsSnapshot, RunnerMetricsDelta, RunnerMetric
+ use metrics::{RunnerChannelQueueDepths, RunnerMetrics};
+ use queue::{QueueMonitor, QueueStateTransition};
+ use state::{EngineConnectionStatus, RunningTransition};
+-pub use state::{LiveNodeHandle, NodeRunMode, NodeState};
++pub use state::{
++    LiveNodeHandle, NodeRunMode, NodeState, RetirementIntent, RetirementOperation,
++    RetirementStatus, SubscriptionBarrierReference,
++};
++
++/// Failures preventing a callback receipt from authorizing scope retirement.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum RetirementBarrierError {
++    UnknownOperation,
++    StaleOperation,
++    CallbackGenerationMismatch,
++    CallbackNotConsumed,
++    ProducerCoverageUnavailable,
++}
+ 
+ /// Dispatches the run loop performs before yielding to the executor.
+ ///
+@@ -207,7 +220,12 @@ impl LiveNode {
+             kernel,
+             runner: Some(runner),
+             config,
+-            handle: LiveNodeHandle::new(),
++            handle: {
++                let mut handle = LiveNodeHandle::new();
++                handle.set_reconciliation_scope(exec_manager.reconciliation_scope_handle());
++
++                handle
++            },
+             exec_manager,
+             exec_clients,
+             socket_registry,
+@@ -281,7 +299,12 @@ impl LiveNode {
+             kernel,
+             runner: Some(runner),
+             config,
+-            handle: LiveNodeHandle::new(),
++            handle: {
++                let mut handle = LiveNodeHandle::new();
++                handle.set_reconciliation_scope(exec_manager.reconciliation_scope_handle());
++
++                handle
++            },
+             exec_manager,
+             exec_clients: Vec::new(),
+             socket_registry: SocketReconnectRegistry::default(),
+@@ -1508,6 +1531,7 @@ impl LiveNode {
+         let mut targeted_order_report_task: Option<TargetedOrderReportTask> = None;
+         let mut position_report_task: Option<PositionReportTask> = None;
+         let mut entry_preflight_task: Option<EntryPreflightTask> = None;
++        let mut retirement_task: Option<RetirementTask> = None;
+         let refresh_notify = self.handle.entry_refresh_notify.clone();
+ 
+         // A hosted node never installs signal handlers, so these futures stay pending and their
+@@ -1549,6 +1573,14 @@ impl LiveNode {
+                 || self.kernel.is_shutdown_requested()
+                 || self.state() != NodeState::Running
+             {
++                if let Some(task) = retirement_task.take() {
++                    let command = task.command.clone();
++                    drop(task);
++                    self.complete_retirement_query(&command, std::collections::HashMap::new());
++                }
++                while let Some(command) = self.handle.next_retirement_command() {
++                    self.complete_retirement_query(&command, std::collections::HashMap::new());
++                }
+                 if let Some(task) = entry_preflight_task.take() {
+                     // Drop the owned HTTP future before stop mutates the adapter.
+                     let id = task.request_id;
+@@ -1558,11 +1590,31 @@ impl LiveNode {
+                     self.abort_entry_preflight_refresh(id);
+                 }
+             }
++            if open_order_report_task.is_none()
++                && targeted_order_report_task.is_none()
++                && position_report_task.is_none()
++            {
++                self.apply_scope_commands();
++            }
++            if self.state() == NodeState::Running
++                && !self.handle.should_stop()
++                && !self.kernel.is_shutdown_requested()
++                && retirement_task.is_none()
++                && entry_preflight_task.is_none()
++                && retirement_task.is_none()
++                && open_order_report_task.is_none()
++                && targeted_order_report_task.is_none()
++                && position_report_task.is_none()
++                && let Some(command) = self.handle.next_retirement_command()
++            {
++                retirement_task = Some(self.start_retirement_query(command));
++            }
+             // Refresh shares the report owner and never overlaps maintenance REST tasks.
+             if self.state() == NodeState::Running
+                 && !self.handle.should_stop()
+                 && !self.kernel.is_shutdown_requested()
+                 && entry_preflight_task.is_none()
++                && retirement_task.is_none()
+                 && open_order_report_task.is_none()
+                 && targeted_order_report_task.is_none()
+                 && position_report_task.is_none()
+@@ -1717,6 +1769,17 @@ impl LiveNode {
+                 }
+ 
+                 () = refresh_notify.notified(), if is_running => {}
++                receipts = async {
++                    match retirement_task.as_mut() {
++                        Some(task) => task.future.as_mut().await,
++                        None => std::future::pending().await,
++                    }
++                }, if retirement_task.is_some() => {
++                    let task = retirement_task.take().expect("retirement task exists");
++                    let command = task.command.clone();
++                    drop(task);
++                    self.complete_retirement_query(&command, receipts);
++                }
+                 receipts = async {
+                     match entry_preflight_task.as_mut() {
+                         Some(task) => task.future.as_mut().await,
+@@ -1756,6 +1819,7 @@ impl LiveNode {
+                     let mut now = dst::time::Instant::now();
+ 
+                     if recon_enabled && now >= recon_next && entry_preflight_task.is_none()
++                        && retirement_task.is_none()
+                         && self.handle.entry_refresh_request().is_none() {
+                         let recon_intervals = ReconciliationCheckIntervals {
+                             inflight: Duration::from_nanos(inflight_interval_ns),
+@@ -2134,6 +2198,9 @@ impl LiveNode {
+     fn process_exec_command(&mut self, message: TradingCommandMessage) {
+         let mut messages = vec![message];
+         while let Some(message) = messages.pop() {
++            if self.fence_retirement_entry(message.command()) {
++                continue;
++            }
+             if message.endpoint() == MessagingSwitchboard::exec_engine_execute() {
+                 self.observe_exec_command_before_dispatch(message.command());
+             }
+@@ -2141,6 +2208,56 @@ impl LiveNode {
+         }
+     }
+ 
++    /// Denies entry before any endpoint can forward it, including the risk endpoint.
++    /// Lists are atomic: if any leg is fenced, deny the entire list rather than
++    /// dispatching a partial contingent order. Reduce-only submissions and cancels pass.
++    fn fence_retirement_entry(&mut self, command: &TradingCommand) -> bool {
++        let inits: Vec<_> = match command {
++            TradingCommand::SubmitOrder(submit) => vec![&submit.order_init],
++            TradingCommand::SubmitOrderList(submit) => submit.order_inits.iter().collect(),
++            _ => return false,
++        };
++        if !inits.iter().any(|init| {
++            !init.reduce_only && self.handle.retirement_entry_fenced(init.instrument_id)
++        }) {
++            return false;
++        }
++
++        for init in inits {
++            // An order may not yet have reached the execution engine's cache.
++            // Materialize it so the denial is applied and published canonically.
++            {
++                let mut cache = self.kernel.cache.borrow_mut();
++                if !cache.order_exists(&init.client_order_id) {
++                    match nautilus_model::orders::OrderAny::try_from(init.clone()) {
++                        Ok(order) => {
++                            if let Err(error) = cache.add_order(order, None, None, false) {
++                                log::error!("Cannot cache retirement-denied order: {error}");
++                            }
++                        }
++                        Err(error) => {
++                            log::error!("Cannot initialize retirement-denied order: {error}")
++                        }
++                    }
++                }
++            }
++            let now = self.kernel.clock.borrow().timestamp_ns();
++            self.process_exec_event(ExecutionEvent::Order(OrderEventAny::Denied(
++                nautilus_model::events::OrderDenied::new(
++                    init.trader_id,
++                    init.strategy_id,
++                    init.instrument_id,
++                    init.client_order_id,
++                    "Instrument retirement entry fence".into(),
++                    UUID4::new(),
++                    now,
++                    now,
++                ),
++            )));
++        }
++        true
++    }
++
+     /// Dispatches a normal-ingress execution event, then commits a direct
+     /// `OrderFilled` to the recent-fills dedup cache only once it is present on
+     /// its canonical order.
+@@ -2426,19 +2543,164 @@ impl LiveNode {
+         self.handle.set_shutting_down();
+     }
+ 
++    /// Checks real callback receipts on the node owner without granting publication authority.
++    ///
++    /// Current receipts identify membership generations but do not bind the producer to this
++    /// node, subscription receipt, connection epoch, or all asynchronous callback work.
++    ///
++    /// # Errors
++    ///
++    /// Returns a typed error for stale operations, incomplete or unconsumed generations, or
++    /// unavailable producer coverage. Even consumed receipts preserve all retirement barriers.
++    pub fn require_retirement_callback_barriers(
++        &self,
++        operation_id: &str,
++        callbacks: &[nautilus_common::messages::DataCallbackReceipt],
++    ) -> Result<(), RetirementBarrierError> {
++        let command = self
++            .handle
++            .reconciliation_scope_retirement_receipt(operation_id)
++            .ok_or(RetirementBarrierError::UnknownOperation)?;
++        let scope = self.exec_manager.reconciliation_scope_snapshot();
++        if self.state() != NodeState::Running
++            || self.handle.should_stop()
++            || self.kernel.is_shutdown_requested()
++            || scope.session != command.session
++            || scope.version != command.scope_version
++            || scope.mode != crate::execution::manager::ScopeMode::Explicit
++            || command.status == RetirementStatus::Rejected
++        {
++            return Err(RetirementBarrierError::StaleOperation);
++        }
++        let mut generations = IndexSet::new();
++        for callback in callbacks {
++            let generation = callback.generation();
++            if command
++                .intent
++                .membership_epochs
++                .get(&generation.instrument_id)
++                != Some(&generation.membership_epoch)
++                || !generations.insert(generation.instrument_id)
++            {
++                return Err(RetirementBarrierError::CallbackGenerationMismatch);
++            }
++        }
++        if generations != command.targets {
++            return Err(RetirementBarrierError::CallbackGenerationMismatch);
++        }
++        if callbacks.iter().any(|callback| !callback.is_consumed()) {
++            return Err(RetirementBarrierError::CallbackNotConsumed);
++        }
++
++        // BinanceFuturesDataClient still emits through raw senders outside receipt coverage
++        Err(RetirementBarrierError::ProducerCoverageUnavailable)
++    }
++
++    fn start_retirement_query(&self, command: RetirementOperation) -> RetirementTask {
++        let clients = self.exec_clients.clone();
++        let enabled = self.config.exec_engine.reconciliation;
++        let timeout = self.config.timeout_reconciliation;
++        let lookback = self
++            .config
++            .exec_engine
++            .reconciliation_lookback_mins
++            .map(u64::from);
++        let targets: Vec<_> = command.targets.iter().copied().collect();
++        let version = command.scope_version;
++        RetirementTask {
++            command,
++            future: Box::pin(async move {
++                let clock = nautilus_core::time::get_atomic_clock_realtime();
++                let deadline = dst::time::Instant::now() + timeout;
++                let mut receipts = std::collections::HashMap::new();
++                if !enabled || clients.is_empty() {
++                    receipts.insert(
++                        "NODE".to_string(),
++                        serde_json::json!({
++                            "phase":"RETIREMENT", "status":"ERROR", "clean":false,
++                            "error":"retirement has no enabled execution clients"
++                        }),
++                    );
++                    return receipts;
++                }
++                for client in clients {
++                    let requested = clock.get_time_ns().as_u64();
++                    let remaining = deadline.saturating_duration_since(dst::time::Instant::now());
++                    let result = dst::time::timeout(
++                        remaining,
++                        client.generate_mass_status_for_instruments(lookback, &targets),
++                    )
++                    .await;
++                    let mut receipt = entry_preflight_receipt(
++                        &targets,
++                        requested,
++                        clock.get_time_ns().as_u64(),
++                        result,
++                        0,
++                        version,
++                    );
++                    receipt["phase"] = serde_json::json!("RETIREMENT");
++                    let valid_identity = receipt["client_id"] == client.client_id().to_string()
++                        && receipt["account_id"] == client.account_id().to_string()
++                        && receipt["native_query_source"]
++                            .as_str()
++                            .is_some_and(|s| !s.is_empty());
++                    if !valid_identity {
++                        receipt["clean"] = serde_json::json!(false);
++                    }
++                    receipts.insert(client.client_id().to_string(), receipt);
++                }
++                receipts
++            }),
++        }
++    }
++
++    fn complete_retirement_query(
++        &self,
++        command: &RetirementOperation,
++        receipts: std::collections::HashMap<String, serde_json::Value>,
++    ) {
++        let mut barriers = command.remaining_barriers.clone();
++        // Remote observations do not establish the absent owner and downstream fences
++        if !receipts.is_empty() && receipts.values().all(|r| r["clean"] == true) {
++            barriers.retain(|b| b != "fresh_native_target_query");
++        }
++        let cache = self.kernel.cache();
++        let cache = cache.borrow();
++        let local_zero = command.targets.iter().all(|id| {
++            cache
++                .orders_open_refs(None, Some(id), None, None, None)
++                .is_empty()
++                && cache
++                    .orders_inflight_refs(None, Some(id), None, None, None)
++                    .is_empty()
++                && cache
++                    .positions_open_refs(None, Some(id), None, None, None)
++                    .is_empty()
++        });
++        if local_zero {
++            barriers.retain(|b| b != "native_account_scope_cache_zero");
++        }
++        if self.kernel.is_shutdown_requested() {
++            barriers.push("kernel_shutdown".to_string());
++        }
++        self.handle.finish_retirement(command, receipts, barriers);
++    }
++
+     fn start_entry_preflight_refresh(&self, request_id: u64) -> EntryPreflightTask {
+-        let expected: Vec<_> = self
+-            .exec_manager
+-            .reconciliation_instrument_ids()
+-            .iter()
+-            .copied()
+-            .collect();
++        let captured = self
++            .handle
++            .entry_refresh_scope()
++            .unwrap_or_else(|| self.exec_manager.reconciliation_scope_snapshot());
++        let expected: Vec<_> = captured.ids.iter().copied().collect();
++        let scope_snapshot = captured.clone();
+         let lookback = self
+             .config
+             .exec_engine
+             .reconciliation_lookback_mins
+             .map(u64::from);
+         let timeout = self.config.timeout_reconciliation;
++        let scope_version = captured.version;
+         let clients = self.exec_clients.clone();
+         let enabled = self.config.exec_engine.reconciliation;
+         EntryPreflightTask {
+@@ -2447,7 +2709,30 @@ impl LiveNode {
+                 let clock = nautilus_core::time::get_atomic_clock_realtime();
+                 let deadline = dst::time::Instant::now() + timeout;
+                 let mut receipts = std::collections::HashMap::new();
+-                if !enabled || clients.is_empty() {
++                if scope_snapshot.mode == crate::execution::manager::ScopeMode::Explicit
++                    && expected.is_empty()
++                {
++                    let mut receipt = state::terminal_reconciliation_receipt(
++                        &[],
++                        clock.get_time_ns().as_u64(),
++                        0,
++                        None,
++                        Some((
++                            "EMPTY_SCOPE",
++                            "explicit reconciliation scope is empty".to_string(),
++                        )),
++                    );
++                    receipt["phase"] = serde_json::json!("PRE_ENTRY");
++                    receipt["request_id"] = serde_json::json!(request_id);
++                    receipt["generation"] = serde_json::json!(request_id);
++                    receipt["schema_version"] = serde_json::json!(2);
++                    receipt["session"] = serde_json::json!(scope_snapshot.session);
++                    receipt["scope_version"] = serde_json::json!(scope_snapshot.version);
++                    receipt["scope_mode"] = serde_json::json!(scope_snapshot.mode);
++                    receipt["membership_operation_id"] =
++                        serde_json::json!(scope_snapshot.operation_id);
++                    receipts.insert("NODE".to_string(), receipt);
++                } else if !enabled || clients.is_empty() {
+                     let mut receipt = state::terminal_reconciliation_receipt(
+                         &expected,
+                         clock.get_time_ns().as_u64(),
+@@ -2461,9 +2746,10 @@ impl LiveNode {
+                     receipt["phase"] = serde_json::json!("PRE_ENTRY");
+                     receipt["request_id"] = serde_json::json!(request_id);
+                     receipt["generation"] = serde_json::json!(request_id);
++                    receipt["scope_version"] = serde_json::json!(scope_version);
+                     receipts.insert("NODE".to_string(), receipt);
+                 }
+-                for client in clients {
++                for client in clients.into_iter().filter(|_| !expected.is_empty()) {
+                     let requested = clock.get_time_ns().as_u64();
+                     let remaining = deadline.saturating_duration_since(dst::time::Instant::now());
+                     let result = dst::time::timeout(
+@@ -2477,6 +2763,7 @@ impl LiveNode {
+                         clock.get_time_ns().as_u64(),
+                         result,
+                         request_id,
++                        scope_version,
+                     );
+                     receipts.insert(client.client_id().to_string(), receipt);
+                 }
+@@ -2543,18 +2830,15 @@ impl LiveNode {
+         if !self.config.exec_engine.reconciliation {
+             return;
+         }
+-        let expected_instruments: Vec<InstrumentId> = self
+-            .exec_manager
+-            .reconciliation_instrument_ids()
+-            .iter()
+-            .copied()
+-            .collect();
++        let scope = self.exec_manager.reconciliation_scope_snapshot();
++        let expected_instruments: Vec<InstrumentId> = scope.ids.iter().copied().collect();
+         let lookback_mins = self
+             .config
+             .exec_engine
+             .reconciliation_lookback_mins
+             .map(u64::from);
+         let timeout = self.config.timeout_reconciliation;
++        let scope_version = scope.version;
+         let client_ids = self.kernel.exec_engine.borrow().client_ids();
+         for client_id in client_ids {
+             let requested_at_ns = self.kernel.clock.borrow().timestamp_ns().as_u64();
+@@ -2576,6 +2860,7 @@ impl LiveNode {
+                 self.kernel.clock.borrow().timestamp_ns().as_u64(),
+                 result,
+                 0,
++                scope_version,
+             );
+             self.handle
+                 .set_entry_preflight_receipt(client_id.to_string(), receipt);
+@@ -2583,15 +2868,11 @@ impl LiveNode {
+     }
+ 
+     async fn perform_terminal_reconciliation(&mut self) {
++        let scope = self.exec_manager.reconciliation_scope_snapshot();
+         if !self.config.exec_engine.reconciliation {
+             return;
+         }
+-        let expected_instruments: Vec<InstrumentId> = self
+-            .exec_manager
+-            .reconciliation_instrument_ids()
+-            .iter()
+-            .copied()
+-            .collect();
++        let expected_instruments: Vec<InstrumentId> = scope.ids.iter().copied().collect();
+         let lookback_mins = self
+             .config
+             .exec_engine
+@@ -2613,7 +2894,7 @@ impl LiveNode {
+                     .await
+             })
+             .await;
+-            let receipt = match result {
++            let mut receipt = match result {
+                 Ok(Ok(Some(mass_status))) => state::terminal_reconciliation_receipt(
+                     &expected_instruments,
+                     requested_at_ns,
+@@ -2646,6 +2927,11 @@ impl LiveNode {
+                     )),
+                 ),
+             };
++            receipt["schema_version"] = serde_json::json!(2);
++            receipt["session"] = serde_json::json!(scope.session);
++            receipt["scope_version"] = serde_json::json!(scope.version);
++            receipt["scope_mode"] = serde_json::json!(scope.mode);
++            receipt["membership_operation_id"] = serde_json::json!(scope.operation_id);
+             self.handle
+                 .set_reconciliation_receipt(client_id.to_string(), receipt);
+         }
+@@ -2923,6 +3209,74 @@ impl LiveNode {
+         &mut self.exec_manager
+     }
+ 
++    /// Queues a scope update through the same owner command path as detached handles.
++    pub fn update_reconciliation_instrument_ids(
++        &mut self,
++        ids: indexmap::IndexSet<InstrumentId>,
++    ) -> anyhow::Result<()> {
++        self.handle.update_reconciliation_instrument_ids(ids)
++    }
++
++    fn apply_scope_commands(&mut self) {
++        use crate::execution::manager::ScopeMode;
++        while let Some(command) = self.handle.next_scope_command() {
++            let scope_handle = self.exec_manager.reconciliation_scope_handle();
++            let mut scope = scope_handle.lock();
++            let error = if self.handle.should_stop()
++                || self.kernel.is_shutdown_requested()
++                || self.state() != NodeState::Running
++            {
++                Some(("Rejected", "scope update interrupted by stop"))
++            } else if command.expected_version != scope.version {
++                Some(("Rejected", "stale scope version"))
++            } else if command
++                .ids
++                .iter()
++                .any(|id| self.kernel.cache().borrow().instrument(id).is_none())
++            {
++                Some(("Rejected", "unknown execution instrument metadata"))
++            } else if scope.mode == ScopeMode::All
++                || scope.ids.iter().any(|id| !command.ids.contains(id))
++            {
++                // No retirement proof API is available yet: preserve every risk target
++                Some((
++                    "Blocked",
++                    "scope shrink requires native fresh target proof and retirement intent",
++                ))
++            } else {
++                None
++            };
++            if let Some((status, error)) = error {
++                drop(scope);
++                self.handle
++                    .finish_scope_command(&command, status, Some(error.to_string()));
++                continue;
++            }
++            let Some(version) = scope.version.checked_add(1) else {
++                drop(scope);
++                self.handle.finish_scope_command(
++                    &command,
++                    "Rejected",
++                    Some("scope version exhausted".to_string()),
++                );
++                continue;
++            };
++            scope.ids = command.ids.clone();
++            scope.mode = ScopeMode::Explicit;
++            scope.version = version;
++            scope.operation_id = Some(command.operation_id.clone());
++            drop(scope);
++            self.handle.invalidate_entry_refresh_for_scope_change();
++            for (client, mut receipt) in self.handle.entry_preflight_receipts() {
++                receipt["status"] = serde_json::json!("STALE_SCOPE");
++                receipt["clean"] = serde_json::json!(false);
++                receipt["coverage_complete"] = serde_json::json!(false);
++                self.handle.set_entry_preflight_receipt(client, receipt);
++            }
++            self.handle.finish_scope_command(&command, "Applied", None);
++        }
++    }
++
+     /// Adds an actor to the trader.
+     ///
+     /// This method provides a high-level interface for adding actors to the underlying
+@@ -3897,6 +4251,11 @@ struct ReconciliationCheckState<'a> {
+     position_report_task: &'a mut Option<PositionReportTask>,
+ }
+ 
++struct RetirementTask {
++    command: RetirementOperation,
++    future: Pin<Box<dyn Future<Output = std::collections::HashMap<String, serde_json::Value>>>>,
++}
++
+ struct EntryPreflightTask {
+     request_id: u64,
+     future: Pin<Box<dyn Future<Output = std::collections::HashMap<String, serde_json::Value>>>>,
+@@ -3911,6 +4270,7 @@ fn entry_preflight_receipt(
+         tokio::time::error::Elapsed,
+     >,
+     request_id: u64,
++    scope_version: u64,
+ ) -> serde_json::Value {
+     let mut receipt = match result {
+         Ok(Ok(Some(mass))) => {
+@@ -3941,6 +4301,7 @@ fn entry_preflight_receipt(
+     receipt["phase"] = serde_json::json!("PRE_ENTRY");
+     receipt["request_id"] = serde_json::json!(request_id);
+     receipt["generation"] = serde_json::json!(request_id);
++    receipt["scope_version"] = serde_json::json!(scope_version);
+     receipt
+ }
+ 
+@@ -4613,6 +4974,283 @@ mod tests {
+         }
+     }
+ 
++    #[rstest]
++    #[case::retiring_entry(true, false, false)]
++    #[case::retiring_reduce_only(true, true, true)]
++    #[case::other_instrument_entry(false, false, true)]
++    fn retirement_owner_fences_entry_before_risk_dispatch(
++        #[case] retiring_target: bool,
++        #[case] reduce_only: bool,
++        #[case] expected_dispatch: bool,
++    ) {
++        let btc = InstrumentId::from("BTCUSDT-PERP.BINANCE");
++        let eth = InstrumentId::from("ETHUSDT-PERP.BINANCE");
++        let config = LiveNodeConfig {
++            exec_engine: crate::config::LiveExecutionEngineConfig {
++                reconciliation_instrument_ids: Some(vec![btc.to_string(), eth.to_string()]),
++                ..Default::default()
++            },
++            ..Default::default()
++        };
++        let mut node = LiveNode::build("RetirementAdmissionNode".into(), Some(config)).unwrap();
++        let handle = node.handle();
++        handle.set_starting();
++        handle.try_set_running();
++        handle
++            .request_reconciliation_scope_retirement(
++                [eth].into(),
++                0,
++                "retire-admission".into(),
++                RetirementIntent {
++                    remove_operation_id: "remove".into(),
++                    membership_epochs: [(btc, 1)].into(),
++                },
++                SubscriptionBarrierReference {
++                    receipt_id: "transport-ack".into(),
++                    connection_epoch: 1,
++                },
++            )
++            .unwrap();
++        let dispatched = Rc::new(Cell::new(false));
++        let observed = dispatched.clone();
++        msgbus::register_trading_command_endpoint(
++            MessagingSwitchboard::risk_engine_execute(),
++            TypedIntoHandler::from(move |_: TradingCommand| observed.set(true)),
++        );
++        let instrument_id = if retiring_target { btc } else { eth };
++        let order = OrderTestBuilder::new(OrderType::Market)
++            .trader_id(node.trader_id())
++            .strategy_id(StrategyId::from("S-RETIREMENT"))
++            .instrument_id(instrument_id)
++            .side(OrderSide::Sell)
++            .quantity(Quantity::from("1.000"))
++            .reduce_only(reduce_only)
++            .build();
++        node.kernel
++            .cache
++            .borrow_mut()
++            .add_order(order.clone(), None, None, false)
++            .unwrap();
++        let submit = SubmitOrder::new(
++            order.trader_id(),
++            None,
++            order.strategy_id(),
++            instrument_id,
++            order.client_order_id(),
++            order.init_event().clone(),
++            None,
++            None,
++            None,
++            UUID4::new(),
++            UnixNanos::default(),
++            None,
++        );
++        node.process_exec_command(TradingCommandMessage::new(
++            MessagingSwitchboard::risk_engine_execute(),
++            TradingCommand::SubmitOrder(submit),
++        ));
++        assert_eq!(dispatched.get(), expected_dispatch);
++        if !expected_dispatch {
++            let cache = node.kernel.cache.borrow();
++            let denied = cache.order(&order.client_order_id()).unwrap();
++            assert_eq!(denied.status(), OrderStatus::Denied);
++            assert!(denied.is_closed());
++            assert!(
++                cache
++                    .orders_inflight_refs(None, Some(&instrument_id), None, None, None)
++                    .is_empty()
++            );
++        }
++        assert_eq!(handle.reconciliation_scope_version(), 0);
++        assert_eq!(handle.reconciliation_instrument_ids(), [btc, eth].into());
++        dispatched.set(false);
++        let cancel = nautilus_common::messages::execution::CancelOrder::new(
++            order.trader_id(),
++            None,
++            order.strategy_id(),
++            instrument_id,
++            order.client_order_id(),
++            None,
++            UUID4::new(),
++            UnixNanos::default(),
++            None,
++            None,
++        );
++        node.process_exec_command(TradingCommandMessage::new(
++            MessagingSwitchboard::risk_engine_execute(),
++            TradingCommand::CancelOrder(cancel),
++        ));
++        assert!(dispatched.get(), "retirement must admit cancellation");
++    }
++
++    #[rstest]
++    #[case::complete(TerminalReportOutcome::Complete)]
++    #[case::partial(TerminalReportOutcome::Partial)]
++    #[case::missing(TerminalReportOutcome::Missing)]
++    #[case::error(TerminalReportOutcome::Error)]
++    #[case::timeout(TerminalReportOutcome::Timeout)]
++    #[tokio::test(flavor = "current_thread")]
++    async fn retirement_queries_only_removed_targets_and_never_shrinks(
++        #[case] outcome: TerminalReportOutcome,
++    ) {
++        let btc = InstrumentId::from("BTCUSDT-PERP.BINANCE");
++        let eth = InstrumentId::from("ETHUSDT-PERP.BINANCE");
++        let config = LiveNodeConfig {
++            exec_engine: crate::config::LiveExecutionEngineConfig {
++                reconciliation: true,
++                reconciliation_instrument_ids: Some(vec![btc.to_string(), eth.to_string()]),
++                ..Default::default()
++            },
++            timeout_reconciliation: Duration::from_millis(10),
++            ..Default::default()
++        };
++        let mut node = LiveNode::build("RetirementNode".into(), Some(config)).unwrap();
++        let handle = node.handle();
++        handle.set_starting();
++        handle.try_set_running();
++        handle
++            .set_reconciliation_receipt("TERMINAL".into(), serde_json::json!({"phase":"STARTUP"}));
++        let calls = Rc::new(RefCell::new(Vec::new()));
++        let mut mass_status = ExecutionMassStatus::new(
++            ClientId::from("TERMINAL"),
++            AccountId::from("TERMINAL-001"),
++            Venue::from("BINANCE"),
++            UnixNanos::from(1),
++            None,
++        );
++        mass_status.set_query_coverage(if matches!(outcome, TerminalReportOutcome::Partial) {
++            vec![]
++        } else {
++            vec![btc]
++        });
++        mass_status.set_native_query_source("NATIVE_SCOPED_TEST".into());
++        node.exec_clients
++            .push(crate::execution::client::LiveExecutionClient::new(
++                Box::new(TerminalReportClient {
++                    outcome,
++                    connected: Cell::new(true),
++                    calls: calls.clone(),
++                    events: Rc::new(RefCell::new(Vec::new())),
++                    disconnect_receipts: Rc::new(RefCell::new(Vec::new())),
++                    handle: handle.clone(),
++                    mass_status,
++                }),
++            ));
++        handle
++            .request_reconciliation_scope_retirement(
++                [eth].into(),
++                0,
++                "retire".into(),
++                RetirementIntent {
++                    remove_operation_id: "remove".into(),
++                    membership_epochs: [(btc, 1)].into(),
++                },
++                SubscriptionBarrierReference {
++                    receipt_id: "transport-ack".into(),
++                    connection_epoch: 1,
++                },
++            )
++            .unwrap();
++        let command = handle.next_retirement_command().unwrap();
++        let mut task = node.start_retirement_query(command.clone());
++        let receipts = task.future.as_mut().await;
++        node.complete_retirement_query(&command, receipts);
++        assert_eq!(calls.borrow()[0].1, vec![btc]);
++        let receipt = handle
++            .reconciliation_scope_retirement_receipt("retire")
++            .unwrap();
++        assert_eq!(receipt.status, RetirementStatus::Blocked);
++        assert!(
++            receipt
++                .remaining_barriers
++                .contains(&"native_subscription_downstream_barrier".into())
++        );
++        assert_eq!(
++            receipt
++                .remaining_barriers
++                .contains(&"fresh_native_target_query".into()),
++            !matches!(outcome, TerminalReportOutcome::Complete)
++        );
++        assert_eq!(handle.reconciliation_scope_version(), 0);
++        assert_eq!(handle.reconciliation_instrument_ids(), [btc, eth].into());
++
++        let (sender, mut receiver) = tokio::sync::mpsc::unbounded_channel();
++        let producer = nautilus_common::live::runner::DataEventProducer::new(
++            sender,
++            nautilus_common::messages::DataEventGeneration {
++                instrument_id: btc,
++                membership_epoch: 1,
++            },
++        );
++        let callback = producer.fence().unwrap();
++        assert_eq!(
++            node.require_retirement_callback_barriers("retire", &[callback.clone()]),
++            Err(RetirementBarrierError::CallbackNotConsumed)
++        );
++        AsyncRunner::handle_data_event(receiver.recv().await.unwrap());
++        assert!(callback.is_consumed());
++        assert_eq!(
++            node.require_retirement_callback_barriers("retire", &[callback]),
++            Err(RetirementBarrierError::ProducerCoverageUnavailable)
++        );
++        let after = handle
++            .reconciliation_scope_retirement_receipt("retire")
++            .unwrap();
++        assert_eq!(after.remaining_barriers, receipt.remaining_barriers);
++        assert_eq!(handle.reconciliation_scope_version(), 0);
++        assert_eq!(handle.reconciliation_instrument_ids(), [btc, eth].into());
++    }
++
++    #[tokio::test(flavor = "current_thread")]
++    async fn retirement_without_execution_clients_preserves_account_cache_barrier() {
++        let btc = InstrumentId::from("BTCUSDT-PERP.BINANCE");
++        let config = LiveNodeConfig {
++            exec_engine: crate::config::LiveExecutionEngineConfig {
++                reconciliation: true,
++                reconciliation_instrument_ids: Some(vec![btc.to_string()]),
++                ..Default::default()
++            },
++            ..Default::default()
++        };
++        let node = LiveNode::build("RetirementNoAccount".into(), Some(config)).unwrap();
++        let handle = node.handle();
++        handle.set_starting();
++        handle.try_set_running();
++        handle
++            .request_reconciliation_scope_retirement(
++                IndexSet::new(),
++                0,
++                "retire".into(),
++                RetirementIntent {
++                    remove_operation_id: "remove".into(),
++                    membership_epochs: [(btc, 1)].into(),
++                },
++                SubscriptionBarrierReference {
++                    receipt_id: "transport-ack".into(),
++                    connection_epoch: 1,
++                },
++            )
++            .unwrap();
++        let command = handle.next_retirement_command().unwrap();
++        let mut task = node.start_retirement_query(command.clone());
++        let receipts = task.future.as_mut().await;
++        node.complete_retirement_query(&command, receipts);
++        let receipt = handle
++            .reconciliation_scope_retirement_receipt("retire")
++            .unwrap();
++        assert!(
++            receipt
++                .remaining_barriers
++                .contains(&"fresh_native_target_query".into())
++        );
++        assert!(
++            receipt
++                .remaining_barriers
++                .contains(&"execution_ingress_barrier".into())
++        );
++        assert_eq!(handle.reconciliation_instrument_ids(), [btc].into());
++    }
++
+     // Source-level caller regression using the real NT Node owner and registered client,
+     // this is local deterministic evidence, venue/runtime artifact proof is a separate gate.
+     #[rstest]
+@@ -5135,6 +5773,17 @@ mod tests {
+ 
+     #[rstest]
+     fn test_republish_external_msgbus_message_logs_topic_and_error_chain() {
++        // log::set_logger is process-global; isolate this capture from kernel logging.
++        const CHILD: &str = "NT_EXTERNAL_INGRESS_LOG_CAPTURE_CHILD";
++        if std::env::var_os(CHILD).is_none() {
++            let output = std::process::Command::new(std::env::current_exe().unwrap())
++                .args(["--exact", "node::tests::test_republish_external_msgbus_message_logs_topic_and_error_chain", "--nocapture"])
++                .env(CHILD, "1")
++                .output()
++                .unwrap();
++            assert!(output.status.success(), "isolated capture failed: {}", String::from_utf8_lossy(&output.stderr));
++            return;
++        }
+         log::set_logger(&EXTERNAL_INGRESS_LOG_CAPTURE).expect("test logger already installed");
+         log::set_max_level(LevelFilter::Error);
+         EXTERNAL_INGRESS_LOG_CAPTURE.messages.lock().clear();
+diff --git a/crates/live/src/node/state.rs b/crates/live/src/node/state.rs
+index acb5c30c9b..a048e7651d 100644
+--- a/crates/live/src/node/state.rs
++++ b/crates/live/src/node/state.rs
+@@ -21,10 +21,12 @@ use std::{
+     },
+ };
+ 
++use indexmap::IndexSet;
+ use parking_lot::Mutex;
+ use serde_json::Value;
+ 
+ use super::metrics::{RunnerMetrics, RunnerMetricsSnapshot};
++use crate::execution::manager::{ReconciliationScope, ScopeMode};
+ use nautilus_model::{identifiers::InstrumentId, reports::ExecutionMassStatus};
+ 
+ const STOP_REQUESTED: u8 = 1 << 7;
+@@ -128,12 +130,65 @@ pub struct LiveNodeHandle {
+     entry_preflight_receipts: Arc<Mutex<HashMap<String, Value>>>,
+     entry_refresh: Arc<Mutex<EntryRefreshControl>>,
+     pub(crate) entry_refresh_notify: Arc<tokio::sync::Notify>,
++    reconciliation_scope: Arc<Mutex<ReconciliationScope>>,
++    scope_operations: Arc<Mutex<HashMap<String, Value>>>,
++    scope_commands: Arc<Mutex<std::collections::VecDeque<ScopeUpdateCommand>>>,
++    retirements: Arc<Mutex<HashMap<String, RetirementOperation>>>,
++    retirement_commands: Arc<Mutex<std::collections::VecDeque<RetirementOperation>>>,
+ }
+ 
+ #[derive(Debug, Default)]
+ struct EntryRefreshControl {
+     generation: u64,
+     outstanding: Option<u64>,
++    scope: Option<ReconciliationScope>,
++}
++
++#[derive(Clone, Debug)]
++pub(crate) struct ScopeUpdateCommand {
++    pub ids: IndexSet<InstrumentId>,
++    pub expected_version: u64,
++    pub operation_id: String,
++}
++
++/// Remove intent identifies membership generations; it never supplies cleanliness evidence.
++#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
++#[serde(deny_unknown_fields)]
++pub struct RetirementIntent {
++    pub remove_operation_id: String,
++    pub membership_epochs: std::collections::BTreeMap<InstrumentId, u64>,
++}
++
++/// References a native subscription barrier whose validity must be checked by the owner.
++#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
++#[serde(deny_unknown_fields)]
++pub struct SubscriptionBarrierReference {
++    pub receipt_id: String,
++    pub connection_epoch: u64,
++}
++
++/// Retirement progress never constitutes a reusable scope authorization.
++#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
++pub enum RetirementStatus {
++    Accepted,
++    Querying,
++    Blocked,
++    Rejected,
++}
++
++/// Detached owner operation status, bound to session, version, and exact targets.
++#[derive(Clone, Debug, serde::Serialize)]
++pub struct RetirementOperation {
++    pub operation_id: String,
++    pub session: String,
++    pub scope_version: u64,
++    pub ids: IndexSet<InstrumentId>,
++    pub targets: IndexSet<InstrumentId>,
++    pub intent: RetirementIntent,
++    pub subscription_barrier: SubscriptionBarrierReference,
++    pub status: RetirementStatus,
++    pub remaining_barriers: Vec<String>,
++    pub remote_receipts: HashMap<String, Value>,
+ }
+ 
+ impl Default for LiveNodeHandle {
+@@ -153,9 +208,249 @@ impl LiveNodeHandle {
+             entry_preflight_receipts: Arc::new(Mutex::new(HashMap::new())),
+             entry_refresh: Arc::new(Mutex::new(EntryRefreshControl::default())),
+             entry_refresh_notify: Arc::new(tokio::sync::Notify::new()),
++            reconciliation_scope: Arc::new(Mutex::new(ReconciliationScope {
++                session: nautilus_core::UUID4::new().to_string(),
++                version: 0,
++                mode: ScopeMode::All,
++                ids: IndexSet::new(),
++                operation_id: None,
++            })),
++            scope_operations: Arc::new(Mutex::new(HashMap::new())),
++            scope_commands: Arc::new(Mutex::new(std::collections::VecDeque::new())),
++            retirements: Arc::new(Mutex::new(HashMap::new())),
++            retirement_commands: Arc::new(Mutex::new(std::collections::VecDeque::new())),
++        }
++    }
++
++    pub(crate) fn set_reconciliation_scope(&mut self, scope: Arc<Mutex<ReconciliationScope>>) {
++        self.reconciliation_scope = scope;
++    }
++
++    /// Queues a legacy update; publication still requires owner application.
++    pub fn update_reconciliation_instrument_ids(
++        &self,
++        ids: IndexSet<InstrumentId>,
++    ) -> anyhow::Result<()> {
++        self.request_reconciliation_scope_update(
++            ids,
++            self.reconciliation_scope_version(),
++            nautilus_core::UUID4::new().to_string(),
++        )?;
++        Ok(())
++    }
++
++    /// Queues an explicit-scope CAS command, without applying it on the caller thread.
++    pub fn request_reconciliation_scope_update(
++        &self,
++        ids: IndexSet<InstrumentId>,
++        expected_version: u64,
++        operation_id: String,
++    ) -> anyhow::Result<Value> {
++        let scope = self.reconciliation_scope.lock();
++        let mut operations = self.scope_operations.lock();
++        if let Some(receipt) = operations.get(&operation_id) {
++            if receipt["ids"] != serde_json::json!(ids)
++                || receipt["old_version"] != expected_version
++            {
++                anyhow::bail!("operation ID reused with different scope update");
++            }
++            return Ok(receipt.clone());
++        }
++        if !self.is_running() || self.should_stop() {
++            anyhow::bail!("scope update requires Running without stop requested");
++        }
++        if expected_version != scope.version {
++            anyhow::bail!("stale scope version");
++        }
++        let retirements = self.retirements.lock();
++        if operation_id.is_empty()
++            || retirements.contains_key(&operation_id)
++            || operations.len() + retirements.len() >= 1024
++        {
++            anyhow::bail!("invalid operation ID or operation capacity exhausted");
++        }
++        let receipt = serde_json::json!({"operation_id":operation_id,"session":scope.session,"old_version":scope.version,"new_version":null,"ids":ids,"status":"Accepted"});
++        operations.insert(operation_id.clone(), receipt.clone());
++        self.scope_commands.lock().push_back(ScopeUpdateCommand {
++            ids,
++            expected_version,
++            operation_id,
++        });
++        self.entry_refresh_notify.notify_one();
++        Ok(receipt)
++    }
++
++    /// Queues a bounded fresh target query. Retirement remains blocked until native barriers exist.
++    pub fn request_reconciliation_scope_retirement(
++        &self,
++        ids: IndexSet<InstrumentId>,
++        expected_version: u64,
++        operation_id: String,
++        intent: RetirementIntent,
++        subscription_barrier: SubscriptionBarrierReference,
++    ) -> anyhow::Result<RetirementOperation> {
++        let scope = self.reconciliation_scope.lock();
++        let operations = self.scope_operations.lock();
++        let mut retirements = self.retirements.lock();
++        if let Some(existing) = retirements.get(&operation_id) {
++            if existing.ids != ids
++                || existing.scope_version != expected_version
++                || existing.intent != intent
++                || existing.subscription_barrier != subscription_barrier
++                || existing.session != scope.session
++            {
++                anyhow::bail!("operation ID reused with different retirement payload");
++            }
++            return Ok(existing.clone());
++        }
++        if !self.is_running() || self.should_stop() {
++            anyhow::bail!("retirement requires Running without stop requested");
++        }
++        if scope.version != expected_version || scope.mode != ScopeMode::Explicit {
++            anyhow::bail!("retirement requires current finite explicit scope");
++        }
++        let targets: IndexSet<_> = scope.ids.difference(&ids).copied().collect();
++        if targets.is_empty()
++            || ids.iter().any(|id| !scope.ids.contains(id))
++            || targets.len() != intent.membership_epochs.len()
++            || targets
++                .iter()
++                .any(|id| !intent.membership_epochs.contains_key(id))
++            || intent.membership_epochs.values().any(|epoch| *epoch == 0)
++            || intent.remove_operation_id.is_empty()
++            || subscription_barrier.receipt_id.is_empty()
++            || subscription_barrier.connection_epoch == 0
++        {
++            anyhow::bail!("invalid retirement intent, targets, or native barrier reference");
++        }
++        if operation_id.is_empty()
++            || operations.contains_key(&operation_id)
++            || operations.len() + retirements.len() >= 1024
++        {
++            anyhow::bail!("invalid operation ID or operation capacity exhausted");
++        }
++        let operation = RetirementOperation {
++            operation_id: operation_id.clone(),
++            session: scope.session.clone(),
++            scope_version: scope.version,
++            ids,
++            targets,
++            intent,
++            subscription_barrier,
++            status: RetirementStatus::Accepted,
++            remaining_barriers: vec![
++                "fresh_native_target_query".to_string(),
++                "native_subscription_downstream_barrier".to_string(),
++                "owner_admission_command_fence".to_string(),
++                "target_activity_revision".to_string(),
++                "owner_membership_epoch_validation".to_string(),
++                "native_query_provenance_and_client_applicability".to_string(),
++                "monotonic_proof_expiry".to_string(),
++                "execution_ingress_barrier".to_string(),
++                "manager_target_work_quiescence".to_string(),
++                "native_account_scope_cache_zero".to_string(),
++            ],
++            remote_receipts: HashMap::new(),
++        };
++        retirements.insert(operation_id, operation.clone());
++        self.retirement_commands.lock().push_back(operation.clone());
++        self.entry_refresh_notify.notify_one();
++        Ok(operation)
++    }
++
++    /// Returns a detached retirement status; it cannot authorize publication.
++    pub fn reconciliation_scope_retirement_receipt(
++        &self,
++        operation_id: &str,
++    ) -> Option<RetirementOperation> {
++        self.retirements.lock().get(operation_id).cloned()
++    }
++
++    /// Accepted, querying, and blocked retirements retain their entry fence until resolved.
++    /// Read the registry, not the work queue: dequeueing a query must not reopen admission.
++    pub(crate) fn retirement_entry_fenced(&self, instrument_id: InstrumentId) -> bool {
++        let scope = self.reconciliation_scope.lock();
++        self.retirements.lock().values().any(|operation| {
++            operation.session == scope.session
++                && !matches!(operation.status, RetirementStatus::Rejected)
++                && operation.targets.contains(&instrument_id)
++        })
++    }
++
++    pub(crate) fn next_retirement_command(&self) -> Option<RetirementOperation> {
++        let command = self.retirement_commands.lock().pop_front()?;
++        if let Some(operation) = self.retirements.lock().get_mut(&command.operation_id) {
++            operation.status = RetirementStatus::Querying;
++        }
++        Some(command)
++    }
++
++    pub(crate) fn finish_retirement(
++        &self,
++        command: &RetirementOperation,
++        receipts: HashMap<String, Value>,
++        mut barriers: Vec<String>,
++    ) {
++        let scope = self.reconciliation_scope.lock();
++        let stale = scope.session != command.session
++            || scope.version != command.scope_version
++            || self.should_stop()
++            || !self.is_running();
++        if stale {
++            barriers.push("stale_session_scope_or_stop".to_string());
++        }
++        if let Some(operation) = self.retirements.lock().get_mut(&command.operation_id) {
++            operation.status = if stale {
++                RetirementStatus::Rejected
++            } else {
++                RetirementStatus::Blocked
++            };
++            operation.remote_receipts = receipts;
++            operation.remaining_barriers = barriers;
++        }
++    }
++
++    /// Returns detached scope and pending-operation snapshots.
++    pub fn reconciliation_scope_snapshot(&self) -> Value {
++        let scope = self.reconciliation_scope.lock();
++        serde_json::json!({"session":scope.session,"version":scope.version,"scope_mode":scope.mode,"ids":scope.ids,"operation_id":scope.operation_id,"operations":self.scope_operations.lock().clone()})
++    }
++
++    pub fn reconciliation_scope_update_receipt(&self, operation_id: &str) -> Option<Value> {
++        self.scope_operations.lock().get(operation_id).cloned()
++    }
++
++    pub(crate) fn next_scope_command(&self) -> Option<ScopeUpdateCommand> {
++        self.scope_commands.lock().pop_front()
++    }
++
++    pub(crate) fn finish_scope_command(
++        &self,
++        command: &ScopeUpdateCommand,
++        status: &str,
++        error: Option<String>,
++    ) {
++        let scope = self.reconciliation_scope.lock();
++        let mut operations = self.scope_operations.lock();
++        if let Some(receipt) = operations.get_mut(&command.operation_id) {
++            receipt["status"] = serde_json::json!(status);
++            receipt["new_version"] = serde_json::json!(scope.version);
++            receipt["error"] = serde_json::json!(error);
++            receipt["received_at_ns"] = serde_json::json!(
++                nautilus_core::time::get_atomic_clock_realtime()
++                    .get_time_ns()
++                    .as_u64()
++            );
+         }
+     }
+ 
++    pub fn reconciliation_instrument_ids(&self) -> IndexSet<InstrumentId> {
++        self.reconciliation_scope.lock().ids.clone()
++    }
++    pub fn reconciliation_scope_version(&self) -> u64 {
++        self.reconciliation_scope.lock().version
++    }
++
+     pub(crate) fn set_starting(&self) {
+         self.set_state(NodeState::Starting);
+     }
+@@ -246,12 +541,29 @@ impl LiveNodeHandle {
+     /// # Errors
+     /// Returns an error outside Running or after stop has been requested.
+     pub fn request_entry_preflight(&self) -> anyhow::Result<u64> {
++        self.request_entry_preflight_at_version(None)
++    }
++
++    /// Requests a refresh captured at the expected applied scope version.
++    pub fn request_entry_preflight_at_version(
++        &self,
++        expected_version: Option<u64>,
++    ) -> anyhow::Result<u64> {
++        let scope = self.reconciliation_scope.lock();
+         let mut control = self.entry_refresh.lock();
+         if !self.is_running() || self.should_stop() {
+             anyhow::bail!("entry preflight refresh requires Running without stop requested");
+         }
++        if expected_version.is_some_and(|v| v != scope.version) {
++            anyhow::bail!("stale scope version");
++        }
+         if let Some(id) = control.outstanding {
+-            return Ok(id);
++            if control.scope.as_ref().is_some_and(|captured| {
++                captured.version == scope.version && captured.session == scope.session
++            }) {
++                return Ok(id);
++            }
++            control.outstanding = None;
+         }
+         control.generation = control
+             .generation
+@@ -259,21 +571,74 @@ impl LiveNodeHandle {
+             .ok_or_else(|| anyhow::anyhow!("entry preflight generation exhausted"))?;
+         let id = control.generation;
+         control.outstanding = Some(id);
++        control.scope = Some(scope.clone());
+         self.entry_refresh_notify.notify_one();
+         Ok(id)
+     }
+ 
++    pub(crate) fn entry_refresh_scope(&self) -> Option<ReconciliationScope> {
++        self.entry_refresh.lock().scope.clone()
++    }
++
++    pub(crate) fn invalidate_entry_refresh_for_scope_change(&self) {
++        let outstanding = self.entry_refresh.lock().outstanding;
++        if let Some(id) = outstanding {
++            let mut receipts = HashMap::new();
++            for client in ["NODE".to_string()] {
++                let mut receipt = serde_json::json!({
++                    "phase":"PRE_ENTRY", "status":"STALE_SCOPE", "received":false,
++                    "reports_complete":false, "coverage_complete":false, "clean":false,
++                    "request_id":id, "generation":id, "error":"scope changed during preflight"
++                });
++                let scope = self.reconciliation_scope.lock();
++                receipt["session"] = serde_json::json!(scope.session);
++                receipt["scope_version"] = serde_json::json!(scope.version);
++                receipt["scope_mode"] = serde_json::json!(scope.mode);
++                receipt["membership_operation_id"] = serde_json::json!(scope.operation_id);
++                receipts.insert(client, receipt);
++            }
++            *self.entry_preflight_receipts.lock() = receipts;
++        }
++    }
++
+     pub(crate) fn entry_refresh_request(&self) -> Option<u64> {
+         self.entry_refresh.lock().outstanding
+     }
+ 
+-    pub(crate) fn complete_entry_refresh(&self, id: u64, receipts: HashMap<String, Value>) {
++    pub(crate) fn complete_entry_refresh(
++        &self,
++        id: u64,
++        mut receipts: HashMap<String, Value>,
++    ) -> bool {
++        let scope = self.reconciliation_scope.lock();
+         let mut control = self.entry_refresh.lock();
+         if control.outstanding != Some(id) {
+-            return; // A late completion cannot overwrite a newer generation.
++            return false;
++        }
++        let stale_scope = control.scope.as_ref().is_none_or(|captured| {
++            captured.version != scope.version || captured.session != scope.session
++        });
++        if let Some(captured) = &control.scope {
++            for receipt in receipts.values_mut() {
++                receipt["schema_version"] = serde_json::json!(2);
++                receipt["session"] = serde_json::json!(captured.session);
++                receipt["scope_version"] = serde_json::json!(captured.version);
++                receipt["scope_mode"] = serde_json::json!(captured.mode);
++                receipt["membership_operation_id"] = serde_json::json!(captured.operation_id);
++                if stale_scope || self.should_stop() {
++                    receipt["status"] = serde_json::json!(if stale_scope { "STALE_SCOPE" } else { "ERROR" });
++                    if self.should_stop() && !stale_scope {
++                        receipt["error"] = serde_json::json!("entry refresh stopped before authorization");
++                    }
++                    receipt["clean"] = serde_json::json!(false);
++                    receipt["coverage_complete"] = serde_json::json!(false);
++                }
++            }
+         }
+         *self.entry_preflight_receipts.lock() = receipts;
+         control.outstanding = None;
++        control.scope = None;
++        !stale_scope
+     }
+ 
+     /// Signals the node to stop.
+@@ -435,7 +800,122 @@ mod tests {
+     use rstest::rstest;
+     use serde_json::{Value, json};
+ 
+-    use super::LiveNodeHandle;
++    use std::collections::HashMap;
++
++    use super::{LiveNodeHandle, ScopeMode};
++
++    #[rstest]
++    fn retirement_queue_preserves_scope_and_compares_full_payload() {
++        use super::{RetirementIntent, RetirementStatus, SubscriptionBarrierReference};
++        use nautilus_model::identifiers::InstrumentId;
++        let handle = LiveNodeHandle::new();
++        handle.set_starting();
++        handle.try_set_running();
++        let btc = InstrumentId::from("BTCUSDT-PERP.BINANCE");
++        let eth = InstrumentId::from("ETHUSDT-PERP.BINANCE");
++        {
++            let mut scope = handle.reconciliation_scope.lock();
++            scope.mode = ScopeMode::Explicit;
++            scope.ids = [btc, eth].into();
++        }
++        let intent = RetirementIntent {
++            remove_operation_id: "remove".into(),
++            membership_epochs: [(btc, 7)].into(),
++        };
++        let barrier = SubscriptionBarrierReference {
++            receipt_id: "ack".into(),
++            connection_epoch: 2,
++        };
++        let request = || {
++            handle.request_reconciliation_scope_retirement(
++                [eth].into(),
++                0,
++                "retire".into(),
++                intent.clone(),
++                barrier.clone(),
++            )
++        };
++        let accepted = request().unwrap();
++        assert_eq!(accepted.status, RetirementStatus::Accepted);
++        assert_eq!(accepted.targets, [btc].into());
++        assert!(handle.retirement_entry_fenced(btc));
++        assert!(!handle.retirement_entry_fenced(eth));
++        assert_eq!(handle.reconciliation_instrument_ids(), [btc, eth].into());
++        assert_eq!(request().unwrap().status, RetirementStatus::Accepted);
++        let mut foreign = barrier.clone();
++        foreign.connection_epoch += 1;
++        assert!(
++            handle
++                .request_reconciliation_scope_retirement(
++                    [eth].into(),
++                    0,
++                    "retire".into(),
++                    intent.clone(),
++                    foreign
++                )
++                .is_err()
++        );
++        let command = handle.next_retirement_command().unwrap();
++        assert!(handle.next_retirement_command().is_none());
++        assert!(handle.retirement_entry_fenced(btc));
++        handle.finish_retirement(
++            &command,
++            HashMap::new(),
++            vec!["native_subscription_downstream_barrier".into()],
++        );
++        assert_eq!(request().unwrap().status, RetirementStatus::Blocked);
++        assert!(handle.retirement_entry_fenced(btc));
++        assert_eq!(handle.reconciliation_scope_version(), 0);
++        assert_eq!(handle.reconciliation_instrument_ids(), [btc, eth].into());
++    }
++
++    #[rstest]
++    fn scope_update_is_pending_until_owner_applies() {
++        let handle = LiveNodeHandle::new();
++        handle.set_starting();
++        handle.try_set_running();
++        let ids = indexmap::IndexSet::from([nautilus_model::identifiers::InstrumentId::from(
++            "BTCUSDT-PERP.BINANCE",
++        )]);
++        handle.update_reconciliation_instrument_ids(ids).unwrap();
++        assert!(handle.reconciliation_instrument_ids().is_empty());
++        assert_eq!(handle.reconciliation_scope_version(), 0);
++    }
++
++    #[rstest]
++    fn completion_from_prior_scope_is_rejected() {
++        let handle = LiveNodeHandle::new();
++        handle.set_starting();
++        handle.try_set_running();
++        let id = handle.request_entry_preflight().unwrap();
++        handle.reconciliation_scope.lock().version += 1;
++        let accepted = handle.complete_entry_refresh(
++            id,
++            HashMap::from([(
++                "NODE".to_string(),
++                json!({"status":"COMPLETE", "clean":true}),
++            )]),
++        );
++        assert!(!accepted);
++        assert_eq!(
++            handle.entry_preflight_receipts()["NODE"]["status"],
++            "STALE_SCOPE"
++        );
++        assert_eq!(handle.entry_preflight_receipts()["NODE"]["clean"], false);
++    }
++
++    #[rstest]
++    fn explicit_empty_scope_is_not_the_all_scope() {
++        let handle = LiveNodeHandle::new();
++        {
++            let mut scope = handle.reconciliation_scope.lock();
++            scope.mode = ScopeMode::Explicit;
++            scope.ids.clear();
++        }
++        let snapshot = handle.reconciliation_scope_snapshot();
++        assert_eq!(snapshot["scope_mode"], "Explicit");
++        assert_eq!(snapshot["ids"], serde_json::json!([]));
++    }
+ 
+     #[rstest]
+     fn entry_preflight_snapshot_is_detached_and_retained() {
+diff --git a/crates/live/tests/retirement_contract.rs b/crates/live/tests/retirement_contract.rs
+new file mode 100644
+index 0000000000..ff6f4ef0a5
+--- /dev/null
++++ b/crates/live/tests/retirement_contract.rs
+@@ -0,0 +1,44 @@
++// -------------------------------------------------------------------------------------------------
++//  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
++//  https://nautechsystems.io
++//
++//  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
++//  You may not use this file except in compliance with the License.
++//  You may obtain a copy of the License at https://www.gnu.org/licenses/lgpl-3.0.en.html
++// -------------------------------------------------------------------------------------------------
++
++use indexmap::IndexSet;
++use nautilus_live::node::{LiveNodeHandle, RetirementIntent, SubscriptionBarrierReference};
++use nautilus_model::identifiers::InstrumentId;
++use rstest::rstest;
++
++#[rstest]
++fn retirement_requires_running_owner() {
++    let handle = LiveNodeHandle::new();
++    let target = InstrumentId::from("BTCUSDT-PERP.BINANCE");
++    let intent = RetirementIntent {
++        remove_operation_id: "remove-btc".to_string(),
++        membership_epochs: [(target, 1)].into(),
++    };
++    let barrier = SubscriptionBarrierReference {
++        receipt_id: "native-barrier".to_string(),
++        connection_epoch: 1,
++    };
++    assert!(
++        handle
++            .request_reconciliation_scope_retirement(
++                IndexSet::new(),
++                0,
++                "retire-btc".to_string(),
++                intent,
++                barrier,
++            )
++            .is_err()
++    );
++    assert!(
++        handle
++            .reconciliation_scope_retirement_receipt("retire-btc")
++            .is_none()
++    );
++    assert_eq!(handle.reconciliation_scope_version(), 0);
++}
+-- 
+2.43.0
+

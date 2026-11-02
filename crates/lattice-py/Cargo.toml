@@ -1,0 +1,15 @@
+[package]
+name = "lattice-py"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+lattice-adapter = { path = "../lattice-adapter" }
+lattice-runtime = { path = "../lattice-runtime" }
+market-maker-rs = { path = "../../vendor/market-maker-rs", features = ["serde"] }
+pyo3 = { version = "0.29.2", features = ["extension-module"] }
+rust_decimal = "1.36"

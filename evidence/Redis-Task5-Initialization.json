@@ -1,0 +1,32 @@
+{
+  "task": 5,
+  "status": "PASS_TESTNET_REDIS_CACHE_INITIALIZATION",
+  "exercised_code_revision": "d563284735ab72f18e89e5540fe34d359fa873fc",
+  "native_source_revision": "493eda07fdb37b250c2801b13575362555f14338",
+  "canonical_caller": "app/lattice_live.py --run-order-lifecycle --verify-zero-position-termination",
+  "native_owner": "NT LiveNode -> RedisCacheConfig -> CacheDatabaseAdapter -> ExecutionEngine load_cache",
+  "ping": {
+    "exit_code": 0,
+    "response": "PONG"
+  },
+  "initialization_log": [
+    "\u001b[1m2026-10-10T03:06:08.282448303Z\u001b[0m [INFO] LATTICE-001.nautilus_infrastructure::redis: Connected to redis v7.0.15\u001b[0m",
+    "\u001b[1m2026-10-10T03:06:08.282477946Z\u001b[0m [INFO] LATTICE-001.nautilus_common::cache: Cache database adapter set: dyn nautilus_common::cache::database::CacheDatabaseAdapter\u001b[0m",
+    "\u001b[1m2026-10-10T03:06:08.284979257Z\u001b[0m [INFO] LATTICE-001.nautilus_infrastructure::redis: Connected to redis v7.0.15\u001b[0m",
+    "\u001b[1m2026-10-10T03:06:08.302984374Z\u001b[0m [INFO] LATTICE-001.nautilus_execution::engine: Loaded cache in 20ms\u001b[0m"
+  ],
+  "process_exit": 0,
+  "stderr_bytes": 0,
+  "orders_submitted": 0,
+  "remote_zero_verified": true,
+  "protected_unchanged": true,
+  "artifacts": {
+    "runtime/redis-wiring-validation/task5.ping.json": "3382dd3f62a2de3131cc7d898996d884c87957e2db9d7acc33aae31a985b7de1",
+    "runtime/redis-wiring-validation/task5.process.json": "c330966f1d77888a73b08f49b59ba13e7fd6019c34348c18e53b3c3f987fec11",
+    "runtime/redis-wiring-validation/task5.stdout.log": "986628d7e3b49b4c93bb0bae928a61dcb60bf65e8dea5ed127aec03f0ff758d7",
+    "runtime/redis-wiring-validation/task5.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime/redis-wiring-validation/task5.receipt.json": "6bc300df97b150f28c3a7daabb03e86c65020a04908a1771abca5168e998777a"
+  },
+  "task6": "NOT_RUN",
+  "production": "NOT_RUN"
+}

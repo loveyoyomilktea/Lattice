@@ -1,0 +1,220 @@
+{
+  "status": "FAIL_CLOSED_INCIDENT",
+  "code_revision": "371791955e04eb3681d8a11b1e07d9a0b2f20878",
+  "worktree_dirty": true,
+  "external_timeout_seconds": 180,
+  "runner_exit": 124,
+  "orders_submitted": 5,
+  "events": [
+    {
+      "event": "OrderSubmitted",
+      "instrument": "SOLUSDT-PERP.BINANCE",
+      "client_order_id": "O-20261011-051711-001-001-1",
+      "ts_event": 1791695831756885463
+    },
+    {
+      "event": "OrderAccepted",
+      "instrument": "SOLUSDT-PERP.BINANCE",
+      "client_order_id": "O-20261011-051711-001-001-1",
+      "ts_event": 1791695831818000000
+    },
+    {
+      "event": "OrderSubmitted",
+      "instrument": "LINKUSDT-PERP.BINANCE",
+      "client_order_id": "O-20261011-051712-001-001-2",
+      "ts_event": 1791695832460614664
+    },
+    {
+      "event": "OrderAccepted",
+      "instrument": "LINKUSDT-PERP.BINANCE",
+      "client_order_id": "O-20261011-051712-001-001-2",
+      "ts_event": 1791695832496000000
+    },
+    {
+      "event": "OrderCanceled",
+      "instrument": "LINKUSDT-PERP.BINANCE",
+      "client_order_id": "O-20261011-051712-001-001-2",
+      "ts_event": 1791695832586000000
+    },
+    {
+      "event": "OrderCanceled",
+      "instrument": "SOLUSDT-PERP.BINANCE",
+      "client_order_id": "O-20261011-051711-001-001-1",
+      "ts_event": 1791695833147000000
+    },
+    {
+      "event": "OrderSubmitted",
+      "instrument": "ETHUSDT-PERP.BINANCE",
+      "client_order_id": "O-20261011-051714-001-001-3",
+      "ts_event": 1791695834908919769
+    },
+    {
+      "event": "OrderAccepted",
+      "instrument": "ETHUSDT-PERP.BINANCE",
+      "client_order_id": "O-20261011-051714-001-001-3",
+      "ts_event": 1791695834950000000
+    },
+    {
+      "event": "OrderSubmitted",
+      "instrument": "BCHUSDT-PERP.BINANCE",
+      "client_order_id": "O-20261011-051716-001-001-4",
+      "ts_event": 1791695836672765480
+    },
+    {
+      "event": "OrderAccepted",
+      "instrument": "BCHUSDT-PERP.BINANCE",
+      "client_order_id": "O-20261011-051716-001-001-4",
+      "ts_event": 1791695836744000000
+    },
+    {
+      "event": "OrderCanceled",
+      "instrument": "BCHUSDT-PERP.BINANCE",
+      "client_order_id": "O-20261011-051716-001-001-4",
+      "ts_event": 1791695836811000000
+    },
+    {
+      "event": "OrderCanceled",
+      "instrument": "ETHUSDT-PERP.BINANCE",
+      "client_order_id": "O-20261011-051714-001-001-3",
+      "ts_event": 1791695838917000000
+    },
+    {
+      "event": "OrderSubmitted",
+      "instrument": "LTCUSDT-PERP.BINANCE",
+      "client_order_id": "O-20261011-051751-001-001-5",
+      "ts_event": 1791695871124036503
+    },
+    {
+      "event": "OrderAccepted",
+      "instrument": "LTCUSDT-PERP.BINANCE",
+      "client_order_id": "O-20261011-051751-001-001-5",
+      "ts_event": 1791695871212000000
+    }
+  ],
+  "fills_observed": 0,
+  "quote_distance_observations": [
+    {
+      "symbol": "AVAXUSDT",
+      "mid": "10.2985",
+      "bid": "10.2890",
+      "bid_distance_bps": "9.224644365684322959654318590"
+    },
+    {
+      "symbol": "XRPUSDT",
+      "mid": "1.394350",
+      "bid": "1.3934",
+      "bid_distance_bps": "6.813210456485100584501739162"
+    },
+    {
+      "symbol": "DOTUSDT",
+      "mid": "1.239750",
+      "bid": "1.238700",
+      "bid_distance_bps": "8.469449485783424077434966727"
+    },
+    {
+      "symbol": "LINKUSDT",
+      "mid": "12.94450",
+      "bid": "12.929",
+      "bid_distance_bps": "11.97419753563289427942369346"
+    },
+    {
+      "symbol": "ADAUSDT",
+      "mid": "0.24775",
+      "bid": "0.24750",
+      "bid_distance_bps": "10.09081735620585267406659939"
+    },
+    {
+      "symbol": "SOLUSDT",
+      "mid": "109.5150",
+      "bid": "109.4500",
+      "bid_distance_bps": "5.935260010044286170844176597"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "mid": "2505.54",
+      "bid": "2504.17",
+      "bid_distance_bps": "5.467883170893300446211195990"
+    },
+    {
+      "symbol": "BCHUSDT",
+      "mid": "277.21",
+      "bid": "277.04",
+      "bid_distance_bps": "6.132534901338335557880307348"
+    },
+    {
+      "symbol": "LTCUSDT",
+      "mid": "63.5850",
+      "bid": "63.53",
+      "bid_distance_bps": "8.649838798458755995910985295"
+    }
+  ],
+  "signal_gate_paths": {
+    "ETHUSDT": [
+      "VOLATILITY_WARMUP",
+      "VOLATILITY_NOT_POSITIVE",
+      "InvalidInput(\"VPIN warmup\")"
+    ],
+    "SOLUSDT": [
+      "VOLATILITY_WARMUP",
+      "VOLATILITY_NOT_POSITIVE",
+      "InvalidInput(\"VPIN warmup\")"
+    ],
+    "LTCUSDT": [
+      "VOLATILITY_WARMUP",
+      "VOLATILITY_NOT_POSITIVE",
+      "InvalidInput(\"VPIN warmup\")"
+    ]
+  },
+  "remote_zero": false,
+  "residual_orders": [
+    {
+      "account_id": "BINANCE-001",
+      "activation_price": null,
+      "avg_px": null,
+      "cancel_reason": null,
+      "client_order_id": "O-20261011-051751-001-001-5",
+      "contingency_type": "NO_CONTINGENCY",
+      "display_qty": null,
+      "expire_time": null,
+      "filled_qty": "0.000",
+      "instrument_id": "LTCUSDT-PERP.BINANCE",
+      "limit_offset": null,
+      "linked_order_ids": null,
+      "order_list_id": null,
+      "order_side": "BUY",
+      "order_status": "ACCEPTED",
+      "order_type": "LIMIT",
+      "parent_order_id": null,
+      "post_only": false,
+      "price": "63.53",
+      "quantity": "0.079",
+      "reduce_only": false,
+      "report_id": "4e7e2977-31d8-40dd-8255-51d974dbbe69",
+      "time_in_force": "GTC",
+      "trailing_offset": null,
+      "trailing_offset_type": "NO_TRAILING_OFFSET",
+      "trigger_price": null,
+      "trigger_type": "NO_TRIGGER",
+      "ts_accepted": 1791695871199000000,
+      "ts_init": 1791695930613966376,
+      "ts_last": 1791695871199000000,
+      "ts_triggered": null,
+      "type": "OrderStatusReport",
+      "venue_order_id": "1594985377",
+      "venue_position_id": "LTCUSDT-PERP.BINANCE-LONG"
+    }
+  ],
+  "cleanup": "BLOCKED_NO_CANONICAL_SCOPED_RECOVERY_MODE; no REST writes or retry",
+  "trading_enabled_after": false,
+  "local_tests": "435 passed, 47 subtests passed",
+  "production_readiness": "DEFERRED",
+  "source_sha256": "bd9f4785a39cb11713fadf2af994e4d98ee0566a0fe573c9f02bebdb6f1a48cc",
+  "log_sha256": {
+    "preflight.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "order-run.stdout.log": "9f6f858059e2057a22af0b8ae8bc84b0601a0ab05b6d1f06954862a11093c20e",
+    "post-readback.stderr.log": "95fae577040123f71add89f9ccce0535c22a987f52237bcfda4f9a859ad54f01",
+    "preflight.stdout.log": "07c78f4b185c9f3983e1fdf418959232800dbe5526d28ec4c1f5cf74e726fc4c",
+    "order-run.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "post-readback.stdout.log": "aa9d2b60ce4dfce33662a1d95882a7c6f61258bbb57a0adeae72dc77cd3dbc52"
+  }
+}

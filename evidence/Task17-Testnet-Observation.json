@@ -1,0 +1,208 @@
+{
+  "task": 17,
+  "status": "PARTIAL",
+  "evidence_class": "OBSERVATION_ONLY",
+  "source_revision": "ad80785911dc81d60b359a22f06787b390f288fd",
+  "process_exit": 124,
+  "raw_receipt_status": "FAIL_CLOSED_TESTNET_ORDER_LIFECYCLE",
+  "condition_stop_seconds": 180,
+  "errors": [
+    "lifecycle observation remains fail closed"
+  ],
+  "isolation": {
+    "configured_symbols": [
+      "ETHUSDT",
+      "SOLUSDT"
+    ],
+    "foreign_symbols": [],
+    "missing_symbols": [],
+    "quote_blocked_symbols": [],
+    "readback_bad_symbols": [],
+    "routing_errors": [],
+    "status": "INCOMPLETE",
+    "terminal_symbols": [
+      "ETHUSDT"
+    ]
+  },
+  "remote_zero_verified": true,
+  "per_symbol": {
+    "ETHUSDT": {
+      "entry": {
+        "client_order_id": "O-20261010-082353-001-001-1",
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "16818921315"
+      },
+      "entry_filled_qty": "0.00",
+      "flatten_filled_qty": "0",
+      "terminal": true,
+      "terminal_outcome": null,
+      "failure": null,
+      "quote_updates": 661,
+      "quote_block_reason": "non-monotonic NT quote timestamp",
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "ETHUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "ETHUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791620817467208509
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791620816455321975,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791620816396869054,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "fee": {
+        "owner": "NT",
+        "source": "OrderFilled.commission",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "realized_net": {
+        "owner": "NT",
+        "source": "Position.realized_pnl",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "maker_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "flatten_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "markout": {
+        "owner": "SIM",
+        "source": "SIM metrics-engine",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "block_reasons": {
+        "VOLATILITY_WARMUP": 13,
+        "non-monotonic NT quote timestamp": 113
+      }
+    },
+    "SOLUSDT": {
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "entry_filled_qty": "0",
+      "flatten_filled_qty": "0",
+      "terminal": false,
+      "terminal_outcome": null,
+      "failure": null,
+      "quote_updates": 525,
+      "quote_block_reason": "non-monotonic NT quote timestamp",
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "SOLUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "SOLUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791620817467208509
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791620816455321975,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791620816396869054,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "fee": {
+        "owner": "NT",
+        "source": "OrderFilled.commission",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "realized_net": {
+        "owner": "NT",
+        "source": "Position.realized_pnl",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "maker_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "flatten_execution_deviation": {
+        "aggregation": "ARITHMETIC_MEAN_PER_FILL",
+        "owner": "NT",
+        "samples": 0,
+        "source": "OrderFilled.last_px - latest prior QuoteTick midpoint",
+        "status": "NOT_APPLICABLE",
+        "unit": "QUOTE_CURRENCY_PER_BASE",
+        "value": null
+      },
+      "markout": {
+        "owner": "SIM",
+        "source": "SIM metrics-engine",
+        "status": "NOT_APPLICABLE",
+        "value": null
+      },
+      "block_reasons": {
+        "VOLATILITY_WARMUP": 243,
+        "non-monotonic NT quote timestamp": 154,
+        "QUOTE_SPREAD_EXCEEDS_MAX": 87,
+        "VOLATILITY_NOT_POSITIVE": 41
+      }
+    }
+  },
+  "raw_receipt_sha256": "258e2d1b6b260040a627c5fee6006dbb532fe469b2da8a604643cdedea2c4ed4",
+  "raw_receipt_path": "runtime/task17-observation/orders.receipt.json",
+  "protected_unchanged": true,
+  "structural_acceptance": "OBSERVED_START_RUN_SCOPE_ISOLATION_CONDITION_STOP_CLEAN_READBACK"
+}

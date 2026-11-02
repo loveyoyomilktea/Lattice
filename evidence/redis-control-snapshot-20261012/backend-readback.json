@@ -1,0 +1,14 @@
+{
+  "endpoint": "127.0.0.1:16379",
+  "key_count": 8,
+  "values_hex": {
+    "trader-CONTROL-TEST:8b062d2b-2a32-4897-b148-0b4ec7112bf1:control:corrupt:snapshot": "696e76616c6964",
+    "trader-CONTROL-TEST:8b062d2b-2a32-4897-b148-0b4ec7112bf1:control:universe:event:1": "6164646564",
+    "trader-CONTROL-TEST:8b062d2b-2a32-4897-b148-0b4ec7112bf1:control:universe:event:2": "72656d6f7665642d6576656e74",
+    "trader-CONTROL-TEST:8b062d2b-2a32-4897-b148-0b4ec7112bf1:control:universe:snapshot": "320a72656d6f766564",
+    "trader-CONTROL-TEST:8b062d2b-2a32-4897-b148-0b4ec7112bf1:control:wide-version:event:18446744073709551615": "776964652d6576656e74",
+    "trader-CONTROL-TEST:8b062d2b-2a32-4897-b148-0b4ec7112bf1:control:wide-version:snapshot": "31383434363734343037333730393535313631350a77696465",
+    "trader-CONTROL-TEST:8b062d2b-2a32-4897-b148-0b4ec7112bf1:general:queued": "62617272696572",
+    "trader-CONTROL-TEST:8b062d2b-2a32-4897-b148-0b4ec7112bf1:general:universe": "756e636f6e6669726d6564"
+  }
+}

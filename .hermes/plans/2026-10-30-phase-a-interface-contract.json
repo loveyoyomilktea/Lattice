@@ -1,0 +1,43 @@
+{
+  "phase": "A",
+  "status": "FINAL_USER_CONTRACT_RECORDED",
+  "authority": "/root/.hermes/pastes/paste_5_230954.txt",
+  "code_revision_observed": "fd5018d9ea908b2ff4d3f42ca8f99bcf88f0eed1",
+  "supersedes": "Earlier proposed InstrumentBookSyncStateChanged interface and MMRS premium ownership are withdrawn. Neither is an implementation requirement.",
+  "contracts": {
+    "nt_sync": {
+      "fact": "NT currently has no strategy-level native sync-complete event.",
+      "readiness": "LATTICE may set ready_status[instrument_id] to true only on on_book, after verifying the same instrument has a complete Cache book with valid bid and ask prices, an uncrossed market, and confirmed initial snapshot application.",
+      "snapshot_application_evidence": "Must be traced to the existing NT snapshot/application path; receipt of an arbitrary quote, a nonempty book, or callback consumption alone is insufficient.",
+      "constraints": ["Do not add a native sync event", "Do not change native Mutex, raw sender, lock ordering, or add a low-level lock", "Keep native reconnect, snapshot/replay and stale-data protection"]
+    },
+    "mmrs": {
+      "pricing_strategy_input": "LATTICE-computed q_eff; existing required market facts remain explicit typed inputs, never invented defaults",
+      "pricing_outputs": ["absolute reservation center", "absolute bid half-width", "absolute ask half-width", "absolute layer prices"],
+      "owners": ["native rolling Z-score windows", "time monotonicity", "estimator validity", "center multiplication", "spread composition", "layer price arithmetic", "capital utilization", "portfolio risk"],
+      "premium": "MMRS does not contain and does not need a premium field.",
+      "floor": {
+        "contract": "Each absolute half-width must be at least quote_reference_mid * 0.00025. The width is measured from the reservation center; this does not mean each final quote is 2.5 bps away from mid.",
+        "source": "vendor/market-maker-rs/src/strategy/adaptive_spread.rs:14-28; compose_market applies the floor before and after widening",
+        "test_command": "cargo test --release -p lattice-adapter --test fee_floor -- --nocapture",
+        "observed_result": "exit 0; 1 passed; dependency warnings present",
+        "evidence_boundary": "Local native owner test only; not installed-artifact or Sandbox evidence"
+      }
+    },
+    "lattice_rust": {
+      "exclusive_owners": ["q_star", "short-term premium EMA", "q_eff", "weak-side quantity increase"],
+      "strong_side": "Risk-approved baseline B is unchanged by LATTICE tilt.",
+      "premium_formula": "Do not substitute reservation_price - mid for the requested EMA premium. Recover the approved EMA input, units, initialization, decay and q_eff integration from existing specification/source before implementing; do not invent coefficients.",
+      "mmrs_handoff": "Computed q_eff is the sole strategy adjustment parameter handed to MMRS pricing."
+    },
+    "subscription_and_decision": {
+      "batch_size": 3,
+      "dispatch_owner": "LATTICE control loop/timer advances FIFO after current batch completion; no recursive subscriptions from data callbacks",
+      "decision_owner": "on_quote checks ready_status first; false returns without MMRS pricing or order creation",
+      "risk_scope": "Retain positions and pending exposure for unready instruments",
+      "io_owner": "Independent worker performs observation/sink disk I/O"
+    }
+  },
+  "implementation_status": "No production patch from this exchange has been applied; earlier ambiguous patch failed atomically. Existing worktree changes are preserved.",
+  "acceptance_status": "A facts recorded; B-F not complete. No new wheel installation, fresh import or Sandbox run is claimed."
+}

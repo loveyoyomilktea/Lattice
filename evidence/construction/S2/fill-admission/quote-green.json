@@ -1,0 +1,31 @@
+{
+  "stage": "S2",
+  "slice": "fill-admission",
+  "name": "quote-green",
+  "status": "GREEN",
+  "test": "tests/test_fill_quote_admission_v2.py",
+  "command": "CARGO_INCREMENTAL=0 CARGO_BUILD_JOBS=1 cargo build -p lattice-py && cp target/debug/liblattice_py.so target/release/lattice_py.so && .venv-py312/bin/pytest -q tests/test_fill_quote_admission_v2.py",
+  "build": {
+    "profile": "debug",
+    "crate": "lattice-py",
+    "incremental": false,
+    "jobs": 1,
+    "exit_code": 0,
+    "duration_seconds": 21.83,
+    "warnings": "existing vendor unused-variable warnings"
+  },
+  "test_result": {
+    "passed": 4,
+    "failed": 0,
+    "duration_seconds": 0.06,
+    "real_extension_import": true,
+    "mixed_quote_rejected": true,
+    "replay_returns_false": true,
+    "duplicate_conflict_preserved": true,
+    "legacy_unit_return_preserved": true,
+    "ledger_count_on_replay": 1
+  },
+  "network": false,
+  "release": false,
+  "commit": false
+}

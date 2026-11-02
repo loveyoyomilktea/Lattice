@@ -1,0 +1,1946 @@
+diff --git a/crates/adapters/binance/src/futures/execution.rs b/crates/adapters/binance/src/futures/execution.rs
+index 10b6ef3833..26749631df 100644
+--- a/crates/adapters/binance/src/futures/execution.rs
++++ b/crates/adapters/binance/src/futures/execution.rs
+@@ -1119,6 +1119,18 @@ impl BinanceFuturesExecutionClient {
+             self.http_client.query_open_orders(&params),
+             self.http_client.query_open_algo_orders(instrument_id),
+         )?;
++        if let Some(expected_id) = instrument_id {
++            let expected_symbol = format_binance_symbol(&expected_id);
++            anyhow::ensure!(
++                orders
++                    .iter()
++                    .all(|order| order.symbol.as_str() == expected_symbol.as_str())
++                    && algo_orders
++                        .iter()
++                        .all(|order| order.symbol.as_str() == expected_symbol.as_str()),
++                "Binance scoped open-order response symbol mismatch for {expected_id}"
++            );
++        }
+         let mut reports = Vec::with_capacity(orders.len() + algo_orders.len());
+ 
+         for order in orders {
+@@ -1137,14 +1149,15 @@ impl BinanceFuturesExecutionClient {
+                 );
+             };
+ 
+-            if let Ok(report) = order.to_order_status_report(
++            let report = order.to_order_status_report(
+                 self.core.account_id,
+                 instrument.id(),
+                 instrument.price_precision(),
+                 instrument.size_precision(),
+                 self.config.treat_expired_as_canceled,
+                 ts_init,
+-            ) {
++            )?;
++            {
+                 let venue_position_id = make_venue_position_id(
+                     self.config.use_position_ids,
+                     instrument.id(),
+@@ -1173,13 +1186,14 @@ impl BinanceFuturesExecutionClient {
+                 );
+             };
+ 
+-            if let Ok(report) = algo_order.to_order_status_report(
++            let report = algo_order.to_order_status_report(
+                 self.core.account_id,
+                 instrument.id(),
+                 instrument.price_precision(),
+                 instrument.size_precision(),
+                 ts_init,
+-            ) {
++            )?;
++            {
+                 let venue_position_id = make_venue_position_id(
+                     self.config.use_position_ids,
+                     instrument.id(),
+@@ -2615,6 +2629,15 @@ impl ExecutionClient for BinanceFuturesExecutionClient {
+         let params = builder.build().map_err(|e| anyhow::anyhow!("{e}"))?;
+ 
+         let positions = self.http_client.query_positions(&params).await?;
++        if let Some(expected_id) = cmd.instrument_id {
++            let expected_symbol = format_binance_symbol(&expected_id);
++            anyhow::ensure!(
++                positions
++                    .iter()
++                    .all(|position| position.symbol.as_str() == expected_symbol.as_str()),
++                "Binance scoped position response symbol mismatch for {expected_id}"
++            );
++        }
+ 
+         let mut reports = Vec::new();
+         let mut position_reports_failed = 0usize;
+@@ -2846,6 +2869,83 @@ impl ExecutionClient for BinanceFuturesExecutionClient {
+         Ok(Some(mass_status))
+     }
+ 
++    async fn generate_mass_status_for_instruments(
++        &self,
++        _lookback_mins: Option<u64>,
++        instruments: &[InstrumentId],
++    ) -> anyhow::Result<Option<ExecutionMassStatus>> {
++        let ts_now = self.clock.get_time_ns();
++        let mut mass_status = ExecutionMassStatus::new(
++            self.core.client_id,
++            self.core.account_id,
++            *BINANCE_VENUE,
++            ts_now,
++            None,
++        );
++        let mut coverage = Vec::new();
++        let mut reports_complete = true;
++
++        for &instrument_id in instruments {
++            if self.is_instrument_out_of_scope(instrument_id) {
++                anyhow::bail!(
++                    "Binance Futures scoped mass status instrument {instrument_id} is out of scope"
++                );
++            }
++            if self
++                .http_client
++                .instrument_reconciliation(&instrument_id)
++                .is_none()
++            {
++                anyhow::bail!(
++                    "Binance Futures scoped mass status instrument {instrument_id} is unresolved"
++                );
++            }
++        }
++
++        for &instrument_id in instruments {
++            let mut instrument_complete = true;
++
++            match self
++                .generate_open_order_status_reports(Some(instrument_id), ts_now)
++                .await
++            {
++                Ok(reports) => {
++                    mass_status.add_order_reports(
++                        reports.into_iter().map(|report| report.report).collect(),
++                    );
++                }
++                Err(e) => {
++                    instrument_complete = false;
++                    reports_complete = false;
++                    mass_status.set_query_failure(instrument_id, e.to_string());
++                }
++            }
++
++            let position_cmd = GeneratePositionStatusReportsBuilder::default()
++                .ts_init(ts_now)
++                .instrument_id(Some(instrument_id))
++                .build()
++                .map_err(|e| anyhow::anyhow!("{e}"))?;
++            match self.generate_position_status_reports(&position_cmd).await {
++                Ok(reports) => mass_status.add_position_reports(reports),
++                Err(e) => {
++                    instrument_complete = false;
++                    reports_complete = false;
++                    mass_status.set_query_failure(instrument_id, e.to_string());
++                }
++            }
++
++            if instrument_complete {
++                coverage.push(instrument_id);
++            }
++        }
++
++        mass_status.set_native_query_source("BINANCE_FUTURES_SIGNED_HTTP".to_string());
++        mass_status.set_query_coverage(coverage);
++        mass_status.set_report_window(None, reports_complete);
++        Ok(Some(mass_status))
++    }
++
+     fn query_account(&self, _cmd: QueryAccount) -> anyhow::Result<()> {
+         self.update_account_state();
+         Ok(())
+diff --git a/crates/adapters/binance/tests/futures/exec_client.rs b/crates/adapters/binance/tests/futures/exec_client.rs
+index db7fa11504..206993d429 100644
+--- a/crates/adapters/binance/tests/futures/exec_client.rs
++++ b/crates/adapters/binance/tests/futures/exec_client.rs
+@@ -89,7 +89,7 @@ use nautilus_model::{
+         AccountId, ClientOrderId, InstrumentId, OrderListId, PositionId, StrategyId, TradeId,
+         TraderId, VenueOrderId,
+     },
+-    instruments::{InstrumentAny, stubs::currency_pair_btcusdt},
++    instruments::{Instrument, InstrumentAny, stubs::currency_pair_btcusdt},
+     orders::{
+         LimitOrder, MarketIfTouchedOrder, Order, OrderAny, OrderList, StopLimitOrder,
+         StopMarketOrder, TrailingStopMarketOrder,
+@@ -204,6 +204,7 @@ enum ReportFixtureMode {
+     HedgePositionsWithFills,
+     HedgePositionsWithPartialFills,
+     InvalidFill,
++    InvalidOrder,
+     InvalidPositions,
+     PaginatedFills,
+     PreBoundaryFill,
+@@ -468,9 +469,10 @@ async fn handle_position_risk_query(
+     }
+     record_query(&state, "positionRisk", query);
+     match state.report_fixture_mode {
+-        ReportFixtureMode::Empty | ReportFixtureMode::FillsOnly | ReportFixtureMode::Gtd => {
+-            json_response(&json!([]))
+-        }
++        ReportFixtureMode::Empty
++        | ReportFixtureMode::FillsOnly
++        | ReportFixtureMode::Gtd
++        | ReportFixtureMode::InvalidOrder => json_response(&json!([])),
+         ReportFixtureMode::ClosePosition
+         | ReportFixtureMode::HedgePositions
+         | ReportFixtureMode::HedgePositionsWithFills
+@@ -545,6 +547,7 @@ async fn handle_open_orders_query(
+     if !has_auth_headers(&headers) {
+         return unauthorized_response();
+     }
++    let invalid_order_for_symbol = query.get("symbol").is_none_or(|symbol| symbol == "BTCUSDT");
+     record_query(&state, "openOrders", query);
+     match state.report_fixture_mode {
+         ReportFixtureMode::ClosePosition
+@@ -555,6 +558,14 @@ async fn handle_open_orders_query(
+         | ReportFixtureMode::HedgePositionsWithFills
+         | ReportFixtureMode::HedgePositionsWithPartialFills
+         | ReportFixtureMode::InvalidPositions => json_response(&json!([])),
++        ReportFixtureMode::InvalidOrder => {
++            if !invalid_order_for_symbol {
++                return json_response(&json!([]));
++            }
++            let mut order = load_fixture("order_response.json");
++            order["price"] = json!("invalid-price");
++            json_response(&json!([order]))
++        }
+         ReportFixtureMode::Gtd => {
+             let mut order = load_fixture("order_response.json");
+             order["timeInForce"] = json!("GTD");
+@@ -593,7 +604,8 @@ async fn handle_open_algo_orders_query(
+         | ReportFixtureMode::HedgePositionsEqual
+         | ReportFixtureMode::HedgePositionsWithFills
+         | ReportFixtureMode::HedgePositionsWithPartialFills
+-        | ReportFixtureMode::InvalidPositions => json_response(&json!([])),
++        | ReportFixtureMode::InvalidPositions
++        | ReportFixtureMode::InvalidOrder => json_response(&json!([])),
+         ReportFixtureMode::ClosePosition => {
+             let template = load_fixture("open_algo_orders.json")[0].clone();
+             let mut close_long = template.clone();
+@@ -719,7 +731,8 @@ async fn handle_all_algo_orders_query(
+         | ReportFixtureMode::HedgePositionsEqual
+         | ReportFixtureMode::HedgePositionsWithFills
+         | ReportFixtureMode::HedgePositionsWithPartialFills
+-        | ReportFixtureMode::InvalidPositions => json_response(&json!([])),
++        | ReportFixtureMode::InvalidPositions
++        | ReportFixtureMode::InvalidOrder => json_response(&json!([])),
+         ReportFixtureMode::InvalidFill
+         | ReportFixtureMode::PaginatedFills
+         | ReportFixtureMode::PreBoundaryFill
+@@ -780,7 +793,8 @@ async fn handle_user_trades_query(
+         | ReportFixtureMode::Gtd
+         | ReportFixtureMode::HedgePositions
+         | ReportFixtureMode::HedgePositionsEqual
+-        | ReportFixtureMode::InvalidPositions => json_response(&json!([])),
++        | ReportFixtureMode::InvalidPositions
++        | ReportFixtureMode::InvalidOrder => json_response(&json!([])),
+         ReportFixtureMode::HedgePositionsWithFills
+         | ReportFixtureMode::HedgePositionsWithPartialFills => {
+             let partial = matches!(
+@@ -4629,6 +4643,168 @@ async fn test_generate_mass_status_rejects_overflowing_lookback() {
+     );
+ }
+ 
++#[rstest]
++#[tokio::test]
++async fn test_generate_mass_status_for_instruments_empty_success_has_exact_coverage() {
++    let (addr, _captured_queries) = start_exec_test_server_with_query_capture_and_responses(
++        CommandResponses::default(),
++        ReportFixtureMode::Empty,
++    )
++    .await;
++    let base_url_http = format!("http://{addr}");
++    let base_url_ws = format!("ws://{addr}/ws");
++    let (mut client, _rx, cache) = create_test_execution_client(base_url_http, base_url_ws);
++    add_test_account_to_cache(&cache, AccountId::from("BINANCE-001"));
++    add_test_instrument_to_cache(&cache);
++    client.start().unwrap();
++    client.connect().await.unwrap();
++
++    let instrument_id = test_instrument_id();
++    let mass_status = client
++        .generate_mass_status_for_instruments(None, &[instrument_id])
++        .await
++        .unwrap()
++        .unwrap();
++
++    assert_eq!(mass_status.query_coverage(), &[instrument_id]);
++    assert!(mass_status.reports_complete());
++    assert!(mass_status.lookback_start().is_none());
++    assert!(mass_status.fill_reports().is_empty());
++}
++
++#[rstest]
++#[case(ReportFixtureMode::InvalidOrder)]
++#[case(ReportFixtureMode::InvalidPositions)]
++#[tokio::test]
++async fn test_generate_mass_status_for_instruments_retains_partial_failure(
++    #[case] mode: ReportFixtureMode,
++) {
++    let (addr, _captured_queries) =
++        start_exec_test_server_with_query_capture_and_responses(CommandResponses::default(), mode)
++            .await;
++    let base_url_http = format!("http://{addr}");
++    let base_url_ws = format!("ws://{addr}/ws");
++    let (mut client, _rx, cache) = create_test_execution_client(base_url_http, base_url_ws);
++    add_test_account_to_cache(&cache, AccountId::from("BINANCE-001"));
++    add_test_instrument_to_cache(&cache);
++    client.start().unwrap();
++    client.connect().await.unwrap();
++
++    let instrument_id = test_instrument_id();
++    let mass_status = client
++        .generate_mass_status_for_instruments(None, &[instrument_id])
++        .await
++        .unwrap()
++        .unwrap();
++
++    assert!(mass_status.query_coverage().is_empty());
++    assert!(!mass_status.reports_complete());
++    assert!(mass_status.order_reports().is_empty());
++    assert!(mass_status.query_failures().contains_key(&instrument_id));
++}
++
++#[rstest]
++#[case(ReportFixtureMode::Empty, true)]
++#[case(ReportFixtureMode::InvalidOrder, false)]
++#[tokio::test]
++async fn test_generate_mass_status_for_instruments_multisymbol_exact_queries(
++    #[case] mode: ReportFixtureMode,
++    #[case] complete: bool,
++) {
++    let (addr, captured) =
++        start_exec_test_server_with_query_capture_and_responses(CommandResponses::default(), mode)
++            .await;
++    let (mut client, _rx, cache) =
++        create_test_execution_client(format!("http://{addr}"), format!("ws://{addr}/ws"));
++    add_test_account_to_cache(&cache, AccountId::from("BINANCE-001"));
++    let info: BinanceFuturesUsdExchangeInfo =
++        serde_json::from_value(exchange_info_response()).unwrap();
++    let ids: Vec<_> = info
++        .symbols
++        .iter()
++        .take(2)
++        .map(|symbol| {
++            let instrument =
++                parse_usdm_instrument(symbol, UnixNanos::default(), UnixNanos::default()).unwrap();
++            let id = instrument.id();
++            cache.borrow_mut().add_instrument(instrument).unwrap();
++            id
++        })
++        .collect();
++    client.start().unwrap();
++    client.connect().await.unwrap();
++    captured.lock().clear();
++    let mass = client
++        .generate_mass_status_for_instruments(None, &ids)
++        .await
++        .unwrap()
++        .unwrap();
++    if complete {
++        assert_eq!(mass.query_coverage(), ids.as_slice());
++        assert!(mass.query_failures().is_empty());
++    } else {
++        assert_eq!(mass.query_coverage(), &ids[1..]);
++        assert!(mass.query_failures().contains_key(&ids[0]));
++    }
++    assert_eq!(mass.reports_complete(), complete);
++    assert_eq!(
++        mass.native_query_source(),
++        Some("BINANCE_FUTURES_SIGNED_HTTP")
++    );
++    for query in captured
++        .lock()
++        .iter()
++        .filter(|q| ["openOrders", "openAlgoOrders", "positionRisk"].contains(&q.path))
++    {
++        assert!(query.query.contains_key("signature"));
++        assert!(query.query.contains_key("timestamp"));
++    }
++    for path in ["openOrders", "openAlgoOrders", "positionRisk"] {
++        let queries = captured.lock();
++        let symbols: std::collections::HashSet<_> = queries
++            .iter()
++            .filter(|q| q.path == path)
++            .map(|q| q.query.get("symbol").cloned().unwrap())
++            .collect();
++        assert_eq!(
++            symbols,
++            std::collections::HashSet::from(["BTCUSDT".to_string(), "BTCUSDT_260925".to_string()])
++        );
++    }
++    assert!(!captured.lock().iter().any(|q| q.path == "userTrades"));
++}
++
++#[rstest]
++#[tokio::test]
++async fn test_generate_mass_status_for_instruments_rejects_response_symbol_mismatch() {
++    let (addr, _captured) = start_exec_test_server_with_query_capture_and_responses(
++        CommandResponses::default(),
++        ReportFixtureMode::Populated,
++    )
++    .await;
++    let (mut client, _rx, cache) =
++        create_test_execution_client(format!("http://{addr}"), format!("ws://{addr}/ws"));
++    add_test_account_to_cache(&cache, AccountId::from("BINANCE-001"));
++    let info: BinanceFuturesUsdExchangeInfo =
++        serde_json::from_value(exchange_info_response()).unwrap();
++    let instrument =
++        parse_usdm_instrument(&info.symbols[1], UnixNanos::default(), UnixNanos::default())
++            .unwrap();
++    let id = instrument.id();
++    cache.borrow_mut().add_instrument(instrument).unwrap();
++    client.start().unwrap();
++    client.connect().await.unwrap();
++    let mass = client
++        .generate_mass_status_for_instruments(None, &[id])
++        .await
++        .unwrap()
++        .unwrap();
++    assert!(!mass.reports_complete());
++    assert!(mass.query_coverage().is_empty());
++    assert!(mass.query_failures().contains_key(&id));
++    assert!(mass.order_reports().is_empty());
++}
++
+ #[derive(Clone, Copy, Debug)]
+ enum FillRangeCoverage {
+     WhollyBefore,
+diff --git a/crates/common/src/clients/execution.rs b/crates/common/src/clients/execution.rs
+index 85d9cc5cb7..74e00d73f1 100644
+--- a/crates/common/src/clients/execution.rs
++++ b/crates/common/src/clients/execution.rs
+@@ -306,6 +306,22 @@ pub trait ExecutionClient {
+         Ok(Vec::new())
+     }
+ 
++    /// Generates a scoped mass status for the exact configured instrument set.
++    ///
++    /// The default implementation is intentionally incomplete: adapters must override this
++    /// method when they can prove per-instrument remote coverage.
++    async fn generate_mass_status_for_instruments(
++        &self,
++        lookback_mins: Option<u64>,
++        _instruments: &[InstrumentId],
++    ) -> anyhow::Result<Option<ExecutionMassStatus>> {
++        let mut status = self.generate_mass_status(lookback_mins).await?;
++        if let Some(status) = status.as_mut() {
++            status.set_report_window(None, false);
++        }
++        Ok(status)
++    }
++
+     /// Generates mass status for executions.
+     ///
+     /// The default composes the granular report generators using the realtime atomic clock.
+diff --git a/crates/execution/src/client/mod.rs b/crates/execution/src/client/mod.rs
+index 5bd804c772..f78633f35d 100644
+--- a/crates/execution/src/client/mod.rs
++++ b/crates/execution/src/client/mod.rs
+@@ -156,6 +156,17 @@ impl ExecutionClientAdapter {
+         self.client.generate_position_status_reports(cmd).await
+     }
+ 
++    /// Generates a scoped mass status for executions.
++    pub async fn generate_mass_status_for_instruments(
++        &self,
++        lookback_mins: Option<u64>,
++        instruments: &[InstrumentId],
++    ) -> anyhow::Result<Option<ExecutionMassStatus>> {
++        self.client
++            .generate_mass_status_for_instruments(lookback_mins, instruments)
++            .await
++    }
++
+     /// Generates mass status for executions.
+     ///
+     /// # Errors
+diff --git a/crates/execution/src/engine/mod.rs b/crates/execution/src/engine/mod.rs
+index 68916e8b08..8591e369ad 100644
+--- a/crates/execution/src/engine/mod.rs
++++ b/crates/execution/src/engine/mod.rs
+@@ -446,6 +446,21 @@ impl ExecutionEngine {
+         }
+     }
+ 
++    pub async fn generate_mass_status_for_instruments(
++        &mut self,
++        client_id: &ClientId,
++        lookback_mins: Option<u64>,
++        instruments: &[InstrumentId],
++    ) -> anyhow::Result<Option<ExecutionMassStatus>> {
++        if let Some(client) = self.get_client_adapter_mut(client_id) {
++            client
++                .generate_mass_status_for_instruments(lookback_mins, instruments)
++                .await
++        } else {
++            anyhow::bail!("Client {client_id} not found")
++        }
++    }
++
+     /// Registers an external order with the execution client for tracking.
+     ///
+     /// This is called after reconciliation creates an external order, allowing the
+diff --git a/crates/live/src/execution/client.rs b/crates/live/src/execution/client.rs
+index ebbd3243a1..ef39c208d2 100644
+--- a/crates/live/src/execution/client.rs
++++ b/crates/live/src/execution/client.rs
+@@ -336,6 +336,21 @@ impl ExecutionClient for LiveExecutionClient {
+             .await
+     }
+ 
++    #[expect(
++        clippy::await_holding_refcell_ref,
++        reason = "scoped report generation uses the existing shared adapter"
++    )]
++    async fn generate_mass_status_for_instruments(
++        &self,
++        lookback_mins: Option<u64>,
++        instruments: &[InstrumentId],
++    ) -> anyhow::Result<Option<ExecutionMassStatus>> {
++        self.client
++            .borrow()
++            .generate_mass_status_for_instruments(lookback_mins, instruments)
++            .await
++    }
++
+     fn register_external_order(
+         &self,
+         client_order_id: ClientOrderId,
+diff --git a/crates/live/src/execution/manager.rs b/crates/live/src/execution/manager.rs
+index d49881ebee..0f76f92c68 100644
+--- a/crates/live/src/execution/manager.rs
++++ b/crates/live/src/execution/manager.rs
+@@ -595,6 +595,13 @@ impl ExecutionManager {
+         })
+     }
+ 
++    /// Returns the configured startup reconciliation instrument scope.
++    #[cfg(feature = "node")]
++    #[must_use]
++    pub(crate) fn reconciliation_instrument_ids(&self) -> &IndexSet<InstrumentId> {
++        &self.config.reconciliation_instrument_ids
++    }
++
+     pub(crate) fn set_position_reconciliation_tolerance(
+         &mut self,
+         account_id: AccountId,
+diff --git a/crates/live/src/node/mod.rs b/crates/live/src/node/mod.rs
+index 6052143828..80a61f36bd 100644
+--- a/crates/live/src/node/mod.rs
++++ b/crates/live/src/node/mod.rs
+@@ -838,15 +838,54 @@ impl LiveNode {
+                 color = LogColor::Blue
+             );
+ 
++            let requested_at_ns = self.kernel.clock.borrow().timestamp_ns().as_u64();
++            let expected_instruments: Vec<InstrumentId> = self
++                .exec_manager
++                .reconciliation_instrument_ids()
++                .iter()
++                .copied()
++                .collect();
++            self.handle.set_reconciliation_receipt(
++                client_id.to_string(),
++                serde_json::json!({
++                    "attempted": true,
++                    "received": false,
++                    "reports_complete": false,
++                    "report_id": null,
++                    "requested_at_ns": requested_at_ns,
++                    "received_at_ns": null,
++                    "requested_symbol_scope": expected_instruments.clone(),
++                    "expected_instruments": expected_instruments.clone(),
++                    "coverage_complete": false,
++                    "remote_open_orders_count": null,
++                    "remote_order_reports_count": null,
++                    "remote_fill_reports_count": null,
++                    "remote_nonzero_positions": {},
++                    "error": "mass status not received"
++                }),
++            );
+             let mass_status_result = dst::time::timeout(remaining, async {
+                 self.kernel
+                     .exec_engine
+                     .borrow_mut()
+-                    .generate_mass_status(&client_id, lookback_mins)
++                    .generate_mass_status(
++                        &client_id,
++                        lookback_mins,
++                    )
+                     .await
+             })
+             .await
+             .map_err(|_| {
++                self.handle.set_reconciliation_receipt(
++                    client_id.to_string(),
++                    state::reconciliation_receipt(
++                        &expected_instruments,
++                        requested_at_ns,
++                        0,
++                        None,
++                        Some(("TIMEOUT", "startup reconciliation request timed out".to_string())),
++                    ),
++                );
+                 anyhow::anyhow!(
+                     "Startup reconciliation timeout reached while requesting mass status from {client_id}"
+                 )
+@@ -854,6 +893,34 @@ impl LiveNode {
+ 
+             match mass_status_result {
+                 Ok(Some(mass_status)) => {
++                    let order_reports = mass_status.order_reports();
++                    let position_reports = mass_status.position_reports();
++                    let mut nonzero_positions = serde_json::Map::new();
++                    for (instrument_id, reports) in &position_reports {
++                        let values: Vec<String> = reports
++                            .iter()
++                            .filter(|report| !report.signed_decimal_qty.is_zero())
++                            .map(|report| report.signed_decimal_qty.to_string())
++                            .collect();
++                        if !values.is_empty() {
++                            nonzero_positions
++                                .insert(instrument_id.to_string(), serde_json::json!(values));
++                        }
++                    }
++                    let _open_orders = order_reports
++                        .values()
++                        .filter(|report| report.order_status.is_open())
++                        .count();
++                    self.handle.set_reconciliation_receipt(
++                        client_id.to_string(),
++                        state::reconciliation_receipt(
++                            &expected_instruments,
++                            requested_at_ns,
++                            self.kernel.clock.borrow().timestamp_ns().as_u64(),
++                            Some(&mass_status),
++                            None,
++                        ),
++                    );
+                     log_info!(
+                         "Reconciling ExecutionMassStatus for {}",
+                         client_id,
+@@ -912,12 +979,32 @@ impl LiveNode {
+                     }
+                 }
+                 Ok(None) => {
++                    self.handle.set_reconciliation_receipt(
++                        client_id.to_string(),
++                        state::reconciliation_receipt(
++                            &expected_instruments,
++                            requested_at_ns,
++                            0,
++                            None,
++                            Some(("UNKNOWN", "mass status unavailable".to_string())),
++                        ),
++                    );
+                     log::warn!(
+                         "No mass status available from {client_id} \
+                          (likely adapter error when generating reports)"
+                     );
+                 }
+                 Err(e) => {
++                    self.handle.set_reconciliation_receipt(
++                        client_id.to_string(),
++                        state::reconciliation_receipt(
++                            &expected_instruments,
++                            requested_at_ns,
++                            0,
++                            None,
++                            Some(("ERROR", e.to_string())),
++                        ),
++                    );
+                     return Err(e).context(format!("Failed to get mass status from {client_id}"));
+                 }
+             }
+@@ -930,6 +1017,8 @@ impl LiveNode {
+             .borrow_mut()
+             .initialize_wallet_orders()?;
+ 
++        self.perform_entry_preflight().await;
++
+         let elapsed_secs = start.elapsed().as_secs_f64();
+         log_info!(
+             "Startup reconciliation completed in {:.2}s",
+@@ -2292,8 +2381,145 @@ impl LiveNode {
+         self.handle.set_shutting_down();
+     }
+ 
++    async fn perform_entry_preflight(&mut self) {
++        if !self.config.exec_engine.reconciliation {
++            return;
++        }
++        let expected_instruments: Vec<InstrumentId> = self
++            .exec_manager
++            .reconciliation_instrument_ids()
++            .iter()
++            .copied()
++            .collect();
++        let lookback_mins = self
++            .config
++            .exec_engine
++            .reconciliation_lookback_mins
++            .map(u64::from);
++        let timeout = self.config.timeout_reconciliation;
++        let client_ids = self.kernel.exec_engine.borrow().client_ids();
++        for client_id in client_ids {
++            let requested_at_ns = self.kernel.clock.borrow().timestamp_ns().as_u64();
++            let result = dst::time::timeout(timeout, async {
++                self.kernel
++                    .exec_engine
++                    .borrow_mut()
++                    .generate_mass_status_for_instruments(
++                        &client_id,
++                        lookback_mins,
++                        &expected_instruments,
++                    )
++                    .await
++            })
++            .await;
++            let mut receipt = match result {
++                Ok(Ok(Some(mass_status))) => state::terminal_reconciliation_receipt(
++                    &expected_instruments,
++                    requested_at_ns,
++                    self.kernel.clock.borrow().timestamp_ns().as_u64(),
++                    Some(&mass_status),
++                    None,
++                ),
++                Ok(Ok(None)) => state::terminal_reconciliation_receipt(
++                    &expected_instruments,
++                    requested_at_ns,
++                    0,
++                    None,
++                    Some(("MISSING", "mass status unavailable".to_string())),
++                ),
++                Ok(Err(error)) => state::terminal_reconciliation_receipt(
++                    &expected_instruments,
++                    requested_at_ns,
++                    0,
++                    None,
++                    Some(("ERROR", error.to_string())),
++                ),
++                Err(_) => state::terminal_reconciliation_receipt(
++                    &expected_instruments,
++                    requested_at_ns,
++                    0,
++                    None,
++                    Some(("TIMEOUT", "entry preflight request timed out".to_string())),
++                ),
++            };
++            receipt["phase"] = serde_json::json!("PRE_ENTRY");
++            self.handle
++                .set_entry_preflight_receipt(client_id.to_string(), receipt);
++        }
++    }
++
++    async fn perform_terminal_reconciliation(&mut self) {
++        if !self.config.exec_engine.reconciliation {
++            return;
++        }
++        let expected_instruments: Vec<InstrumentId> = self
++            .exec_manager
++            .reconciliation_instrument_ids()
++            .iter()
++            .copied()
++            .collect();
++        let lookback_mins = self
++            .config
++            .exec_engine
++            .reconciliation_lookback_mins
++            .map(u64::from);
++        let timeout = self.config.timeout_reconciliation;
++        let client_ids = self.kernel.exec_engine.borrow().client_ids();
++        for client_id in client_ids {
++            let requested_at_ns = self.kernel.clock.borrow().timestamp_ns().as_u64();
++            let result = dst::time::timeout(timeout, async {
++                self.kernel
++                    .exec_engine
++                    .borrow_mut()
++                    .generate_mass_status_for_instruments(
++                        &client_id,
++                        lookback_mins,
++                        &expected_instruments,
++                    )
++                    .await
++            })
++            .await;
++            let receipt = match result {
++                Ok(Ok(Some(mass_status))) => state::terminal_reconciliation_receipt(
++                    &expected_instruments,
++                    requested_at_ns,
++                    self.kernel.clock.borrow().timestamp_ns().as_u64(),
++                    Some(&mass_status),
++                    None,
++                ),
++                Ok(Ok(None)) => state::terminal_reconciliation_receipt(
++                    &expected_instruments,
++                    requested_at_ns,
++                    0,
++                    None,
++                    Some(("MISSING", "mass status unavailable".to_string())),
++                ),
++                Ok(Err(error)) => state::terminal_reconciliation_receipt(
++                    &expected_instruments,
++                    requested_at_ns,
++                    0,
++                    None,
++                    Some(("ERROR", error.to_string())),
++                ),
++                Err(_) => state::terminal_reconciliation_receipt(
++                    &expected_instruments,
++                    requested_at_ns,
++                    0,
++                    None,
++                    Some((
++                        "TIMEOUT",
++                        "terminal reconciliation request timed out".to_string(),
++                    )),
++                ),
++            };
++            self.handle
++                .set_reconciliation_receipt(client_id.to_string(), receipt);
++        }
++    }
++
+     async fn finalize_stop(&mut self) -> anyhow::Result<()> {
+         self.close_external_ingress();
++        self.perform_terminal_reconciliation().await;
+ 
+         let timeout = self.config.timeout_disconnection;
+         let deadline = dst::time::Instant::now() + timeout;
+@@ -3984,7 +4210,7 @@ mod tests {
+         },
+         instruments::{Instrument, InstrumentAny, stubs::crypto_perpetual_ethusdt},
+         orders::{OrderTestBuilder, stubs::TestOrderEventStubs},
+-        reports::FillReport,
++        reports::{ExecutionMassStatus, FillReport},
+         types::{AccountBalance, Currency, MarginBalance, Money, Price, Quantity},
+     };
+     use nautilus_system::{KernelEventStore, RegisteredComponents, event_store::EventStoreConfig};
+@@ -4085,6 +4311,530 @@ mod tests {
+         }
+     }
+ 
++    #[derive(Clone, Copy, Debug)]
++    enum TerminalReportOutcome {
++        Complete,
++        Partial,
++        Error,
++        Timeout,
++        Missing,
++    }
++
++    #[derive(Debug)]
++    struct TerminalReportClient {
++        outcome: TerminalReportOutcome,
++        connected: Cell<bool>,
++        calls: Rc<RefCell<Vec<(Option<u64>, Vec<InstrumentId>)>>>,
++        events: Rc<RefCell<Vec<&'static str>>>,
++        disconnect_receipts: Rc<RefCell<Vec<serde_json::Value>>>,
++        handle: LiveNodeHandle,
++        mass_status: ExecutionMassStatus,
++    }
++
++    #[async_trait::async_trait(?Send)]
++    impl ExecutionClient for TerminalReportClient {
++        fn is_connected(&self) -> bool {
++            self.connected.get()
++        }
++
++        fn client_id(&self) -> ClientId {
++            ClientId::from("TERMINAL")
++        }
++
++        fn account_id(&self) -> AccountId {
++            AccountId::from("TERMINAL-001")
++        }
++
++        fn venue(&self) -> Venue {
++            Venue::from("BINANCE")
++        }
++
++        fn oms_type(&self) -> OmsType {
++            OmsType::Netting
++        }
++
++        fn get_account(&self) -> Option<AccountAny> {
++            None
++        }
++
++        fn generate_account_state(
++            &self,
++            _balances: Vec<AccountBalance>,
++            _margins: Vec<MarginBalance>,
++            _reported: bool,
++            _ts_event: UnixNanos,
++            _info: Option<Params>,
++        ) -> anyhow::Result<()> {
++            Ok(())
++        }
++
++        fn start(&mut self) -> anyhow::Result<()> {
++            Ok(())
++        }
++
++        fn stop(&mut self) -> anyhow::Result<()> {
++            Ok(())
++        }
++
++        async fn disconnect(&mut self) -> anyhow::Result<()> {
++            self.events.borrow_mut().push("disconnect");
++            let receipts = self.handle.reconciliation_receipts();
++            self.disconnect_receipts
++                .borrow_mut()
++                .push(receipts.get("TERMINAL").cloned().unwrap_or_default());
++            self.connected.set(false);
++            Ok(())
++        }
++
++        async fn generate_mass_status(
++            &self,
++            _lookback_mins: Option<u64>,
++        ) -> anyhow::Result<Option<ExecutionMassStatus>> {
++            panic!("terminal caller must use the scoped engine/wrapper/trait path")
++        }
++
++        async fn generate_mass_status_for_instruments(
++            &self,
++            lookback_mins: Option<u64>,
++            instruments: &[InstrumentId],
++        ) -> anyhow::Result<Option<ExecutionMassStatus>> {
++            assert!(
++                self.connected.get(),
++                "terminal request must precede disconnect"
++            );
++            self.calls
++                .borrow_mut()
++                .push((lookback_mins, instruments.to_vec()));
++            self.events.borrow_mut().push("request");
++            assert_eq!(
++                self.handle.reconciliation_receipts()["TERMINAL"]["phase"],
++                "STARTUP"
++            );
++
++            // Force an actual suspension before the caller can publish the terminal receipt
++            tokio::task::yield_now().await;
++            assert_eq!(
++                self.handle.reconciliation_receipts()["TERMINAL"]["phase"],
++                "STARTUP"
++            );
++            if matches!(self.outcome, TerminalReportOutcome::Timeout) {
++                return std::future::pending().await;
++            }
++            self.events.borrow_mut().push("response");
++            match self.outcome {
++                TerminalReportOutcome::Error => anyhow::bail!("terminal reports unavailable"),
++                TerminalReportOutcome::Missing => Ok(None),
++                TerminalReportOutcome::Complete | TerminalReportOutcome::Partial => {
++                    Ok(Some(self.mass_status.clone()))
++                }
++                TerminalReportOutcome::Timeout => unreachable!(),
++            }
++        }
++    }
++
++    // Source-level caller regression using the real NT Node owner and registered client,
++    // this is local deterministic evidence, venue/runtime artifact proof is a separate gate.
++    #[rstest]
++    #[case::complete(TerminalReportOutcome::Complete, "COMPLETE")]
++    #[case::partial(TerminalReportOutcome::Partial, "PARTIAL")]
++    #[case::error(TerminalReportOutcome::Error, "ERROR")]
++    #[case::timeout(TerminalReportOutcome::Timeout, "TIMEOUT")]
++    #[case::missing(TerminalReportOutcome::Missing, "MISSING")]
++    #[tokio::test(flavor = "current_thread")]
++    async fn test_native_terminal_caller_scoped_receipt_before_disconnect(
++        #[case] outcome: TerminalReportOutcome,
++        #[case] expected_status: &str,
++    ) {
++        use nautilus_model::reports::PositionStatusReport;
++
++        let instruments = vec![
++            InstrumentId::from("BTCUSDT-PERP.BINANCE"),
++            InstrumentId::from("ETHUSDT-PERP.BINANCE"),
++        ];
++        let config = LiveNodeConfig {
++            trader_id: TraderId::from("TERMINAL-CALLER-001"),
++            exec_engine: crate::config::LiveExecutionEngineConfig {
++                reconciliation: true,
++                reconciliation_instrument_ids: Some(
++                    instruments.iter().map(ToString::to_string).collect(),
++                ),
++                reconciliation_lookback_mins: Some(7),
++                ..Default::default()
++            },
++            timeout_reconciliation: Duration::from_millis(50),
++            timeout_disconnection: Duration::from_secs(1),
++            delay_post_stop: Duration::ZERO,
++            ..Default::default()
++        };
++        let mut node = LiveNode::build("TerminalCallerNode".to_string(), Some(config)).unwrap();
++        let handle = node.handle();
++        handle.set_reconciliation_receipt(
++            "TERMINAL".to_string(),
++            serde_json::json!({"phase": "STARTUP", "status": "OLD"}),
++        );
++        let calls = Rc::new(RefCell::new(Vec::new()));
++        let events = Rc::new(RefCell::new(Vec::new()));
++        let disconnect_receipts = Rc::new(RefCell::new(Vec::new()));
++        let account_id = AccountId::from("TERMINAL-001");
++        let mut mass_status = ExecutionMassStatus::new(
++            ClientId::from("TERMINAL"),
++            account_id,
++            Venue::from("BINANCE"),
++            UnixNanos::from(123),
++            None,
++        );
++        let mut orders = Vec::new();
++        let mut positions = Vec::new();
++        for (index, instrument_id) in instruments.iter().enumerate() {
++            orders.push(OrderStatusReport::new(
++                account_id,
++                *instrument_id,
++                Some(ClientOrderId::from(if index == 0 {
++                    "ENTRY-BTC"
++                } else {
++                    "ENTRY-ETH"
++                })),
++                VenueOrderId::from(if index == 0 { "VENUE-BTC" } else { "VENUE-ETH" }),
++                OrderSide::Buy.into(),
++                OrderType::Limit,
++                TimeInForce::Gtc,
++                OrderStatus::Canceled,
++                Quantity::from("2.000"),
++                Quantity::from("0.000"),
++                UnixNanos::from(101),
++                UnixNanos::from(102),
++                UnixNanos::from(103),
++                None,
++            ));
++            positions.push(PositionStatusReport::new(
++                account_id,
++                *instrument_id,
++                if index == 0 {
++                    PositionSide::Flat
++                } else {
++                    PositionSide::Long
++                },
++                Quantity::from(if index == 0 { "0.000" } else { "1.250" }),
++                UnixNanos::from(104),
++                UnixNanos::from(105),
++                None,
++                None,
++                None,
++            ));
++        }
++        mass_status.add_order_reports(orders.clone());
++        mass_status.add_position_reports(positions.clone());
++        if matches!(outcome, TerminalReportOutcome::Partial) {
++            mass_status.set_query_coverage(vec![instruments[0]]);
++            mass_status.set_query_failure(
++                instruments[1],
++                "ETH report endpoint unavailable".to_string(),
++            );
++        } else {
++            mass_status.set_query_coverage(instruments.clone());
++        }
++        node.kernel
++            .exec_engine
++            .borrow_mut()
++            .register_client(Box::new(
++                crate::execution::client::LiveExecutionClient::new(Box::new(
++                    TerminalReportClient {
++                        outcome,
++                        connected: Cell::new(true),
++                        calls: Rc::clone(&calls),
++                        events: Rc::clone(&events),
++                        disconnect_receipts: Rc::clone(&disconnect_receipts),
++                        handle: handle.clone(),
++                        mass_status,
++                    },
++                )),
++            ))
++            .unwrap();
++
++        node.finalize_stop().await.unwrap();
++
++        assert_eq!(*calls.borrow(), vec![(Some(7), instruments.clone())]);
++        let expected_events = if matches!(outcome, TerminalReportOutcome::Timeout) {
++            vec!["request", "disconnect"]
++        } else {
++            vec!["request", "response", "disconnect"]
++        };
++        assert_eq!(*events.borrow(), expected_events);
++        let receipt = handle.reconciliation_receipts()["TERMINAL"].clone();
++        assert_eq!(*disconnect_receipts.borrow(), vec![receipt.clone()]);
++        assert_eq!(receipt["phase"], "TERMINAL");
++        assert_eq!(receipt["status"], expected_status);
++        assert_eq!(
++            receipt["expected_instruments"],
++            serde_json::json!(instruments)
++        );
++        assert!(receipt["requested_at_ns"].as_u64().unwrap() > 0);
++        assert_eq!(receipt["clean"], false);
++        assert_eq!(handle.state(), NodeState::Stopped);
++        match outcome {
++            TerminalReportOutcome::Complete | TerminalReportOutcome::Partial => {
++                assert_eq!(receipt["received"], true);
++                assert!(
++                    receipt["received_at_ns"].as_u64().unwrap()
++                        >= receipt["requested_at_ns"].as_u64().unwrap()
++                );
++                for (index, instrument_id) in instruments.iter().enumerate() {
++                    let raw = &receipt["per_instrument"][instrument_id.to_string()];
++                    assert_eq!(
++                        raw["order_reports"],
++                        serde_json::json!([orders[index].clone()])
++                    );
++                    assert_eq!(
++                        raw["position_reports"],
++                        serde_json::json!([positions[index].clone()])
++                    );
++                }
++                if matches!(outcome, TerminalReportOutcome::Complete) {
++                    assert_eq!(receipt["coverage_complete"], true);
++                    assert_eq!(receipt["reports_complete"], true);
++                    assert_eq!(
++                        receipt["queried_instruments"],
++                        serde_json::json!(instruments)
++                    );
++                    assert_eq!(receipt["missing_instruments"], serde_json::json!([]));
++                } else {
++                    assert_eq!(receipt["coverage_complete"], false);
++                    assert_eq!(receipt["reports_complete"], false);
++                    assert_eq!(
++                        receipt["missing_instruments"],
++                        serde_json::json!([instruments[1]])
++                    );
++                    assert_eq!(
++                        receipt["per_instrument"][instruments[1].to_string()]["query_error"],
++                        "ETH report endpoint unavailable"
++                    );
++                }
++            }
++            TerminalReportOutcome::Error
++            | TerminalReportOutcome::Timeout
++            | TerminalReportOutcome::Missing => {
++                assert_eq!(receipt["received"], false);
++                assert_eq!(receipt["received_at_ns"], serde_json::Value::Null);
++                assert_eq!(receipt["reports_complete"], false);
++                assert_eq!(receipt["coverage_complete"], false);
++                assert_eq!(
++                    receipt["missing_instruments"],
++                    serde_json::json!(instruments)
++                );
++                let expected_error = match outcome {
++                    TerminalReportOutcome::Error => "terminal reports unavailable",
++                    TerminalReportOutcome::Timeout => "terminal reconciliation request timed out",
++                    TerminalReportOutcome::Missing => "mass status unavailable",
++                    _ => unreachable!(),
++                };
++                assert_eq!(receipt["error"], expected_error);
++            }
++        }
++        node.dispose();
++    }
++    #[rstest]
++    #[case::complete(TerminalReportOutcome::Complete, "COMPLETE")]
++    #[case::partial(TerminalReportOutcome::Partial, "PARTIAL")]
++    #[case::error(TerminalReportOutcome::Error, "ERROR")]
++    #[case::timeout(TerminalReportOutcome::Timeout, "TIMEOUT")]
++    #[case::missing(TerminalReportOutcome::Missing, "MISSING")]
++    #[tokio::test(flavor = "current_thread")]
++    async fn test_native_entry_preflight_scoped_receipt_before_trader_start(
++        #[case] outcome: TerminalReportOutcome,
++        #[case] expected_status: &str,
++    ) {
++        use nautilus_model::reports::PositionStatusReport;
++
++        let instruments = vec![
++            InstrumentId::from("BTCUSDT-PERP.BINANCE"),
++            InstrumentId::from("ETHUSDT-PERP.BINANCE"),
++        ];
++        let config = LiveNodeConfig {
++            trader_id: TraderId::from("TERMINAL-CALLER-001"),
++            exec_engine: crate::config::LiveExecutionEngineConfig {
++                reconciliation: true,
++                reconciliation_instrument_ids: Some(
++                    instruments.iter().map(ToString::to_string).collect(),
++                ),
++                reconciliation_lookback_mins: Some(7),
++                ..Default::default()
++            },
++            timeout_reconciliation: Duration::from_millis(50),
++            timeout_disconnection: Duration::from_secs(1),
++            delay_post_stop: Duration::ZERO,
++            ..Default::default()
++        };
++        let mut node = LiveNode::build("TerminalCallerNode".to_string(), Some(config)).unwrap();
++        let handle = node.handle();
++        handle.set_reconciliation_receipt(
++            "TERMINAL".to_string(),
++            serde_json::json!({"phase": "STARTUP", "status": "OLD"}),
++        );
++        let calls = Rc::new(RefCell::new(Vec::new()));
++        let events = Rc::new(RefCell::new(Vec::new()));
++        let disconnect_receipts = Rc::new(RefCell::new(Vec::new()));
++        let account_id = AccountId::from("TERMINAL-001");
++        let mut mass_status = ExecutionMassStatus::new(
++            ClientId::from("TERMINAL"),
++            account_id,
++            Venue::from("BINANCE"),
++            UnixNanos::from(123),
++            None,
++        );
++        let mut orders = Vec::new();
++        let mut positions = Vec::new();
++        for (index, instrument_id) in instruments.iter().enumerate() {
++            orders.push(OrderStatusReport::new(
++                account_id,
++                *instrument_id,
++                Some(ClientOrderId::from(if index == 0 {
++                    "ENTRY-BTC"
++                } else {
++                    "ENTRY-ETH"
++                })),
++                VenueOrderId::from(if index == 0 { "VENUE-BTC" } else { "VENUE-ETH" }),
++                OrderSide::Buy.into(),
++                OrderType::Limit,
++                TimeInForce::Gtc,
++                OrderStatus::Canceled,
++                Quantity::from("2.000"),
++                Quantity::from("0.000"),
++                UnixNanos::from(101),
++                UnixNanos::from(102),
++                UnixNanos::from(103),
++                None,
++            ));
++            positions.push(PositionStatusReport::new(
++                account_id,
++                *instrument_id,
++                if index == 0 {
++                    PositionSide::Flat
++                } else {
++                    PositionSide::Long
++                },
++                Quantity::from(if index == 0 { "0.000" } else { "1.250" }),
++                UnixNanos::from(104),
++                UnixNanos::from(105),
++                None,
++                None,
++                None,
++            ));
++        }
++        mass_status.add_order_reports(orders.clone());
++        mass_status.add_position_reports(positions.clone());
++        if matches!(outcome, TerminalReportOutcome::Partial) {
++            mass_status.set_query_coverage(vec![instruments[0]]);
++            mass_status.set_query_failure(
++                instruments[1],
++                "ETH report endpoint unavailable".to_string(),
++            );
++        } else {
++            mass_status.set_query_coverage(instruments.clone());
++        }
++        node.kernel
++            .exec_engine
++            .borrow_mut()
++            .register_client(Box::new(
++                crate::execution::client::LiveExecutionClient::new(Box::new(
++                    TerminalReportClient {
++                        outcome,
++                        connected: Cell::new(true),
++                        calls: Rc::clone(&calls),
++                        events: Rc::clone(&events),
++                        disconnect_receipts: Rc::clone(&disconnect_receipts),
++                        handle: handle.clone(),
++                        mass_status,
++                    },
++                )),
++            ))
++            .unwrap();
++
++        node.perform_entry_preflight().await;
++
++        assert_eq!(*calls.borrow(), vec![(Some(7), instruments.clone())]);
++        let expected_events = if matches!(outcome, TerminalReportOutcome::Timeout) {
++            vec!["request"]
++        } else {
++            vec!["request", "response"]
++        };
++        assert_eq!(*events.borrow(), expected_events);
++        let receipt = handle.entry_preflight_receipts()["TERMINAL"].clone();
++        assert!(disconnect_receipts.borrow().is_empty());
++        assert_eq!(
++            handle.reconciliation_receipts()["TERMINAL"]["phase"],
++            "STARTUP"
++        );
++        assert_eq!(receipt["phase"], "PRE_ENTRY");
++        assert_eq!(receipt["status"], expected_status);
++        assert_eq!(
++            receipt["expected_instruments"],
++            serde_json::json!(instruments)
++        );
++        assert!(receipt["requested_at_ns"].as_u64().unwrap() > 0);
++        assert_eq!(receipt["clean"], false);
++        assert_eq!(handle.state(), NodeState::Idle);
++        match outcome {
++            TerminalReportOutcome::Complete | TerminalReportOutcome::Partial => {
++                assert_eq!(receipt["received"], true);
++                assert!(
++                    receipt["received_at_ns"].as_u64().unwrap()
++                        >= receipt["requested_at_ns"].as_u64().unwrap()
++                );
++                for (index, instrument_id) in instruments.iter().enumerate() {
++                    let raw = &receipt["per_instrument"][instrument_id.to_string()];
++                    assert_eq!(
++                        raw["order_reports"],
++                        serde_json::json!([orders[index].clone()])
++                    );
++                    assert_eq!(
++                        raw["position_reports"],
++                        serde_json::json!([positions[index].clone()])
++                    );
++                }
++                if matches!(outcome, TerminalReportOutcome::Complete) {
++                    assert_eq!(receipt["coverage_complete"], true);
++                    assert_eq!(receipt["reports_complete"], true);
++                    assert_eq!(
++                        receipt["queried_instruments"],
++                        serde_json::json!(instruments)
++                    );
++                    assert_eq!(receipt["missing_instruments"], serde_json::json!([]));
++                } else {
++                    assert_eq!(receipt["coverage_complete"], false);
++                    assert_eq!(receipt["reports_complete"], false);
++                    assert_eq!(
++                        receipt["missing_instruments"],
++                        serde_json::json!([instruments[1]])
++                    );
++                    assert_eq!(
++                        receipt["per_instrument"][instruments[1].to_string()]["query_error"],
++                        "ETH report endpoint unavailable"
++                    );
++                }
++            }
++            TerminalReportOutcome::Error
++            | TerminalReportOutcome::Timeout
++            | TerminalReportOutcome::Missing => {
++                assert_eq!(receipt["received"], false);
++                assert_eq!(receipt["received_at_ns"], serde_json::Value::Null);
++                assert_eq!(receipt["reports_complete"], false);
++                assert_eq!(receipt["coverage_complete"], false);
++                assert_eq!(
++                    receipt["missing_instruments"],
++                    serde_json::json!(instruments)
++                );
++                let expected_error = match outcome {
++                    TerminalReportOutcome::Error => "terminal reports unavailable",
++                    TerminalReportOutcome::Timeout => "entry preflight request timed out",
++                    TerminalReportOutcome::Missing => "mass status unavailable",
++                    _ => unreachable!(),
++                };
++                assert_eq!(receipt["error"], expected_error);
++            }
++        }
++        node.dispose();
++    }
++
+     #[derive(Debug)]
+     struct StartupSocketActor {
+         core: DataActorCore,
+diff --git a/crates/live/src/node/state.rs b/crates/live/src/node/state.rs
+index 11bb3e56e6..df14beb50b 100644
+--- a/crates/live/src/node/state.rs
++++ b/crates/live/src/node/state.rs
+@@ -13,12 +13,19 @@
+ //  limitations under the License.
+ // -------------------------------------------------------------------------------------------------
+ 
+-use std::sync::{
+-    Arc,
+-    atomic::{AtomicU8, Ordering},
++use std::{
++    collections::HashMap,
++    sync::{
++        Arc,
++        atomic::{AtomicU8, Ordering},
++    },
+ };
+ 
++use parking_lot::Mutex;
++use serde_json::Value;
++
+ use super::metrics::{RunnerMetrics, RunnerMetricsSnapshot};
++use nautilus_model::{identifiers::InstrumentId, reports::ExecutionMassStatus};
+ 
+ const STOP_REQUESTED: u8 = 1 << 7;
+ const STATE_MASK: u8 = !STOP_REQUESTED;
+@@ -117,6 +124,8 @@ pub(super) enum RunningTransition {
+ pub struct LiveNodeHandle {
+     control: Arc<AtomicU8>,
+     pub(crate) metrics: Arc<RunnerMetrics>,
++    pub(crate) reconciliation_receipts: Arc<Mutex<HashMap<String, Value>>>,
++    entry_preflight_receipts: Arc<Mutex<HashMap<String, Value>>>,
+ }
+ 
+ impl Default for LiveNodeHandle {
+@@ -132,6 +141,8 @@ impl LiveNodeHandle {
+         Self {
+             control: Arc::new(AtomicU8::new(NodeState::Idle.as_u8())),
+             metrics: Arc::new(RunnerMetrics::default()),
++            reconciliation_receipts: Arc::new(Mutex::new(HashMap::new())),
++            entry_preflight_receipts: Arc::new(Mutex::new(HashMap::new())),
+         }
+     }
+ 
+@@ -194,12 +205,426 @@ impl LiveNodeHandle {
+         self.metrics.snapshot()
+     }
+ 
++    /// Records a native reconciliation receipt for read-only host inspection.
++    pub(crate) fn set_reconciliation_receipt(&self, client_id: String, receipt: Value) {
++        self.reconciliation_receipts
++            .lock()
++            .insert(client_id, receipt);
++    }
++
++    /// Returns a snapshot of all native reconciliation receipts.
++    #[must_use]
++    pub fn reconciliation_receipts(&self) -> HashMap<String, Value> {
++        self.reconciliation_receipts.lock().clone()
++    }
++
++    /// Records the scoped snapshot obtained before the trader starts.
++    pub(crate) fn set_entry_preflight_receipt(&self, client_id: String, receipt: Value) {
++        self.entry_preflight_receipts
++            .lock()
++            .insert(client_id, receipt);
++    }
++
++    /// Returns detached pre-entry receipts, retained independently of terminal receipts.
++    #[must_use]
++    pub fn entry_preflight_receipts(&self) -> HashMap<String, Value> {
++        self.entry_preflight_receipts.lock().clone()
++    }
++
+     /// Signals the node to stop.
+     pub fn stop(&self) {
+         self.control.fetch_or(STOP_REQUESTED, Ordering::AcqRel);
+     }
+ }
+ 
++pub(super) fn reconciliation_receipt(
++    expected: &[InstrumentId],
++    requested_at_ns: u64,
++    received_at_ns: u64,
++    mass_status: Option<&ExecutionMassStatus>,
++    terminal_error: Option<(&str, String)>,
++) -> Value {
++    let Some(mass) = mass_status else {
++        return serde_json::json!({
++            "phase": "STARTUP",
++            "status": terminal_error
++                .as_ref()
++                .map_or("UNKNOWN", |(status, _)| *status),
++            "received": false,
++            "reports_complete": false,
++            "coverage_complete": false,
++            "clean": false,
++            "requested_at_ns": requested_at_ns,
++            "received_at_ns": Value::Null,
++            "expected_instruments": expected,
++            "queried_instruments": [],
++            "missing_instruments": expected,
++            "unexpected_instruments": [],
++            "per_instrument": {},
++            "error": terminal_error.map(|(_, error)| error),
++        });
++    };
++    let queried = mass.query_coverage();
++    let failures = mass.query_failures();
++    let expected_set: std::collections::HashSet<_> = expected.iter().copied().collect();
++    let queried_set: std::collections::HashSet<_> = queried.iter().copied().collect();
++    let missing: Vec<_> = expected_set.difference(&queried_set).copied().collect();
++    let mut observed_set = queried_set.clone();
++    let order_reports = mass.order_reports();
++    let position_reports = mass.position_reports();
++    observed_set.extend(order_reports.values().map(|report| report.instrument_id));
++    observed_set.extend(position_reports.keys().copied());
++    let mut unexpected: Vec<_> = observed_set.difference(&expected_set).copied().collect();
++    unexpected.sort_unstable();
++    let mut serialized_instruments = expected.to_vec();
++    serialized_instruments.extend(unexpected.iter().copied());
++    serialized_instruments.sort_unstable();
++    serialized_instruments.dedup();
++    let mut per_instrument = serde_json::Map::new();
++    let mut serialization_error = None;
++    for instrument_id in &serialized_instruments {
++        let mut orders = Vec::new();
++        for report in order_reports
++            .values()
++            .filter(|report| report.instrument_id == *instrument_id)
++        {
++            match serde_json::to_value(report) {
++                Ok(value) => orders.push(value),
++                Err(error) => serialization_error = Some(error.to_string()),
++            }
++        }
++        let mut positions = Vec::new();
++        for report in position_reports.get(instrument_id).into_iter().flatten() {
++            match serde_json::to_value(report) {
++                Ok(value) => positions.push(value),
++                Err(error) => serialization_error = Some(error.to_string()),
++            }
++        }
++        per_instrument.insert(
++            instrument_id.to_string(),
++            serde_json::json!({
++                "order_reports": orders,
++                "position_reports": positions,
++                "query_error": failures.get(instrument_id),
++                "covered": queried_set.contains(instrument_id),
++            }),
++        );
++    }
++    let complete = !expected.is_empty()
++        && expected_set.len() == expected.len()
++        && queried_set.len() == queried.len()
++        && missing.is_empty()
++        && unexpected.is_empty()
++        && failures.is_empty()
++        && order_reports
++            .values()
++            .all(|report| expected_set.contains(&report.instrument_id))
++        && position_reports.keys().all(|id| expected_set.contains(id))
++        && serialization_error.is_none()
++        && received_at_ns >= requested_at_ns
++        && requested_at_ns > 0
++        && mass.reports_complete();
++    let clean = complete
++        && order_reports.is_empty()
++        && position_reports
++            .values()
++            .flatten()
++            .all(|report| report.signed_decimal_qty.is_zero());
++    serde_json::json!({
++        "phase": "STARTUP",
++        "status": if complete { "COMPLETE" } else { "PARTIAL" },
++        "received": true,
++        "reports_complete": mass.reports_complete(),
++        "native_query_source": mass.native_query_source(),
++        "client_id": mass.client_id,
++        "account_id": mass.account_id,
++        "report_id": mass.report_id,
++        "coverage_complete": complete,
++        "clean": clean,
++        "requested_at_ns": requested_at_ns,
++        "received_at_ns": received_at_ns,
++        "expected_instruments": expected,
++        "queried_instruments": queried,
++        "missing_instruments": missing,
++        "unexpected_instruments": unexpected,
++        "per_instrument": per_instrument,
++        "query_failures": failures,
++        "error": serialization_error.map_or(Value::Null, Value::String),
++    })
++}
++
++pub(super) fn terminal_reconciliation_receipt(
++    expected: &[InstrumentId],
++    requested_at_ns: u64,
++    received_at_ns: u64,
++    mass_status: Option<&ExecutionMassStatus>,
++    terminal_error: Option<(&str, String)>,
++) -> Value {
++    let mut receipt = reconciliation_receipt(
++        expected,
++        requested_at_ns,
++        received_at_ns,
++        mass_status,
++        terminal_error.clone(),
++    );
++    if let Some(object) = receipt.as_object_mut() {
++        let clean = object
++            .get("clean")
++            .and_then(Value::as_bool)
++            .unwrap_or(false);
++        object.insert("phase".to_string(), Value::String("TERMINAL".to_string()));
++        object.insert(
++            "clean".to_string(),
++            Value::Bool(clean && terminal_error.is_none()),
++        );
++        if let Some((status, _)) = terminal_error {
++            object.insert("status".to_string(), Value::String(status.to_string()));
++        }
++    }
++    receipt
++}
++
++#[cfg(test)]
++mod tests {
++    use rstest::rstest;
++    use serde_json::{Value, json};
++
++    use super::LiveNodeHandle;
++
++    #[rstest]
++    fn entry_preflight_snapshot_is_detached_and_retained() {
++        let handle = LiveNodeHandle::new();
++        handle.set_entry_preflight_receipt("BINANCE".into(), json!({"phase": "PRE_ENTRY"}));
++        let mut snapshot = handle.entry_preflight_receipts();
++        snapshot.clear();
++        handle.set_reconciliation_receipt("BINANCE".into(), json!({"phase": "TERMINAL"}));
++        assert_eq!(
++            handle.entry_preflight_receipts()["BINANCE"]["phase"],
++            "PRE_ENTRY"
++        );
++    }
++
++    #[rstest]
++    fn receipt_preserves_foreign_reports_and_native_query_provenance() {
++        use nautilus_core::UnixNanos;
++        use nautilus_model::{
++            enums::PositionSide,
++            identifiers::{AccountId, ClientId, InstrumentId, Venue},
++            reports::{ExecutionMassStatus, PositionStatusReport},
++            types::Quantity,
++        };
++        let expected = InstrumentId::from("BTCUSDT-PERP.BINANCE");
++        let foreign = InstrumentId::from("ETHUSDT-PERP.BINANCE");
++        let mut mass = ExecutionMassStatus::new(
++            ClientId::from("BINANCE"),
++            AccountId::from("BINANCE-001"),
++            Venue::from("BINANCE"),
++            UnixNanos::from(1),
++            None,
++        );
++        mass.set_query_coverage(vec![expected]);
++        mass.set_native_query_source("BINANCE_FUTURES_SIGNED_HTTP".to_string());
++        mass.add_position_reports(vec![PositionStatusReport::new(
++            AccountId::from("BINANCE-001"),
++            foreign,
++            PositionSide::Long,
++            Quantity::from("1"),
++            UnixNanos::from(1),
++            UnixNanos::from(1),
++            None,
++            None,
++            None,
++        )]);
++        let receipt = super::reconciliation_receipt(&[expected], 10, 20, Some(&mass), None);
++        assert_eq!(receipt["clean"], false);
++        assert_eq!(receipt["coverage_complete"], false);
++        assert_eq!(
++            receipt["native_query_source"],
++            "BINANCE_FUTURES_SIGNED_HTTP"
++        );
++        assert_eq!(receipt["unexpected_instruments"], json!([foreign]));
++        assert_eq!(
++            receipt["per_instrument"][foreign.to_string()]["position_reports"]
++                .as_array()
++                .unwrap()
++                .len(),
++            1
++        );
++    }
++
++    #[rstest]
++    fn reconciliation_receipt_requires_exact_adapter_coverage_and_receive_time() {
++        use nautilus_core::UnixNanos;
++        use nautilus_model::{
++            identifiers::{AccountId, ClientId, InstrumentId, Venue},
++            reports::ExecutionMassStatus,
++        };
++        let btc = InstrumentId::from("BTCUSDT-PERP.BINANCE");
++        let eth = InstrumentId::from("ETHUSDT-PERP.BINANCE");
++        let mut mass = ExecutionMassStatus::new(
++            ClientId::from("BINANCE"),
++            AccountId::from("BINANCE-001"),
++            Venue::from("BINANCE"),
++            UnixNanos::from(1),
++            None,
++        );
++        let partial = super::reconciliation_receipt(&[btc, eth], 10, 20, Some(&mass), None);
++        assert_eq!(partial["coverage_complete"], false);
++        mass.set_query_coverage(vec![btc, eth]);
++        let complete = super::reconciliation_receipt(&[btc, eth], 10, 20, Some(&mass), None);
++        assert_eq!(complete["coverage_complete"], true);
++        assert_eq!(complete["received_at_ns"], 20);
++        assert_eq!(complete["per_instrument"].as_object().unwrap().len(), 2);
++        assert_eq!(
++            complete["per_instrument"][btc.to_string()]["order_reports"],
++            json!([])
++        );
++        mass.set_query_failure(eth, "conversion failed".to_string());
++        let failed = super::reconciliation_receipt(&[btc, eth], 10, 20, Some(&mass), None);
++        assert_eq!(failed["coverage_complete"], false);
++        assert_eq!(failed["status"], "PARTIAL");
++        let timeout = super::reconciliation_receipt(
++            &[btc, eth],
++            10,
++            20,
++            None,
++            Some(("TIMEOUT", "deadline exceeded".to_string())),
++        );
++        assert_eq!(timeout["status"], "TIMEOUT");
++        assert_eq!(timeout["received_at_ns"], Value::Null);
++    }
++
++    #[rstest]
++    fn reconciliation_receipt_records_phase_and_request_time() {
++        use nautilus_core::UnixNanos;
++        use nautilus_model::{
++            identifiers::{AccountId, ClientId, InstrumentId, Venue},
++            reports::ExecutionMassStatus,
++        };
++
++        let instrument = InstrumentId::from("BTCUSDT-PERP.BINANCE");
++        let mass = ExecutionMassStatus::new(
++            ClientId::from("BINANCE"),
++            AccountId::from("BINANCE-001"),
++            Venue::from("BINANCE"),
++            UnixNanos::from(1),
++            None,
++        );
++        let receipt = super::reconciliation_receipt(&[instrument], 123, 456, Some(&mass), None);
++
++        assert_eq!(receipt["phase"], "STARTUP");
++        assert_eq!(receipt["requested_at_ns"], 123);
++        assert_eq!(receipt["received_at_ns"], 456);
++    }
++
++    #[rstest]
++    fn terminal_receipt_distinguishes_complete_from_clean() {
++        let receipt = super::terminal_reconciliation_receipt(
++            &[nautilus_model::identifiers::InstrumentId::from(
++                "BTCUSDT-PERP.BINANCE",
++            )],
++            123,
++            456,
++            None,
++            Some(("MISSING", "mass status unavailable".to_string())),
++        );
++
++        assert_eq!(receipt["phase"], "TERMINAL");
++        assert_eq!(receipt["requested_at_ns"], 123);
++        assert_eq!(receipt["received_at_ns"], Value::Null);
++        assert_eq!(receipt["reports_complete"], false);
++        assert_eq!(receipt["clean"], false);
++    }
++
++    #[rstest]
++    fn terminal_receipt_fails_closed_on_error() {
++        let receipt = super::terminal_reconciliation_receipt(
++            &[],
++            123,
++            0,
++            None,
++            Some(("TIMEOUT", "disconnect grace expired".to_string())),
++        );
++
++        assert_eq!(receipt["phase"], "TERMINAL");
++        assert_eq!(receipt["reports_complete"], false);
++        assert_eq!(receipt["clean"], false);
++        assert_eq!(receipt["error"], "disconnect grace expired");
++    }
++
++    #[rstest]
++    fn reconciliation_receipt_empty_scope_cannot_prove_clean() {
++        use nautilus_core::UnixNanos;
++        use nautilus_model::{
++            identifiers::{AccountId, ClientId, Venue},
++            reports::ExecutionMassStatus,
++        };
++        let mass = ExecutionMassStatus::new(
++            ClientId::from("BINANCE"),
++            AccountId::from("BINANCE-001"),
++            Venue::from("BINANCE"),
++            UnixNanos::from(1),
++            None,
++        );
++        let receipt = super::terminal_reconciliation_receipt(&[], 10, 20, Some(&mass), None);
++        assert_eq!(receipt["coverage_complete"], false);
++        assert_eq!(receipt["clean"], false);
++    }
++
++    #[rstest]
++    fn terminal_complete_nonzero_position_is_not_clean() {
++        use nautilus_core::UnixNanos;
++        use nautilus_model::{
++            enums::PositionSide,
++            identifiers::{AccountId, ClientId, InstrumentId, Venue},
++            reports::{ExecutionMassStatus, PositionStatusReport},
++            types::Quantity,
++        };
++        let id = InstrumentId::from("BTCUSDT-PERP.BINANCE");
++        let mut mass = ExecutionMassStatus::new(
++            ClientId::from("BINANCE"),
++            AccountId::from("BINANCE-001"),
++            Venue::from("BINANCE"),
++            UnixNanos::from(1),
++            None,
++        );
++        mass.set_query_coverage(vec![id]);
++        mass.add_position_reports(vec![PositionStatusReport::new(
++            AccountId::from("BINANCE-001"),
++            id,
++            PositionSide::Long,
++            Quantity::from("1"),
++            UnixNanos::from(1),
++            UnixNanos::from(1),
++            None,
++            None,
++            None,
++        )]);
++        let receipt = super::terminal_reconciliation_receipt(&[id], 10, 20, Some(&mass), None);
++        assert_eq!(receipt["coverage_complete"], true);
++        assert_eq!(receipt["clean"], false);
++    }
++
++    #[rstest]
++    fn reconciliation_receipts_returns_detached_snapshot() {
++        let handle = LiveNodeHandle::new();
++        handle.set_reconciliation_receipt("BINANCE".to_string(), json!({"received": true}));
++
++        let mut snapshot = handle.reconciliation_receipts();
++        snapshot
++            .get_mut("BINANCE")
++            .unwrap()
++            .as_object_mut()
++            .unwrap()
++            .insert("received".to_string(), json!(false));
++
++        assert_eq!(
++            handle.reconciliation_receipts()["BINANCE"]["received"],
++            json!(true)
++        );
++    }
++}
++
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ pub(super) enum EngineConnectionStatus {
+     Connected,
+diff --git a/crates/live/src/python/node.rs b/crates/live/src/python/node.rs
+index f2172423e6..fbe4c9d3b1 100644
+--- a/crates/live/src/python/node.rs
++++ b/crates/live/src/python/node.rs
+@@ -188,6 +188,26 @@ impl PyLiveNodeHandle {
+         self.inner.is_running()
+     }
+ 
++    /// Returns native reconciliation receipts as a detached read-only mapping.
++    #[pyo3(name = "reconciliation_receipts")]
++    fn py_reconciliation_receipts(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {
++        let value = serde_json::to_string(&self.inner.reconciliation_receipts())
++            .map_err(to_pyruntime_err)?;
++        Ok(PyModule::import(py, "json")?
++            .call_method1("loads", (value,))?
++            .unbind())
++    }
++
++    /// Returns native pre-entry reconciliation receipts as a detached read-only mapping.
++    #[pyo3(name = "entry_preflight_receipts")]
++    fn py_entry_preflight_receipts(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {
++        let value = serde_json::to_string(&self.inner.entry_preflight_receipts())
++            .map_err(to_pyruntime_err)?;
++        Ok(PyModule::import(py, "json")?
++            .call_method1("loads", (value,))?
++            .unbind())
++    }
++
+     /// Returns the node's current lifecycle state.
+     #[getter]
+     #[pyo3(name = "state")]
+diff --git a/crates/model/src/reports/mass_status.rs b/crates/model/src/reports/mass_status.rs
+index e8847b39dd..2e8f22f611 100644
+--- a/crates/model/src/reports/mass_status.rs
++++ b/crates/model/src/reports/mass_status.rs
+@@ -13,7 +13,7 @@
+ //  limitations under the License.
+ // -------------------------------------------------------------------------------------------------
+ 
+-use std::fmt::Display;
++use std::{collections::HashMap, fmt::Display};
+ 
+ use indexmap::IndexMap;
+ use nautilus_core::{UUID4, UnixNanos};
+@@ -59,6 +59,13 @@ pub struct ExecutionMassStatus {
+     fill_reports: IndexMap<VenueOrderId, Vec<FillReport>>,
+     /// The position status reports.
+     position_reports: IndexMap<InstrumentId, Vec<PositionStatusReport>>,
++    #[serde(default)]
++    query_coverage: Vec<InstrumentId>,
++    #[serde(default)]
++    query_failures: HashMap<InstrumentId, String>,
++    /// Native adapter provenance for the completed remote query path.
++    #[serde(default)]
++    native_query_source: Option<String>,
+ }
+ 
+ impl ExecutionMassStatus {
+@@ -82,6 +89,9 @@ impl ExecutionMassStatus {
+             order_reports: IndexMap::new(),
+             fill_reports: IndexMap::new(),
+             position_reports: IndexMap::new(),
++            query_coverage: Vec::new(),
++            query_failures: HashMap::new(),
++            native_query_source: None,
+         }
+     }
+ 
+@@ -103,6 +113,48 @@ impl ExecutionMassStatus {
+         self.position_reports.clone()
+     }
+ 
++    #[must_use]
++    pub fn query_coverage(&self) -> Vec<InstrumentId> {
++        self.query_coverage.clone()
++    }
++
++    #[must_use]
++    pub fn query_failures(&self) -> HashMap<InstrumentId, String> {
++        self.query_failures.clone()
++    }
++
++    /// Records provenance at the native adapter which owns the signed query.
++    pub fn set_native_query_source(&mut self, source: String) {
++        self.native_query_source = Some(source);
++    }
++
++    /// Returns query provenance, or `None` for adapters which cannot prove it.
++    #[must_use]
++    pub fn native_query_source(&self) -> Option<&str> {
++        self.native_query_source.as_deref()
++    }
++
++    pub fn set_query_coverage(&mut self, instruments: Vec<InstrumentId>) {
++        self.query_coverage = instruments;
++    }
++
++    pub fn set_query_failure(&mut self, instrument_id: InstrumentId, error: String) {
++        self.query_failures.insert(instrument_id, error);
++        self.reports_complete = false;
++    }
++
++    /// Returns the report identifier assigned to this mass status.
++    #[must_use]
++    pub const fn report_id(&self) -> UUID4 {
++        self.report_id
++    }
++
++    /// Returns the initialization timestamp for this mass status.
++    #[must_use]
++    pub const fn ts_init(&self) -> UnixNanos {
++        self.ts_init
++    }
++
+     /// Returns the lower timestamp bound applied to historical reports.
+     #[must_use]
+     pub const fn lookback_start(&self) -> Option<UnixNanos> {

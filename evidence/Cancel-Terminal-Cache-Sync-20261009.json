@@ -1,0 +1,344 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "CANCELED_TERMINAL_CACHE_SYNC",
+  "code_revision": "0b0760808fc2272a3b1e22e0270237350809b58d",
+  "runner_exit_code": 1,
+  "environment": "TESTNET_ORDER_ENABLED",
+  "orders_submitted": 1,
+  "execution_client": true,
+  "errors": [
+    "native entry preflight unavailable, stale, incomplete or nonzero",
+    "lifecycle observation remains fail closed"
+  ],
+  "evidence_boundary": "Canonical configured lifecycle terminal aggregation, autonomous shutdown and native signed terminal readback. No profitability or Production claim.",
+  "testnet": "NATIVE_REMOTE_READBACK_CLEAN",
+  "production_readiness": "NOT_READY",
+  "status": "PARTIAL_TESTNET_CANCEL_FIX_VERIFIED_GATE2_BLOCKED",
+  "owner": "NT native ExecutionClient/Cache",
+  "caller": "app/lattice_live.py --run-order-lifecycle --terminate-on-lifecycle-terminal",
+  "acceptance": {
+    "cancel_terminal_sync": true,
+    "slice_verdict": "PASS_TESTNET_CANCEL_TERMINAL_SYNC",
+    "global_e2e_status": "FAIL_CLOSED_TESTNET_ORDER_LIFECYCLE",
+    "global_e2e_pass": false,
+    "order_gate": "CLOSED",
+    "independent_remote_readback": true,
+    "full_suite": "238 passed",
+    "tdd_red": "CANCELED native snapshot versus INITIALIZED detached ctx.entry",
+    "local_post_callback_cancel_count": 0,
+    "focused_suite": "..........                                                               [100%]\n10 passed in 1.21s"
+  },
+  "process": {
+    "pid": 481523,
+    "command": [
+      ".venv-nt-wheel/bin/python",
+      "app/lattice_live.py",
+      "--config",
+      "config/testnet.json",
+      "--run-order-lifecycle",
+      "--terminate-on-lifecycle-terminal"
+    ],
+    "code_revision": "0b0760808fc2272a3b1e22e0270237350809b58d",
+    "started_at_ns": 1791524000142687464,
+    "ended_at_ns": 1791524018455431476,
+    "elapsed_secs": 18.312744355003815,
+    "exit_code": 1,
+    "observation_limit_secs": 180,
+    "external_safety_stop": null,
+    "config_before_sha256": "538f80517ab24522f1696e78f24de8ef474f32766037aa7a879ca8fec46f7c5b",
+    "config_after_sha256": "538f80517ab24522f1696e78f24de8ef474f32766037aa7a879ca8fec46f7c5b"
+  },
+  "runner_autonomous_shutdown": true,
+  "shutdown": {
+    "managed_stop_clean": true,
+    "market_exit_interval_ms": 100,
+    "market_exit_max_attempts": 50,
+    "market_exit_reduce_only": true,
+    "native_market_exit_requested": true,
+    "native_on_stop_observed": true,
+    "node_delay_post_stop_secs": 10,
+    "terminate_on_lifecycle_terminal": true
+  },
+  "per_symbol_summary": {
+    "ETHUSDT": {
+      "entry": {
+        "client_order_id": "O-20261009-053325-001-001-1",
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "16818015866"
+      },
+      "fill": {
+        "client_order_id": "O-20261009-053325-001-001-1",
+        "failure": null,
+        "filled_qty": "0.00",
+        "observation": "NO_FILL",
+        "requested_qty": "0.01",
+        "source": "NT_ENTRY_ORDER",
+        "terminal": true
+      },
+      "flatten": {
+        "client_order_id": null,
+        "failure": null,
+        "filled_qty": null,
+        "leaves_qty": null,
+        "position": {
+          "closed": null,
+          "instrument_id": "ETHUSDT-PERP.BINANCE",
+          "open_positions_count": 0,
+          "position_id": null,
+          "remote_zero_verified": false,
+          "residual_abs_qty": "0",
+          "source": "NT_CACHE_OWNED_POSITIONS",
+          "strategy_id": "LATTICE-ORDER-001"
+        },
+        "reduce_only": null,
+        "requested_qty": null,
+        "source": "NT_FLATTEN_ORDER",
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": null,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "terminal": true,
+      "entry_terminal": true,
+      "terminal_reason": "entry_canceled_no_fill",
+      "reconciliation": {
+        "completion_evidence": "UNAVAILABLE",
+        "failure": null,
+        "inflight_orders_count": 0,
+        "instrument_id": "ETHUSDT-PERP.BINANCE",
+        "local_status": "CLEAN",
+        "open_orders_count": 0,
+        "open_positions_count": 0,
+        "remote_verified": null,
+        "source": "NT_CACHE_RECONCILIATION_OBSERVATION",
+        "strategy_id": "LATTICE-ORDER-001"
+      },
+      "failure": null
+    },
+    "SOLUSDT": {
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "fill": {
+        "client_order_id": null,
+        "failure": "native entry preflight unavailable, stale, incomplete or nonzero",
+        "filled_qty": null,
+        "observation": "NOT_SUBMITTED",
+        "requested_qty": null,
+        "source": "NT_ENTRY_ORDER",
+        "terminal": null
+      },
+      "flatten": {
+        "client_order_id": null,
+        "failure": "native entry preflight unavailable, stale, incomplete or nonzero",
+        "filled_qty": null,
+        "leaves_qty": null,
+        "position": {
+          "closed": null,
+          "instrument_id": "SOLUSDT-PERP.BINANCE",
+          "open_positions_count": 0,
+          "position_id": null,
+          "remote_zero_verified": false,
+          "residual_abs_qty": "0",
+          "source": "NT_CACHE_OWNED_POSITIONS",
+          "strategy_id": "LATTICE-ORDER-001"
+        },
+        "reduce_only": null,
+        "requested_qty": null,
+        "source": "NT_FLATTEN_ORDER",
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": null,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "terminal": true,
+      "entry_terminal": false,
+      "terminal_reason": "preflight_nonzero_state",
+      "reconciliation": {
+        "completion_evidence": "UNAVAILABLE",
+        "failure": "native entry preflight unavailable, stale, incomplete or nonzero",
+        "inflight_orders_count": 0,
+        "instrument_id": "SOLUSDT-PERP.BINANCE",
+        "local_status": "CLEAN",
+        "open_orders_count": 0,
+        "open_positions_count": 0,
+        "remote_verified": null,
+        "source": "NT_CACHE_RECONCILIATION_OBSERVATION",
+        "strategy_id": "LATTICE-ORDER-001"
+      },
+      "failure": "native entry preflight unavailable, stale, incomplete or nonzero"
+    }
+  },
+  "event_counts": {
+    "entry_submit": 1,
+    "nt_order_event_transition": 3,
+    "order_submitted": 1,
+    "order_accepted": 1,
+    "quote_validity_expired": 1,
+    "order_canceled": 1
+  },
+  "router_error_count": 0,
+  "structured_error_count": 2,
+  "raw_error_line_count": 0,
+  "warning_line_count": 0,
+  "stderr_bytes": 219697,
+  "independent_readback": {
+    "pid": 481796,
+    "runner_exit_code": 0,
+    "status": "PASS_TESTNET_ZERO_POSITION_TERMINATION",
+    "native_terminal_readback": {
+      "captured_at_ns": 1791524054712968475,
+      "errors": [],
+      "partial_reasons": [],
+      "per_symbol": {
+        "ETHUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "ETHUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "ETHUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791524054712951128
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791524053700811758,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791524053648296667,
+          "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+          "status": "CLEAN"
+        },
+        "SOLUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "SOLUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "SOLUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791524054712951128
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791524053700811758,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791524053648296667,
+          "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+          "status": "CLEAN"
+        }
+      },
+      "raw_receipts": {
+        "BINANCE": {
+          "account_id": "BINANCE-001",
+          "clean": true,
+          "client_id": "BINANCE",
+          "coverage_complete": true,
+          "error": null,
+          "expected_instruments": [
+            "ETHUSDT-PERP.BINANCE",
+            "SOLUSDT-PERP.BINANCE"
+          ],
+          "missing_instruments": [],
+          "native_query_source": "BINANCE_FUTURES_SIGNED_HTTP",
+          "per_instrument": {
+            "ETHUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "SOLUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            }
+          },
+          "phase": "TERMINAL",
+          "queried_instruments": [
+            "ETHUSDT-PERP.BINANCE",
+            "SOLUSDT-PERP.BINANCE"
+          ],
+          "query_failures": {},
+          "received": true,
+          "received_at_ns": 1791524053700811758,
+          "report_id": "b4ea33c9-0d9b-4552-b18f-8b9cef6ee90b",
+          "reports_complete": true,
+          "requested_at_ns": 1791524053648296667,
+          "status": "COMPLETE",
+          "unexpected_instruments": []
+        }
+      },
+      "remote_zero_verified": true,
+      "requested_after_ns": 1791524042715077113,
+      "status": "PASS_TESTNET_NATIVE_REMOTE_READBACK"
+    }
+  },
+  "limitations": [
+    "SOL PRE_ENTRY existing five-second freshness and account-scope gate remains blocked",
+    "No real fill or flatten exercised; native partial/full snapshots covered locally",
+    "No repeat order; no external stop; global exit 1 preserved"
+  ],
+  "legacy_evidence_sha256": "8b180cb50b53cf525f30f2b21c8a9f81e2bef73d26ec85071368f5e49875a36b",
+  "evidence_revision": "separate subsequent evidence commit; code_revision above is execution revision",
+  "evidence_files": {
+    "runtime/cancel-terminal-fix-20261009/capture_process.py": "aad2d320ec716b9f184aedd282a3db2e120bf0a2c8706a878ee52d46908bce80",
+    "runtime/cancel-terminal-fix-20261009/focused-green-initial.log": "6493f417b1b6baa9af480fe521c4fcd297b6fef9477c88c8b299f15ca5dbcca9",
+    "runtime/cancel-terminal-fix-20261009/focused-green.log": "646198622c900d7da190f436f7bedfe02d30ac04f0a1f79dcfc3f5f7010a9160",
+    "runtime/cancel-terminal-fix-20261009/focused-red.log": "aed65564c79c0c87a47d2e79f0148d018f5964ddc17fcf55b10d5de46c4c2c68",
+    "runtime/cancel-terminal-fix-20261009/full-suite.log": "11ce97f287cac72b34ebe3df02d619aa3c09de467e49b19a9cbb4ee9474c67c0",
+    "runtime/cancel-terminal-fix-20261009/independent-readback.pid": "41a9e452c50bc01344b889301692da33b01c7a35ebdd1476869b255e21e2517d",
+    "runtime/cancel-terminal-fix-20261009/independent-readback.process.json": "e8b70d0413615114f317e2d1987497d6d588582318c0618b6ef72a61e55f93a4",
+    "runtime/cancel-terminal-fix-20261009/independent-readback.receipt.json": "db42931622e1adcd3ae787cd57c4bf51afb2deb942831b75ee36d41012a26990",
+    "runtime/cancel-terminal-fix-20261009/independent-readback.stderr.log": "859a7dc15ea38fb9fa6aae1db5cfbab7790b8a0227d53832d1f1b5bce3272cfd",
+    "runtime/cancel-terminal-fix-20261009/independent-readback.stdout.log": "7659e8803f2bac46580903bbd9346e404c59238d82b8cd017a8dfeff5fdd803f",
+    "runtime/cancel-terminal-fix-20261009/order.pid": "a458bf2ca9e85af105227e54ee2019fe8d587a47582c2b3e47855f7dd8875f1a",
+    "runtime/cancel-terminal-fix-20261009/order.process.json": "7f5332175d0ec75bd979a6f3e84bd529b03de7d03f9469610463143544b979ac",
+    "runtime/cancel-terminal-fix-20261009/order.receipt.json": "00dde7aa1a47d22bed28186ea23a1c6d77742067243d3400132bbe80042078e4",
+    "runtime/cancel-terminal-fix-20261009/order.stderr.log": "c4b84e5044e33199d39323587a50ee0cb8484c1b53dc7dbd3052641aa804ebab",
+    "runtime/cancel-terminal-fix-20261009/order.stdout.log": "d4bca0a29cf9fda7f33499732764582d3464b80c461d2f8784ce4c5d6cca1ce7",
+    "runtime/cancel-terminal-fix-20261009/preflight.pid": "75b3e96f10324bb1b7b101bb2da6b858227603cfad3f93cb7b70163829ed81dc",
+    "runtime/cancel-terminal-fix-20261009/preflight.process.json": "e0be8f8da3a18dd8451c6d13230f01396ecdddcdf5a0dce16f590894e7c05120",
+    "runtime/cancel-terminal-fix-20261009/preflight.receipt.json": "9a72a1763504d210aed1cc01d18c64d825e40132302c0da5778ef4473f0fb4f9",
+    "runtime/cancel-terminal-fix-20261009/preflight.stderr.log": "2253ee64983afc615e5a03f4ecf8a220347bcbffdf430ad3c7e99a2e2d6d87b5",
+    "runtime/cancel-terminal-fix-20261009/preflight.stdout.log": "4f23547b7146c8680791721c78f1a780adf9a384af20fd6e360cf7cd984c76f3",
+    "runtime/cancel-terminal-fix-20261009/raw-order-events.json": "d8df279d6c96ad02fd076680c24562842f0c4fede3ca2e8b08af5f155e45b360"
+  }
+}

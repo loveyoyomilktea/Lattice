@@ -1,0 +1,37 @@
+{
+  "acceptance": {
+    "active_position_required": true,
+    "duplicate_flatten_fail_closed": true,
+    "final_zero_orders_positions_required": true,
+    "market_transition_required": true,
+    "orders_submitted": 0,
+    "reconciliation_clean_required": true,
+    "single_flatten_required": true,
+    "trading_transition_required": true
+  },
+  "caller": "tests/test_canonical_entrypoint.py -> app/lattice_live.py::active_position_reconnect_contract",
+  "canonical_path": "active position -> market stream transition -> trading stream transition -> reconciliation -> single flatten -> zero state",
+  "code_revision": "ed802e51ee038346e8ef9d825cdd04b1ad5be988",
+  "environment": "LOCAL_RECEIPT_ONLY",
+  "errors": [],
+  "evidence_boundary": "Local deterministic contract only. It proves the required active-position reconnect state predicates and duplicate-flatten fail-closed policy. The current canonical Testnet runner exposes flat market-stream reconnect only; active-position/trading-stream wiring is not yet exposed and no Testnet order run was made.",
+  "execution_client": false,
+  "gate": "P6_Local_Active_Position_Trading_Stream_Reconnect_Contract",
+  "local_gates": {
+    "compileall": "PASS",
+    "full_python_suite": "44 passed",
+    "self_containment": "PASS",
+    "targeted_tests": "2 passed"
+  },
+  "next_task": "P6_Canonical_Active_Position_Trading_Stream_Wiring",
+  "order_gate": "CLOSED",
+  "orders_submitted": 0,
+  "owner": "Canonical Lattice reconnect/lifecycle state contract over NT socket/reconciliation events",
+  "production_readiness": "NOT_READY",
+  "project": "Lattice Native Integration",
+  "runner_exit_code": 0,
+  "status": "PASS_LOCAL_CURRENT_REVISION",
+  "testnet": "NOT_RUN",
+  "testnet_blocker": "CURRENT_CANONICAL_RUNNER_ACTIVE_POSITION_AND_TRADING_STREAM_RECONNECT_NOT_WIRED",
+  "trading_enabled": false
+}

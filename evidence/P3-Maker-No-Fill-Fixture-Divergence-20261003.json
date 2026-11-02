@@ -1,0 +1,143 @@
+{
+  "acceptance": {
+    "admission_allowed": true,
+    "admission_attempted": true,
+    "bounded_shutdown": true,
+    "config_validated": true,
+    "cycle_classification": "FILLED_AND_FLAT",
+    "cycle_classification_exit_code": 0,
+    "cycles_completed": 1,
+    "cycles_configured": 1,
+    "entry_filled": true,
+    "entry_filled_qty": "0.0010",
+    "entry_submitted": true,
+    "entry_terminal": true,
+    "expected_outcome": "NO_FILL",
+    "expected_outcome_classification": "PARTIAL_TESTNET_MAKER_NO_FILL_FIXTURE_DIVERGENCE",
+    "expected_outcome_exit_code": 2,
+    "expected_outcome_pass": false,
+    "external_timeout": false,
+    "flat_after_flatten": true,
+    "flatten_filled_qty": "0.0010",
+    "flatten_submitted": true,
+    "fresh_nt_preflight_clean": true,
+    "fresh_nt_reconciliation_clean": true,
+    "hold_after_flatten_completed": false,
+    "hold_after_flatten_secs": 0,
+    "hold_after_flatten_started": false,
+    "independent_remote_readback": true,
+    "independent_remote_readback_open_orders_count": 0,
+    "independent_remote_readback_open_positions_count": 0,
+    "independent_remote_readback_terminal_clean": true,
+    "market_quote_updates": 9,
+    "nt_cache_open_orders_count": 0,
+    "nt_cache_open_positions_count": 0,
+    "nt_cache_terminal_clean": true,
+    "order_event_count": 3,
+    "partial_entry_observed": false,
+    "position_mode_mismatch": false,
+    "runner_autonomous_shutdown": true,
+    "runtime_universe_initialized": true
+  },
+  "caller": "app/lattice_live.py --run-order-lifecycle -> expected_outcome=NO_FILL -> NT order callbacks -> readback",
+  "canonical_path": "config -> RuntimeUniverse -> NT LiveNode/Data/Execution -> Strategy order callbacks -> no-fill classifier -> reconciliation/readback",
+  "code_revision": "ebf99c88858b4b88e2052bb95cc6ce3fabf7b77c",
+  "config_path": "config/testnet.json",
+  "config_restored_after_run": true,
+  "config_restored_trading_enabled": false,
+  "credentials_used": true,
+  "environment": "TESTNET_ORDER_ENABLED",
+  "errors": [],
+  "events": [
+    {
+      "event": "entry_submit",
+      "post_only": true,
+      "price": "84537.20",
+      "quantity": "0.001",
+      "reduce_only": false,
+      "side": "BUY"
+    },
+    {
+      "client_order_id": "O-20261003-042348-001-001-1",
+      "event": "order_submitted"
+    },
+    {
+      "client_order_id": "O-20261003-042348-001-001-1",
+      "event": "order_accepted"
+    },
+    {
+      "client_order_id": "O-20261003-042348-001-001-1",
+      "event": "entry_fill",
+      "price": "84537.20",
+      "quantity": "0.0010"
+    },
+    {
+      "event": "flatten_submit",
+      "position_id": "BTCUSDT-PERP.BINANCE-LONG",
+      "quantity": "0.0010",
+      "reduce_only": true,
+      "side": "SELL"
+    },
+    {
+      "client_order_id": "O-20261003-042356-001-001-2",
+      "event": "order_submitted"
+    },
+    {
+      "client_order_id": "O-20261003-042356-001-001-2",
+      "event": "order_accepted"
+    },
+    {
+      "client_order_id": "O-20261003-042356-001-001-2",
+      "event": "flatten_fill",
+      "price": "84535.60",
+      "quantity": "0.0010"
+    }
+  ],
+  "evidence_boundary": "The explicit NO_FILL outcome contract was exercised through the existing canonical lifecycle runner. The venue filled the post-only maker entry and the canonical runner flattened the actual filled quantity, so the configured no-fill fixture diverged. This is PARTIAL_TESTNET_MAKER_NO_FILL_FIXTURE_DIVERGENCE, not a no-fill PASS. Independent read-only readback was clean and does not repair the fixture divergence.",
+  "execution_client": true,
+  "expected_outcome": "NO_FILL",
+  "failure": null,
+  "gate": "P3_Maker_No_Fill_Timeout_Cancellation",
+  "independent_final_readback": {
+    "errors": [],
+    "live_quote_updates": 16,
+    "open_orders": 0,
+    "open_positions": 0,
+    "orders_submitted": 0,
+    "runner": "/usr/bin/timeout --signal=TERM --kill-after=30s 180s .venv-nt-wheel/bin/python app/lattice_live.py --run-data-only --config config/testnet.json",
+    "runner_exit_code": 0,
+    "status": "PASS_TESTNET_READONLY_NATIVE_RECONCILIATION",
+    "stderr": "/tmp/lattice-p3-no-fill-independent-readback.stderr",
+    "stdout": "/tmp/lattice-p3-no-fill-independent-readback.stdout",
+    "terminal_clean": true
+  },
+  "next_task": "P3_Maker_No_Fill_Timeout_Cancellation",
+  "order_contract": {
+    "entry_order_type": "LIMIT",
+    "entry_post_only": true,
+    "entry_reduce_only": false,
+    "flatten_order_type": "MARKET",
+    "flatten_post_only": false,
+    "flatten_reduce_only": true,
+    "normal_entry_taker_exception": false
+  },
+  "order_gate": "CLOSED",
+  "order_lifecycle_authorized": false,
+  "orders_submitted": 3,
+  "owner": "NautilusTrader Binance Futures ExecutionClient + canonical Lattice lifecycle strategy + expected NO_FILL classifier",
+  "position_mode": "HEDGE",
+  "previous_p2_receipt": "evidence/P2-Full-Fill-Multi-Cycle-Stability-Fail-Closed-20261003.json",
+  "production_readiness": "NOT_READY",
+  "project": "Lattice Native Integration",
+  "runner": "/usr/bin/timeout --signal=TERM --kill-after=40s 180s .venv-nt-wheel/bin/python app/lattice_live.py --run-order-lifecycle --config config/testnet.json",
+  "runner_exit_code": 2,
+  "runner_stderr": "/tmp/lattice-p3-no-fill.stderr",
+  "runner_stdout": "/tmp/lattice-p3-no-fill.stdout",
+  "status": "PARTIAL_TESTNET_MAKER_NO_FILL_FIXTURE_DIVERGENCE",
+  "symbols": [
+    "BTCUSDT"
+  ],
+  "terminal_reason": "filled_and_flat",
+  "testnet": "PARTIAL",
+  "trading_enabled": true
+}

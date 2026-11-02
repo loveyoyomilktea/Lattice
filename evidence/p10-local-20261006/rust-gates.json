@@ -1,0 +1,81 @@
+{
+  "code_revision": "7be1805c751f361309837227fec462a64719686c",
+  "gates": [
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-targets",
+        "--locked"
+      ],
+      "elapsed_secs": 0.546,
+      "exit_code": 0,
+      "log": ".evidence-local/p10-final/rust-gate-0.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "-p",
+        "lattice-adapter",
+        "-p",
+        "lattice-runtime",
+        "-p",
+        "lattice-py",
+        "--",
+        "--check"
+      ],
+      "elapsed_secs": 0.121,
+      "exit_code": 0,
+      "log": ".evidence-local/p10-final/rust-gate-1.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "clippy",
+        "-p",
+        "lattice-adapter",
+        "-p",
+        "lattice-runtime",
+        "-p",
+        "lattice-py",
+        "--all-targets",
+        "--locked",
+        "--no-deps",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "elapsed_secs": 0.435,
+      "exit_code": 0,
+      "log": ".evidence-local/p10-final/rust-gate-2.log"
+    },
+    {
+      "command": [
+        "cargo",
+        "build",
+        "-p",
+        "lattice-py",
+        "--release",
+        "--locked"
+      ],
+      "elapsed_secs": 0.311,
+      "exit_code": 0,
+      "log": ".evidence-local/p10-final/rust-gate-3.log"
+    }
+  ],
+  "pyo3_python": "/root/lattice-native-integration/.venv-nt-wheel/bin/python",
+  "test_groups": [
+    0,
+    9,
+    1,
+    2,
+    2,
+    0,
+    0,
+    9
+  ],
+  "tests_passed": 23,
+  "toolchain": "1.98.0"
+}

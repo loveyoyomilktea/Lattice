@@ -1,0 +1,1139 @@
+--- a/crates/network/src/ratelimiter/mod.rs
++++ b/crates/network/src/ratelimiter/mod.rs
+@@ -26,7 +26,7 @@
+     collections::HashMap,
+     fmt::Debug,
+     hash::Hash,
+-    num::NonZeroU64,
++    num::{NonZeroU32, NonZeroU64},
+     sync::{
+         Arc,
+         atomic::{AtomicU64, Ordering},
+@@ -38,7 +38,7 @@
+ use parking_lot::Mutex;
+ 
+ use self::{
+-    clock::{Clock, FakeRelativeClock, MonotonicClock},
++    clock::{Clock, FakeRelativeClock, MonotonicClock, Reference},
+     gcra::{Gcra, NotUntil},
+     nanos::Nanos,
+     quota::Quota,
+@@ -147,6 +147,74 @@
+     }
+ }
+ 
++/// A weighted acquisition failure. Permanent failures never debit quota or sleep.
++#[derive(Debug, PartialEq, Eq)]
++pub enum QuotaCostError {
++    /// The checked sum of duplicate-key costs exceeds `u32::MAX`.
++    CostOverflow,
++    /// The cost exceeds the effective (possibly time-clamped) burst capacity.
++    ExceedsBurst { cost: u32, capacity: u32 },
++    /// All budgets must be retried after this duration; none were debited.
++    Limited(Duration),
++}
++
++impl std::fmt::Display for QuotaCostError {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        write!(f, "quota acquisition failed: {self:?}")
++    }
++}
++
++impl std::error::Error for QuotaCostError {}
++
++// Retain quota metadata alongside GCRA so weighted costs can be checked in O(keys),
++// rather than expanding a potentially enormous cost into repeated unit tests.
++#[derive(Debug)]
++struct CostQuota {
++    gcra: Gcra,
++    t: Nanos,
++    capacity: u32,
++}
++
++impl CostQuota {
++    fn new(quota: Quota) -> Self {
++        // Match Gcra::new's time clamps, including reduced effective burst capacity.
++        let max = Nanos::new(u64::MAX / 4);
++        let t = Nanos::from_duration_saturating(quota.replenish_interval()).min(max);
++        let tau = t
++            .saturating_mul(u64::from(quota.burst_size().get()))
++            .min(max);
++        Self {
++            gcra: Gcra::new(quota),
++            t,
++            capacity: u32::try_from(tau / t).expect("effective burst fits u32"),
++        }
++    }
++
++    // Legacy single-cell GCRA admits capacity + 1 cells after an existing key
++    // goes idle. Weighted acquisitions deliberately retain the configured hard
++    // per-acquisition cost cap, not exact equivalence to repeated legacy cells.
++    fn test<P: Reference>(
++        &self,
++        start: P,
++        tat: Option<Nanos>,
++        now: P,
++        cost: NonZeroU32,
++    ) -> Result<Nanos, QuotaCostError> {
++        if cost.get() > self.capacity {
++            return Err(QuotaCostError::ExceedsBurst {
++                cost: cost.get(),
++                capacity: self.capacity,
++            });
++        }
++        let elapsed = now.duration_since(start);
++        let tat = tat.unwrap_or(elapsed + self.t).max(elapsed)
++            + self.t.saturating_mul(u64::from(cost.get() - 1));
++        self.gcra
++            .test(start, Some(tat), now)
++            .map_err(|denied| QuotaCostError::Limited(denied.wait_time_from(now)))
++    }
++}
++
+ /// A rate limiter that enforces different quotas per key using the GCRA algorithm.
+ ///
+ /// This implementation allows setting different rate limits for different keys,
+@@ -155,9 +223,9 @@
+ where
+     C: Clock,
+ {
+-    default_gcra: Option<Gcra>,
++    default_gcra: Option<CostQuota>,
+     state: DashMapStateStore<K>,
+-    gcra: DashMap<K, Gcra>,
++    gcra: DashMap<K, CostQuota>,
+     clock: C,
+     start: C::Instant,
+     decision_lock: Mutex<()>,
+@@ -205,10 +273,10 @@
+         let start = clock.now();
+         let gcra: DashMap<_, _> = keyed_quotas
+             .into_iter()
+-            .map(|(k, q)| (k, Gcra::new(q)))
++            .map(|(k, q)| (k, CostQuota::new(q)))
+             .collect();
+         Self {
+-            default_gcra: base_quota.map(Gcra::new),
++            default_gcra: base_quota.map(CostQuota::new),
+             state: DashMapStateStore::new(),
+             gcra,
+             clock,
+@@ -238,7 +306,7 @@
+     /// Adds or updates a quota for a specific key.
+     pub fn add_quota_for_key(&self, key: K, value: Quota) {
+         let _guard = self.decision_lock.lock();
+-        self.gcra.insert(key, Gcra::new(value));
++        self.gcra.insert(key, CostQuota::new(value));
+     }
+ 
+     /// Checks if the given key is allowed under the rate limit.
+@@ -248,12 +316,29 @@
+     /// Returns `Err(NotUntil)` if the key is rate-limited, indicating when it will be allowed.
+     pub fn check_key(&self, key: &K) -> Result<(), NotUntil<C::Instant>> {
+         let _guard = self.decision_lock.lock();
+-
+-        match self.gcra.get(key) {
+-            Some(quota) => quota.test_and_update(self.start, key, &self.state, self.clock.now()),
+-            None => self.default_gcra.as_ref().map_or(Ok(()), |gcra| {
+-                gcra.test_and_update(self.start, key, &self.state, self.clock.now())
+-            }),
++        let now = self.clock.now();
++        let costs = [(key.clone(), NonZeroU32::MIN)];
++        match self.plan_costs(&Self::aggregate_costs(&costs).expect("unit cost fits"), now) {
++            Ok(planned) => {
++                self.commit_keys(planned);
++                Ok(())
++            }
++            Err(QuotaCostError::Limited(wait)) => {
++                let quota = self.gcra.get(key);
++                let quota = quota
++                    .as_deref()
++                    .or(self.default_gcra.as_ref())
++                    .expect("limited quota exists");
++                Err(NotUntil::new(
++                    gcra::StateSnapshot::new(
++                        quota.t,
++                        quota.t.saturating_mul(u64::from(quota.capacity)),
++                        now.duration_since(self.start) + Nanos::from_duration_saturating(wait),
++                    ),
++                    self.start,
++                ))
++            }
++            Err(error) => unreachable!("unit cost is always valid: {error}"),
+         }
+     }
+ 
+@@ -273,67 +358,100 @@
+ 
+     /// Waits until all specified keys are ready (not rate-limited).
+     ///
++    /// Duplicate keys consume one unit per distinct key, preserving legacy behavior.
+     /// If no keys are provided, this function returns immediately.
+     pub async fn await_keys_ready(&self, keys: Option<&[K]>) {
+-        let Some(keys) = keys else {
+-            return;
+-        };
+-
++        let costs = keys.map(Self::unit_costs);
++        self.await_costs_ready(costs.as_deref())
++            .await
++            .expect("invalid unit-key acquisition");
++    }
++
++    /// Atomically checks and debits explicit nonzero per-key costs without waiting.
++    /// Duplicate keys are summed with checked arithmetic, including unowned keys.
++    /// Each aggregated cost must fit the configured effective burst capacity,
++    /// even after idle time when legacy single-cell GCRA permits an extra cell.
++    ///
++    /// # Errors
++    /// Returns a permanent validation error or `Limited` without any quota debit.
++    pub fn check_costs(&self, costs: &[(K, NonZeroU32)]) -> Result<(), QuotaCostError> {
++        let costs = Self::aggregate_costs(costs)?;
++        let _guard = self.decision_lock.lock();
++        let planned = self.plan_costs(&costs, self.clock.now())?;
++        self.commit_keys(planned);
++        Ok(())
++    }
++
++    /// Waits for all weighted costs, committing once only after every budget admits.
++    ///
++    /// # Errors
++    /// Rejects overflow and over-burst costs immediately, without sleeping or debiting.
++    pub async fn await_costs_ready(
++        &self,
++        costs: Option<&[(K, NonZeroU32)]>,
++    ) -> Result<(), QuotaCostError> {
++        let costs = Self::aggregate_costs(costs.unwrap_or_default())?;
+         loop {
+-            let wait = {
++            let result = {
+                 let _guard = self.decision_lock.lock();
+-
+-                match self.plan_keys(keys, self.clock.now()) {
+-                    Ok(planned) => {
+-                        self.commit_keys(planned);
+-                        None
++                self.plan_costs(&costs, self.clock.now())
++                    .map(|plan| self.commit_keys(plan))
++            };
++            match result {
++                Err(QuotaCostError::Limited(wait)) => self.clock.sleep(wait).await,
++                result => return result,
++            }
++        }
++    }
++
++    fn unit_costs(keys: &[K]) -> Vec<(K, NonZeroU32)> {
++        keys.iter()
++            .cloned()
++            .map(|key| (key, NonZeroU32::MIN))
++            .collect::<HashMap<_, _>>()
++            .into_iter()
++            .collect()
++    }
++
++    fn aggregate_costs(
++        costs: &[(K, NonZeroU32)],
++    ) -> Result<HashMap<&K, NonZeroU32>, QuotaCostError> {
++        let mut aggregated: HashMap<&K, NonZeroU32> = HashMap::with_capacity(costs.len());
++        for (key, cost) in costs {
++            let previous = aggregated.get(key).map_or(0, |cost| cost.get());
++            let sum = previous
++                .checked_add(cost.get())
++                .ok_or(QuotaCostError::CostOverflow)?;
++            aggregated.insert(key, NonZeroU32::new(sum).expect("sum is nonzero"));
++        }
++        Ok(aggregated)
++    }
++
++    fn plan_costs<'a>(
++        &self,
++        costs: &HashMap<&'a K, NonZeroU32>,
++        now: C::Instant,
++    ) -> Result<HashMap<&'a K, Nanos>, QuotaCostError> {
++        let mut planned = HashMap::with_capacity(costs.len());
++        let mut wait: Option<Duration> = None;
++        for (&key, &cost) in costs {
++            let tat = self.state.get(key).and_then(|state| state.load());
++            let quota = self.gcra.get(key);
++            let quota = quota.as_deref().or(self.default_gcra.as_ref());
++            if let Some(quota) = quota {
++                match quota.test(self.start, tat, now, cost) {
++                    Ok(next) => {
++                        planned.insert(key, next);
+                     }
+-                    Err(wait) => Some(wait),
++                    Err(QuotaCostError::Limited(duration)) => {
++                        wait = Some(wait.map_or(duration, |current| current.max(duration)));
++                    }
++                    Err(error) => return Err(error),
+                 }
+-            };
+-
+-            match wait {
+-                Some(wait) => self.clock.sleep(wait).await,
+-                None => return,
+             }
+         }
+-    }
+-
+-    fn plan_keys<'a>(
+-        &self,
+-        keys: &'a [K],
+-        now: C::Instant,
+-    ) -> Result<HashMap<&'a K, Nanos>, Duration> {
+-        let mut planned = HashMap::with_capacity(keys.len());
+-        let mut wait: Option<Duration> = None;
+-
+-        for key in keys {
+-            let tat = planned
+-                .get(key)
+-                .copied()
+-                .or_else(|| self.state.get(key).and_then(|state| state.load()));
+-            let decision = match self.gcra.get(key) {
+-                Some(quota) => Some(quota.test(self.start, tat, now)),
+-                None => self
+-                    .default_gcra
+-                    .as_ref()
+-                    .map(|gcra| gcra.test(self.start, tat, now)),
+-            };
+-
+-            match decision {
+-                Some(Ok(next)) => {
+-                    planned.insert(key, next);
+-                }
+-                Some(Err(denied)) => {
+-                    let duration = denied.wait_time_from(now);
+-                    wait = Some(wait.map_or(duration, |current| current.max(duration)));
+-                }
+-                None => {}
+-            }
+-        }
+-
+         match wait {
+-            Some(wait) => Err(wait),
++            Some(wait) => Err(QuotaCostError::Limited(wait)),
+             None => Ok(planned),
+         }
+     }
+@@ -349,13 +467,25 @@
+ where
+     K: Hash + Eq + Clone,
+ {
++    /// Acquires one unit per distinct legacy key across all shared owners.
+     pub(crate) async fn await_limiters_ready(rate_limiters: &[Arc<Self>], keys: Option<&[K]>) {
+-        let Some(keys) = keys else {
+-            return;
+-        };
+-
+-        if rate_limiters.is_empty() || keys.is_empty() {
+-            return;
++        let costs = keys.map(Self::unit_costs);
++        Self::await_limiters_costs_ready(rate_limiters, costs.as_deref())
++            .await
++            .expect("invalid unit-key acquisition");
++    }
++
++    /// Atomically acquires weighted costs across shared owners, deduplicating owner identity.
++    ///
++    /// # Errors
++    /// Rejects invalid costs without sleeping or partially debiting any owner.
++    pub async fn await_limiters_costs_ready(
++        rate_limiters: &[Arc<Self>],
++        costs: Option<&[(K, NonZeroU32)]>,
++    ) -> Result<(), QuotaCostError> {
++        let costs = Self::aggregate_costs(costs.unwrap_or_default())?;
++        if rate_limiters.is_empty() || costs.is_empty() {
++            return Ok(());
+         }
+ 
+         let mut ordered = rate_limiters.iter().map(Arc::as_ref).collect::<Vec<_>>();
+@@ -372,11 +502,12 @@
+                 let mut wait: Option<Duration> = None;
+ 
+                 for limiter in &ordered {
+-                    match limiter.plan_keys(keys, limiter.clock.now()) {
++                    match limiter.plan_costs(&costs, limiter.clock.now()) {
+                         Ok(planned) => plans.push((*limiter, planned)),
+-                        Err(duration) => {
++                        Err(QuotaCostError::Limited(duration)) => {
+                             wait = Some(wait.map_or(duration, |current| current.max(duration)));
+                         }
++                        Err(error) => return Err(error),
+                     }
+                 }
+ 
+@@ -390,7 +521,7 @@
+ 
+             match wait {
+                 Some(wait) => ordered[0].clock.sleep(wait).await,
+-                None => return,
++                None => return Ok(()),
+             }
+         }
+     }
+@@ -415,12 +546,275 @@
+     use tokio::task as test_task;
+ 
+     use super::{
+-        DashMapStateStore, RateLimiter,
++        CostQuota, DashMapStateStore, RateLimiter,
+         clock::{Clock, FakeRelativeClock},
+-        gcra::Gcra,
+         nanos::Nanos,
+         quota::Quota,
+     };
++
++    fn cost(value: u32) -> std::num::NonZeroU32 {
++        std::num::NonZeroU32::new(value).unwrap()
++    }
++
++    #[tokio::test]
++    async fn test_legacy_duplicate_keys_debit_one_unit_without_panicking() {
++        let key = "legacy".to_string();
++        let limiter = RateLimiter::new_with_clock(
++            Some(Quota::with_period(Duration::from_secs(1)).unwrap()),
++            vec![],
++            FakeRelativeClock::default(),
++        );
++        limiter
++            .await_keys_ready(Some(&[key.clone(), key.clone()]))
++            .await;
++        assert_eq!(
++            limiter.state.get(&key).unwrap().load(),
++            Some(Nanos::from(2_000_000_000u64))
++        );
++        assert!(limiter.check_key(&key).is_err());
++    }
++
++    #[tokio::test]
++    async fn test_legacy_duplicate_keys_across_owners_do_not_panic() {
++        let key = "legacy".to_string();
++        let owner = Arc::new(RateLimiter::new_with_quota(
++            Some(Quota::with_period(Duration::from_secs(60)).unwrap()),
++            vec![],
++        ));
++        RateLimiter::await_limiters_ready(
++            &[Arc::clone(&owner), Arc::clone(&owner)],
++            Some(&[key.clone(), key.clone()]),
++        )
++        .await;
++        assert!(owner.check_key(&key).is_err());
++    }
++
++    #[test]
++    fn test_weighted_over_burst_rejected_despite_legacy_idle_extra_cell() {
++        let quota = Quota::with_period(Duration::from_secs(1))
++            .unwrap()
++            .allow_burst(cost(2));
++        let clock = FakeRelativeClock::default();
++        let start = clock.now();
++        let legacy = super::gcra::Gcra::new(quota);
++        let mut tat = Some(legacy.test(start, None, start).unwrap());
++        clock.advance(Duration::from_secs(10));
++        let now = clock.now();
++        // Legacy GCRA admits capacity + 1 cells after an existing key goes idle.
++        for _ in 0..3 {
++            tat = Some(legacy.test(start, tat, now).unwrap());
++        }
++        assert!(legacy.test(start, tat, now).is_err());
++
++        let weighted = CostQuota::new(quota);
++        let warm = Some(weighted.test(start, None, start, cost(1)).unwrap());
++        // This legacy extra cell must not enlarge the configured weighted cost cap.
++        assert_eq!(
++            weighted.test(start, warm, now, cost(3)),
++            Err(super::QuotaCostError::ExceedsBurst {
++                cost: 3,
++                capacity: 2
++            })
++        );
++        assert!(weighted.test(start, warm, now, cost(2)).is_ok());
++    }
++
++    #[test]
++    fn test_weighted_costs_atomic_denial_and_exact_replenishment() {
++        let limiter = initialize_mock_rate_limiter();
++        let request = "request".to_string();
++        let order = "order".to_string();
++        limiter.check_key(&order).unwrap();
++        let costs = [(request.clone(), cost(2)), (order.clone(), cost(2))];
++        assert!(matches!(
++            limiter.check_costs(&costs),
++            Err(super::QuotaCostError::Limited(_))
++        ));
++        limiter.check_costs(&[(request.clone(), cost(2))]).unwrap();
++        assert!(limiter.check_key(&request).is_err());
++        limiter.advance_clock(Duration::from_millis(500));
++        limiter.check_costs(&[(order.clone(), cost(2))]).unwrap();
++        assert!(limiter.check_key(&order).is_err());
++    }
++
++    #[test]
++    fn test_weighted_duplicate_costs_checked_and_over_burst_rejected() {
++        let limiter = initialize_mock_rate_limiter();
++        let key = "request".to_string();
++        assert!(matches!(
++            limiter.check_costs(&[(key.clone(), cost(u32::MAX)), (key.clone(), cost(1))]),
++            Err(super::QuotaCostError::CostOverflow)
++        ));
++        assert!(matches!(
++            limiter.check_costs(&[(key.clone(), cost(2)), (key.clone(), cost(1))]),
++            Err(super::QuotaCostError::ExceedsBurst {
++                cost: 3,
++                capacity: 2
++            })
++        ));
++        limiter
++            .check_costs(&[(key.clone(), cost(1)), (key.clone(), cost(1))])
++            .unwrap();
++        assert!(limiter.check_key(&key).is_err());
++    }
++
++    #[tokio::test]
++    async fn test_weighted_shared_owner_impossible_cost_has_no_partial_debit() {
++        let request = "request".to_string();
++        let order = "order".to_string();
++        let make = |key, capacity| {
++            Arc::new(RateLimiter::new_with_quota(
++                None,
++                vec![(
++                    key,
++                    Quota::with_period(Duration::from_secs(60))
++                        .unwrap()
++                        .allow_burst(cost(capacity)),
++                )],
++            ))
++        };
++        let ip = make(request.clone(), 2);
++        let account = make(order.clone(), 1);
++        let result = RateLimiter::await_limiters_costs_ready(
++            &[Arc::clone(&ip), Arc::clone(&account), Arc::clone(&ip)],
++            Some(&[(request.clone(), cost(2)), (order, cost(2))]),
++        )
++        .await;
++        assert!(matches!(
++            result,
++            Err(super::QuotaCostError::ExceedsBurst { .. })
++        ));
++        ip.check_costs(&[(request, cost(2))]).unwrap();
++    }
++
++    #[cfg_attr(
++        not(all(feature = "simulation", madsim)),
++        tokio::test(start_paused = true)
++    )]
++    #[cfg_attr(all(feature = "simulation", madsim), madsim::test)]
++    async fn test_weighted_shared_owners_wait_atomically_and_deduplicate() {
++        let request = "request".to_string();
++        let order = "order".to_string();
++        let quota = Quota::with_period(Duration::from_secs(1))
++            .unwrap()
++            .allow_burst(cost(2));
++        let ip = Arc::new(RateLimiter::new_with_quota(
++            None,
++            vec![(request.clone(), quota)],
++        ));
++        let account = Arc::new(RateLimiter::new_with_quota(
++            None,
++            vec![(order.clone(), quota)],
++        ));
++        account.check_costs(&[(order.clone(), cost(2))]).unwrap();
++        let waiting_ip = Arc::clone(&ip);
++        let waiting_account = Arc::clone(&account);
++        let waiting_request = request.clone();
++        let waiting_order = order.clone();
++        let task = test_task::spawn(async move {
++            RateLimiter::await_limiters_costs_ready(
++                &[Arc::clone(&waiting_ip), waiting_account, waiting_ip],
++                Some(&[(waiting_request, cost(2)), (waiting_order, cost(2))]),
++            )
++            .await
++            .unwrap();
++        });
++        test_task::yield_now().await;
++        assert!(!task.is_finished());
++        // The waiting request must not reserve the free IP owner.
++        ip.check_costs(&[(request.clone(), cost(2))]).unwrap();
++        advance_test_clock(Duration::from_secs(2)).await;
++        task.await.unwrap();
++        assert!(ip.check_key(&request).is_err());
++        assert!(account.check_key(&order).is_err());
++    }
++
++    #[test]
++    fn test_weighted_concurrent_checks_do_not_overspend() {
++        let limiter = initialize_mock_rate_limiter();
++        let accepted = AtomicU32::new(0);
++        std::thread::scope(|scope| {
++            for _ in 0..32 {
++                let limiter = &limiter;
++                let accepted = &accepted;
++                scope.spawn(move || {
++                    if limiter
++                        .check_costs(&[("shared".to_string(), cost(2))])
++                        .is_ok()
++                    {
++                        accepted.fetch_add(1, Ordering::Relaxed);
++                    }
++                });
++            }
++        });
++        assert_eq!(accepted.load(Ordering::Relaxed), 1);
++    }
++
++    #[tokio::test]
++    async fn test_weighted_empty_and_unowned_costs_are_noops() {
++        let limiter: RateLimiter<String, super::clock::MonotonicClock> =
++            RateLimiter::new_with_quota(None, vec![]);
++        limiter.await_costs_ready(None).await.unwrap();
++        limiter.await_costs_ready(Some(&[])).await.unwrap();
++        limiter
++            .await_costs_ready(Some(&[("unowned".to_string(), cost(u32::MAX))]))
++            .await
++            .unwrap();
++        assert!(limiter.state.is_empty());
++    }
++
++    #[test]
++    fn test_weighted_clamped_capacity_rejects_impossible_cost() {
++        let limiter: RateLimiter<String, FakeRelativeClock> = RateLimiter::new_with_clock(
++            Some(
++                Quota::with_period(Duration::MAX)
++                    .unwrap()
++                    .allow_burst(cost(u32::MAX)),
++            ),
++            vec![],
++            FakeRelativeClock::default(),
++        );
++        assert!(matches!(
++            limiter.check_costs(&[("key".to_string(), cost(2))]),
++            Err(super::QuotaCostError::ExceedsBurst { capacity: 1, .. })
++        ));
++        limiter.check_key(&"key".to_string()).unwrap();
++    }
++
++    #[cfg_attr(
++        not(all(feature = "simulation", madsim)),
++        tokio::test(start_paused = true)
++    )]
++    #[cfg_attr(all(feature = "simulation", madsim), madsim::test)]
++    async fn test_weighted_concurrent_accounts_share_request_owner_once() {
++        let request = "request".to_string();
++        let order = "order".to_string();
++        let quota = Quota::with_period(Duration::from_secs(60)).unwrap();
++        let ip = Arc::new(RateLimiter::new_with_quota(
++            None,
++            vec![(request.clone(), quota.allow_burst(cost(2)))],
++        ));
++        let account_a = Arc::new(RateLimiter::new_with_quota(
++            None,
++            vec![(order.clone(), quota)],
++        ));
++        let account_b = Arc::new(RateLimiter::new_with_quota(
++            None,
++            vec![(order.clone(), quota)],
++        ));
++        let owners_a = [Arc::clone(&ip), Arc::clone(&account_a), Arc::clone(&ip)];
++        let owners_b = [Arc::clone(&account_b), Arc::clone(&ip)];
++        let costs = [(request.clone(), cost(1)), (order.clone(), cost(1))];
++        let (a, b) = tokio::join!(
++            RateLimiter::await_limiters_costs_ready(&owners_a, Some(&costs)),
++            RateLimiter::await_limiters_costs_ready(&owners_b, Some(&costs)),
++        );
++        a.unwrap();
++        b.unwrap();
++        assert!(ip.check_key(&request).is_err());
++        assert!(account_a.check_key(&order).is_err());
++        assert!(account_b.check_key(&order).is_err());
++    }
+ 
+     fn initialize_mock_rate_limiter() -> RateLimiter<String, FakeRelativeClock> {
+         let clock = FakeRelativeClock::default();
+@@ -428,7 +822,7 @@
+         let gcra = DashMap::new();
+         let base_quota = Quota::per_second(NonZeroU32::new(2).unwrap()).unwrap();
+         RateLimiter {
+-            default_gcra: Some(Gcra::new(base_quota)),
++            default_gcra: Some(CostQuota::new(base_quota)),
+             state: DashMapStateStore::new(),
+             gcra,
+             clock,
+@@ -768,7 +1162,7 @@
+         let clock = FakeRelativeClock::default();
+         let start = clock.now();
+         let limiter = RateLimiter {
+-            default_gcra: Some(Gcra::new(
++            default_gcra: Some(CostQuota::new(
+                 Quota::per_second(NonZeroU32::new(rate).unwrap()).unwrap(),
+             )),
+             state: DashMapStateStore::new(),
+--- a/crates/network/src/ratelimiter/gcra.rs
++++ b/crates/network/src/ratelimiter/gcra.rs
+@@ -15,7 +15,7 @@
+ 
+ use std::{cmp, fmt::Display, time::Duration};
+ 
+-use super::{StateStore, clock, nanos::Nanos, quota::Quota};
++use super::{clock, nanos::Nanos, quota::Quota};
+ 
+ /// Rate-limiting parameters captured for a rejected decision.
+ ///
+@@ -121,17 +121,6 @@
+         t0 + self.t
+     }
+ 
+-    /// Tests a single cell against the rate limiter state and updates it at the given key.
+-    pub(crate) fn test_and_update<K, S: StateStore<Key = K>, P: clock::Reference>(
+-        &self,
+-        start: P,
+-        key: &K,
+-        state: &S,
+-        t0: P,
+-    ) -> Result<(), NotUntil<P>> {
+-        state.measure_and_replace(key, |tat| self.test(start, tat, t0).map(|next| ((), next)))
+-    }
+-
+     /// Tests a single cell and returns its next state without updating the state store.
+     pub(crate) fn test<P: clock::Reference>(
+         &self,
+--- a/crates/network/src/http/client.rs
++++ b/crates/network/src/http/client.rs
+@@ -15,7 +15,9 @@
+ 
+ //! HTTP client implementation with rate limiting and timeout support.
+ 
+-use std::{borrow::Cow, collections::HashMap, str::FromStr, sync::Arc, time::Duration};
++use std::{
++    borrow::Cow, collections::HashMap, num::NonZeroU32, str::FromStr, sync::Arc, time::Duration,
++};
+ 
+ use nautilus_core::collections::into_ustr_vec;
+ use nautilus_cryptography::providers::install_cryptographic_provider;
+@@ -199,7 +201,7 @@
+         })
+     }
+ 
+-    /// Sends an HTTP request.
++    /// Sends an HTTP request, charging one unit per distinct rate-limit key.
+     ///
+     /// # Errors
+     ///
+@@ -244,7 +246,7 @@
+         keys: Option<Vec<String>>,
+     ) -> Result<HttpResponse, HttpClientError> {
+         let keys = keys.map(into_ustr_vec);
+-        self.await_rate_limits(keys.as_deref()).await;
++        self.await_unit_rate_limits(keys.as_deref()).await?;
+ 
+         self.client
+             .send_request_with_url_redacted(method, url, params, headers, body, timeout_secs)
+@@ -272,7 +274,7 @@
+         keys: Option<Vec<String>>,
+     ) -> Result<HttpResponse, HttpClientError> {
+         let keys = keys.map(into_ustr_vec);
+-        self.await_rate_limits(keys.as_deref()).await;
++        self.await_unit_rate_limits(keys.as_deref()).await?;
+ 
+         self.client
+             .send_request_with_query(method, url, params, headers, body, timeout_secs)
+@@ -280,6 +282,7 @@
+     }
+ 
+     /// Sends an HTTP request using pre-interned rate limiter keys.
++    /// Duplicate keys consume one unit per distinct key, as with string keys.
+     ///
+     /// # Errors
+     ///
+@@ -295,13 +298,75 @@
+         timeout_secs: Option<u64>,
+         keys: Option<Vec<Ustr>>,
+     ) -> Result<HttpResponse, HttpClientError> {
+-        self.await_rate_limits(keys.as_deref()).await;
+-
++        self.await_unit_rate_limits(keys.as_deref()).await?;
+         self.client
+             .send_request(method, url, params, headers, body, timeout_secs)
+             .await
+     }
+ 
++    /// Sends a request with explicit nonzero costs for each rate-limit key.
++    /// Duplicate-key costs aggregate with checked arithmetic. All shared owners
++    /// admit atomically before transport; no endpoint costs are inferred here.
++    ///
++    /// # Errors
++    /// Returns an error for overflow, over-burst costs, or transport failure.
++    #[expect(clippy::too_many_arguments)]
++    pub async fn request_with_costs(
++        &self,
++        method: Method,
++        url: String,
++        params: Option<&HashMap<String, Vec<String>>>,
++        headers: Option<HashMap<String, String>>,
++        body: Option<Vec<u8>>,
++        timeout_secs: Option<u64>,
++        costs: Option<Vec<(String, NonZeroU32)>>,
++    ) -> Result<HttpResponse, HttpClientError> {
++        let costs = costs.map(|costs| {
++            costs
++                .into_iter()
++                .map(|(key, cost)| (Ustr::from(&key), cost))
++                .collect()
++        });
++        self.request_with_ustr_costs(method, url, params, headers, body, timeout_secs, costs)
++            .await
++    }
++
++    /// Sends a weighted request using pre-interned keys, without changing signing or logging.
++    ///
++    /// # Errors
++    /// Returns an error for invalid costs or transport failure.
++    #[expect(clippy::too_many_arguments)]
++    pub async fn request_with_ustr_costs(
++        &self,
++        method: Method,
++        url: String,
++        params: Option<&HashMap<String, Vec<String>>>,
++        headers: Option<HashMap<String, String>>,
++        body: Option<Vec<u8>>,
++        timeout_secs: Option<u64>,
++        costs: Option<Vec<(Ustr, NonZeroU32)>>,
++    ) -> Result<HttpResponse, HttpClientError> {
++        self.await_rate_limit_costs(costs.as_deref()).await?;
++        self.client
++            .send_request(method, url, params, headers, body, timeout_secs)
++            .await
++    }
++
++    async fn await_unit_rate_limits(&self, keys: Option<&[Ustr]>) -> Result<(), HttpClientError> {
++        RateLimiter::await_limiters_ready(&self.rate_limiters, keys).await;
++        Ok(())
++    }
++
++    pub(crate) async fn await_rate_limit_costs(
++        &self,
++        costs: Option<&[(Ustr, NonZeroU32)]>,
++    ) -> Result<(), HttpClientError> {
++        RateLimiter::await_limiters_costs_ready(&self.rate_limiters, costs)
++            .await
++            .map_err(|error| HttpClientError::Error(error.to_string()))
++    }
++
++    #[cfg(test)]
+     pub(crate) async fn await_rate_limits(&self, keys: Option<&[Ustr]>) {
+         RateLimiter::await_limiters_ready(&self.rate_limiters, keys).await;
+     }
+@@ -935,6 +1000,116 @@
+     }
+ 
+     #[tokio::test]
++    async fn test_legacy_http_duplicate_keys_debit_one_unit_before_transport() {
++        for use_strings in [true, false] {
++            let key = Ustr::from("legacy:request");
++            let limiter = Arc::new(RateLimiter::new_with_quota(
++                None,
++                vec![(key, Quota::per_minute(NonZeroU32::MIN))],
++            ));
++            let client = HttpClient::builder()
++                .rate_limiters(vec![Arc::clone(&limiter)])
++                .build()
++                .unwrap();
++            // Parsing fails locally only after the duplicate keys debit one unit.
++            let result = if use_strings {
++                client
++                    .request(
++                        Method::GET,
++                        "not a transport URL".to_string(),
++                        None,
++                        None,
++                        None,
++                        None,
++                        Some(vec![key.to_string(), key.to_string()]),
++                    )
++                    .await
++            } else {
++                client
++                    .request_with_ustr_keys(
++                        Method::GET,
++                        "not a transport URL".to_string(),
++                        None,
++                        None,
++                        None,
++                        None,
++                        Some(vec![key, key]),
++                    )
++                    .await
++            };
++            let error = result.unwrap_err();
++            assert!(error.to_string().contains("URL parse error"), "{error}");
++            assert!(limiter.check_key(&key).is_err());
++        }
++    }
++
++    #[tokio::test]
++    async fn test_weighted_http_rejects_before_transport_without_partial_debit() {
++        let request = Ustr::from("weighted:request");
++        let order = Ustr::from("weighted:order");
++        let limiter = Arc::new(RateLimiter::new_with_quota(
++            None,
++            vec![
++                (request, Quota::per_minute(NonZeroU32::new(2).unwrap())),
++                (order, Quota::per_minute(NonZeroU32::MIN)),
++            ],
++        ));
++        let client = HttpClient::builder()
++            .rate_limiters(vec![Arc::clone(&limiter)])
++            .build()
++            .unwrap();
++        let error = client
++            .request_with_ustr_costs(
++                Method::POST,
++                "not a transport URL".to_string(),
++                None,
++                None,
++                None,
++                None,
++                Some(vec![
++                    (request, NonZeroU32::MIN),
++                    (order, NonZeroU32::new(2).unwrap()),
++                ]),
++            )
++            .await
++            .unwrap_err();
++        assert!(error.to_string().contains("ExceedsBurst"));
++        limiter
++            .check_costs(&[(request, NonZeroU32::new(2).unwrap())])
++            .unwrap();
++    }
++
++    #[tokio::test]
++    async fn test_weighted_http_string_costs_debit_once_before_transport() {
++        let key = Ustr::from("weighted:request");
++        let limiter = Arc::new(RateLimiter::new_with_quota(
++            None,
++            vec![(key, Quota::per_minute(NonZeroU32::new(3).unwrap()))],
++        ));
++        let client = HttpClient::builder()
++            .rate_limiters(vec![Arc::clone(&limiter)])
++            .build()
++            .unwrap();
++        // URL parsing fails locally, after acquisition; no network I/O is required.
++        assert!(
++            client
++                .request_with_costs(
++                    Method::POST,
++                    "not a transport URL".to_string(),
++                    None,
++                    None,
++                    None,
++                    None,
++                    Some(vec![(key.to_string(), NonZeroU32::new(2).unwrap())]),
++                )
++                .await
++                .is_err()
++        );
++        limiter.check_key(&key).unwrap();
++        assert!(limiter.check_key(&key).is_err());
++    }
++
++    #[tokio::test]
+     async fn test_http_client_awaits_multiple_rate_limiters() {
+         let quota = Quota::per_minute(NonZeroU32::MIN);
+         let request_key = Ustr::from("scope:request");
+@@ -1526,13 +1701,17 @@
+         let messages = capture.messages();
+ 
+         assert_eq!(response.status.as_u16(), StatusCode::NOT_FOUND.as_u16());
+-        assert!(messages.iter().any(|(level, message)| {
+-            *level == Level::Trace && message.starts_with("Sending HTTP request: method=GET")
+-        }));
+-        assert!(messages.iter().any(|(level, message)| {
+-            *level == Level::Trace
+-                && message.starts_with("Received HTTP response: status=404 Not Found")
+-        }));
++        // Release builds compile TRACE out via workspace release_max_level_debug.
++        // Keep leak checks unconditional; assert trace presence only when compiled in.
++        if log::STATIC_MAX_LEVEL >= log::LevelFilter::Trace {
++            assert!(messages.iter().any(|(level, message)| {
++                *level == Level::Trace && message.starts_with("Sending HTTP request: method=GET")
++            }));
++            assert!(messages.iter().any(|(level, message)| {
++                *level == Level::Trace
++                    && message.starts_with("Received HTTP response: status=404 Not Found")
++            }));
++        }
+ 
+         for (_, message) in messages {
+             assert!(!message.contains(USERINFO_SECRET));
+--- a/crates/network/src/websocket/client.rs
++++ b/crates/network/src/websocket/client.rs
+@@ -3946,19 +3946,21 @@
+             .await
+             .unwrap();
+ 
+-        tokio::time::timeout(Duration::from_secs(2), async {
+-            loop {
+-                if capture.messages().iter().any(|(level, message)| {
+-                    matches!(level, Level::Trace | Level::Warn)
+-                        && message == "Received ping frame (27 bytes)"
+-                }) {
+-                    break;
++        if log::STATIC_MAX_LEVEL >= log::LevelFilter::Trace {
++            tokio::time::timeout(Duration::from_secs(2), async {
++                loop {
++                    if capture.messages().iter().any(|(level, message)| {
++                        matches!(level, Level::Trace | Level::Warn)
++                            && message == "Received ping frame (27 bytes)"
++                    }) {
++                        break;
++                    }
++                    tokio::task::yield_now().await;
+                 }
+-                tokio::task::yield_now().await;
+-            }
+-        })
+-        .await
+-        .expect("timed out waiting for inbound WebSocket metadata log");
++            })
++            .await
++            .expect("timed out waiting for inbound WebSocket metadata log");
++        }
+ 
+         let (http_task, http_port) = setup_http_test_server().await;
+         let invalid_headers =
+@@ -4085,70 +4087,72 @@
+             invalid_header_message.contains("x-secret-default"),
+             "invalid header error omitted safe header metadata: {invalid_header_message}"
+         );
+-        assert!(
+-            messages
+-                .iter()
+-                .any(|message| message == "Sending text frame (28 bytes)"),
+-            "text send metadata missing or inaccurate: {messages:?}"
+-        );
+-        assert!(
+-            messages
+-                .iter()
+-                .any(|message| { message == "Sending text frame once: epoch=0 (31 bytes)" }),
+-            "ownership-bound text metadata missing or inaccurate: {messages:?}"
+-        );
+-        assert!(
+-            messages
+-                .iter()
+-                .any(|message| message == "Sending binary frame (29 bytes)"),
+-            "binary send metadata missing or inaccurate: {messages:?}"
+-        );
+-        assert!(
+-            messages
+-                .iter()
+-                .any(|message| message == "Received text frame (28 bytes)"),
+-            "text receive metadata missing or inaccurate: {messages:?}"
+-        );
+-        assert!(
+-            messages
+-                .iter()
+-                .any(|message| message == "Received text frame (31 bytes)"),
+-            "ownership-bound text receive metadata missing or inaccurate: {messages:?}"
+-        );
+-        assert!(
+-            messages
+-                .iter()
+-                .any(|message| message == "Received message <binary> 29 bytes"),
+-            "binary receive metadata missing or inaccurate: {messages:?}"
+-        );
+-        assert!(
+-            messages
+-                .iter()
+-                .any(|message| message == "Received ping frame (27 bytes)"),
+-            "ping receive metadata missing or inaccurate: {messages:?}"
+-        );
+-        assert!(
+-            messages.iter().any(|message| {
+-                message
+-                    == "Sending HTTP request: method=POST extra_headers=2 query_bytes=29 \
++        // These metadata messages are TRACE and compiled out in release builds.
++        if log::STATIC_MAX_LEVEL >= log::LevelFilter::Trace {
++            assert!(
++                messages
++                    .iter()
++                    .any(|message| message == "Sending text frame (28 bytes)"),
++                "text send metadata missing or inaccurate: {messages:?}"
++            );
++            assert!(
++                messages
++                    .iter()
++                    .any(|message| { message == "Sending text frame once: epoch=0 (31 bytes)" }),
++                "ownership-bound text metadata missing or inaccurate: {messages:?}"
++            );
++            assert!(
++                messages
++                    .iter()
++                    .any(|message| message == "Sending binary frame (29 bytes)"),
++                "binary send metadata missing or inaccurate: {messages:?}"
++            );
++            assert!(
++                messages
++                    .iter()
++                    .any(|message| message == "Received text frame (28 bytes)"),
++                "text receive metadata missing or inaccurate: {messages:?}"
++            );
++            assert!(
++                messages
++                    .iter()
++                    .any(|message| message == "Received text frame (31 bytes)"),
++                "ownership-bound text receive metadata missing or inaccurate: {messages:?}"
++            );
++            assert!(
++                messages
++                    .iter()
++                    .any(|message| message == "Received message <binary> 29 bytes"),
++                "binary receive metadata missing or inaccurate: {messages:?}"
++            );
++            assert!(
++                messages
++                    .iter()
++                    .any(|message| message == "Received ping frame (27 bytes)"),
++                "ping receive metadata missing or inaccurate: {messages:?}"
++            );
++            assert!(
++                messages.iter().any(|message| {
++                    message
++                        == "Sending HTTP request: method=POST extra_headers=2 query_bytes=29 \
+                         body_bytes=32"
+-            }),
+-            "HTTP request metadata missing or inaccurate: {messages:?}"
+-        );
+-        assert!(
+-            messages
+-                .iter()
+-                .any(|message| message == "Replaced duplicate request header 'x-secret-request'"),
+-            "duplicate header metadata missing: {messages:?}"
+-        );
+-        assert!(
+-            messages.iter().any(|message| {
+-                message.starts_with("Received HTTP response: status=200 OK headers=")
+-                    && message.ends_with(" body_bytes=31")
+-            }),
+-            "HTTP response metadata missing or inaccurate: {messages:?}"
+-        );
+-
++                }),
++                "HTTP request metadata missing or inaccurate: {messages:?}"
++            );
++            assert!(
++                messages.iter().any(
++                    |message| message == "Replaced duplicate request header 'x-secret-request'"
++                ),
++                "duplicate header metadata missing: {messages:?}"
++            );
++            assert!(
++                messages.iter().any(|message| {
++                    message.starts_with("Received HTTP response: status=200 OK headers=")
++                        && message.ends_with(" body_bytes=31")
++                }),
++                "HTTP response metadata missing or inaccurate: {messages:?}"
++            );
++        }
+         client.disconnect().await;
+         http_task.abort();
+     }

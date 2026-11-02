@@ -1,0 +1,6 @@
+{
+  "tools/receipt_validator.py": "544114258293fef6f2f8854d420ddec995f46bfca38966b0b4676487d5c2d461",
+  "tools/verify_production_lifecycle.py": "553a1e616e58eb1f7bf7ace32670d1f04c2b2d6b125213144f937a992c3bdce4",
+  "tests/test_production_activation_contract.py": "fe4eb0ffdf7f019cf7edf156c314feef6e3d3fbc80d3391ae4a16b8dc859a499",
+  "tests/test_construction_receipts.py": "777c82becba5fb36f14387f7a24f9e628fd372e8f8c1e8ea17c016528e2d250e"
+}

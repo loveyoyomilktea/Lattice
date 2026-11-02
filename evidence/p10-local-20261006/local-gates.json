@@ -1,0 +1,159 @@
+{
+  "binance_native_api_present": true,
+  "code_revision": "7be1805c751f361309837227fec462a64719686c",
+  "gates": [
+    {
+      "command": [
+        "/root/lattice-native-integration/.venv-nt-wheel/bin/python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "log": ".evidence-local/p10-final/local-gate-0.log",
+      "tests_passed": 145
+    },
+    {
+      "command": [
+        "/root/lattice-native-integration/.venv-nt-wheel/bin/python",
+        "-m",
+        "compileall",
+        "-q",
+        "app",
+        "tools",
+        "tests"
+      ],
+      "exit_code": 0,
+      "log": ".evidence-local/p10-final/local-gate-1.log"
+    },
+    {
+      "command": [
+        "/root/lattice-native-integration/.venv-nt-wheel/bin/python",
+        "tools/self_containment_guard.py"
+      ],
+      "exit_code": 0,
+      "log": ".evidence-local/p10-final/local-gate-2.log"
+    },
+    {
+      "command": [
+        "/root/lattice-native-integration/.venv-nt-wheel/bin/python",
+        "tools/receipt_validator.py",
+        "evidence/Local-PartialEntry-TerminalFinalization-20261003.json",
+        "evidence/M1-nt-cache-database-boundary-20261001.json",
+        "evidence/M10-hedge-calculator-owner-20261001.json",
+        "evidence/M2-adaptive-spread-owner-20261001.json",
+        "evidence/M3-vpin-owner-20261001.json",
+        "evidence/M4-circuit-breaker-owner-20261001.json",
+        "evidence/M5-drawdown-tracker-owner-20261001.json",
+        "evidence/M6-portfolio-risk-owner-20261001.json",
+        "evidence/M7-correlation-matrix-owner-20261001.json",
+        "evidence/M8-multi-underlying-owner-20261001.json",
+        "evidence/M9-portfolio-position-owner-20261001.json",
+        "evidence/P0-Provenance-Source-Build-Cleanup-20261003.json",
+        "evidence/P1-Lifecycle-Classification-Regressions-20261003.json",
+        "evidence/P1-Local-Mock-Venue-Lifecycle-Matrix-20261003.json",
+        "evidence/P2-Full-Fill-Multi-Cycle-Stability-Fail-Closed-20261003.json",
+        "evidence/P3-Maker-No-Fill-Fixture-Divergence-20261003.json",
+        "evidence/P3-current-nt-data-only-builder-20260930.json",
+        "evidence/P4-Local-Rejection-Gates-20261003.json",
+        "evidence/P4-Testnet-Provider-Rejection-Observation-20261003.json",
+        "evidence/P4-runtime-universe-admission-20261001.json",
+        "evidence/P4-scoped-sim-source-reaudit-20261001.json",
+        "evidence/P5-Multi-Instrument-Isolation-20261003.json",
+        "evidence/P5-nt-data-only-callback-20261001.json",
+        "evidence/P6-Local-Active-Position-Reconnect-Contract-20261003.json",
+        "evidence/P6-Testnet-Active-Position-Reconnect-20261003.json",
+        "evidence/P6-Testnet-Active-Position-Reconnect-No-Fill-20261003.json",
+        "evidence/P7-Canonical-Circuit-Breaker-Wiring-20261003.json",
+        "evidence/P8-Paper-Shadow-Attribution-20261003-current.json",
+        "evidence/P8-Paper-Shadow-Attribution-20261003-partial.json",
+        "evidence/P8-Paper-Shadow-Attribution-20261003.json",
+        "evidence/P8-Paper-Shadow-Attribution-20261004-current-wire.json",
+        "evidence/P8-Paper-Shadow-Attribution-20261004-current.json",
+        "evidence/P8-Paper-Shadow-Attribution-20261004-horizon-current.json",
+        "evidence/P8-Paper-Shadow-Attribution-20261004-lint-current.json",
+        "evidence/P8-Paper-Shadow-Attribution-20261004-owner-caller-audit.json",
+        "evidence/P8-Paper-Shadow-Attribution-20261006-layered-final.json",
+        "evidence/P8-Paper-Shadow-Attribution-20261006-nt-callback-final.json",
+        "evidence/P8-Paper-Shadow-Attribution-20261006-orderfilled-positionclosed-cohort.json",
+        "evidence/P8-Paper-Shadow-Attribution-20261006-owner-boundary.json",
+        "evidence/P8-Paper-Shadow-Attribution-20261006-runtime-cohort-final.json",
+        "evidence/P9-Fresh-Testnet-Lifecycle-20261004-cache-fallback-blocker.json",
+        "evidence/P9-Fresh-Testnet-Lifecycle-20261004-fail-closed.json",
+        "evidence/P9-Fresh-Testnet-Lifecycle-20261004-instrument-status-blocker.json",
+        "evidence/P9-Fresh-Testnet-Lifecycle-20261005-current.json",
+        "evidence/P9-Native-Instrument-Status-Initial-Emission-20261005-blocked-build.json",
+        "evidence/P9-Native-Status-Query-20261005-runtime-unavailable.json",
+        "evidence/P9-Stability-20261005-current.json",
+        "evidence/P9-Stability-20261005-pre-fix-late-fill.json",
+        "evidence/P9-Stability-20261006-no-fill-fail-closed.json",
+        "evidence/R1-current-head-receipt-20261001-203917.json",
+        "evidence/R1-current-head-receipt-rebind-20261001.json",
+        "evidence/SIM-scoped-metrics-orderbook-20261001.json",
+        "evidence/Testnet-ExecutionClient-Reconnect-ReadOnly-20261003.json",
+        "evidence/Testnet-OrderLifecycle-current-20261003.json",
+        "evidence/Testnet-OrderLifecycle-failed-no-market-quote-20261002.json",
+        "evidence/Testnet-OrderLifecycle-stability-fail-closed-20261003.json",
+        "evidence/Testnet-OrderLifecycle-stability-partial-20261003.json",
+        "evidence/Testnet-ReadOnly-blocked-20261001.json",
+        "evidence/Testnet-ReadOnly-callback-minimal-20261002.json",
+        "evidence/Testnet-ReadOnly-current-20261001.json",
+        "evidence/Testnet-ReadOnly-current-20261002.json",
+        "evidence/Testnet-ReadOnly-current-20261003.json",
+        "evidence/Testnet-ReadOnly-long-soak-20261003.json",
+        "evidence/Testnet-ReadOnly-wheel-runtime-20261002.json",
+        "evidence/V1-native-default-as-quote-owner-20261001.json",
+        "evidence/V2-native-obi-owner-20261001.json",
+        "evidence/V3-native-trade-flow-ofi-owner-20261001.json",
+        "evidence/V4-microprice-source-api-audit-20261001.json",
+        "evidence/V5-sim-scoped-orderbook-metrics-20261001.json",
+        "evidence/V6-native-sim-orderbook-attribution-20261001.json"
+      ],
+      "exit_code": 0,
+      "log": ".evidence-local/p10-final/local-gate-3.log"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "log": ".evidence-local/p10-final/local-gate-4.log"
+    },
+    {
+      "command": [
+        "systemd-analyze",
+        "verify",
+        "deploy/systemd/lattice-readonly.service",
+        "deploy/systemd/lattice-watchdog.service",
+        "deploy/systemd/lattice-watchdog.timer"
+      ],
+      "exit_code": 0,
+      "log": ".evidence-local/p10-final/local-gate-5.log"
+    }
+  ],
+  "orders_submitted": 0,
+  "production_readiness": "NOT_READY",
+  "runtime_artifacts": [
+    {
+      "loaded_path": "/root/lattice-native-integration/target/release/lattice_py.so",
+      "module": "lattice_py",
+      "sha256": "8f457f019264dfce0743636d8da02a3f5494a3f522d3f4ef5d9da8ee2324fce6",
+      "size": 1337528
+    },
+    {
+      "loaded_path": "/root/lattice-native-integration/.venv-nt-wheel/lib/python3.12/site-packages/nautilus_trader/_libnautilus.cpython-312-x86_64-linux-gnu.so",
+      "module": "nautilus_trader",
+      "sha256": "d34dba3d7814a03e0c50e62b9bb47e5a8be6d57dfdcc1945ddd171ccdaf8fef2",
+      "size": 246895408
+    },
+    {
+      "activated": false,
+      "module": "fresh_lattice_py_build_output",
+      "path": "/root/lattice-native-integration/target/release/liblattice_py.so",
+      "sha256": "b509cfb529e41dba35bda9fd3a7e42d7cbddc5ecbdfeca40878e122a97210354",
+      "size": 1344456
+    }
+  ]
+}

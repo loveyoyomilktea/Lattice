@@ -1,0 +1,168 @@
+{
+  "acceptance": {
+    "admission_allowed": true,
+    "admission_attempted": true,
+    "bounded_shutdown": true,
+    "config_validated": true,
+    "cycles_completed": 1,
+    "cycles_configured": 2,
+    "entry_filled": false,
+    "entry_filled_qty": "0",
+    "entry_submitted": true,
+    "entry_terminal": true,
+    "external_timeout": false,
+    "flat_after_flatten": false,
+    "flatten_filled_qty": "0",
+    "flatten_submitted": false,
+    "fresh_nt_preflight_clean": true,
+    "fresh_nt_reconciliation_clean": true,
+    "hold_after_flatten_completed": false,
+    "hold_after_flatten_secs": 30,
+    "hold_after_flatten_started": false,
+    "independent_remote_readback": true,
+    "independent_remote_readback_open_orders_count": 0,
+    "independent_remote_readback_open_positions_count": 0,
+    "independent_remote_readback_terminal_clean": true,
+    "market_quote_updates": 79,
+    "nt_cache_open_orders_count": 0,
+    "nt_cache_open_positions_count": 0,
+    "nt_cache_terminal_clean": true,
+    "order_event_count": 4,
+    "partial_entry_observed": false,
+    "position_mode_mismatch": false,
+    "runner_autonomous_shutdown": true,
+    "runtime_universe_initialized": true
+  },
+  "authorization_scope": "permanent bounded Testnet authorization; this run consumed no future authorization but order gate is closed by default",
+  "caller": "app/lattice_live.py --run-order-lifecycle -> NT LiveNode/Data/Execution -> Strategy order callbacks -> native reconciliation/readback",
+  "code_revision": "d8c356704c102710e17f01bdb930e84d404d0fdb",
+  "config_path": "config/testnet.json",
+  "config_restored_after_run": true,
+  "config_restored_trading_enabled": false,
+  "credentials_used": true,
+  "environment": "TESTNET_ORDER_ENABLED",
+  "errors": [],
+  "events": [
+    {
+      "event": "entry_submit",
+      "post_only": true,
+      "price": "84602.20",
+      "quantity": "0.001",
+      "reduce_only": false,
+      "side": "BUY"
+    },
+    {
+      "client_order_id": "O-20261003-012737-001-001-1",
+      "event": "order_submitted"
+    },
+    {
+      "client_order_id": "O-20261003-012737-001-001-1",
+      "event": "order_accepted"
+    },
+    {
+      "client_order_id": "O-20261003-012737-001-001-1",
+      "event": "entry_fill",
+      "price": "84602.20",
+      "quantity": "0.0010"
+    },
+    {
+      "event": "flatten_submit",
+      "position_id": "BTCUSDT-PERP.BINANCE-LONG",
+      "quantity": "0.0010",
+      "reduce_only": true,
+      "side": "SELL"
+    },
+    {
+      "client_order_id": "O-20261003-012749-001-001-2",
+      "event": "order_submitted"
+    },
+    {
+      "client_order_id": "O-20261003-012749-001-001-2",
+      "event": "order_accepted"
+    },
+    {
+      "client_order_id": "O-20261003-012749-001-001-2",
+      "event": "flatten_fill",
+      "price": "84574.70",
+      "quantity": "0.0010"
+    },
+    {
+      "cycle": 2,
+      "event": "cycle_ready"
+    },
+    {
+      "event": "entry_submit",
+      "post_only": true,
+      "price": "84574.70",
+      "quantity": "0.001",
+      "reduce_only": false,
+      "side": "BUY"
+    },
+    {
+      "client_order_id": "O-20261003-012749-001-001-3",
+      "event": "order_submitted"
+    },
+    {
+      "client_order_id": "O-20261003-012749-001-001-3",
+      "event": "order_accepted"
+    },
+    {
+      "client_order_id": "O-20261003-012749-001-001-3",
+      "event": "entry_cancel_requested"
+    },
+    {
+      "client_order_id": "O-20261003-012749-001-001-3",
+      "event": "order_canceled"
+    }
+  ],
+  "evidence_boundary": "One fresh bounded canonical Binance Futures TESTNET order-stability attempt on the current code revision. Cycle 1 completed a maker entry and reduce-only flatten; cycle 2 submitted a post-only maker entry, received no fill, canceled it, and therefore did not complete the configured two-cycle cohort or post-flatten hold. The canonical runner exited 1 and is FAIL_CLOSED, not PASS and not a completed no-fill cohort. The independent fresh read-only canonical readback exited 0 with zero open orders and positions. The clean readback does not repair or upgrade the failed stability classification.",
+  "evidence_kind": "FAIL_CLOSED_TESTNET_ORDER_LIFECYCLE_STABILITY_INCOMPLETE",
+  "execution_client": true,
+  "exercised_code_revision": "d8c356704c102710e17f01bdb930e84d404d0fdb",
+  "external_supervisor_exit_code": 1,
+  "failure": null,
+  "gate": "LongDuration_Testnet_Stability_SeparateGate",
+  "independent_final_readback": {
+    "environment": "TESTNET_READONLY",
+    "errors": [],
+    "live_quote_updates": 64,
+    "open_orders": 0,
+    "open_positions": 0,
+    "orders_submitted": 0,
+    "remote_reconciliation_exercised": true,
+    "runner": "/usr/bin/timeout --signal=TERM --kill-after=30s 180s .venv-nt-wheel/bin/python app/lattice_live.py --run-data-only --config config/testnet.json",
+    "runner_exit_code": 0,
+    "status": "PASS_TESTNET_READONLY_NATIVE_RECONCILIATION",
+    "stderr": "/tmp/lattice-testnet-order-stability-independent-readback.stderr",
+    "stdout": "/tmp/lattice-testnet-order-stability-independent-readback.stdout",
+    "terminal_clean": true
+  },
+  "next_task": "LongDuration_Testnet_Stability_SeparateGate",
+  "order_contract": {
+    "entry_order_type": "LIMIT",
+    "entry_post_only": true,
+    "entry_reduce_only": false,
+    "flatten_order_type": "MARKET",
+    "flatten_post_only": false,
+    "flatten_reduce_only": true,
+    "normal_entry_taker_exception": false
+  },
+  "order_gate": "CLOSED",
+  "order_lifecycle_authorized": false,
+  "orders_submitted": 4,
+  "owner": "NautilusTrader Binance Futures ExecutionClient + canonical Lattice lifecycle strategy",
+  "position_mode": "HEDGE",
+  "previous_full_lifecycle_receipt": "evidence/Testnet-OrderLifecycle-current-20261003.json",
+  "previous_partial_receipt": "evidence/Testnet-OrderLifecycle-stability-partial-20261003.json",
+  "production_readiness": "NOT_READY",
+  "project": "Lattice Native Integration",
+  "runner_exit_code": 1,
+  "runner_stderr_empty": true,
+  "status": "FAIL_CLOSED_TESTNET_ORDER_LIFECYCLE",
+  "symbols": [
+    "BTCUSDT"
+  ],
+  "terminal_reason": "entry_canceled_no_fill",
+  "testnet": "FAIL_CLOSED",
+  "trading_enabled": true
+}

@@ -1,0 +1,179 @@
+{
+  "task": 12,
+  "status": "PARTIAL_ISOLATION_OBSERVATION_SOL_WARMUP_BLOCKED",
+  "exercised_base_revision": "e7b9e52eaeeb8a13cc144268c72a4ccb718dc72c",
+  "exercised_worktree_diff_sha256": "a6baa782065e6881b8067ffc2d6da5cd90cab5feb2c0434f9acaa779899f13ee",
+  "canonical_caller": "app/lattice_live.py --run-order-lifecycle --terminate-on-lifecycle-terminal",
+  "native_owner": "lattice-runtime::CanonicalLifecycleRouter -> NT LiveNode/Cache/Portfolio",
+  "runner_status": "FAIL_CLOSED_TESTNET_ORDER_LIFECYCLE",
+  "runner_exit_code": 1,
+  "process_exit_code": 124,
+  "external_timeout": true,
+  "signal_owner": "GNU timeout SIGINT at 180s; SIGKILL only after 20s grace",
+  "isolation_observation": {
+    "configured_symbols": [
+      "ETHUSDT",
+      "SOLUSDT"
+    ],
+    "foreign_symbols": [],
+    "missing_symbols": [],
+    "quote_blocked_symbols": [],
+    "readback_bad_symbols": [],
+    "routing_errors": [],
+    "status": "INCOMPLETE",
+    "terminal_symbols": [
+      "ETHUSDT"
+    ]
+  },
+  "orders_submitted": 1,
+  "native_terminal_remote_zero": true,
+  "per_symbol": {
+    "ETHUSDT": {
+      "terminal": true,
+      "terminal_reason": "entry_canceled_no_fill",
+      "failure": null,
+      "quote_updates": 709,
+      "quote_block_reason": "non-monotonic NT quote timestamp",
+      "entry_submitted": true,
+      "entry_terminal": true,
+      "entry_filled_qty": "0.00",
+      "event_counts": {
+        "position_state_comparison": 709,
+        "native_quote_blocked": 106,
+        "native_quote_observation_blocked": 264,
+        "native_quote_plan": 2,
+        "preflight_refresh_requested": 1,
+        "preflight_refresh_verified": 2,
+        "entry_preflight_used": 1,
+        "entry_submit": 1,
+        "nt_order_event_transition": 3,
+        "order_submitted": 1,
+        "order_accepted": 1,
+        "quote_validity_expired": 1,
+        "order_canceled": 1
+      },
+      "quote_rejection_reasons": {
+        "VOLATILITY_WARMUP": 106,
+        "non-monotonic NT quote timestamp": 264
+      },
+      "client_order_ids": [
+        "O-20261010-043800-001-001-1"
+      ],
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "ETHUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "ETHUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791607229467866407
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791607228453318175,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791607228392359893,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "SOLUSDT": {
+      "terminal": false,
+      "terminal_reason": null,
+      "failure": null,
+      "quote_updates": 576,
+      "quote_block_reason": "VOLATILITY_WARMUP",
+      "entry_submitted": false,
+      "entry_terminal": false,
+      "entry_filled_qty": "0",
+      "event_counts": {
+        "position_state_comparison": 576,
+        "native_quote_blocked": 378,
+        "native_quote_observation_blocked": 198
+      },
+      "quote_rejection_reasons": {
+        "VOLATILITY_WARMUP": 268,
+        "non-monotonic NT quote timestamp": 198,
+        "VOLATILITY_NOT_POSITIVE": 98,
+        "QUOTE_SPREAD_EXCEEDS_MAX": 12
+      },
+      "client_order_ids": [],
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "SOLUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "SOLUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791607229467866407
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791607228453318175,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791607228392359893,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    }
+  },
+  "preflight": {
+    "exit_code": 0,
+    "remote_zero_verified": true,
+    "orders_submitted": 0
+  },
+  "protected_unchanged": true,
+  "protected_hashes": {
+    "config/testnet.json": "538f80517ab24522f1696e78f24de8ef474f32766037aa7a879ca8fec46f7c5b",
+    "evidence/Order-Enabled-Testnet-E2E-20261009.json": "8b180cb50b53cf525f30f2b21c8a9f81e2bef73d26ec85071368f5e49875a36b",
+    "target/release/liblattice_py.so": "886f7dd0c639f5abcccccb3c6e327863cc2fb65cb7cf7c0f4eea1ce031a54d87",
+    "target/release/lattice_py.so": "886f7dd0c639f5abcccccb3c6e327863cc2fb65cb7cf7c0f4eea1ce031a54d87",
+    ".venv-nt-wheel/lib/python3.12/site-packages/nautilus_trader/_libnautilus.cpython-312-x86_64-linux-gnu.so": "c49a329f92ef6c0445bd0b8e93e08440108b3465edd8fb6afb0ca1f6718801eb"
+  },
+  "raw_artifacts": {
+    "orders.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "orders.receipt.json": "a855046c2bffc5abb5af5aa5dae4b9448e4c9bb63bbbf0f9389e5db2923084b6",
+    "preflight.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "orders.process.json": "c19c155c7aa1f92005ffba39f446ce22551cb3236eb8116db408944bfe98c1d7",
+    "preflight.receipt.json": "d335fdd510c29dbfe996bda0a215fd823ee356c13eb9cffeef4bd44e6b80e2f7",
+    "preflight.process.json": "cfbfacb62c13f143b68a9714ddb2935707a51ff820bd789ce9b72e44745c8e66",
+    "preflight.stdout.log": "5e923e9e0dbb0f78c77035aba78fdce43d2b39fb26956b92d1b676c5defb55f5",
+    "orders.stdout.log": "0cf86239c8045a5dc0c860331b3ff36a57fe5a79971f03ded29381907446b314",
+    "capture.py": "1490920e640d43fc76c0265b6fcdc6d41e7a1911d70018d1d6c05060b12ba9d1"
+  },
+  "verification": {
+    "python_tests": "259 passed in 32.02s; exit0",
+    "initial_regression": "2 fixture contexts missing new quote receipt fields; explicitly updated; retained failure log",
+    "testnet": "ONE_ORDER_OBSERVATION_PARTIAL",
+    "production": "NOT_RUN"
+  },
+  "limitations": [
+    "SOL final block VOLATILITY_WARMUP; do not claim spread-gate branch accepted",
+    "External SIGINT exit124, not autonomous lifecycle PASS",
+    "No calibration, quote sampling/timing, NT wire or shutdown repairs",
+    "No repeat order"
+  ],
+  "errors": [
+    "lifecycle observation remains fail closed"
+  ]
+}

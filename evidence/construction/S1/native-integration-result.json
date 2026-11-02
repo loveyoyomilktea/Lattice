@@ -1,0 +1,14 @@
+{
+  "status": "SOURCE_INTEGRATION_TYPECHECK_PASS",
+  "check_exit_code": 0,
+  "first_check_exit_code": 101,
+  "repair": "Bound<PyBytes> replaces unsupported stub &[u8] signature",
+  "log": "native-integration-check2.log",
+  "native_vendor_commit": "6082678d4707f13bceb363e627cc82b7729860c2",
+  "persistence_commit": "ee49c4ec37e8ade4d0980b871dfd380b9863058c",
+  "wheel_built": false,
+  "installed": false,
+  "production": "NOT_RUN",
+  "s1_stage": "IN_PROGRESS",
+  "raw_provenance_new_test": "STAGED_NOT_EXECUTED"
+}

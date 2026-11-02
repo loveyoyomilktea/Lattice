@@ -1,0 +1,18 @@
+{
+  "source_commit": "0f717b899dfb725da0d545ca036b3b9a878621c7",
+  "command": "PYO3_PYTHON=.venv-nt-wheel/bin/python CARGO_BUILD_JOBS=1 CARGO_PROFILE_DEV_DEBUG=0 cargo check --offline --locked -p lattice-py",
+  "exit_code": 0,
+  "log": "protection-wire/parent-cargo-check.log",
+  "loaded_v2": false,
+  "b1_wheel_built": false,
+  "b1_lattice_release_built": false,
+  "actual_loaded_contract_test": {
+    "passed": 1,
+    "skipped": 14,
+    "boundary": "OLD_V1_ONLY_V2_NOT_LOADED"
+  },
+  "notes": [
+    "Native typecheck is not installed runtime acceptance",
+    "SIM existing warnings retained in raw log"
+  ]
+}

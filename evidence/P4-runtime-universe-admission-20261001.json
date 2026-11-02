@@ -1,0 +1,54 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "P4_runtime_universe_admission_boundary",
+  "status": "PASS_LOCAL_CURRENT_REVISION",
+  "code_revision": "abfba42226efca8f1c3bb00e3f17173db386e71d",
+  "runner_exit_code": 0,
+  "environment": "LOCAL",
+  "owner": "lattice-runtime::RuntimeUniverse + lattice-runtime::admit_symbols",
+  "caller": "app/lattice_live.py --run-data-only -> lattice_py.runtime_universe_admission",
+  "orders_submitted": 0,
+  "execution_client": false,
+  "trading_enabled": false,
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "acceptance": {
+    "runtime_universe_initialized": true,
+    "admission_attempted": true,
+    "admission_allowed": true,
+    "unknown_state_rejected": true,
+    "duplicate_state_rejected": true,
+    "draining_state_rejected": true,
+    "foreign_state_rejected": true,
+    "live_node_built": true,
+    "data_client_constructed": true,
+    "data_tester_constructed": true,
+    "node_disposed": true,
+    "network_started": false,
+    "execution_client_registered": false,
+    "default_quote_impact": false
+  },
+  "native_source": {
+    "runtime_owner": "crates/lattice-runtime/src/lib.rs",
+    "py_owner": "crates/lattice-py/src/lib.rs",
+    "release_artifact": "target/release/lattice_py.so",
+    "release_artifact_sha256": "e89dd00d4ea7f421ef12ce84b96d9341d760a835a34af6bed10a7f061a552f7d"
+  },
+  "local_gates": {
+    "runtime_red_green_test_exit_code": 0,
+    "rust_workspace_tests_exit_code": 0,
+    "cargo_fmt_project_crates_exit_code": 0,
+    "cargo_clippy_project_crates_exit_code": 0,
+    "python_tests_exit_code": 0,
+    "python_tests_passed": 2,
+    "python_compileall_exit_code": 0,
+    "self_containment_guard_exit_code": 0
+  },
+  "errors": [],
+  "evidence_boundary": "Rust-owned RuntimeUniverse/admission and local NT data-only callback boundary only. Unknown/duplicate/draining/foreign state fail closed. No network, Testnet lifecycle, orders, or Production evidence.",
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "credentials_used": false
+}

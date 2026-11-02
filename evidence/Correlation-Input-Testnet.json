@@ -1,0 +1,480 @@
+{
+  "status": "PARTIAL",
+  "evidence_class": "OBSERVATION_ONLY",
+  "source_revision": "19786167c636a3ecfef3a366d071a71b7473a692",
+  "raw_receipt_path": "runtime/correlation-input-validation/orders.receipt.json",
+  "raw_receipt_sha256": "8931a9f0e50aba5f7eb7c9a639ed72c72de9960e2b5c3baac50eb59e9dc74f53",
+  "exact_events": {
+    "portfolio_admission_total": 503,
+    "admitted": 31,
+    "scaled": 1,
+    "venue_floor_rejected": 471,
+    "risk_existing_breach": 0,
+    "portfolio_admission_blocked": 856,
+    "quote_plans": 1359,
+    "order_accepted_symbols": 9,
+    "fills": 0
+  },
+  "risk_reason_counts": {
+    "admitted": 31,
+    "scaled to portfolio headroom": 1,
+    "insufficient headroom for venue floor": 471,
+    "existing portfolio breach": 0
+  },
+  "correlation_status_counts": {
+    "UNAVAILABLE_CONSTANT_OR_INSUFFICIENT": 503
+  },
+  "orders_submitted": 9,
+  "remote_zero_verified": true,
+  "isolation": {
+    "configured_symbols": [
+      "ETHUSDT",
+      "SOLUSDT",
+      "BNBUSDT",
+      "XRPUSDT",
+      "ADAUSDT",
+      "LINKUSDT",
+      "AVAXUSDT",
+      "LTCUSDT",
+      "DOTUSDT",
+      "BCHUSDT"
+    ],
+    "foreign_symbols": [],
+    "missing_symbols": [],
+    "quote_blocked_symbols": [],
+    "readback_bad_symbols": [],
+    "routing_errors": [],
+    "status": "INCOMPLETE",
+    "terminal_symbols": [
+      "ADAUSDT",
+      "BCHUSDT",
+      "BNBUSDT",
+      "DOTUSDT",
+      "ETHUSDT",
+      "LINKUSDT",
+      "LTCUSDT",
+      "SOLUSDT",
+      "XRPUSDT"
+    ]
+  },
+  "stderr_bytes": 0,
+  "protected_unchanged": true,
+  "per_symbol": {
+    "ADAUSDT": {
+      "entry": {
+        "client_order_id": "O-20261010-153017-001-001-1",
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "1321921891"
+      },
+      "entry_filled_qty": "0",
+      "terminal": true,
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "ADAUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "ADAUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791646436196542372
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791646435182699768,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791646434903740552,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "AVAXUSDT": {
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "entry_filled_qty": "0",
+      "terminal": false,
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "AVAXUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "AVAXUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791646436196542372
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791646435182699768,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791646434903740552,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "BCHUSDT": {
+      "entry": {
+        "client_order_id": "O-20261010-153311-001-001-9",
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "2591119634"
+      },
+      "entry_filled_qty": "0.000",
+      "terminal": true,
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "BCHUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "BCHUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791646436196542372
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791646435182699768,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791646434903740552,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "BNBUSDT": {
+      "entry": {
+        "client_order_id": "O-20261010-153244-001-001-8",
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "2659283695"
+      },
+      "entry_filled_qty": "0.00",
+      "terminal": true,
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "BNBUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "BNBUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791646436196542372
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791646435182699768,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791646434903740552,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "DOTUSDT": {
+      "entry": {
+        "client_order_id": "O-20261010-153018-001-001-4",
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "648344726"
+      },
+      "entry_filled_qty": "0.0",
+      "terminal": true,
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "DOTUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "DOTUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791646436196542372
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791646435182699768,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791646434903740552,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "ETHUSDT": {
+      "entry": {
+        "client_order_id": "O-20261010-153041-001-001-6",
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "16819105761"
+      },
+      "entry_filled_qty": "0.000",
+      "terminal": true,
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "ETHUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "ETHUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791646436196542372
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791646435182699768,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791646434903740552,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "LINKUSDT": {
+      "entry": {
+        "client_order_id": "O-20261010-153017-001-001-2",
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "1055097401"
+      },
+      "entry_filled_qty": "0.00",
+      "terminal": true,
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "LINKUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "LINKUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791646436196542372
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791646435182699768,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791646434903740552,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "LTCUSDT": {
+      "entry": {
+        "client_order_id": "O-20261010-153023-001-001-5",
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "1594773232"
+      },
+      "entry_filled_qty": "0.000",
+      "terminal": true,
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "LTCUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "LTCUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791646436196542372
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791646435182699768,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791646434903740552,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "SOLUSDT": {
+      "entry": {
+        "client_order_id": "O-20261010-153050-001-001-7",
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "4220500891"
+      },
+      "entry_filled_qty": "0.00",
+      "terminal": true,
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "SOLUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "SOLUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791646436196542372
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791646435182699768,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791646434903740552,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "XRPUSDT": {
+      "entry": {
+        "client_order_id": "O-20261010-153017-001-001-3",
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "3518210598"
+      },
+      "entry_filled_qty": "0.0",
+      "terminal": true,
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "XRPUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "XRPUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791646436196542372
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791646435182699768,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791646434903740552,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    }
+  },
+  "limitations": [
+    "External timeout exit 124",
+    "No fills",
+    "Correlation unavailable for this sparse/constant aligned window; hedge suggestions disabled",
+    "Local data-only test had one transient stdout ordering failure and passed on exact rerun"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "task": 6,
+  "status": "PASS_ORDER_STATE_RESTORE_POSITION_PENDING",
+  "exercised_code_revision": "51849713c427456ebd2a293560f2dd4908bc1cb9",
+  "canonical_caller": "app/lattice_live.py run_order_lifecycle -> NT LiveNode -> ExecutionEngine load_cache -> Strategy self.cache",
+  "observer": "sys.setprofile reads canonical Strategy.on_start cache without replacing methods or lifecycle owner",
+  "new_order_ids": [
+    "O-20261010-030846-001-001-1"
+  ],
+  "restored_new_orders": {
+    "O-20261010-030846-001-001-1": {
+      "client_order_id": "O-20261010-030846-001-001-1",
+      "instrument_id": "ETHUSDT-PERP.BINANCE",
+      "strategy_id": "LATTICE-ORDER-001",
+      "status": "CANCELED",
+      "filled_qty": "0.00",
+      "quantity": "0.01",
+      "position_id": "None",
+      "side": "BUY"
+    }
+  },
+  "database_before_order_count": 5,
+  "database_after_order_count": 6,
+  "canonical_restored_order_count": 6,
+  "orders_open": [],
+  "open_order_recovery": "NOT_EXERCISED_ALL_ORDERS_CANCELED",
+  "order_generation": {
+    "process_exit": 124,
+    "receipt_exit": 1,
+    "status": "FAIL_CLOSED_TESTNET_ORDER_LIFECYCLE",
+    "orders_submitted": 1,
+    "external_signal": "timeout SIGINT at 180 seconds",
+    "autonomous_lifecycle_pass": false,
+    "native_terminal_remote_zero": true
+  },
+  "restart": {
+    "process_exit": 0,
+    "receipt_exit": 0,
+    "status": "PASS_TESTNET_ZERO_POSITION_TERMINATION",
+    "stderr_bytes": 0,
+    "orders_submitted": 0,
+    "native_terminal_remote_zero": true
+  },
+  "position_restore": "PENDING_REAL_FILL_NONZERO_POSITION",
+  "position_count": 0,
+  "protected_unchanged": true,
+  "production": "NOT_RUN",
+  "raw_artifacts": {
+    "runtime/redis-wiring-validation/task5.ping.json": "3382dd3f62a2de3131cc7d898996d884c87957e2db9d7acc33aae31a985b7de1",
+    "runtime/redis-wiring-validation/after-restart.database.json": "b811f377e64f9da41b8d3a257a295ba9be773a45df4bf7107ddc300cba45bac7",
+    "runtime/redis-wiring-validation/after-orders.database.json": "0c7f8016f2365a77fb3a4f72380aeebe54618e07ea5926ce92cdcb55398747fd",
+    "runtime/redis-wiring-validation/task6-restart.process.json": "8b3a9192d0c27c3dda78903d9389b6ac9d0a85d086467fae9ba43014cea63560",
+    "runtime/redis-wiring-validation/task6-orders.process.json": "057fef03e1e228ce057146a246ec9eefe7a5f8c34f51dcb00ac2b87b2f9e7548",
+    "runtime/redis-wiring-validation/task5.process.json": "c330966f1d77888a73b08f49b59ba13e7fd6019c34348c18e53b3c3f987fec11",
+    "runtime/redis-wiring-validation/task6-restart.cache.json": "5e35d279f6ca5a3e9fd53181c2cd715da8f8e3ad5dc429e65bd7502de5ea8786",
+    "runtime/redis-wiring-validation/task5.stdout.log": "986628d7e3b49b4c93bb0bae928a61dcb60bf65e8dea5ed127aec03f0ff758d7",
+    "runtime/redis-wiring-validation/read_database.py": "20e0f242fb13695565411bf92ed70d77ca7aff8d606dd85e38eb14c411532e5a",
+    "runtime/redis-wiring-validation/task5.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime/redis-wiring-validation/task6-restart.stdout.log": "e575c6a7e0e70d348bd972db9e8ee80ced297df86e4621d93af9cb70a35e59ab",
+    "runtime/redis-wiring-validation/before-orders.database.json": "893ee673dc981ac80ad31dea2781407f414366828add714d0469d1b9c1abbdc6",
+    "runtime/redis-wiring-validation/task6-orders.stdout.log": "d6916abcf284aaeaada3edf8953f1ca62cffac67321011e91bc687e925dc58f4",
+    "runtime/redis-wiring-validation/observe_restart_cache.py": "38769f02f89f03c26cda46c854afd8faeab06ae9a91b133203faaac536613c6a",
+    "runtime/redis-wiring-validation/task6-restart.receipt.json": "69ef54af35022c3e10a23857fa1e9c816c45984ac337850dd5c0b2c72e6cd1c5",
+    "runtime/redis-wiring-validation/task6-orders.receipt.json": "6ed0eb888a55444458693c5d261711b87777e17bae50eea1f42c7a433d79e722",
+    "runtime/redis-wiring-validation/task6-restart.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime/redis-wiring-validation/task5.receipt.json": "6bc300df97b150f28c3a7daabb03e86c65020a04908a1771abca5168e998777a",
+    "runtime/redis-wiring-validation/observe.py": "4c3731b38783de07e83b28729454ab111fc60b04650c3254f6d899106925858c",
+    "runtime/redis-wiring-validation/task6-orders.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

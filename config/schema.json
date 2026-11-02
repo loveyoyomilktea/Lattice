@@ -1,0 +1,1282 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lattice Native Integration Runtime Config",
+  "type": "object",
+  "required": [
+    "environment",
+    "api_endpoint",
+    "trading_enabled",
+    "symbols",
+    "runtime"
+  ],
+  "properties": {
+    "strategy_mode": {
+      "enum": [
+        "LEGACY",
+        "CONTINUOUS_MAKER"
+      ],
+      "default": "LEGACY"
+    },
+    "maker_runtime": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "command_interval_ns": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 100000000
+        },
+        "max_retained_identities": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 4096
+        }
+      },
+      "additionalProperties": false,
+      "default": {
+        "enabled": false,
+        "command_interval_ns": 100000000,
+        "max_retained_identities": 4096
+      }
+    },
+    "environment": {
+      "enum": [
+        "TESTNET",
+        "PRODUCTION",
+        "SANDBOX"
+      ]
+    },
+    "api_endpoint": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "credentials": {
+      "type": "object",
+      "required": [
+        "api_key",
+        "api_secret"
+      ],
+      "properties": {
+        "api_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "api_secret": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "trading_enabled": {
+      "type": "boolean"
+    },
+    "symbols": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "properties": {
+        "commission_max_age_ns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 18446744073709551615,
+          "description": "Explicit maximum age of native account-bound commission observations; no inferred default. Missing evidence or policy remains fail-closed."
+        },
+        "cache_database": {
+          "type": "object",
+          "required": [
+            "host",
+            "port",
+            "username",
+            "password",
+            "ssl",
+            "connection_timeout",
+            "response_timeout"
+          ],
+          "properties": {
+            "host": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "port": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "username": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "password": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "ssl": {
+              "type": "boolean"
+            },
+            "connection_timeout": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "response_timeout": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            }
+          },
+          "additionalProperties": false
+        },
+        "futures_leverages": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "description": "Native per-symbol execution leverage; does not modify portfolio gross/net risk budgets."
+        }
+      }
+    },
+    "risk": {
+      "type": "object"
+    },
+    "quote": {
+      "type": "object",
+      "required": [
+        "model",
+        "risk_aversion",
+        "inventory_horizon_ms",
+        "terminal_penalty",
+        "dynamic_gamma",
+        "min_spread_bps",
+        "max_spread_bps",
+        "vol_lookback_ms",
+        "parameter_sources"
+      ],
+      "properties": {
+        "model": {
+          "const": "GLFT"
+        },
+        "risk_aversion": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "string",
+              "pattern": "^\\+?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?$"
+            }
+          ]
+        },
+        "inventory_horizon_ms": {
+          "type": "integer",
+          "minimum": 3000,
+          "maximum": 86400000
+        },
+        "terminal_penalty": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "string",
+              "pattern": "^\\+?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?$"
+            }
+          ]
+        },
+        "dynamic_gamma": {
+          "const": false,
+          "type": "boolean"
+        },
+        "min_spread_bps": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "string",
+              "pattern": "^\\+?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?$"
+            }
+          ]
+        },
+        "max_spread_bps": {
+          "anyOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "string",
+              "pattern": "^\\+?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?$"
+            }
+          ]
+        },
+        "unit_contract": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "contract_version",
+                "model_price_unit",
+                "gamma_unit",
+                "kappa_unit",
+                "sigma_unit",
+                "inventory_unit",
+                "time_unit",
+                "scale_source",
+                "quantity_scale_source"
+              ],
+              "properties": {
+                "contract_version": {
+                  "const": "RELATIVE_MID_V1"
+                },
+                "model_price_unit": {
+                  "const": "RELATIVE_TO_MID"
+                },
+                "gamma_unit": {
+                  "const": "INVERSE_RELATIVE_PRICE"
+                },
+                "kappa_unit": {
+                  "const": "INVERSE_RELATIVE_PRICE"
+                },
+                "sigma_unit": {
+                  "const": "ANNUALIZED_LOG_RETURN"
+                },
+                "inventory_unit": {
+                  "const": "BASE_UNITS"
+                },
+                "time_unit": {
+                  "const": "YEARS"
+                },
+                "scale_source": {
+                  "const": "OBSERVED_MID"
+                },
+                "quantity_scale_source": {
+                  "const": "ORDER_BASE_QTY_PER_SYMBOL"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "contract_version",
+                "model_price_unit",
+                "gamma_unit",
+                "kappa_unit",
+                "sigma_unit",
+                "inventory_unit",
+                "time_unit",
+                "scale_source",
+                "quantity_scale_source"
+              ],
+              "properties": {
+                "contract_version": {
+                  "const": "RELATIVE_RISK_V2"
+                },
+                "model_price_unit": {
+                  "const": "RELATIVE_TO_MID"
+                },
+                "gamma_unit": {
+                  "const": "INVERSE_RELATIVE_PRICE"
+                },
+                "kappa_unit": {
+                  "const": "INVERSE_RELATIVE_PRICE"
+                },
+                "sigma_unit": {
+                  "const": "ANNUALIZED_LOG_RETURN"
+                },
+                "inventory_unit": {
+                  "const": "BASE_UNITS"
+                },
+                "time_unit": {
+                  "const": "YEARS"
+                },
+                "scale_source": {
+                  "const": "OBSERVED_MID"
+                },
+                "quantity_scale_source": {
+                  "const": "OBSERVED_EQUITY_RISK_OVER_MID"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "parameter_sources": {
+          "type": "object",
+          "required": [
+            "inventory_horizon_ms"
+          ],
+          "properties": {
+            "inventory_horizon_ms": {
+              "const": "INITIAL_DEFAULT"
+            }
+          },
+          "additionalProperties": false
+        },
+        "sampling_contract": {
+          "enum": [
+            "OBSERVED_DT_REALIZED_VOL_V1",
+            "OBSERVED_CONTIGUOUS_1S_LOGVOL_V1"
+          ]
+        },
+        "vol_lookback_ms": {
+          "type": "integer",
+          "minimum": 3000,
+          "maximum": 86400000,
+          "description": "Required explicit observed volatility lookback in milliseconds. No default or inventory-horizon fallback; migrate existing configs explicitly."
+        }
+      },
+      "additionalProperties": false
+    },
+    "order": {
+      "type": "object",
+      "required": [
+        "base_qty_per_symbol"
+      ],
+      "properties": {
+        "base_qty_per_symbol": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^(?:0*[1-9][0-9]*(?:\\.[0-9]+)?|0+\\.[0-9]*[1-9][0-9]*)$"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "portfolio_risk": {
+      "type": "object",
+      "required": [
+        "max_total_delta_multiplier",
+        "per_symbol_max_position_multiplier",
+        "max_gross_exposure_multiplier",
+        "max_net_exposure_multiplier",
+        "allocation_strategy",
+        "correlation_threshold",
+        "hedge_calculator_enabled"
+      ],
+      "properties": {
+        "max_total_delta_multiplier": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "per_symbol_max_position_multiplier": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_gross_exposure_multiplier": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_net_exposure_multiplier": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "allocation_strategy": {
+          "const": "RiskParity"
+        },
+        "correlation_threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "hedge_calculator_enabled": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "signals": {
+      "type": "object",
+      "properties": {
+        "ofi_window_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 18446744073709551615
+        },
+        "live_parameters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "features": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 18446744073709551615
+                  },
+                  "horizon_ns": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "return_retention_ms": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "return_min_samples": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "return_capacity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "return_ttl_ms": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "bbo_window_ms": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "bbo_max_gap_ms": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "bbo_capacity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "volume_window_ms": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "volume_min_observed_ms": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "volume_max_gap_ms": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "volume_capacity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "instrument_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "return_quantile": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "version",
+                  "horizon_ns",
+                  "return_retention_ms",
+                  "return_min_samples",
+                  "return_capacity",
+                  "return_ttl_ms",
+                  "bbo_window_ms",
+                  "bbo_max_gap_ms",
+                  "bbo_capacity",
+                  "volume_window_ms",
+                  "volume_min_observed_ms",
+                  "volume_max_gap_ms",
+                  "volume_capacity",
+                  "instrument_id",
+                  "return_quantile"
+                ],
+                "additionalProperties": false
+              },
+              "ridge": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 18446744073709551615
+                  },
+                  "horizon_ns": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "feature_count": {
+                    "const": 4,
+                    "type": "integer"
+                  },
+                  "retention_ns": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "capacity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "min_train_samples": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 18446744073709551615
+                  },
+                  "min_train_blocks": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 18446744073709551615
+                  },
+                  "min_validation_samples": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "min_validation_blocks": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "min_effective_blocks": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 18446744073709551615
+                  },
+                  "block_ns": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "update_interval_ns": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "update_min_samples": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "ttl_ns": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "instrument_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "lambda": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "min_scale": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "max_validation_rmse": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "max_abs_beta": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "max_abs_intercept": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "max_beta_update": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "max_intercept_update": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "max_abs_alpha": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "max_toxicity_cost": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "residual_cost_multiplier": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "version",
+                  "horizon_ns",
+                  "feature_count",
+                  "retention_ns",
+                  "capacity",
+                  "min_train_samples",
+                  "min_train_blocks",
+                  "min_validation_samples",
+                  "min_validation_blocks",
+                  "min_effective_blocks",
+                  "block_ns",
+                  "update_interval_ns",
+                  "update_min_samples",
+                  "ttl_ns",
+                  "instrument_id",
+                  "lambda",
+                  "min_scale",
+                  "max_validation_rmse",
+                  "max_abs_beta",
+                  "max_abs_intercept",
+                  "max_beta_update",
+                  "max_intercept_update",
+                  "max_abs_alpha",
+                  "max_toxicity_cost",
+                  "residual_cost_multiplier"
+                ],
+                "additionalProperties": false
+              },
+              "vpin": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 18446744073709551615
+                  },
+                  "horizon_ms": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "num_buckets": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "min_cohort_ms": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "max_cohort_ms": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "max_trade_gap_ms": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "reset_relative_change": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "min_bucket_volume": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "max_bucket_volume": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "version",
+                  "horizon_ms",
+                  "num_buckets",
+                  "min_cohort_ms",
+                  "max_cohort_ms",
+                  "max_trade_gap_ms",
+                  "reset_relative_change",
+                  "min_bucket_volume",
+                  "max_bucket_volume"
+                ],
+                "additionalProperties": false
+              },
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 18446744073709551615
+                  },
+                  "instrument_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "feature_epoch": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 18446744073709551615
+                  },
+                  "quote_bounds": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "tick": {
+                            "type": "string",
+                            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$",
+                            "description": "Finite rust_decimal wire string (96-bit mantissa, scale <=28); never a JSON number."
+                          },
+                          "max_distance_bps": {
+                            "type": "string",
+                            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$",
+                            "description": "Finite rust_decimal wire string (96-bit mantissa, scale <=28); never a JSON number."
+                          },
+                          "maker_buy": {
+                            "type": "string",
+                            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$",
+                            "description": "Finite rust_decimal wire string (96-bit mantissa, scale <=28); never a JSON number."
+                          },
+                          "maker_sell": {
+                            "type": "string",
+                            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$",
+                            "description": "Finite rust_decimal wire string (96-bit mantissa, scale <=28); never a JSON number."
+                          },
+                          "fee_source": {
+                            "type": "string",
+                            "minLength": 1,
+                            "pattern": "\\S"
+                          },
+                          "fee_as_of_ns": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 18446744073709551615
+                          },
+                          "fee_expires_at_ns": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 18446744073709551615
+                          }
+                        },
+                        "required": [
+                          "tick",
+                          "max_distance_bps",
+                          "maker_buy",
+                          "maker_sell",
+                          "fee_source",
+                          "fee_as_of_ns",
+                          "fee_expires_at_ns"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "sim_kappa": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "initial_prior": {
+                            "type": "string",
+                            "pattern": "^-?(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)$",
+                            "description": "Finite rust_decimal wire string (96-bit mantissa, scale <=28); never a JSON number."
+                          },
+                          "prior_source": {
+                            "const": "APPROVED_PRIOR_UNCALIBRATED_BORROWED"
+                          },
+                          "min_trades": {
+                            "type": "integer",
+                            "minimum": 30
+                          },
+                          "estimation_window_ms": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "ttl_ms": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "min_confidence": {
+                            "type": "string",
+                            "pattern": "^(?:0(?:\\.[0-9]+)?|1(?:\\.0+)?)$",
+                            "description": "Finite rust_decimal wire string (96-bit mantissa, scale <=28); never a JSON number."
+                          },
+                          "min_r_squared": {
+                            "type": "string",
+                            "pattern": "^(?:0(?:\\.[0-9]+)?|1(?:\\.0+)?)$",
+                            "description": "Finite rust_decimal wire string (96-bit mantissa, scale <=28); never a JSON number."
+                          },
+                          "max_relative_ci_width": {
+                            "type": "string",
+                            "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$",
+                            "description": "Finite rust_decimal wire string (96-bit mantissa, scale <=28); never a JSON number."
+                          }
+                        },
+                        "required": [
+                          "initial_prior",
+                          "prior_source",
+                          "min_trades",
+                          "estimation_window_ms",
+                          "ttl_ms",
+                          "min_confidence",
+                          "min_r_squared",
+                          "max_relative_ci_width"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "version",
+                  "instrument_id",
+                  "feature_epoch",
+                  "quote_bounds",
+                  "sim_kappa"
+                ],
+                "additionalProperties": false
+              },
+              "exposure": {
+                "type": "object",
+                "properties": {
+                  "distance_bounds_bps": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 256,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$",
+                      "description": "Finite rust_decimal wire string (96-bit mantissa, scale <=28); never a JSON number."
+                    },
+                    "description": "Strictly increasing nonnegative distance bounds in basis points."
+                  },
+                  "window_policy": {
+                    "type": "object",
+                    "properties": {
+                      "window_ns": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 18446744073709551615
+                      },
+                      "block_ns": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 18446744073709551615
+                      }
+                    },
+                    "required": [
+                      "window_ns",
+                      "block_ns"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "distance_bounds_bps"
+                ],
+                "additionalProperties": false
+              },
+              "requote": {
+                "type": "object",
+                "required": [
+                  "version",
+                  "persist_ns",
+                  "max_event_gap_ns",
+                  "max_wait_ns"
+                ],
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 18446744073709551615
+                  },
+                  "persist_ns": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "max_event_gap_ns": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "max_wait_ns": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  }
+                },
+                "additionalProperties": false
+              },
+              "latency": {
+                "type": "object",
+                "required": [
+                  "version",
+                  "feature_epoch",
+                  "retention_ns",
+                  "ttl_ns",
+                  "min_samples",
+                  "capacity",
+                  "quantile"
+                ],
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 18446744073709551615
+                  },
+                  "feature_epoch": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 18446744073709551615
+                  },
+                  "retention_ns": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "ttl_ns": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "min_samples": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "capacity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 18446744073709551615
+                  },
+                  "quantile": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "description": "Optional per-symbol native estimation policies. Omission or {} is Unconfigured, never an approved prior or fallback."
+        }
+      },
+      "required": [
+        "ofi_window_ms"
+      ],
+      "additionalProperties": false
+    },
+    "opening_policy": {
+      "type": "object",
+      "required": [
+        "version",
+        "account_id",
+        "currency",
+        "margin_reserve",
+        "utilization",
+        "buy_fraction",
+        "sell_fraction",
+        "inventory_risk_fraction",
+        "per_symbol"
+      ],
+      "properties": {
+        "version": {
+          "enum": [
+            "OPENING_BUDGET_V1",
+            "OPENING_TARGET_V2"
+          ]
+        },
+        "account_id": {
+          "const": "BINANCE-001"
+        },
+        "currency": {
+          "const": "USDT"
+        },
+        "margin_reserve": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+        },
+        "utilization": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+        },
+        "buy_fraction": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+        },
+        "sell_fraction": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+        },
+        "inventory_risk_fraction": {
+          "type": "string",
+          "pattern": "^(?:0\\.[0-9]*[1-9][0-9]*|1(?:\\.0+)?)$",
+          "description": "Explicit inventory risk fraction in (0, 1]. Migration example: \"0.05\". No implicit default."
+        },
+        "per_symbol": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "inventory",
+              "levels"
+            ],
+            "properties": {
+              "inventory": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "target_notional",
+                      "soft_band_notional",
+                      "hard_min_notional",
+                      "hard_max_notional",
+                      "buy_weight_at_target",
+                      "sell_weight_at_target",
+                      "max_gross_notional"
+                    ],
+                    "properties": {
+                      "target_notional": {
+                        "type": "string",
+                        "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+                      },
+                      "soft_band_notional": {
+                        "type": "string",
+                        "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+                      },
+                      "hard_min_notional": {
+                        "type": "string",
+                        "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+                      },
+                      "hard_max_notional": {
+                        "type": "string",
+                        "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+                      },
+                      "buy_weight_at_target": {
+                        "type": "string",
+                        "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+                      },
+                      "sell_weight_at_target": {
+                        "type": "string",
+                        "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+                      },
+                      "max_gross_notional": {
+                        "type": "string",
+                        "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "target_fraction",
+                      "soft_band_fraction",
+                      "hard_min_fraction",
+                      "hard_max_fraction",
+                      "buy_weight_at_target",
+                      "sell_weight_at_target",
+                      "max_gross_fraction"
+                    ],
+                    "properties": {
+                      "target_fraction": {
+                        "type": "string",
+                        "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+                      },
+                      "soft_band_fraction": {
+                        "type": "string",
+                        "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+                      },
+                      "hard_min_fraction": {
+                        "type": "string",
+                        "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+                      },
+                      "hard_max_fraction": {
+                        "type": "string",
+                        "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+                      },
+                      "buy_weight_at_target": {
+                        "type": "string",
+                        "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+                      },
+                      "sell_weight_at_target": {
+                        "type": "string",
+                        "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+                      },
+                      "max_gross_fraction": {
+                        "type": "string",
+                        "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "levels": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "extra_distance_bps",
+                    "weight"
+                  ],
+                  "properties": {
+                    "extra_distance_bps": {
+                      "type": "string",
+                      "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+                    },
+                    "weight": {
+                      "type": "string",
+                      "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "target_inventory_policy": {
+      "type": "object",
+      "required": [
+        "max_symbols",
+        "max_symbol_bytes",
+        "max_hypothesis_bytes"
+      ],
+      "properties": {
+        "max_symbols": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_symbol_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_hypothesis_bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "trading_enabled": {
+            "const": true
+          }
+        },
+        "required": [
+          "trading_enabled"
+        ]
+      },
+      "then": {
+        "properties": {
+          "runtime": {
+            "required": [
+              "cache_database"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "required": [
+              "quote"
+            ]
+          },
+          {
+            "required": [
+              "order"
+            ]
+          },
+          {
+            "required": [
+              "portfolio_risk"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "quote",
+          "order",
+          "portfolio_risk"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "opening_policy"
+        ],
+        "properties": {
+          "opening_policy": {
+            "properties": {
+              "version": {
+                "const": "OPENING_TARGET_V2"
+              }
+            },
+            "required": [
+              "version"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "target_inventory_policy"
+        ]
+      }
+    }
+  ],
+  "additionalProperties": false
+}

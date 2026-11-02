@@ -1,0 +1,9 @@
+{
+  "suites": 42,
+  "passed": 297,
+  "failed": 0,
+  "new_bridge_tests": 5,
+  "profile": "debug",
+  "jobs": 1,
+  "offline": true
+}

@@ -1,0 +1,214 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "R1_current_head_receipt_rebind",
+  "status": "PASS_LOCAL_CURRENT_HEAD_RECEIPT_REBIND",
+  "receipt_created_at": "2026-10-01T20:39:17+08:00",
+  "metadata_head_at_creation": "ec9d0c12c8a1e0a89474762a3d2d361d08ae873b",
+  "code_revision": "ec9d0c12c8a1e0a89474762a3d2d361d08ae873b",
+  "runner_exit_code": 0,
+  "environment": "LOCAL_CURRENT_HEAD_RECEIPT_REBIND",
+  "owner": "Lattice evidence boundary; native capability semantics remain owned by NT/MMRS/SIM",
+  "caller": "app/lattice_live.py canonical research flags + --run-data-only -> NT LiveNode/Data callback",
+  "canonical_path": "config -> RuntimeUniverse -> NT LiveNode/Data -> reconciliation",
+  "orders_submitted": 0,
+  "execution_client": false,
+  "credentials_used": false,
+  "order_gate": "CLOSED",
+  "acceptance": {
+    "current_head_verified": true,
+    "canonical_research_flags_rebound": true,
+    "native_capability_runs": 14,
+    "native_capability_runs_exit_code_zero": true,
+    "native_capability_pass_count": 12,
+    "native_capability_wired_partial_count": 2,
+    "p5_two_symbol_callback_rebound": true,
+    "p5_symbols": [
+      "BTCUSDT",
+      "ETHUSDT"
+    ],
+    "p5_callback_error_count": 0,
+    "p5_per_instrument_state_isolated": true,
+    "p5_orders_submitted": 0,
+    "p5_execution_client": false,
+    "historical_receipts_preserved": true,
+    "legacy_l59_l74_migrated": false,
+    "legacy_l59_l74_classification": "HISTORICAL_AUDIT_ONLY_OUT_OF_SCOPE",
+    "default_quote_impact": false,
+    "order_gate_closed": true,
+    "testnet_order_lifecycle_run": false
+  },
+  "current_head_runs": {
+    "V1": {
+      "flag": "--run-quote-research",
+      "status": "PASS_LOCAL_CURRENT_REVISION",
+      "exit_code": 0,
+      "code_revision": "ec9d0c12c8a1e0a89474762a3d2d361d08ae873b",
+      "orders_submitted": 0,
+      "execution_client": false
+    },
+    "V2": {
+      "flag": "--run-obi-research",
+      "status": "PASS_LOCAL_CURRENT_REVISION",
+      "exit_code": 0,
+      "code_revision": "ec9d0c12c8a1e0a89474762a3d2d361d08ae873b",
+      "orders_submitted": 0,
+      "execution_client": false
+    },
+    "V3": {
+      "flag": "--run-ofi-research",
+      "status": "PASS_LOCAL_CURRENT_REVISION",
+      "exit_code": 0,
+      "code_revision": "ec9d0c12c8a1e0a89474762a3d2d361d08ae873b",
+      "orders_submitted": 0,
+      "execution_client": false
+    },
+    "V6": {
+      "flag": "--run-sim-attribution-research",
+      "status": "PASS_LOCAL_CURRENT_REVISION",
+      "exit_code": 0,
+      "code_revision": "ec9d0c12c8a1e0a89474762a3d2d361d08ae873b",
+      "orders_submitted": 0,
+      "execution_client": false
+    },
+    "M1": {
+      "flag": "--run-cache-database-research",
+      "status": "WIRED_PARTIAL_LOCAL_CURRENT_REVISION",
+      "exit_code": 0,
+      "code_revision": "ec9d0c12c8a1e0a89474762a3d2d361d08ae873b",
+      "orders_submitted": 0,
+      "execution_client": false
+    },
+    "M2": {
+      "flag": "--run-adaptive-spread-research",
+      "status": "PASS_LOCAL_CURRENT_REVISION",
+      "exit_code": 0,
+      "code_revision": "ec9d0c12c8a1e0a89474762a3d2d361d08ae873b",
+      "orders_submitted": 0,
+      "execution_client": false
+    },
+    "M3": {
+      "flag": "--run-vpin-research",
+      "status": "PASS_LOCAL_CURRENT_REVISION",
+      "exit_code": 0,
+      "code_revision": "ec9d0c12c8a1e0a89474762a3d2d361d08ae873b",
+      "orders_submitted": 0,
+      "execution_client": false
+    },
+    "M4": {
+      "flag": "--run-circuit-breaker-research",
+      "status": "PASS_LOCAL_CURRENT_REVISION",
+      "exit_code": 0,
+      "code_revision": "ec9d0c12c8a1e0a89474762a3d2d361d08ae873b",
+      "orders_submitted": 0,
+      "execution_client": false
+    },
+    "M5": {
+      "flag": "--run-drawdown-research",
+      "status": "PASS_LOCAL_CURRENT_REVISION",
+      "exit_code": 0,
+      "code_revision": "ec9d0c12c8a1e0a89474762a3d2d361d08ae873b",
+      "orders_submitted": 0,
+      "execution_client": false
+    },
+    "M6": {
+      "flag": "--run-portfolio-risk-research",
+      "status": "PASS_LOCAL_CURRENT_REVISION",
+      "exit_code": 0,
+      "code_revision": "ec9d0c12c8a1e0a89474762a3d2d361d08ae873b",
+      "orders_submitted": 0,
+      "execution_client": false
+    },
+    "M7": {
+      "flag": "--run-correlation-matrix-research",
+      "status": "PASS_LOCAL_CURRENT_REVISION",
+      "exit_code": 0,
+      "code_revision": "ec9d0c12c8a1e0a89474762a3d2d361d08ae873b",
+      "orders_submitted": 0,
+      "execution_client": false
+    },
+    "M8": {
+      "flag": "--run-multi-underlying-research",
+      "status": "PASS_LOCAL_CURRENT_REVISION",
+      "exit_code": 0,
+      "code_revision": "ec9d0c12c8a1e0a89474762a3d2d361d08ae873b",
+      "orders_submitted": 0,
+      "execution_client": false
+    },
+    "M9": {
+      "flag": "--run-portfolio-position-research",
+      "status": "WIRED_PARTIAL_LOCAL_CURRENT_REVISION",
+      "exit_code": 0,
+      "code_revision": "ec9d0c12c8a1e0a89474762a3d2d361d08ae873b",
+      "orders_submitted": 0,
+      "execution_client": false
+    },
+    "M10": {
+      "flag": "--run-hedge-calculator-research",
+      "status": "PASS_LOCAL_CURRENT_REVISION",
+      "exit_code": 0,
+      "code_revision": "ec9d0c12c8a1e0a89474762a3d2d361d08ae873b",
+      "orders_submitted": 0,
+      "execution_client": false
+    },
+    "P5": {
+      "flag": "--run-data-only",
+      "status": "PASS_LOCAL_NT_DATA_ONLY_CALLBACK",
+      "exit_code": 0,
+      "code_revision": "ec9d0c12c8a1e0a89474762a3d2d361d08ae873b",
+      "symbols": [
+        "BTCUSDT",
+        "ETHUSDT"
+      ],
+      "orders_submitted": 0,
+      "execution_client": false,
+      "callback_error_count": 0,
+      "per_instrument_state_isolated": true,
+      "strategy_registered": true,
+      "live_node_built": true,
+      "node_disposed": true,
+      "network_started": false
+    }
+  },
+  "historical_receipt_audit": {
+    "historical_gate_receipt_count_before_r1": 22,
+    "historical_receipts_matching_current_head_before_r1": 0,
+    "historical_receipts_stale_revision_count_before_r1": 22,
+    "historical_receipts_preserved_unchanged": true,
+    "superseded_historical_receipt": "evidence/R1-current-head-receipt-rebind-20261001.json",
+    "reason": "The audit includes all 22 prior formal gate receipts, including the superseded R1 receipt; every one is stale relative to the current exercised revision. All historical files remain unchanged and this receipt is additive."
+  },
+  "nt_environment": {
+    "python_executable": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "nautilus_trader_revision": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d",
+    "nautilus_trader_package_version": "2.0.0rc4",
+    "nautilus_trader_import": "vendor/nautilus-trader/python/nautilus_trader/__init__.py",
+    "lattice_py_import": "target/release/lattice_py.so",
+    "lattice_py_release_artifact_sha256": "9e877f62f0879f3af75700b3ea3aa79d17131f313ce5caa404af72529376a250",
+    "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+    "cargo": "cargo 1.97.1 (c980f486e 2026-06-30)",
+    "mmrs_revision": "36899f3e910997400bc95c3a8f3606776c002fbe",
+    "sim_revision": "ca9fe4c1dd0b14587e0658ad23d41b7ba836d447"
+  },
+  "local_gates": {
+    "canonical_research_subprocesses_exit_code": 0,
+    "p5_two_symbol_subprocess_exit_code": 0,
+    "targeted_python_tests_exit_code": 0,
+    "targeted_python_tests_passed": 17,
+    "python_compileall_exit_code": 0,
+    "rust_workspace_tests_exit_code": 0,
+    "rust_adapter_tests_exit_code": 0,
+    "rust_py_tests_exit_code": 0,
+    "cargo_clippy_project_workspace_exit_code": 0,
+    "cargo_fmt_project_crates_exit_code": 0,
+    "self_containment_guard_exit_code": 0,
+    "git_diff_check_exit_code": 0,
+    "json_receipts_parse": true,
+    "task_matrix_json_exit_code": 0
+  },
+  "errors": [],
+  "evidence_boundary": "Current HEAD local receipt rebind only. Native local capability and NT deterministic callback evidence were rerun through the current canonical entrypoint; no real-data Paper network run, Testnet read-only preflight, Testnet order lifecycle, fills, profitability, or Production evidence.",
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "next_task": "Testnet_ReadOnly"
+}

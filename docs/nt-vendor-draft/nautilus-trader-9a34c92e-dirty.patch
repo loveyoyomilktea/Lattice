@@ -1,0 +1,288 @@
+diff --git a/crates/adapters/binance/src/futures/execution.rs b/crates/adapters/binance/src/futures/execution.rs
+index 10b6ef3833..ca7c5efcb6 100644
+--- a/crates/adapters/binance/src/futures/execution.rs
++++ b/crates/adapters/binance/src/futures/execution.rs
+@@ -1137,14 +1137,16 @@ impl BinanceFuturesExecutionClient {
+                 );
+             };
+ 
+-            if let Ok(report) = order.to_order_status_report(
+-                self.core.account_id,
+-                instrument.id(),
+-                instrument.price_precision(),
+-                instrument.size_precision(),
+-                self.config.treat_expired_as_canceled,
+-                ts_init,
+-            ) {
++            let report = order
++                .to_order_status_report(
++                    self.core.account_id,
++                    instrument.id(),
++                    instrument.price_precision(),
++                    instrument.size_precision(),
++                    self.config.treat_expired_as_canceled,
++                    ts_init,
++                )?;
++            {
+                 let venue_position_id = make_venue_position_id(
+                     self.config.use_position_ids,
+                     instrument.id(),
+@@ -1173,13 +1175,15 @@ impl BinanceFuturesExecutionClient {
+                 );
+             };
+ 
+-            if let Ok(report) = algo_order.to_order_status_report(
+-                self.core.account_id,
+-                instrument.id(),
+-                instrument.price_precision(),
+-                instrument.size_precision(),
+-                ts_init,
+-            ) {
++            let report = algo_order
++                .to_order_status_report(
++                    self.core.account_id,
++                    instrument.id(),
++                    instrument.price_precision(),
++                    instrument.size_precision(),
++                    ts_init,
++                )?;
++            {
+                 let venue_position_id = make_venue_position_id(
+                     self.config.use_position_ids,
+                     instrument.id(),
+diff --git a/crates/live/src/execution/manager.rs b/crates/live/src/execution/manager.rs
+index d49881ebee..7c0b90a4ab 100644
+--- a/crates/live/src/execution/manager.rs
++++ b/crates/live/src/execution/manager.rs
+@@ -595,6 +595,12 @@ impl ExecutionManager {
+         })
+     }
+ 
++    /// Returns the configured startup reconciliation instrument scope.
++    #[must_use]
++    pub(crate) fn reconciliation_instrument_ids(&self) -> &IndexSet<InstrumentId> {
++        &self.config.reconciliation_instrument_ids
++    }
++
+     pub(crate) fn set_position_reconciliation_tolerance(
+         &mut self,
+         account_id: AccountId,
+diff --git a/crates/live/src/node/mod.rs b/crates/live/src/node/mod.rs
+index 6052143828..4223a018bc 100644
+--- a/crates/live/src/node/mod.rs
++++ b/crates/live/src/node/mod.rs
+@@ -838,6 +838,32 @@ impl LiveNode {
+                 color = LogColor::Blue
+             );
+ 
++            let requested_at_ns = self.kernel.clock.borrow().timestamp_ns().as_u64();
++            let expected_instruments: Vec<InstrumentId> = self
++                .exec_manager
++                .reconciliation_instrument_ids()
++                .iter()
++                .copied()
++                .collect();
++            self.handle.set_reconciliation_receipt(
++                client_id.to_string(),
++                serde_json::json!({
++                    "attempted": true,
++                    "received": false,
++                    "reports_complete": false,
++                    "report_id": null,
++                    "requested_at_ns": requested_at_ns,
++                    "received_at_ns": null,
++                    "requested_symbol_scope": expected_instruments.clone(),
++                    "expected_instruments": expected_instruments.clone(),
++                    "coverage_complete": false,
++                    "remote_open_orders_count": null,
++                    "remote_order_reports_count": null,
++                    "remote_fill_reports_count": null,
++                    "remote_nonzero_positions": {},
++                    "error": "mass status not received"
++                }),
++            );
+             let mass_status_result = dst::time::timeout(remaining, async {
+                 self.kernel
+                     .exec_engine
+@@ -854,6 +880,43 @@ impl LiveNode {
+ 
+             match mass_status_result {
+                 Ok(Some(mass_status)) => {
++                    let order_reports = mass_status.order_reports();
++                    let position_reports = mass_status.position_reports();
++                    let mut nonzero_positions = serde_json::Map::new();
++                    for (instrument_id, reports) in &position_reports {
++                        let values: Vec<String> = reports
++                            .iter()
++                            .filter(|report| !report.signed_decimal_qty.is_zero())
++                            .map(|report| report.signed_decimal_qty.to_string())
++                            .collect();
++                        if !values.is_empty() {
++                            nonzero_positions
++                                .insert(instrument_id.to_string(), serde_json::json!(values));
++                        }
++                    }
++                    let open_orders = order_reports
++                        .values()
++                        .filter(|report| report.order_status.is_open())
++                        .count();
++                    self.handle.set_reconciliation_receipt(
++                        client_id.to_string(),
++                        serde_json::json!({
++                            "attempted": true,
++                            "received": true,
++                            "reports_complete": mass_status.reports_complete(),
++                            "report_id": mass_status.report_id().to_string(),
++                            "requested_at_ns": requested_at_ns,
++                            "received_at_ns": mass_status.ts_init().as_u64(),
++                            "requested_symbol_scope": expected_instruments.clone(),
++                            "expected_instruments": expected_instruments.clone(),
++                            "coverage_complete": false,
++                            "remote_open_orders_count": open_orders,
++                            "remote_order_reports_count": order_reports.len(),
++                            "remote_fill_reports_count": mass_status.fill_reports().values().map(Vec::len).sum::<usize>(),
++                            "remote_nonzero_positions": nonzero_positions,
++                            "error": if mass_status.reports_complete() { serde_json::json!("adapter remote coverage contract unavailable") } else { serde_json::json!("mass status reports incomplete") }
++                        }),
++                    );
+                     log_info!(
+                         "Reconciling ExecutionMassStatus for {}",
+                         client_id,
+diff --git a/crates/live/src/node/state.rs b/crates/live/src/node/state.rs
+index 11bb3e56e6..f5117013dc 100644
+--- a/crates/live/src/node/state.rs
++++ b/crates/live/src/node/state.rs
+@@ -13,11 +13,17 @@
+ //  limitations under the License.
+ // -------------------------------------------------------------------------------------------------
+ 
+-use std::sync::{
+-    Arc,
+-    atomic::{AtomicU8, Ordering},
++use std::{
++    collections::HashMap,
++    sync::{
++        Arc,
++        atomic::{AtomicU8, Ordering},
++    },
+ };
+ 
++use parking_lot::Mutex;
++use serde_json::Value;
++
+ use super::metrics::{RunnerMetrics, RunnerMetricsSnapshot};
+ 
+ const STOP_REQUESTED: u8 = 1 << 7;
+@@ -117,6 +123,7 @@ pub(super) enum RunningTransition {
+ pub struct LiveNodeHandle {
+     control: Arc<AtomicU8>,
+     pub(crate) metrics: Arc<RunnerMetrics>,
++    pub(crate) reconciliation_receipts: Arc<Mutex<HashMap<String, Value>>>,
+ }
+ 
+ impl Default for LiveNodeHandle {
+@@ -132,6 +139,7 @@ impl LiveNodeHandle {
+         Self {
+             control: Arc::new(AtomicU8::new(NodeState::Idle.as_u8())),
+             metrics: Arc::new(RunnerMetrics::default()),
++            reconciliation_receipts: Arc::new(Mutex::new(HashMap::new())),
+         }
+     }
+ 
+@@ -194,12 +202,52 @@ impl LiveNodeHandle {
+         self.metrics.snapshot()
+     }
+ 
++    /// Records a native reconciliation receipt for read-only host inspection.
++    pub(crate) fn set_reconciliation_receipt(&self, client_id: String, receipt: Value) {
++        self.reconciliation_receipts
++            .lock()
++            .insert(client_id, receipt);
++    }
++
++    /// Returns a snapshot of all native reconciliation receipts.
++    #[must_use]
++    pub fn reconciliation_receipts(&self) -> HashMap<String, Value> {
++        self.reconciliation_receipts.lock().clone()
++    }
++
+     /// Signals the node to stop.
+     pub fn stop(&self) {
+         self.control.fetch_or(STOP_REQUESTED, Ordering::AcqRel);
+     }
+ }
+ 
++#[cfg(test)]
++mod tests {
++    use rstest::rstest;
++    use serde_json::json;
++
++    use super::LiveNodeHandle;
++
++    #[rstest]
++    fn reconciliation_receipts_returns_detached_snapshot() {
++        let handle = LiveNodeHandle::new();
++        handle.set_reconciliation_receipt("BINANCE".to_string(), json!({"received": true}));
++
++        let mut snapshot = handle.reconciliation_receipts();
++        snapshot
++            .get_mut("BINANCE")
++            .unwrap()
++            .as_object_mut()
++            .unwrap()
++            .insert("received".to_string(), json!(false));
++
++        assert_eq!(
++            handle.reconciliation_receipts()["BINANCE"]["received"],
++            json!(true)
++        );
++    }
++}
++
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ pub(super) enum EngineConnectionStatus {
+     Connected,
+diff --git a/crates/live/src/python/node.rs b/crates/live/src/python/node.rs
+index f2172423e6..dc21f44147 100644
+--- a/crates/live/src/python/node.rs
++++ b/crates/live/src/python/node.rs
+@@ -188,6 +188,16 @@ impl PyLiveNodeHandle {
+         self.inner.is_running()
+     }
+ 
++    /// Returns native startup reconciliation receipts as a detached read-only mapping.
++    #[pyo3(name = "reconciliation_receipts")]
++    fn py_reconciliation_receipts(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {
++        let value = serde_json::to_string(&self.inner.reconciliation_receipts())
++            .map_err(to_pyruntime_err)?;
++        Ok(PyModule::import(py, "json")?
++            .call_method1("loads", (value,))?
++            .unbind())
++    }
++
+     /// Returns the node's current lifecycle state.
+     #[getter]
+     #[pyo3(name = "state")]
+diff --git a/crates/model/src/reports/mass_status.rs b/crates/model/src/reports/mass_status.rs
+index e8847b39dd..5c0f180fc3 100644
+--- a/crates/model/src/reports/mass_status.rs
++++ b/crates/model/src/reports/mass_status.rs
+@@ -103,6 +103,18 @@ impl ExecutionMassStatus {
+         self.position_reports.clone()
+     }
+ 
++    /// Returns the report identifier assigned to this mass status.
++    #[must_use]
++    pub const fn report_id(&self) -> UUID4 {
++        self.report_id
++    }
++
++    /// Returns the initialization timestamp for this mass status.
++    #[must_use]
++    pub const fn ts_init(&self) -> UnixNanos {
++        self.ts_init
++    }
++
+     /// Returns the lower timestamp bound applied to historical reports.
+     #[must_use]
+     pub const fn lookback_start(&self) -> Option<UnixNanos> {

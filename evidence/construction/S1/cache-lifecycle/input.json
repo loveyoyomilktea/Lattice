@@ -1,0 +1,10 @@
+{
+  "observed_at": "2026-10-21T08:37:07.657954+00:00",
+  "red": "2 actual behavior failures in parent-red2.log",
+  "green_process": "proc_3cde2b293f5b",
+  "source_hashes_after_format": {
+    "crates/common/src/cache/mod.rs": "cecd580f2f7893ddb7655583b92b704a50ff69e647586e39eb06656d6a56b4d9",
+    "crates/common/src/cache/tests.rs": "181ac849f8245531ae0a3cada81aa9dad9da8efb979a871b5514561d2233a1b8"
+  },
+  "boundary": "format-only edits after compile started; no claim exact frozen hash test until recheck"
+}

@@ -1,0 +1,13 @@
+{
+  "observed_at": "2026-10-20T16:19:34.553736+00:00",
+  "check_session": "proc_14ba9eddc2cc",
+  "files": {
+    "crates/adapters/binance/src/futures/http/client.rs": "d7307fc59b27ce7a50d7d80e8bb4a93a985bff6e0586132836e8e30ca5a6a8ca",
+    "crates/adapters/binance/src/futures/http/income_interval.rs": "ae2a1e1d53cea36c1e8c52495726608bc63681db1dc3474c070e1df210a83a81",
+    "crates/common/src/cache/database.rs": "eda98b1074191c13be86f98107f3a924cead8d3e98b5f85cb3ed115f60a34a3b",
+    "crates/common/src/cache/mod.rs": "4e05c034d8077a74fe31fe79b4abbd01686a2836b5b593013106b86ed4d6a4c6",
+    "crates/common/src/python/cache.rs": "34ad1208374676df6fa81b6bd2cd85b365a8ce37c447ecc2cce068c67baef52f",
+    "crates/infrastructure/src/redis/cache.rs": "730d30ff434c23ab79b4fb9b3d1ebe07d2831a87a767cffc29b9249b0e4f1fa3"
+  },
+  "note": "Current source hashes, not B1 freeze or installed hashes"
+}

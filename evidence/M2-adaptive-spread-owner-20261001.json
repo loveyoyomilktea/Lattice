@@ -1,0 +1,67 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "M2_native_adaptive_spread_owner_research",
+  "status": "PASS_LOCAL_CURRENT_REVISION",
+  "code_revision": "fc55d4645953901fbab22f9091b1f516f9ae181e",
+  "runner_exit_code": 0,
+  "environment": "LOCAL_ADAPTIVE_SPREAD_RESEARCH",
+  "owner": "market_maker_rs::strategy::adaptive_spread::AdaptiveSpreadCalculator::calculate_spread",
+  "caller": "app/lattice_live.py --run-adaptive-spread-research -> lattice_py.vendor_adaptive_spread_py -> lattice-adapter::vendor_adaptive_spread",
+  "orders_submitted": 0,
+  "execution_client": false,
+  "acceptance": {
+    "native_adaptive_spread_owner_called": true,
+    "canonical_adaptive_spread_caller_wired": true,
+    "explicit_selection": true,
+    "default_passive_preserved": true,
+    "asymmetric_spread_semantics": true,
+    "invalid_input_fail_closed": true,
+    "default_quote_impact": false,
+    "orders_enabled": false
+  },
+  "adaptive_spread": {
+    "imbalance": 0.5,
+    "bid_spread": 0.00075,
+    "ask_spread": 0.0015,
+    "native_owner": "market_maker_rs::strategy::adaptive_spread::AdaptiveSpreadCalculator::calculate_spread",
+    "explicit_selection": true,
+    "default_passive_preserved": true,
+    "default_quote_impact": false
+  },
+  "native_source": {
+    "name": "market-maker-rs",
+    "revision": "36899f3e910997400bc95c3a8f3606776c002fbe",
+    "api": "vendor/market-maker-rs/src/strategy/adaptive_spread.rs::AdaptiveSpreadCalculator::calculate_spread",
+    "config": {
+      "base_spread": 0.002,
+      "max_adjustment": 2.0,
+      "orderbook_sensitivity": 1.0,
+      "tradeflow_sensitivity": 0.0
+    },
+    "duplicate_owner_found": false
+  },
+  "release_artifact": {
+    "path": "target/release/lattice_py.so",
+    "sha256": "8a832017bf1eba269b88249aa7a8f215370319972740fdd3463493f2aa41aa1c",
+    "exported_symbol": "vendor_adaptive_spread_py"
+  },
+  "local_gates": {
+    "red_subprocess_exit_code": 2,
+    "targeted_python_test_exit_code": 0,
+    "targeted_python_tests_passed": 1,
+    "python_tests_exit_code": 0,
+    "python_tests_passed": 9,
+    "python_compileall_exit_code": 0,
+    "rust_workspace_tests_exit_code": 0,
+    "cargo_clippy_workspace_all_targets_exit_code": 0,
+    "cargo_fmt_project_crates_exit_code": 0,
+    "self_containment_guard_exit_code": 0,
+    "git_diff_check_exit_code": 0
+  },
+  "errors": [],
+  "evidence_boundary": "Local pinned MMRS AdaptiveSpread owner/parity research only. Explicit/default-off observation path preserves passive default and does not alter default quotes, admission, or orders. No Testnet, orders, profitability, or Production evidence.",
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "credentials_used": false,
+  "next_task": "M3_VPIN"
+}

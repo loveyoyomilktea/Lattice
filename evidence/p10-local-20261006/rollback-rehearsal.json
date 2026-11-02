@@ -1,0 +1,29 @@
+{
+  "archive_candidate_status": "LOCAL_RELEASE_CANDIDATE",
+  "code_revision": "7be1805c751f361309837227fec462a64719686c",
+  "full_release_baseline": "NOT_VERIFIED",
+  "operational_service_rollback": "NOT_VERIFIED",
+  "orders_submitted": 0,
+  "production_readiness": "NOT_READY",
+  "status": "PASS_LOCAL_SOURCE_SLOT_ROLLBACK",
+  "steps": [
+    {
+      "current": "572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86",
+      "exit_code": 0,
+      "readback_all_files_valid": true,
+      "step": "candidate-a"
+    },
+    {
+      "current": "e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa",
+      "exit_code": 0,
+      "readback_all_files_valid": true,
+      "step": "candidate-b"
+    },
+    {
+      "current": "572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86",
+      "exit_code": 0,
+      "readback_all_files_valid": true,
+      "step": "rollback-a"
+    }
+  ]
+}

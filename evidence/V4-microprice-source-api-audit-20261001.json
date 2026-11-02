@@ -1,0 +1,56 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "V4_microprice_native_source_api_audit",
+  "status": "BLOCKED_NATIVE_SOURCE_API",
+  "code_revision": "d93f15d17252e7cab5ee6efbfbf6054abf7d8eda",
+  "runner_exit_code": 0,
+  "environment": "LOCAL_SOURCE_AUDIT",
+  "owner": "market-maker-rs pinned source has no microprice owner/API",
+  "caller": "none",
+  "canonical_runner_exercised": false,
+  "orders_submitted": 0,
+  "execution_client": false,
+  "acceptance": {
+    "pinned_source_complete_tree_audited": true,
+    "native_microprice_api_present": false,
+    "native_microprice_owner_identified": false,
+    "canonical_microprice_caller_wired": false,
+    "ordinary_mid_price_api_found": true,
+    "ordinary_mid_price_is_microprice": false,
+    "self_implementation_created": false,
+    "default_quote_impact": false,
+    "invalid_input_fail_closed": false
+  },
+  "native_source": {
+    "name": "market-maker-rs",
+    "revision": "36899f3e910997400bc95c3a8f3606776c002fbe",
+    "tree_files_audited": 121,
+    "searched_source_scope": "vendor/market-maker-rs/src/**",
+    "microprice_tokens_found": 0,
+    "weighted_price_tokens_found": 0,
+    "ordinary_mid_price_apis_found": [
+      "src/backtest/data.rs::MarketTick::mid_price",
+      "src/chain/market_maker.rs::Quote::mid_price",
+      "src/data_feeds/types.rs::MarketSnapshot::mid_price",
+      "src/execution/connector.rs::OrderBookSnapshot::mid_price",
+      "src/strategy/quote.rs::Quote::mid_price"
+    ],
+    "semantic_boundary": "ordinary best-bid/best-ask midpoint is not weighted microprice"
+  },
+  "local_gates": {
+    "pinned_source_tree_audit_exit_code": 0,
+    "exact_microprice_search_exit_code": 0,
+    "ordinary_mid_price_search_exit_code": 0,
+    "project_caller_search_exit_code": 0,
+    "git_diff_check_exit_code": 0
+  },
+  "errors": [
+    "Pinned market-maker-rs revision exposes ordinary mid_price APIs but no microprice or weighted-price API; native owner/API is unavailable.",
+    "No local microprice implementation, parallel owner, PyO3 export, canonical caller, or receipt was created."
+  ],
+  "evidence_boundary": "Source/API audit only. V4 is BLOCKED_NATIVE_SOURCE_API and is not a capability PASS. No local implementation, Paper, Testnet lifecycle, orders, profitability, or Production evidence.",
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "credentials_used": false,
+  "next_independent_task": "V5_SIM_orderbook_core_attribution_boundary"
+}

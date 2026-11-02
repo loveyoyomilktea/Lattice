@@ -1,0 +1,66 @@
+{
+  "code_revision": "7be1805c751f361309837227fec462a64719686c",
+  "logs": [
+    {
+      "path": ".evidence-local/p10-final/canonical-offline.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": ".evidence-local/p10-final/canonical-offline.stdout.log",
+      "sha256": "053f1e25b53715ecef13fed4282715536e46812a6405a61651ecf4669e4871a1",
+      "size": 13556
+    },
+    {
+      "path": ".evidence-local/p10-final/local-gate-0.log",
+      "sha256": "2969ad68e0d370849b43bb8713d303914a10f148d0d33fabe1af88d8778db88d",
+      "size": 261
+    },
+    {
+      "path": ".evidence-local/p10-final/local-gate-1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": ".evidence-local/p10-final/local-gate-2.log",
+      "sha256": "715f4eea25845b16a2de4ae6b6efc21cde26beac6dad4c2f23a4520c29422bbb",
+      "size": 107
+    },
+    {
+      "path": ".evidence-local/p10-final/local-gate-3.log",
+      "sha256": "2c5571b6c68313d8445d754e0cbe3f0f6725759a80f4e36d523395f51977bb72",
+      "size": 5040
+    },
+    {
+      "path": ".evidence-local/p10-final/local-gate-4.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": ".evidence-local/p10-final/local-gate-5.log",
+      "sha256": "6197f5013e0c8f4e00c1098bdc9e3095c7d8a01a7956a5f0b717750aa73496e0",
+      "size": 548
+    },
+    {
+      "path": ".evidence-local/p10-final/rust-gate-0.log",
+      "sha256": "3ba26830e4e417ba33e7f6ce8469df88b8454a31cb4069544fabdb0366d2ffd2",
+      "size": 6918
+    },
+    {
+      "path": ".evidence-local/p10-final/rust-gate-1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "path": ".evidence-local/p10-final/rust-gate-2.log",
+      "sha256": "236a9c36b2dabd856f46e138caa6b05e41c475763b74ce0c070ec72963868d97",
+      "size": 3695
+    },
+    {
+      "path": ".evidence-local/p10-final/rust-gate-3.log",
+      "sha256": "7a97cbf6d7f76f757dd54f2146e81b6de290f30787e30a0cafae92ea3f099f86",
+      "size": 3617
+    }
+  ],
+  "note": "Raw logs remain ignored local artifacts; no credentials used."
+}

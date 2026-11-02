@@ -1,0 +1,56 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "P8_paper_shadow_attribution",
+  "status": "BLOCKED_NATIVE_ATTRIBUTION_FIELDS",
+  "code_revision": "551761f9c5d961500ead91d045b1ad34079f3bee",
+  "runner_exit_code": 1,
+  "runner": ".venv-nt-wheel/bin/python app/lattice_live.py --run-paper-shadow-attribution --config /tmp/p8-paper-shadow-config.json",
+  "environment": "LOCAL_PAPER_SHADOW_ATTRIBUTION",
+  "owner": "microstructure-sim::{orderbook-core,metrics-engine}",
+  "caller": "app/lattice_live.py --run-paper-shadow-attribution -> RuntimeUniverse/admission -> lattice_py.vendor_sim_attribution_py",
+  "symbols": ["BTCUSDT"],
+  "orders_submitted": 0,
+  "execution_client": false,
+  "trading_enabled": false,
+  "credentials_used": false,
+  "acceptance": {
+    "runtime_universe_admission_attempted": true,
+    "runtime_universe_admission_allowed": true,
+    "native_markout_owner_present": true,
+    "native_spread_capture_owner_present": true,
+    "native_adverse_selection_owner_present": true,
+    "native_fee_owner_present": false,
+    "native_maker_execution_deviation_owner_present": false,
+    "native_flatten_execution_deviation_owner_present": false,
+    "native_realized_net_owner_present": false,
+    "nt_event_source_to_sim_caller_wired": false,
+    "paired_horizon_fields_present": false,
+    "default_quote_impact": false,
+    "orders_enabled": false
+  },
+  "admission": {
+    "admitted": true,
+    "unknown_rejected": true,
+    "duplicate_rejected": true,
+    "draining_rejected": true,
+    "foreign_rejected": true
+  },
+  "native_available_fields": {
+    "markout_1s": -0.75,
+    "spread_capture": 1.5,
+    "adverse_selection": 0.0
+  },
+  "missing_native_fields": [
+    "fees",
+    "maker_execution_deviation",
+    "flatten_execution_deviation",
+    "realized_net",
+    "markout_5s/30s/5min_wire_and_horizon_contract"
+  ],
+  "errors": [],
+  "evidence_boundary": "P8 is blocked at the native owner/caller boundary. The pinned metrics-engine exposes markout, spread-capture, and adverse-selection fields, but the current Lattice wire exposes only markout_1s and does not exercise paired horizons. No native fee, maker execution-deviation, flatten execution-deviation, or realized-net owner/API is present, and no canonical NT event source -> SIM attribution caller is wired. No local duplicate formulas were created; no orders, Testnet, or Production evidence.",
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "order_gate": "CLOSED",
+  "authorization_scope": "Local owner-boundary audit only; no Paper/Shadow runtime claim, Testnet request, order authorization, or Production authorization."
+}

@@ -1,0 +1,821 @@
+--- a/crates/common/src/cache/mod.rs
++++ b/crates/common/src/cache/mod.rs
+@@ -28,6 +28,8 @@
+ mod index;
+ mod position;
+ 
++#[cfg(test)]
++mod mutation_tests;
+ #[cfg(test)]
+ mod tests;
+ 
+@@ -61,6 +63,7 @@
+         check_valid_string_ascii,
+     },
+     datetime::secs_to_nanos,
++    uuid::UUID4,
+ };
+ #[cfg(feature = "defi")]
+ use nautilus_model::defi::{Pool, PoolProfiler};
+@@ -2164,6 +2167,8 @@
+     pyo3::pyclass(module = "nautilus_trader.common", unsendable)
+ )]
+ pub struct Cache {
++    owner_id: UUID4,
++    state_generation: u64,
+     config: CacheConfig,
+     index: CacheIndex,
+     database: Option<Box<dyn CacheDatabaseAdapter>>,
+@@ -2194,6 +2199,18 @@
+     pub(crate) defi: crate::defi::cache::DefiCache,
+ }
+ 
++/// Detached execution-state snapshot from one native cache read interval.
++#[derive(Debug, serde::Serialize)]
++pub struct CacheOwnedStateSnapshot {
++    pub owner_id: String,
++    pub generation: u64,
++    pub account_ids: Vec<AccountId>,
++    pub orders_open: Vec<OrderAny>,
++    pub orders_inflight: Vec<OrderAny>,
++    pub orders_pending_cancel: Vec<ClientOrderId>,
++    pub positions_open: Vec<Position>,
++}
++
+ impl Debug for Cache {
+     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+         f.debug_struct(stringify!(Cache))
+@@ -2250,6 +2267,8 @@
+         config.validate().expect("invalid `CacheConfig`");
+ 
+         Self {
++            owner_id: UUID4::new(),
++            state_generation: 0,
+             config,
+             index: CacheIndex::default(),
+             database,
+@@ -2281,6 +2300,66 @@
+         }
+     }
+ 
++    /// Returns the monotonic, cache-wide execution-state mutation fence.
++    ///
++    /// This covers execution rows, their membership/ownership indexes and cached account
++    /// state for every account/instrument in this owner, not one strategy or symbol.
++    /// Market data and own-order-book projections are outside this row fence.
++    /// Writes conservatively advance before mutation (including failed/no-op attempts),
++    /// and reset/reload never rewind it. Exhaustion panics before the write, never wraps.
++    ///
++    /// Cache is single-threaded: all writes require exclusive `&mut Cache`, normally
++    /// through the same `Rc<RefCell<Cache>>` used by `PyCache`. No atomic counter or
++    /// cross-thread seqlock is implied. An outstanding mutable row borrow also retains
++    /// that exclusive cache borrow, so readers cannot observe a partially written row.
++    /// Compare before/after only on the same owner and across synchronous reads and
++    /// complete row serialization, without yielding. Equality proves no covered write
++    /// occurred in that interval; it does not prove remote account completeness.
++    #[must_use]
++    pub fn state_generation(&self) -> u64 {
++        self.state_generation
++    }
++
++    fn advance_state_generation(&mut self) {
++        self.state_generation = self
++            .state_generation
++            .checked_add(1)
++            .expect("Cache mutation generation exhausted");
++    }
++
++    /// Clones all open orders, inflight orders and open positions under one read borrow.
++    ///
++    /// Returned rows own their data and remain detached across later owner mutations.
++    /// Collection membership follows the cache's canonical indexes, including local
++    /// pending-cancel IDs. `account_ids` describes cached accounts only, never remote
++    /// coverage. `owner_id` is an instance UUID retained across moves, resets and reloads;
++    /// replacement caches receive a new UUID. This is not a durable restart identity;
++    /// compare generations only for the same owner, never across process restarts.
++    #[must_use]
++    pub fn owned_state_snapshot(&self) -> CacheOwnedStateSnapshot {
++        CacheOwnedStateSnapshot {
++            owner_id: self.owner_id.to_string(),
++            generation: self.state_generation,
++            account_ids: self.accounts.keys().copied().collect(),
++            orders_open: self
++                .orders_open(None, None, None, None, None)
++                .into_iter()
++                .map(|order| order.cloned())
++                .collect(),
++            orders_inflight: self
++                .orders_inflight(None, None, None, None, None)
++                .into_iter()
++                .map(|order| order.cloned())
++                .collect(),
++            orders_pending_cancel: self.index.orders_pending_cancel.iter().copied().collect(),
++            positions_open: self
++                .positions_open(None, None, None, None, None)
++                .into_iter()
++                .map(|position| position.cloned())
++                .collect(),
++        }
++    }
++
+     /// Returns the cache instances memory address.
+     #[must_use]
+     pub fn memory_address(&self) -> String {
+@@ -2340,6 +2419,7 @@
+     ///
+     /// Returns an error if loading general cache data fails.
+     pub fn cache_general(&mut self) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         self.general = match &mut self.database {
+             Some(db) => db.load()?,
+             None => AHashMap::new(),
+@@ -2358,6 +2438,7 @@
+     ///
+     /// Returns an error if loading all cache data fails.
+     pub async fn cache_all(&mut self) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         let cache_map = match &self.database {
+             Some(db) => db.load_all().await?,
+             None => CacheMap::default(),
+@@ -2447,6 +2528,7 @@
+     ///
+     /// Returns an error if loading accounts cache fails.
+     pub async fn cache_accounts(&mut self) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         self.accounts = match &mut self.database {
+             Some(db) => db
+                 .load_accounts()
+@@ -2470,6 +2552,7 @@
+     ///
+     /// Returns an error if loading orders cache fails.
+     pub async fn cache_orders(&mut self) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         self.orders = match &mut self.database {
+             Some(db) => db
+                 .load_orders()
+@@ -2515,6 +2598,7 @@
+     ///
+     /// Returns an error if loading positions cache fails.
+     pub async fn cache_positions(&mut self) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         self.positions = match &mut self.database {
+             Some(db) => db
+                 .load_positions()
+@@ -2552,6 +2636,7 @@
+ 
+     /// Clears the current cache index and re-build.
+     pub fn build_index(&mut self) {
++        self.advance_state_generation();
+         log::debug!("Building index");
+ 
+         // Index accounts
+@@ -3298,6 +3383,7 @@
+     /// Only orders that have been closed for at least this amount of time will be purged.
+     /// A value of 0 means purge all closed orders regardless of when they were closed.
+     pub fn purge_closed_orders(&mut self, ts_now: UnixNanos, buffer_secs: u64) {
++        self.advance_state_generation();
+         log::debug!(
+             "Purging closed orders{}",
+             if buffer_secs > 0 {
+@@ -3381,6 +3467,7 @@
+ 
+     /// Purges all closed positions from the cache that are older than `buffer_secs`.
+     pub fn purge_closed_positions(&mut self, ts_now: UnixNanos, buffer_secs: u64) {
++        self.advance_state_generation();
+         log::debug!(
+             "Purging closed positions{}",
+             if buffer_secs > 0 {
+@@ -3417,6 +3504,7 @@
+     ///
+     /// For safety, an order is prevented from being purged if it's open.
+     pub fn purge_order(&mut self, client_order_id: ClientOrderId) {
++        self.advance_state_generation();
+         if self.purge_order_except_aliases(client_order_id) {
+             self.index
+                 .venue_order_ids
+@@ -3662,6 +3750,7 @@
+     ///
+     /// For safety, a position is prevented from being purged if it's open.
+     pub fn purge_position(&mut self, position_id: PositionId) {
++        self.advance_state_generation();
+         // Snapshot the position so we can release the borrow before mutating indexes.
+         let position = self
+             .positions
+@@ -3867,6 +3956,7 @@
+     /// This refuses to purge when associated orders or positions remain in
+     /// non-terminal state.
+     pub fn purge_instrument(&mut self, instrument_id: InstrumentId) {
++        self.advance_state_generation();
+         self.purge_instrument_inner(instrument_id, false);
+     }
+ 
+@@ -3879,6 +3969,7 @@
+     /// arriving later than the cleanup decision. During that window, the order objects may
+     /// still exist even though `instrument_orders` is removed from the cache index.
+     pub fn purge_instrument_skip_order_guard(&mut self, instrument_id: InstrumentId) {
++        self.advance_state_generation();
+         self.purge_instrument_inner(instrument_id, true);
+     }
+ 
+@@ -3887,6 +3978,7 @@
+     /// Only events which are outside the lookback window will be purged.
+     /// A value of 0 means purge all account state events.
+     pub fn purge_account_events(&mut self, ts_now: UnixNanos, lookback_secs: u64) {
++        self.advance_state_generation();
+         log::debug!(
+             "Purging account events{}",
+             if lookback_secs > 0 {
+@@ -3913,6 +4005,7 @@
+ 
+     /// Clears the caches index.
+     pub fn clear_index(&mut self) {
++        self.advance_state_generation();
+         self.index.clear();
+         log::debug!("Cleared index");
+     }
+@@ -3923,6 +4016,7 @@
+     /// currencies, and synthetics are retained when `drop_instruments_on_reset`
+     /// is `false` so that repeated backtest runs can reuse the same dataset.
+     pub fn reset(&mut self) {
++        self.advance_state_generation();
+         log::debug!("Resetting cache");
+ 
+         self.general.clear();
+@@ -3995,6 +4089,7 @@
+     ///
+     /// Returns an error if persisting the entry to the backing database fails.
+     pub fn add(&mut self, key: &str, value: Bytes) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         check_valid_string_ascii(key, stringify!(key))?;
+         check_predicate_false(value.is_empty(), stringify!(value))?;
+ 
+@@ -4400,6 +4495,7 @@
+     ///
+     /// Returns an error if persisting the instrument to the backing database fails.
+     pub fn add_instrument(&mut self, instrument: InstrumentAny) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         log::debug!("Adding `Instrument` {}", instrument.id());
+ 
+         // Ensure currencies exist in cache - safe to call repeatedly as add_currency is idempotent
+@@ -4439,6 +4535,7 @@
+     ///
+     /// Returns an error if persisting the account to the backing database fails.
+     pub fn add_account(&mut self, account: AccountAny) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         log::debug!("Adding `Account` {}", account.id());
+ 
+         if let Some(database) = &mut self.database {
+@@ -4467,6 +4564,7 @@
+         venue_order_id: &VenueOrderId,
+         overwrite: bool,
+     ) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         self.validate_venue_order_id_claim(client_order_id, venue_order_id, overwrite)?;
+ 
+         self.index
+@@ -4494,6 +4592,7 @@
+         client_order_id: &ClientOrderId,
+         venue_order_id: &VenueOrderId,
+     ) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         self.validate_venue_order_id_ownership(client_order_id, venue_order_id)?;
+ 
+         self.index
+@@ -4570,6 +4669,7 @@
+         client_id: Option<ClientId>,
+         replace_existing: bool,
+     ) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         let instrument_id = order.instrument_id();
+         let venue = instrument_id.venue;
+         let client_order_id = order.client_order_id();
+@@ -4705,6 +4805,7 @@
+         &mut self,
+         claims: &[(ClientOrderId, ClientId)],
+     ) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         let mut requested = AHashMap::with_capacity(claims.len());
+         let mut ordered_claims = Vec::with_capacity(claims.len());
+ 
+@@ -4763,6 +4864,7 @@
+     ///
+     /// Returns an error if the order list ID is already contained in the cache.
+     pub fn add_order_list(&mut self, order_list: OrderList) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         let order_list_id = order_list.id;
+         check_key_not_in_map(
+             &order_list_id,
+@@ -4790,6 +4892,7 @@
+         client_order_id: &ClientOrderId,
+         strategy_id: &StrategyId,
+     ) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         self.index_position_id_in_memory(position_id, venue, client_order_id, strategy_id);
+         self.persist_position_id(position_id, client_order_id)
+     }
+@@ -4916,6 +5019,7 @@
+     /// serialization succeeds, the complete operation is committed to memory before persistence
+     /// is attempted, so a persistence error leaves the cache internally consistent.
+     pub fn add_position(&mut self, position: &Position, oms_type: OmsType) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         self.add_position_inner(position, oms_type, true)
+     }
+ 
+@@ -4931,6 +5035,7 @@
+         position: &Position,
+         oms_type: OmsType,
+     ) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         self.add_position_inner(position, oms_type, false)
+     }
+ 
+@@ -5028,6 +5133,7 @@
+     ///
+     /// Returns an error if updating the account in the database fails.
+     pub fn update_account(&mut self, account: &AccountAny) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         let account_id = account.id();
+         match self.accounts.get(&account_id) {
+             Some(account_cell) => *account_cell.borrow_mut() = account.clone(),
+@@ -5055,6 +5161,7 @@
+     /// `None`.
+     #[must_use]
+     pub fn take_account(&mut self, account_id: &AccountId) -> Option<AccountAny> {
++        self.advance_state_generation();
+         let cell = self.accounts.remove(account_id)?;
+         let rc: Rc<RefCell<AccountAny>> = cell.into();
+ 
+@@ -5072,6 +5179,7 @@
+ 
+     /// Caches the `account` in memory without updating the database.
+     pub fn cache_account_owned(&mut self, account: AccountAny) {
++        self.advance_state_generation();
+         let account_id = account.id();
+         self.index
+             .venue_account
+@@ -5090,6 +5198,7 @@
+     ///
+     /// Returns an error if updating the account in the database fails.
+     pub fn update_account_owned(&mut self, account: AccountAny) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         let account_id = account.id();
+         self.cache_account_owned(account);
+ 
+@@ -5112,6 +5221,7 @@
+     ///
+     /// Returns an error if applying or persisting the account state fails.
+     pub fn update_account_state(&mut self, event: &AccountState) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         let Some(cell) = self.accounts.get(&event.account_id) else {
+             return self.add_account(AccountAny::from_events(std::slice::from_ref(event))?);
+         };
+@@ -5135,6 +5245,7 @@
+     /// canonical order is committed to memory before its indexes and database are refreshed, so a
+     /// persistence error leaves the cache internally consistent.
+     pub fn replace_order(&mut self, order: &OrderAny) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         let client_order_id = order.client_order_id();
+         if let Some(venue_order_id) = order.venue_order_id() {
+             self.validate_venue_order_id_ownership(&client_order_id, &venue_order_id)?;
+@@ -5159,6 +5270,7 @@
+     ///
+     /// Returns an error if the order is not found or rejects the event.
+     pub fn update_order(&mut self, event: &OrderEventAny) -> anyhow::Result<OrderAny> {
++        self.advance_state_generation();
+         let event_client_order_id = event.client_order_id();
+         let client_order_id = if self.order_exists(&event_client_order_id) {
+             event_client_order_id
+@@ -5280,6 +5392,7 @@
+ 
+     /// Updates the `order` as pending cancel locally.
+     pub fn update_order_pending_cancel_local(&mut self, order: &OrderAny) {
++        self.advance_state_generation();
+         self.index
+             .orders_pending_cancel
+             .insert(order.client_order_id());
+@@ -5295,6 +5408,7 @@
+     /// Returns an error if the position is not already held in the cache, or if updating the
+     /// position in the database fails.
+     pub fn update_position(&mut self, position: &Position) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         let Some(position_cell) = self.positions.get(&position.id).cloned() else {
+             anyhow::bail!("Cannot update position {}: not found in cache", position.id);
+         };
+@@ -5328,6 +5442,7 @@
+         position_id: PositionId,
+         fill: &OrderFilled,
+     ) -> anyhow::Result<Position> {
++        self.advance_state_generation();
+         let Some(position_cell) = self.positions.get(&position_id).cloned() else {
+             anyhow::bail!("Cannot update position {position_id}: not found in cache");
+         };
+@@ -6379,6 +6494,7 @@
+     /// may re-enter the same order.
+     #[must_use]
+     pub fn order_mut(&mut self, client_order_id: &ClientOrderId) -> Option<OrderRefMut<'_>> {
++        self.advance_state_generation();
+         self.orders
+             .get(client_order_id)
+             .map(|order_cell| OrderRefMut::new(order_cell.borrow_mut()))
+@@ -7134,6 +7250,7 @@
+     /// that may re-enter the same position.
+     #[must_use]
+     pub fn position_mut(&mut self, position_id: &PositionId) -> Option<PositionRefMut<'_>> {
++        self.advance_state_generation();
+         self.positions
+             .get(position_id)
+             .map(|position_cell| PositionRefMut::new(position_cell.borrow_mut()))
+@@ -8143,6 +8260,7 @@
+     /// that may re-enter the same account.
+     #[must_use]
+     pub fn account_mut(&mut self, account_id: &AccountId) -> Option<AccountRefMut<'_>> {
++        self.advance_state_generation();
+         self.accounts
+             .get(account_id)
+             .map(|account_cell| AccountRefMut::new(account_cell.borrow_mut()))
+@@ -8272,6 +8390,7 @@
+     /// terminal orders are properly cleaned up from own books and all relevant indexes.
+     /// Replicates the index cleanup that `update_order` performs for closed orders.
+     pub fn force_remove_from_own_order_book(&mut self, client_order_id: &ClientOrderId) {
++        self.advance_state_generation();
+         let Some(order_cell) = self.orders.get(client_order_id) else {
+             return;
+         };
+--- a/crates/common/src/cache/position.rs
++++ b/crates/common/src/cache/position.rs
+@@ -105,6 +105,7 @@
+     ///
+     /// Returns an error if serializing or storing the position snapshot fails.
+     pub fn snapshot_position(&mut self, position: &Position) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         let (blob_ref, snapshot) = self.build_position_snapshot(position);
+ 
+         let encoded = if self.database.is_some() {
+@@ -129,6 +130,7 @@
+         &mut self,
+         position: &Position,
+     ) -> anyhow::Result<CacheSnapshotRef> {
++        self.advance_state_generation();
+         let (blob_ref, snapshot) = self.build_position_snapshot(position);
+         let encoded = self.persist_position_snapshot(&blob_ref, &snapshot)?;
+ 
+@@ -162,6 +164,7 @@
+         position: &Position,
+         closed_cycles_pnl: Option<Money>,
+     ) {
++        self.advance_state_generation();
+         self.position_snapshots.remove(&position.id);
+         self.bump_position_snapshot_revision(position.id);
+ 
+@@ -245,6 +248,7 @@
+     ///
+     /// Returns an error if loading generic cache entries from the backing database fails.
+     pub fn load_snapshot_blob(&mut self, blob_ref: &str) -> anyhow::Result<Option<Bytes>> {
++        self.advance_state_generation();
+         if let Some(blob) = self.snapshot_blob(blob_ref) {
+             return Ok(Some(blob));
+         }
+@@ -266,6 +270,7 @@
+     /// snapshot frames, conflicts with an existing frame, or does not decode to the expected
+     /// position snapshot.
+     pub fn restore_snapshot_blob(&mut self, blob_ref: &str, blob: Bytes) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         let (position_id, snapshot_index) = parse_position_snapshot_blob_ref(blob_ref)?;
+         let restored = decode_position_snapshot_blob(&position_id, blob.as_ref())?;
+ 
+@@ -315,6 +320,7 @@
+         unrealized_pnl: Option<Money>,
+         open_only: Option<bool>,
+     ) -> anyhow::Result<()> {
++        self.advance_state_generation();
+         let open_only = open_only.unwrap_or(true);
+ 
+         if open_only && !position.is_open() {
+--- /dev/null
++++ b/crates/common/src/cache/mutation_tests.rs
+@@ -0,0 +1,235 @@
++// Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
++// Licensed under the GNU Lesser General Public License Version 3.0.
++
++//! Owner mutation fence regression tests. Cargo execution is reserved for the parent.
++
++use nautilus_core::UnixNanos;
++use nautilus_model::{
++    enums::{LiquiditySide, OmsType, OrderSide, OrderType},
++    events::order::spec::OrderFilledSpec,
++    identifiers::{AccountId, ClientId, ClientOrderId, PositionId, TradeId, VenueOrderId},
++    instruments::{CurrencyPair, Instrument, InstrumentAny, stubs::*},
++    orders::{Order, builder::OrderTestBuilder, stubs::TestOrderEventStubs},
++    position::Position,
++    types::{Money, Price, Quantity},
++};
++use rstest::rstest;
++
++use super::Cache;
++
++#[test]
++fn test_snapshot_owner_id_survives_move_reset_and_reload() {
++    let mut original = Box::new(Cache::default());
++    let mut destination = Box::new(Cache::default());
++    let owner_id = original.owned_state_snapshot().owner_id;
++    let original_address = original.memory_address();
++    std::mem::swap(original.as_mut(), destination.as_mut());
++    assert_ne!(original_address, destination.memory_address());
++    assert_eq!(destination.owned_state_snapshot().owner_id, owner_id);
++    destination.reset();
++    assert_eq!(destination.owned_state_snapshot().owner_id, owner_id);
++    futures::executor::block_on(destination.cache_all()).unwrap();
++    let snapshot = destination.owned_state_snapshot();
++    assert_eq!(snapshot.owner_id, owner_id);
++    let json = serde_json::to_value(&snapshot).unwrap();
++    assert_eq!(json["owner_id"].as_str(), Some(owner_id.as_str()));
++}
++
++#[test]
++fn test_snapshot_owner_id_distinguishes_replacement_at_same_address() {
++    let mut cache = Box::new(Cache::default());
++    let owner_id = cache.owned_state_snapshot().owner_id;
++    let address = cache.memory_address();
++    let other = Cache::default();
++    assert_ne!(other.owned_state_snapshot().owner_id, owner_id);
++    *cache = Cache::default();
++    assert_eq!(cache.memory_address(), address);
++    assert_ne!(cache.owned_state_snapshot().owner_id, owner_id);
++}
++
++#[rstest]
++fn test_state_generation_order_lifecycle_and_detachment(audusd_sim: CurrencyPair) {
++    let mut cache = Cache::default();
++    let mut order = OrderTestBuilder::new(OrderType::Market)
++        .instrument_id(audusd_sim.id)
++        .quantity(Quantity::from(1))
++        .build();
++    let id = order.client_order_id();
++    let account = AccountId::new("SIM-001");
++    let before = cache.state_generation();
++    cache.add_order(order.clone(), None, None, false).unwrap();
++    assert!(cache.state_generation() > before);
++
++    let submitted = TestOrderEventStubs::submitted(&order, account);
++    let before = cache.state_generation();
++    order = cache.update_order(&submitted).unwrap();
++    assert!(cache.state_generation() > before);
++    let snapshot = cache.owned_state_snapshot();
++    assert_eq!(snapshot.generation, cache.state_generation());
++    assert_eq!(snapshot.orders_inflight.len(), 1);
++
++    let accepted = TestOrderEventStubs::accepted(&order, account, VenueOrderId::new("V-FENCE"));
++    let before = cache.state_generation();
++    order = cache.update_order(&accepted).unwrap();
++    assert!(cache.state_generation() > before);
++    assert_eq!(cache.owned_state_snapshot().orders_open.len(), 1);
++    assert!(snapshot.orders_inflight[0].is_inflight());
++
++    let before = cache.state_generation();
++    cache.update_order_pending_cancel_local(&order);
++    assert!(cache.state_generation() > before);
++    assert!(cache.is_order_pending_cancel_local(&id));
++    assert!(
++        cache
++            .owned_state_snapshot()
++            .orders_pending_cancel
++            .contains(&id)
++    );
++    let before = cache.state_generation();
++    cache
++        .claim_order_clients(&[(id, ClientId::new("FENCE"))])
++        .unwrap();
++    assert!(cache.state_generation() > before);
++    let before = cache.state_generation();
++    drop(cache.order_mut(&id).unwrap());
++    assert!(cache.state_generation() > before);
++    let before = cache.state_generation();
++    cache.replace_order(&order).unwrap();
++    assert!(cache.state_generation() > before);
++    let before = cache.state_generation();
++    cache.force_remove_from_own_order_book(&id);
++    assert!(cache.state_generation() > before);
++    let before = cache.state_generation();
++    cache.reset();
++    assert!(cache.state_generation() > before);
++    assert!(cache.owned_state_snapshot().orders_inflight.is_empty());
++    assert_eq!(snapshot.orders_inflight.len(), 1);
++}
++
++#[rstest]
++fn test_state_generation_position_adoption_fill_and_removal(audusd_sim: CurrencyPair) {
++    let instrument = InstrumentAny::CurrencyPair(audusd_sim);
++    let id = PositionId::new("P-FENCE");
++    let opening = OrderFilledSpec::builder()
++        .instrument_id(instrument.id())
++        .client_order_id(ClientOrderId::new("O-FENCE-OPEN"))
++        .trade_id(TradeId::new("T-FENCE-OPEN"))
++        .position_id(id)
++        .last_px(Price::from("1.00000"))
++        .liquidity_side(LiquiditySide::Maker)
++        .commission(Money::from("1 USD"))
++        .build();
++    let position = Position::new(&instrument, opening);
++    let mut cache = Cache::default();
++    let before = cache.state_generation();
++    cache
++        .add_position_without_order(&position, OmsType::Netting)
++        .unwrap();
++    assert!(cache.state_generation() > before);
++    let snapshot = cache.owned_state_snapshot();
++    assert_eq!(snapshot.positions_open.len(), 1);
++    let before = cache.state_generation();
++    drop(cache.position_mut(&id).unwrap());
++    assert!(cache.state_generation() > before);
++    let before = cache.state_generation();
++    cache.update_position(&position).unwrap();
++    assert!(cache.state_generation() > before);
++    let closing = OrderFilledSpec::builder()
++        .instrument_id(instrument.id())
++        .client_order_id(ClientOrderId::new("O-FENCE-CLOSE"))
++        .trade_id(TradeId::new("T-FENCE-CLOSE"))
++        .position_id(id)
++        .order_side(OrderSide::Sell)
++        .last_qty(position.quantity)
++        .last_px(Price::from("1.00010"))
++        .liquidity_side(LiquiditySide::Maker)
++        .commission(Money::from("1 USD"))
++        .build();
++    let before = cache.state_generation();
++    cache.update_position_from_fill(id, &closing).unwrap();
++    assert!(cache.state_generation() > before);
++    assert!(cache.owned_state_snapshot().positions_open.is_empty());
++    assert!(snapshot.positions_open[0].is_open());
++    let before = cache.state_generation();
++    cache.purge_position(id);
++    assert!(cache.state_generation() > before);
++    assert!(!cache.position_exists(&id));
++}
++
++#[rstest]
++fn test_state_generation_covers_all_accounts_and_failed_write_attempts(audusd_sim: CurrencyPair) {
++    let mut cache = Cache::default();
++    for (id, account) in [("O-FENCE-A", "SIM-001"), ("O-FENCE-B", "SIM-002")] {
++        let order = OrderTestBuilder::new(OrderType::Market)
++            .client_order_id(ClientOrderId::new(id))
++            .instrument_id(audusd_sim.id)
++            .quantity(Quantity::from(1))
++            .build();
++        cache.add_order(order.clone(), None, None, false).unwrap();
++        let before = cache.state_generation();
++        let submitted = TestOrderEventStubs::submitted(&order, AccountId::new(account));
++        cache.update_order(&submitted).unwrap();
++        assert!(cache.state_generation() > before);
++        let before = cache.state_generation();
++        assert!(cache.add_order(order, None, None, false).is_err());
++        assert!(cache.state_generation() > before);
++    }
++    let snapshot = cache.owned_state_snapshot();
++    assert_eq!(snapshot.orders_inflight.len(), 2);
++    let json = serde_json::to_value(&snapshot).unwrap();
++    assert_eq!(json["generation"].as_u64(), Some(cache.state_generation()));
++    assert_eq!(json["orders_inflight"].as_array().unwrap().len(), 2);
++}
++
++#[test]
++fn test_state_generation_reload_index_reset_and_dispose_never_rewind() {
++    let mut cache = Cache::default();
++    for operation in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] {
++        let before = cache.state_generation();
++        match operation {
++            0 => futures::executor::block_on(cache.cache_all()).unwrap(),
++            1 => futures::executor::block_on(cache.cache_orders()).unwrap(),
++            2 => futures::executor::block_on(cache.cache_positions()).unwrap(),
++            3 => futures::executor::block_on(cache.cache_accounts()).unwrap(),
++            4 => cache.build_index(),
++            5 => cache.clear_index(),
++            6 => cache.purge_order(ClientOrderId::new("MISSING")),
++            7 => cache.purge_closed_orders(UnixNanos::from(0), 0),
++            8 => cache.reset(),
++            _ => cache.dispose(),
++        }
++        assert!(cache.state_generation() > before, "operation {operation}");
++    }
++}
++
++#[test]
++fn test_state_generation_read_only_operations_do_not_advance() {
++    let cache = Cache::default();
++    let before = cache.state_generation();
++    let snapshot = cache.owned_state_snapshot();
++    assert_eq!(snapshot.generation, before);
++    assert!(snapshot.orders_open.is_empty());
++    assert!(snapshot.orders_inflight.is_empty());
++    assert!(snapshot.positions_open.is_empty());
++    assert_eq!(cache.state_generation(), before);
++}
++
++#[test]
++#[should_panic(expected = "Cache mutation generation exhausted")]
++fn test_state_generation_exhaustion_fails_before_reset() {
++    let mut cache = Cache::default();
++    cache.state_generation = u64::MAX;
++    cache.reset();
++}
++
++#[test]
++fn test_state_generation_snapshot_read_borrow_excludes_writes() {
++    use std::{cell::RefCell, rc::Rc};
++
++    let owner = Rc::new(RefCell::new(Cache::default()));
++    let reader = owner.borrow();
++    let _snapshot = reader.owned_state_snapshot();
++    assert!(owner.try_borrow_mut().is_err());
++    drop(reader);
++    assert!(owner.try_borrow_mut().is_ok());
++}
+--- a/crates/common/src/python/cache.rs
++++ b/crates/common/src/python/cache.rs
+@@ -99,6 +99,24 @@
+     #[pyo3(signature = (config=None))]
+     fn py_new(config: Option<CacheConfig>) -> Self {
+         Self(Rc::new(RefCell::new(Cache::new(config, None))))
++    }
++
++    /// Native-owner execution-state generation, shared with the execution engine.
++    #[pyo3(name = "state_generation")]
++    fn py_state_generation(&self) -> u64 {
++        self.0.borrow().state_generation()
++    }
++
++    /// Full detached JSON snapshot across all cached accounts and instruments.
++    ///
++    /// The single owner read borrow covers collection cloning and serialization.
++    /// JSON contains owner_id, generation, account_ids, orders_open,
++    /// orders_inflight, orders_pending_cancel and positions_open. It asserts local
++    /// cache scope only, not completeness of the remote venue account.
++    #[pyo3(name = "owned_state_snapshot_json")]
++    fn py_owned_state_snapshot_json(&self) -> PyResult<String> {
++        let cache = self.0.borrow();
++        serde_json::to_string(&cache.owned_state_snapshot()).map_err(to_pyvalue_err)
+     }
+ 
+     #[pyo3(name = "reset")]
+@@ -1448,6 +1466,18 @@
+ 
+ #[pymethods]
+ impl Cache {
++    /// Native-owner execution-state generation across all cached accounts/instruments.
++    #[pyo3(name = "state_generation")]
++    fn py_state_generation(&self) -> u64 {
++        self.state_generation()
++    }
++
++    /// Full detached native JSON execution-state snapshot (local cache scope only).
++    #[pyo3(name = "owned_state_snapshot_json")]
++    fn py_owned_state_snapshot_json(&self) -> PyResult<String> {
++        serde_json::to_string(&self.owned_state_snapshot()).map_err(to_pyvalue_err)
++    }
++
+     /// A common in-memory `Cache` for market and execution related data.
+     #[new]
+     fn py_new(config: Option<CacheConfig>) -> Self {
+@@ -2974,3 +3004,43 @@
+             .collect()
+     }
+ }
++
++#[cfg(test)]
++mod mutation_fence_tests {
++    use super::*;
++
++    #[test]
++    fn test_python_cache_mutation_fence_uses_shared_native_owner() {
++        Python::initialize();
++        Python::attach(|py| {
++            let owner = Rc::new(RefCell::new(Cache::default()));
++            let wrapper = Py::new(py, PyCache::from_rc(owner.clone())).unwrap();
++            let before: u64 = wrapper
++                .call_method0(py, "state_generation")
++                .unwrap()
++                .extract(py)
++                .unwrap();
++            owner.borrow_mut().reset();
++            let after: u64 = wrapper
++                .call_method0(py, "state_generation")
++                .unwrap()
++                .extract(py)
++                .unwrap();
++            assert!(after > before);
++            assert_eq!(after, owner.borrow().state_generation());
++            let json: String = wrapper
++                .call_method0(py, "owned_state_snapshot_json")
++                .unwrap()
++                .extract(py)
++                .unwrap();
++            let snapshot: serde_json::Value = serde_json::from_str(&json).unwrap();
++            assert_eq!(snapshot["generation"].as_u64(), Some(after));
++            assert!(snapshot["orders_open"].as_array().unwrap().is_empty());
++            assert!(snapshot["positions_open"].as_array().unwrap().is_empty());
++            wrapper.call_method0(py, "reset").unwrap();
++            assert!(owner.borrow().state_generation() > after);
++            // The already serialized detached document retains its original generation.
++            assert_eq!(snapshot["generation"].as_u64(), Some(after));
++        });
++    }
++}

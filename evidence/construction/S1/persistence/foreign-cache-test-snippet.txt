@@ -1,0 +1,12 @@
+
+
+def test_foreign_cache_cannot_receive_checkpoint_requests():
+    import pytest
+    from app.protection_checkpoint_wire import request_restore, request_checkpoint
+    for operation in (
+        lambda: request_restore(object(), 'key', timeout_ms=1),
+        lambda: request_checkpoint(object(), 'key', expected_version=None,
+            version=1, payload=b'{}', event=b'{}', timeout_ms=1),
+    ):
+        with pytest.raises(ValueError, match='original native Cache'):
+            operation()

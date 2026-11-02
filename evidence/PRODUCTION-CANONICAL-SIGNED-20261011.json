@@ -1,0 +1,886 @@
+{
+  "process": {
+    "runner_exit": 0,
+    "command": [
+      "/root/lattice-native-integration/.venv-nt-wheel/bin/python",
+      "/root/lattice-native-integration/app/lattice_live.py",
+      "--config",
+      "/root/lattice-native-integration/config/production.json",
+      "--run-data-only",
+      "--verify-native-readback"
+    ],
+    "orders_authorized": false,
+    "environment": "PRODUCTION",
+    "config_sha256": "ef748475e2866b5b89481d03655743d2b69714b560afe24356c80b31096cf895",
+    "caller_sha256": "eeabc1136a3d0716d46a63ef333dce2aa1be3beb27f48f66d45260dbaebb7235",
+    "stdout_path": "/root/lattice-native-integration/runtime/production-env-verification/nt.stdout.log",
+    "stderr_path": "/root/lattice-native-integration/runtime/production-env-verification/nt.stderr.log"
+  },
+  "receipt": {
+    "acceptance": {
+      "admission_allowed": true,
+      "admission_attempted": true,
+      "bounded_shutdown": true,
+      "callback_error_count": 0,
+      "callback_owner": "NT Strategy callback",
+      "config_validated": true,
+      "data_client_constructed": true,
+      "data_tester_constructed": true,
+      "data_tester_subscription_commands_issued": 0,
+      "draining_state_rejected": true,
+      "duplicate_state_rejected": true,
+      "execution_client_registered": true,
+      "foreign_state_rejected": true,
+      "history_ready": true,
+      "independent_remote_readback": false,
+      "independent_remote_readback_terminal_clean": false,
+      "live_node_built": true,
+      "live_orderbook_updates": 260,
+      "live_quote_updates": 10640,
+      "live_trade_updates": 454,
+      "network_started": true,
+      "node_disposed": true,
+      "nt_cache_open_orders_count": 0,
+      "nt_cache_open_positions_count": 0,
+      "nt_cache_terminal_clean": true,
+      "orderbook_updates_by_instrument": {
+        "ADAUSDT": 26,
+        "AVAXUSDT": 26,
+        "BCHUSDT": 26,
+        "BNBUSDT": 26,
+        "DOTUSDT": 26,
+        "ETHUSDT": 26,
+        "LINKUSDT": 26,
+        "LTCUSDT": 26,
+        "SOLUSDT": 26,
+        "XRPUSDT": 26
+      },
+      "per_instrument_state_isolated": true,
+      "reconciliation_configured": true,
+      "remote_readback_exercised": false,
+      "remote_reconciliation_exercised": false,
+      "runtime_universe_initialized": true,
+      "sequence_monotonic": true,
+      "strategy_registered": true,
+      "strategy_subscription_commands_issued": 0,
+      "trade_updates_by_instrument": {
+        "ADAUSDT": 12,
+        "AVAXUSDT": 38,
+        "BCHUSDT": 36,
+        "BNBUSDT": 31,
+        "DOTUSDT": 19,
+        "ETHUSDT": 68,
+        "LINKUSDT": 27,
+        "LTCUSDT": 12,
+        "SOLUSDT": 164,
+        "XRPUSDT": 47
+      },
+      "unknown_state_rejected": true
+    },
+    "api_endpoint": "https://fapi.binance.com",
+    "canonical_path": "config -> RuntimeUniverse -> native admission -> NT LiveNode/Data/Execution -> reconciliation/readback",
+    "code_revision": "d0524e51dceda76cea51b11f069a26f9c348ad7a",
+    "environment": "PRODUCTION",
+    "execution_client": true,
+    "input_trading_enabled": false,
+    "lifecycle_status": "NOT_RUN",
+    "native_entry_preflight": {
+      "captured_at_ns": 1791722830009799318,
+      "errors": [],
+      "partial_reasons": [],
+      "per_symbol": {
+        "ADAUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "ADAUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "ADAUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791722830009769381
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791722830008804800,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791722829840230570,
+          "source": "NT_NATIVE_PRE_ENTRY_REMOTE_READBACK",
+          "status": "CLEAN"
+        },
+        "AVAXUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "AVAXUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "AVAXUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791722830009769381
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791722830008804800,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791722829840230570,
+          "source": "NT_NATIVE_PRE_ENTRY_REMOTE_READBACK",
+          "status": "CLEAN"
+        },
+        "BCHUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "BCHUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "BCHUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791722830009769381
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791722830008804800,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791722829840230570,
+          "source": "NT_NATIVE_PRE_ENTRY_REMOTE_READBACK",
+          "status": "CLEAN"
+        },
+        "BNBUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "BNBUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "BNBUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791722830009769381
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791722830008804800,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791722829840230570,
+          "source": "NT_NATIVE_PRE_ENTRY_REMOTE_READBACK",
+          "status": "CLEAN"
+        },
+        "DOTUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "DOTUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "DOTUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791722830009769381
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791722830008804800,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791722829840230570,
+          "source": "NT_NATIVE_PRE_ENTRY_REMOTE_READBACK",
+          "status": "CLEAN"
+        },
+        "ETHUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "ETHUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "ETHUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791722830009769381
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791722830008804800,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791722829840230570,
+          "source": "NT_NATIVE_PRE_ENTRY_REMOTE_READBACK",
+          "status": "CLEAN"
+        },
+        "LINKUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "LINKUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "LINKUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791722830009769381
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791722830008804800,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791722829840230570,
+          "source": "NT_NATIVE_PRE_ENTRY_REMOTE_READBACK",
+          "status": "CLEAN"
+        },
+        "LTCUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "LTCUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "LTCUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791722830009769381
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791722830008804800,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791722829840230570,
+          "source": "NT_NATIVE_PRE_ENTRY_REMOTE_READBACK",
+          "status": "CLEAN"
+        },
+        "SOLUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "SOLUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "SOLUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791722830009769381
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791722830008804800,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791722829840230570,
+          "source": "NT_NATIVE_PRE_ENTRY_REMOTE_READBACK",
+          "status": "CLEAN"
+        },
+        "XRPUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "XRPUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "XRPUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791722830009769381
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791722830008804800,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791722829840230570,
+          "source": "NT_NATIVE_PRE_ENTRY_REMOTE_READBACK",
+          "status": "CLEAN"
+        }
+      },
+      "raw_receipts": {
+        "BINANCE": {
+          "account_id": "BINANCE-001",
+          "clean": true,
+          "client_id": "BINANCE",
+          "coverage_complete": true,
+          "error": null,
+          "expected_instruments": [
+            "ETHUSDT-PERP.BINANCE",
+            "SOLUSDT-PERP.BINANCE",
+            "BNBUSDT-PERP.BINANCE",
+            "XRPUSDT-PERP.BINANCE",
+            "ADAUSDT-PERP.BINANCE",
+            "LINKUSDT-PERP.BINANCE",
+            "AVAXUSDT-PERP.BINANCE",
+            "LTCUSDT-PERP.BINANCE",
+            "DOTUSDT-PERP.BINANCE",
+            "BCHUSDT-PERP.BINANCE"
+          ],
+          "generation": 0,
+          "missing_instruments": [],
+          "native_query_source": "BINANCE_FUTURES_SIGNED_HTTP",
+          "per_instrument": {
+            "ADAUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "AVAXUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "BCHUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "BNBUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "DOTUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "ETHUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "LINKUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "LTCUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "SOLUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "XRPUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            }
+          },
+          "phase": "PRE_ENTRY",
+          "queried_instruments": [
+            "ETHUSDT-PERP.BINANCE",
+            "SOLUSDT-PERP.BINANCE",
+            "BNBUSDT-PERP.BINANCE",
+            "XRPUSDT-PERP.BINANCE",
+            "ADAUSDT-PERP.BINANCE",
+            "LINKUSDT-PERP.BINANCE",
+            "AVAXUSDT-PERP.BINANCE",
+            "LTCUSDT-PERP.BINANCE",
+            "DOTUSDT-PERP.BINANCE",
+            "BCHUSDT-PERP.BINANCE"
+          ],
+          "query_failures": {},
+          "received": true,
+          "received_at_ns": 1791722830008804800,
+          "report_id": "20e8bce2-601f-478a-96cf-ed5e6c8cd666",
+          "reports_complete": true,
+          "request_id": 0,
+          "requested_at_ns": 1791722829840230570,
+          "status": "COMPLETE",
+          "unexpected_instruments": []
+        }
+      },
+      "remote_zero_verified": true,
+      "requested_after_ns": 1791722828911583937,
+      "status": "PASS_TESTNET_NATIVE_ENTRY_PREFLIGHT"
+    },
+    "native_receipt_capability": true,
+    "native_terminal_readback": {
+      "captured_at_ns": 1791722870198982938,
+      "errors": [],
+      "partial_reasons": [],
+      "per_symbol": {
+        "ADAUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "ADAUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "ADAUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791722870198928143
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791722869168497760,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791722869016891130,
+          "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+          "status": "CLEAN"
+        },
+        "AVAXUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "AVAXUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "AVAXUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791722870198928143
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791722869168497760,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791722869016891130,
+          "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+          "status": "CLEAN"
+        },
+        "BCHUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "BCHUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "BCHUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791722870198928143
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791722869168497760,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791722869016891130,
+          "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+          "status": "CLEAN"
+        },
+        "BNBUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "BNBUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "BNBUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791722870198928143
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791722869168497760,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791722869016891130,
+          "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+          "status": "CLEAN"
+        },
+        "DOTUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "DOTUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "DOTUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791722870198928143
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791722869168497760,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791722869016891130,
+          "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+          "status": "CLEAN"
+        },
+        "ETHUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "ETHUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "ETHUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791722870198928143
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791722869168497760,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791722869016891130,
+          "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+          "status": "CLEAN"
+        },
+        "LINKUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "LINKUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "LINKUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791722870198928143
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791722869168497760,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791722869016891130,
+          "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+          "status": "CLEAN"
+        },
+        "LTCUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "LTCUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "LTCUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791722870198928143
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791722869168497760,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791722869016891130,
+          "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+          "status": "CLEAN"
+        },
+        "SOLUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "SOLUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "SOLUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791722870198928143
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791722869168497760,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791722869016891130,
+          "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+          "status": "CLEAN"
+        },
+        "XRPUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "XRPUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "XRPUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791722870198928143
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791722869168497760,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791722869016891130,
+          "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+          "status": "CLEAN"
+        }
+      },
+      "raw_receipts": {
+        "BINANCE": {
+          "account_id": "BINANCE-001",
+          "clean": true,
+          "client_id": "BINANCE",
+          "coverage_complete": true,
+          "error": null,
+          "expected_instruments": [
+            "ETHUSDT-PERP.BINANCE",
+            "SOLUSDT-PERP.BINANCE",
+            "BNBUSDT-PERP.BINANCE",
+            "XRPUSDT-PERP.BINANCE",
+            "ADAUSDT-PERP.BINANCE",
+            "LINKUSDT-PERP.BINANCE",
+            "AVAXUSDT-PERP.BINANCE",
+            "LTCUSDT-PERP.BINANCE",
+            "DOTUSDT-PERP.BINANCE",
+            "BCHUSDT-PERP.BINANCE"
+          ],
+          "missing_instruments": [],
+          "native_query_source": "BINANCE_FUTURES_SIGNED_HTTP",
+          "per_instrument": {
+            "ADAUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "AVAXUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "BCHUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "BNBUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "DOTUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "ETHUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "LINKUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "LTCUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "SOLUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "XRPUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            }
+          },
+          "phase": "TERMINAL",
+          "queried_instruments": [
+            "ETHUSDT-PERP.BINANCE",
+            "SOLUSDT-PERP.BINANCE",
+            "BNBUSDT-PERP.BINANCE",
+            "XRPUSDT-PERP.BINANCE",
+            "ADAUSDT-PERP.BINANCE",
+            "LINKUSDT-PERP.BINANCE",
+            "AVAXUSDT-PERP.BINANCE",
+            "LTCUSDT-PERP.BINANCE",
+            "DOTUSDT-PERP.BINANCE",
+            "BCHUSDT-PERP.BINANCE"
+          ],
+          "query_failures": {},
+          "received": true,
+          "received_at_ns": 1791722869168497760,
+          "report_id": "13d4b3bb-2adc-4265-ac91-f91729101087",
+          "reports_complete": true,
+          "requested_at_ns": 1791722869016891130,
+          "status": "COMPLETE",
+          "unexpected_instruments": []
+        }
+      },
+      "remote_zero_verified": true,
+      "requested_after_ns": 1791722828917014521,
+      "status": "PASS_TESTNET_NATIVE_REMOTE_READBACK"
+    },
+    "orders_submitted": 0,
+    "production_readiness": "NOT_READY",
+    "runner_exit_code": 0,
+    "status": "PASS_PRODUCTION_NATIVE_READBACK_CAPABILITY",
+    "symbols": [
+      "ETHUSDT",
+      "SOLUSDT",
+      "BNBUSDT",
+      "XRPUSDT",
+      "ADAUSDT",
+      "LINKUSDT",
+      "AVAXUSDT",
+      "LTCUSDT",
+      "DOTUSDT",
+      "BCHUSDT"
+    ],
+    "trading_enabled": false
+  },
+  "limitations": [
+    "READ_ONLY_SIGNED_AUTH_ONLY",
+    "Actual account NETTING while config expected HEDGE",
+    "Nested comparator status names retain legacy TESTNET labels; environment proven by LIVE adapter logs and explicit endpoint"
+  ],
+  "log_sha256": "71075ed0474194563dc9d659a75ac93f1a2e22af3c71ffc318361ea21ca09239"
+}

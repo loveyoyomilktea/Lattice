@@ -1,0 +1,80 @@
+{
+  "status": "PARTIAL_PRODUCTION_RECOVERY_ACTIVE_ENTRY_OBSERVED_S2_NOT_REPLAYED",
+  "code_revision": "0a03b61913fe6f94262659b0ea69bbcf586df8f1",
+  "runner_exit_code": 1,
+  "orders_submitted": 1,
+  "execution_client": true,
+  "errors": [
+    "lifecycle observation remains fail closed"
+  ],
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "acceptance": {
+    "complete_identity_written": true,
+    "cold_start_identity_gate_passed": true,
+    "ETH_recovery_active": true,
+    "ETH_entry_permit_open": true,
+    "ETH_true_hotadd_warming_to_active_replayed": false,
+    "independent_remote_zero_verified": true
+  },
+  "root_cause": "Cold intent persisted before context/router registration; serializer derived identity only from context; Warming transition had no durable write before readiness request failure.",
+  "changes": [
+    "Cold add intent registers native router history and stores origin/identity/quantity/resolved quote before snapshot",
+    "Warming transition persists confirmed snapshot before readiness",
+    "Legacy Cold intent restoration requires matching persisted command/receipt/native prepare identity and enters Recovery; conflict remains fail-closed"
+  ],
+  "verification": {
+    "full_tests": "646 passed, 47 subtests passed",
+    "manifest_version": 63,
+    "ETH_member": {
+      "state": "Active",
+      "member_version": 61,
+      "member_epoch": 1,
+      "origin": "runtime_add",
+      "historical_identity": {
+        "instrument_id": "ETHUSDT-PERP.BINANCE",
+        "strategy_id": "LATTICE-ORDER-001"
+      }
+    },
+    "ETH_router_epoch": 1,
+    "ETH_entry": {
+      "client_order_id": "O-20261013-121836-001-001-1",
+      "status": "CANCELED",
+      "fill": "NO_FILL",
+      "submitted": true
+    },
+    "managed_stop_clean": true,
+    "final_independent_exit_code": 0,
+    "final_scope_count": 31,
+    "gate_restored_false": true
+  },
+  "scenarios": {
+    "S1": "PARTIAL: Active SPY/QQQ preserved; VPIN warmup historical independent blocker; this run final reason VOLATILITY_NOT_POSITIVE; unchanged",
+    "S2": "NOT_REPLAYED: Recovery->Active and entry proven; true same-process add Warming->Active not observed. ETH already current manifest member; requires canonical retirement before re-add. Global status exceeds 65535-byte capacity.",
+    "S3": "NOT_RUN: loaded removal APIs exist; subscription barrier runtime evidence unproven; no remove issued",
+    "S4": "NOT_EXERCISED: entry NO_FILL; no actual position",
+    "S5": "SCOPED_PASS_PRODUCTION: actual cold startup recovered legacy Cold identity, ETH Active and entry; whole runner remains FAIL_CLOSED exit1"
+  },
+  "evidence_dir": "/root/lattice-native-integration/runtime/manifest-identity-repair",
+  "boundaries": {
+    "vendor_changed": false,
+    "redis_history_deleted": false,
+    "forced_fill": false,
+    "REST_cleanup": false,
+    "artifact_rollback": false
+  },
+  "artifacts": {
+    "manifest-before.json": {
+      "sha256": "56c16745c8e4fa405fb7dc234b6436d1e2008a6609daca4a790a360c0ded6ba2"
+    },
+    "manifest-after.json": {
+      "sha256": "2523936531ce520cb29316f2fd5354be6f85fde06cf6493c9999bcb4f0c78d59"
+    },
+    "runner.json": {
+      "sha256": "cb161458ac53a0e3cadb074493b70ebbd5f3c8eee5551bd8950f07f310dafd86"
+    },
+    "independent-final.json": {
+      "sha256": "a5fb0711c854fdf4c130ad800a7ac41c03a5efbf13ca3f2a260e2c2a36e061e0"
+    }
+  }
+}

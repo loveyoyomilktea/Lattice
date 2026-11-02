@@ -1,0 +1,59 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "M5_native_drawdown_tracker_owner_research",
+  "status": "PASS_LOCAL_CURRENT_REVISION",
+  "code_revision": "0172b8f3f54342e722bbdc568f4d7613888bb0a2",
+  "runner_exit_code": 0,
+  "environment": "LOCAL_DRAWDOWN_RESEARCH",
+  "owner": "market_maker_rs::risk::DrawdownTracker",
+  "caller": "app/lattice_live.py --run-drawdown-research -> lattice_py.vendor_drawdown_tracker_py -> lattice-adapter::vendor_drawdown_tracker",
+  "orders_submitted": 0,
+  "execution_client": false,
+  "acceptance": {
+    "native_drawdown_owner_called": true,
+    "canonical_drawdown_research_caller_wired": true,
+    "peak_updates": true,
+    "drawdown_semantics": true,
+    "limit_triggered": true,
+    "invalid_input_fail_closed": true,
+    "default_quote_impact": false,
+    "orders_enabled": false
+  },
+  "drawdown": {
+    "current_drawdown": 0.2,
+    "limit_triggered": true,
+    "peak_updates": true,
+    "native_owner": "market_maker_rs::risk::DrawdownTracker",
+    "default_quote_impact": false
+  },
+  "native_source": {
+    "name": "market-maker-rs",
+    "revision": "36899f3e910997400bc95c3a8f3606776c002fbe",
+    "api": "vendor/market-maker-rs/src/risk/drawdown.rs::DrawdownTracker",
+    "semantic_contract": "peak equity tracking and current drawdown=(peak-current)/peak with configured limit"
+  },
+  "release_artifact": {
+    "path": "target/release/lattice_py.so",
+    "sha256": "1f12096785ce834be6b525a704397006a72c7816d1a7212664afdbc36b8b2ed6",
+    "exported_symbol": "vendor_drawdown_tracker_py"
+  },
+  "local_gates": {
+    "red_subprocess_exit_code": 2,
+    "targeted_python_test_exit_code": 0,
+    "targeted_python_tests_passed": 1,
+    "python_tests_exit_code": 0,
+    "python_tests_passed": 12,
+    "python_compileall_exit_code": 0,
+    "rust_workspace_tests_exit_code": 0,
+    "cargo_clippy_workspace_all_targets_exit_code": 0,
+    "cargo_fmt_project_crates_exit_code": 0,
+    "self_containment_guard_exit_code": 0,
+    "git_diff_check_exit_code": 0
+  },
+  "errors": [],
+  "evidence_boundary": "Local pinned MMRS DrawdownTracker owner/parity research only. Drawdown is observation-only and does not alter default quotes, admission, or orders. No Testnet, profitability, or Production evidence.",
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "credentials_used": false,
+  "next_task": "M6_PortfolioRiskCalculator"
+}

@@ -1,0 +1,1330 @@
+{
+  "archive": {
+    "path": "source.tar",
+    "sha256": "e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa"
+  },
+  "code_revision": "7be1805c751f361309837227fec462a64719686c",
+  "excluded_tracked_paths": [
+    "evidence/raw/P8-Paper-Shadow-Attribution-20261006-layered-final.err",
+    "evidence/raw/P8-Paper-Shadow-Attribution-20261006-layered-final.out",
+    "evidence/raw/P8-Paper-Shadow-Attribution-20261006-nt-callback-final.err",
+    "evidence/raw/P8-Paper-Shadow-Attribution-20261006-nt-callback-final.out",
+    "evidence/raw/P8-Paper-Shadow-Attribution-20261006-orderfilled-positionclosed-cohort.err",
+    "evidence/raw/P8-Paper-Shadow-Attribution-20261006-orderfilled-positionclosed-cohort.out",
+    "evidence/raw/P8-Paper-Shadow-Attribution-20261006-orderfilled-positionclosed-cohort.readback.err",
+    "evidence/raw/P8-Paper-Shadow-Attribution-20261006-orderfilled-positionclosed-cohort.readback.out",
+    "evidence/raw/P8-Paper-Shadow-Attribution-20261006-owner-boundary.err",
+    "evidence/raw/P8-Paper-Shadow-Attribution-20261006-owner-boundary.out",
+    "evidence/raw/P8-Paper-Shadow-Attribution-20261006-runtime-cohort-final.err",
+    "evidence/raw/P8-Paper-Shadow-Attribution-20261006-runtime-cohort-final.out",
+    "evidence/raw/P9-Fresh-Testnet-Lifecycle-20261005-current.log",
+    "evidence/raw/P9-ReadOnly-20261005-final.log",
+    "evidence/raw/P9-ReadOnly-20261005-fixed-preflight.log",
+    "evidence/raw/P9-Stability-20261005-fixed-insufficient-balance.log",
+    "evidence/raw/P9-Stability-20261005-pre-fix-late-fill.log"
+  ],
+  "exclusions": [
+    "credentials_and_local_config",
+    "runtime",
+    "targets_and_build_products",
+    "cache",
+    "local_evidence",
+    "vendor_contents_gitlinks_only",
+    "raw_receipt_logs"
+  ],
+  "files": [
+    {
+      "mode": 420,
+      "path": ".gitignore",
+      "sha256": "e4648f0bab13c9ed339f37b561197cecaf89d09ab35766cf4fcb9a3e3f7571a4",
+      "size": 221
+    },
+    {
+      "mode": 420,
+      "path": ".gitmodules",
+      "sha256": "aadba83f0cd2b6f2b8c5ea7f52ab3cdf94c4577e2c833b1c4d905f3197c88bca",
+      "size": 389
+    },
+    {
+      "mode": 420,
+      "path": ".hermes/plans/2026-10-03_201624-lattice-convergence.md",
+      "sha256": "ee115685fee116c73132b9bfa1951d30091c26fd29bbb2cb64161c7abdd71ab9",
+      "size": 32765
+    },
+    {
+      "mode": 420,
+      "path": "Cargo.lock",
+      "sha256": "e0f710e0fb73b978e29e10b4295deeeec024ef1e58fb32af235186e36d5dcebe",
+      "size": 43250
+    },
+    {
+      "mode": 420,
+      "path": "Cargo.toml",
+      "sha256": "d7d3f7840966e78885aeae42012c057454b54ab35835acb6724bbf0d7424666b",
+      "size": 318
+    },
+    {
+      "mode": 420,
+      "path": "LATTICE_BUILD_BASELINE.md",
+      "sha256": "77e6d7b9aacb79a26df683f1589d115c9a2a1bda7c7f2a856d76a1acd39a4357",
+      "size": 3731
+    },
+    {
+      "mode": 420,
+      "path": "README.md",
+      "sha256": "2f864ebc987775dc6703a441dd496daea979404bc44fd9422f6cfebaedff0ddc",
+      "size": 2203
+    },
+    {
+      "mode": 420,
+      "path": "app/lattice_live.py",
+      "sha256": "0b4e7f846b077c26db717d89dae1f4557296948979360936c101749b4f344f69",
+      "size": 193805
+    },
+    {
+      "mode": 420,
+      "path": "app/ops_control.py",
+      "sha256": "32948bd094a79df5aaba64eb2ebbf118a6df4bdd7072e62178e85b43b2510422",
+      "size": 9998
+    },
+    {
+      "mode": 420,
+      "path": "config/production.example.json",
+      "sha256": "d8385d05968414ce7a3967e71e37a746a05a7b59a07f565c426f58bd19d224cb",
+      "size": 247
+    },
+    {
+      "mode": 420,
+      "path": "config/schema.json",
+      "sha256": "d010c21a68ba0cecf1c7dc5063aa16d1ce4b832cc5cb398b1c8b91f0ccb5c05e",
+      "size": 1657
+    },
+    {
+      "mode": 420,
+      "path": "config/testnet.example.json",
+      "sha256": "1bd478db6e594ea91d4f528751003d17fb6d4d2ec8be3b9015a12af2ec19b2e0",
+      "size": 275
+    },
+    {
+      "mode": 420,
+      "path": "crates/lattice-adapter/Cargo.toml",
+      "sha256": "19aca39711d4623bcd0322103238e5fb6fca303d852f5af82f6ba6f3e2831791",
+      "size": 451
+    },
+    {
+      "mode": 420,
+      "path": "crates/lattice-adapter/src/lib.rs",
+      "sha256": "e649303c0c1188de31e1f06a724fa2d7c2a86251f559a470b673e5681e3778e6",
+      "size": 43102
+    },
+    {
+      "mode": 420,
+      "path": "crates/lattice-adapter/tests/upstream_as.rs",
+      "sha256": "ba3686b0699cff53441f9a93239942c4a2a0b4e88776111df8d68c1290f2df74",
+      "size": 6546
+    },
+    {
+      "mode": 420,
+      "path": "crates/lattice-adapter/tests/upstream_hedge.rs",
+      "sha256": "1472d4e80bd680488bcecd4ee46c6fd50569242df0b6a1210057b6db14772030",
+      "size": 738
+    },
+    {
+      "mode": 420,
+      "path": "crates/lattice-adapter/tests/upstream_obi.rs",
+      "sha256": "017d2425fe7be0ecf935887f34ae66497bfd6b8a0435d6e159bf313c455e9e4f",
+      "size": 815
+    },
+    {
+      "mode": 420,
+      "path": "crates/lattice-adapter/tests/upstream_ofi.rs",
+      "sha256": "6e8eec00e7baf6c3fd505e640b53a03afeed2fbb2f84fa1023121a2f98eeee22",
+      "size": 1249
+    },
+    {
+      "mode": 420,
+      "path": "crates/lattice-py/Cargo.toml",
+      "sha256": "5c75cbb61b3c03b148f7a717b7a0617d1623c04a6669ff70fc672881cd483982",
+      "size": 337
+    },
+    {
+      "mode": 420,
+      "path": "crates/lattice-py/src/lib.rs",
+      "sha256": "93e5e265860d281fe5246d74a2df80fd7d5814f4f0d2466219b2870dd21d3fa2",
+      "size": 32181
+    },
+    {
+      "mode": 420,
+      "path": "crates/lattice-runtime/Cargo.toml",
+      "sha256": "1a76d4d67922d485abecda8650d1d208b7b0e099b7c8ac43cd479909478040af",
+      "size": 148
+    },
+    {
+      "mode": 420,
+      "path": "crates/lattice-runtime/src/lib.rs",
+      "sha256": "e4e9903a0901ba1cd5f774077776e6db8b5aef340844355e0f24e156d4a01ab1",
+      "size": 7665
+    },
+    {
+      "mode": 420,
+      "path": "crates/lattice-runtime/tests/runtime_universe_admission.rs",
+      "sha256": "07037a217b7337b7d7638f6511a9cc92806262c1913fc2a9a345f10022e83798",
+      "size": 5658
+    },
+    {
+      "mode": 420,
+      "path": "deploy/systemd/lattice-readonly.service",
+      "sha256": "36f33cf1fae0213e18e0901f74badd9afe491d35731c211974ab79dcf8cb5f3b",
+      "size": 1243
+    },
+    {
+      "mode": 420,
+      "path": "deploy/systemd/lattice-watchdog.service",
+      "sha256": "b57b0d962c1ee963cadd4dcbd3f19672aee4d4874de5cfdb620e39f5d124f959",
+      "size": 709
+    },
+    {
+      "mode": 420,
+      "path": "deploy/systemd/lattice-watchdog.timer",
+      "sha256": "4416f12666e04dbc77baf141c8983b52e92c096224118cbe997648bdf9eac70c",
+      "size": 226
+    },
+    {
+      "mode": 420,
+      "path": "docs/CLEAN-ROOM-HANDOFF.md",
+      "sha256": "4daee0d8c27cc8ad6b8c448e110e88b1f9c8a3d438aa4082cfc89ab972b5e3ee",
+      "size": 68055
+    },
+    {
+      "mode": 420,
+      "path": "docs/OWNER-CALLER-MATRIX.md",
+      "sha256": "1b035b077f652aa3d3ace0a95072c75cbb123f23d1e87876b0eee231110f9818",
+      "size": 5899
+    },
+    {
+      "mode": 420,
+      "path": "docs/P10-LOCAL-OPERATIONS.md",
+      "sha256": "6430fce765c6ebc77e78becc19055dda87fb19be54d8b30024848396536b06ae",
+      "size": 4949
+    },
+    {
+      "mode": 420,
+      "path": "docs/PHASE-PROGRESS.md",
+      "sha256": "85a8644c9da55a52d4435aa81027c93505d1a0870f88b182db4d188cc0f03594",
+      "size": 4310
+    },
+    {
+      "mode": 420,
+      "path": "evidence/CHECKPOINT.json",
+      "sha256": "791e8048625c5d5518c7a1a2feb0a461c1113af5015fe1ab0d826bc683543913",
+      "size": 2624
+    },
+    {
+      "mode": 420,
+      "path": "evidence/Local-PartialEntry-TerminalFinalization-20261003.json",
+      "sha256": "6e7736d95cf7e11acc14b40530ed28e79da671231050d70be14bffac742b823d",
+      "size": 1880
+    },
+    {
+      "mode": 420,
+      "path": "evidence/M1-nt-cache-database-boundary-20261001.json",
+      "sha256": "73d5c3d8f200b20477ef8a20978c581d706b90918ca0f9212bca4ef228d519b8",
+      "size": 2613
+    },
+    {
+      "mode": 420,
+      "path": "evidence/M10-hedge-calculator-owner-20261001.json",
+      "sha256": "7cb49a3da28f6fcd01165596e94d7311928a699189063c2657cacb2492f8b760",
+      "size": 2963
+    },
+    {
+      "mode": 420,
+      "path": "evidence/M2-adaptive-spread-owner-20261001.json",
+      "sha256": "998ce359b16c1da646083d4b50c6714e4f31019fdf67bba3760017329f9e8c90",
+      "size": 2723
+    },
+    {
+      "mode": 420,
+      "path": "evidence/M3-vpin-owner-20261001.json",
+      "sha256": "22a906f0e18bff17270231443e59bc50e5657a78cba120b68bc71f4c78e88b2a",
+      "size": 2448
+    },
+    {
+      "mode": 420,
+      "path": "evidence/M4-circuit-breaker-owner-20261001.json",
+      "sha256": "be29f7fa527c33aa532ec81c60e056ab405320c5d96c21540af7d1f1543d3cd0",
+      "size": 2536
+    },
+    {
+      "mode": 420,
+      "path": "evidence/M5-drawdown-tracker-owner-20261001.json",
+      "sha256": "1a6e0bc50357d3031c74517912dbeca9d500437886dfbd5d1da4055c93073511",
+      "size": 2383
+    },
+    {
+      "mode": 420,
+      "path": "evidence/M6-portfolio-risk-owner-20261001.json",
+      "sha256": "cf70bd8f033ce463d6214b335ac7660676f0172f8114c0c5214a98a0eaddd697",
+      "size": 2600
+    },
+    {
+      "mode": 420,
+      "path": "evidence/M7-correlation-matrix-owner-20261001.json",
+      "sha256": "c110caabf3ccaf93f9716d69a4f8a4c4b526824d88f541354ed9df1fc7eedf11",
+      "size": 2419
+    },
+    {
+      "mode": 420,
+      "path": "evidence/M8-multi-underlying-owner-20261001.json",
+      "sha256": "aad4421816c7d1c28a982d14124f0567d0a05784cd9558ed22ecb68852d6083d",
+      "size": 2976
+    },
+    {
+      "mode": 420,
+      "path": "evidence/M9-portfolio-position-owner-20261001.json",
+      "sha256": "68599876d8188f75043f5024f6ec78ecabd097d8afb888a3c2f6cfdac8f1aa9b",
+      "size": 2909
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P0-Provenance-Source-Build-Cleanup-20261003.json",
+      "sha256": "48ba531778b799b6b7b47fe9aedd8b09478726a209152d0b07b5373e2a21c4d8",
+      "size": 3261
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P1-Lifecycle-Classification-Regressions-20261003.json",
+      "sha256": "8c6f37ce09f54b53f6814845f51e16b1672c439c3085852c0021a455641c1df7",
+      "size": 2039
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P1-Local-Mock-Venue-Lifecycle-Matrix-20261003.json",
+      "sha256": "3753672e5c28f116489d3510b27c6d8413a322095d78dbcd79550bc25557f480",
+      "size": 2992
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P2-Full-Fill-Multi-Cycle-Stability-Fail-Closed-20261003.json",
+      "sha256": "3e96fb6f6d25443e5b52891faa065a052274e53c74798383648dbaa2163278bb",
+      "size": 4877
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P3-Maker-No-Fill-Fixture-Divergence-20261003.json",
+      "sha256": "eb837b25008eaa92950f4734cb1f2fdfc4e9b9cb2b0867573895d8897b75b7e3",
+      "size": 5475
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P3-current-nt-data-only-builder-20260930.json",
+      "sha256": "9f7d4333a84c7953d1712d787a38984dd9fe47e8edac11dddd582ff925577fab",
+      "size": 2117
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P4-Local-Rejection-Gates-20261003.json",
+      "sha256": "39c13ae44ee8d0b509f780a43b90d6de589c384acaf7be37c3581bee35f2cecb",
+      "size": 1671
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P4-Testnet-Provider-Rejection-Observation-20261003.json",
+      "sha256": "0e984f63736a76c803dedf116e658abe651938688f213953ade81b5d811cef3a",
+      "size": 5259
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P4-runtime-universe-admission-20261001.json",
+      "sha256": "757e24b493e5a13a741691dfcf5b4bb4922f99aaa895e730e07f1b8c5cfb859d",
+      "size": 2035
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P4-scoped-sim-source-reaudit-20261001.json",
+      "sha256": "960e8a6e0742f13c353feeaa4cd1aeb37f9c129281756e0b73313b4b298d3db2",
+      "size": 2227
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P5-Multi-Instrument-Isolation-20261003.json",
+      "sha256": "74e8996d80248360ceb56a7c4f63341e402a06e450bd8ac1efb8fd8a93e657b7",
+      "size": 3653
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P5-nt-data-only-callback-20261001.json",
+      "sha256": "c755a20a8642cb89ac11f45a7c467acc491fefbb8c25bb053ef27af83f1dcebe",
+      "size": 2650
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P6-Local-Active-Position-Reconnect-Contract-20261003.json",
+      "sha256": "c202ba21af6d92e0e5d6f965c134eb947c340d0ff46b77eee7758340361f19a7",
+      "size": 1842
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P6-Testnet-Active-Position-Reconnect-20261003.json",
+      "sha256": "f528e2a452491a1ac21964ffff94144edae10868236aacabec850beced965c3a",
+      "size": 5061
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P6-Testnet-Active-Position-Reconnect-No-Fill-20261003.json",
+      "sha256": "39dae8bc819cb1e63eb0c26a29ba13cc1a2a30102ffc8ae3080f3e9788bcb5b5",
+      "size": 2468
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P7-Canonical-Circuit-Breaker-Wiring-20261003.json",
+      "sha256": "bfb9190186e89d3d50b106d653aa5eeada419bd1f0697ea26882cc09523eb322",
+      "size": 2293
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261003-current.json",
+      "sha256": "d8972654dc1290d54ba5ee62ea12b288da64dc30415d24c57a8972d515b8105d",
+      "size": 2634
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261003-partial.json",
+      "sha256": "83410f8af6567bd0adf887f370c0975d345ebe1a9f8febd6b8181e87541a95c2",
+      "size": 2275
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261003.json",
+      "sha256": "df3b82e06f2da1baa21e5c8cc2c75dbbcc42117213540f61a1cb3deaada4e7e9",
+      "size": 2228
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261004-current-wire.json",
+      "sha256": "e222686f3e07c24a69bad4451004a12308607ee5069e6933106dd5c3b654bc7a",
+      "size": 5214
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261004-current.json",
+      "sha256": "c1f82cb2084d43e1e656bb3aac3a3f4dfad14b1adbaed078b4fb880b43b3b280",
+      "size": 2560
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261004-horizon-current.json",
+      "sha256": "77db5c55c66b26981a762888743a365120a5d0916ba2c642887aa6cd27c39da0",
+      "size": 2779
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261004-lint-current.json",
+      "sha256": "6743003de238dd34c4c9a011766cafb01bf6602b8f0b9d70db0c2d14dee95fce",
+      "size": 2560
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261004-owner-caller-audit.json",
+      "sha256": "6d995a9ad11d846c2d0ddf081bb5ad3bc2feadd5bfa71b10c66713b2fc89dccb",
+      "size": 4254
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261006-layered-final.json",
+      "sha256": "82ff5bf20b4666ddcf91f238908a560ca71f1725fa971885a77067b1b5384887",
+      "size": 8485
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261006-nt-callback-final.json",
+      "sha256": "2a88234f5a6610ee157671209627931c865d84f075afac9394fb695bde167047",
+      "size": 5926
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261006-orderfilled-positionclosed-cohort.json",
+      "sha256": "9841610f7aaadb178f7ab42764ab8ba8cdbe934ab3c256b3a672b2a9243c45ee",
+      "size": 8205
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261006-owner-boundary.json",
+      "sha256": "4e28edcda64e93ac9da689647bb2248a192a5f6ec34a757009a98df59a7f498e",
+      "size": 7098
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261006-runtime-cohort-final.json",
+      "sha256": "816fb03da74a8c203a7209d414e3d9acc3d5eed50cf40301a00d5b07f4213d91",
+      "size": 11375
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P9-Fresh-Testnet-Lifecycle-20261004-cache-fallback-blocker.json",
+      "sha256": "7c669cbff9b23dd8a18a8ebb5b57d1da194236502ecccb5b0d3d2c7bf0cdc221",
+      "size": 7294
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P9-Fresh-Testnet-Lifecycle-20261004-fail-closed.json",
+      "sha256": "35a731eacd6ea65a4ea88de458d6102c9d3d62906da081dc2c6d0d17aca832e3",
+      "size": 6688
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P9-Fresh-Testnet-Lifecycle-20261004-instrument-status-blocker.json",
+      "sha256": "ca6f594ec71c17ec25ffbc5c6103ca04982d155d1c2419ef3f0bc9403c94189c",
+      "size": 8214
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P9-Fresh-Testnet-Lifecycle-20261005-current.json",
+      "sha256": "a97d293f196babf2e6725aa58884d055ec935a128caef58d7f4dfd4dc2cb575f",
+      "size": 9233
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P9-Native-Instrument-Status-Initial-Emission-20261005-blocked-build.json",
+      "sha256": "17c8fa7b87ba69f959d9cb6341d99186b8bc82f9cddb9450ab4c3e663ca5ca95",
+      "size": 3337
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P9-Native-Status-Query-20261005-runtime-unavailable.json",
+      "sha256": "99937b0d1b1b4c5e37ee0967b4c0499e404456123b36b3c5ea2c60abb08df4b2",
+      "size": 2606
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P9-Stability-20261005-current.json",
+      "sha256": "259da17efb6de4485deeab4d8abea09bf8fa187a58dbd123036537ba73671e5d",
+      "size": 8252
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P9-Stability-20261005-pre-fix-late-fill.json",
+      "sha256": "4a71b080a32241bbf30640f92442b4c52651675e1a998564ea9d58fffc58def0",
+      "size": 8115
+    },
+    {
+      "mode": 420,
+      "path": "evidence/P9-Stability-20261006-no-fill-fail-closed.json",
+      "sha256": "978d00f2ad6ed906eb0c186b1d8673ec5273f6a310dd9180827ca2c43cb453ee",
+      "size": 82986
+    },
+    {
+      "mode": 420,
+      "path": "evidence/PHASE-PROGRESS.json",
+      "sha256": "a708231c3a8d3936ce15ffc9591097165394582e8a5f9bbc53a914a33a79f914",
+      "size": 11719
+    },
+    {
+      "mode": 420,
+      "path": "evidence/R1-current-head-receipt-20261001-203917.json",
+      "sha256": "e73c7379171475bb9ea2d2a12b57633db312d12a4a8c0515ef6993f98636f575",
+      "size": 8168
+    },
+    {
+      "mode": 420,
+      "path": "evidence/R1-current-head-receipt-rebind-20261001.json",
+      "sha256": "a794be74f657803e2d8277c182a0e03baccd36cb6a503504732a40c9db81994a",
+      "size": 4331
+    },
+    {
+      "mode": 420,
+      "path": "evidence/SIM-scoped-metrics-orderbook-20261001.json",
+      "sha256": "fba61db990bf344775d572c7f92a82476a134b0516fab314d576d4e17c277392",
+      "size": 1809
+    },
+    {
+      "mode": 420,
+      "path": "evidence/SOURCE-MANIFEST.json",
+      "sha256": "0c04556bf1e6d04065b06d39a411389ba70e1e141a13d761a59ec6082a08de45",
+      "size": 3419
+    },
+    {
+      "mode": 420,
+      "path": "evidence/TASK-MATRIX.json",
+      "sha256": "7c9312f2f3ca202c0838596c84b8ebd5ba25677d82b43eb41d9114824c3da197",
+      "size": 19197
+    },
+    {
+      "mode": 420,
+      "path": "evidence/Testnet-ExecutionClient-Reconnect-ReadOnly-20261003.json",
+      "sha256": "51a1bb4b703413f9557a27e6a104542fa54c7756d07fe70f453de74d15e69dd8",
+      "size": 4573
+    },
+    {
+      "mode": 420,
+      "path": "evidence/Testnet-OrderLifecycle-current-20261003.json",
+      "sha256": "31cdeaf93ace5a24174dc531eb3cb727eeede54dc49b6533a3aceeb1cc4738ff",
+      "size": 6173
+    },
+    {
+      "mode": 420,
+      "path": "evidence/Testnet-OrderLifecycle-failed-no-market-quote-20261002.json",
+      "sha256": "f02c61a87a2246d2d8a65123cdc81a015ac9c1fb85fc29afd7e9da103b3ecbe9",
+      "size": 3518
+    },
+    {
+      "mode": 420,
+      "path": "evidence/Testnet-OrderLifecycle-stability-fail-closed-20261003.json",
+      "sha256": "4a2a615bf0ab3da55c951c6069d96475ade53319f02c14539b72256ecba34990",
+      "size": 6131
+    },
+    {
+      "mode": 420,
+      "path": "evidence/Testnet-OrderLifecycle-stability-partial-20261003.json",
+      "sha256": "5758bdd52b26a3e78ad6d687b7d37756171882920fcc185d89388b6a2561d5db",
+      "size": 7370
+    },
+    {
+      "mode": 420,
+      "path": "evidence/Testnet-ReadOnly-blocked-20261001.json",
+      "sha256": "1bff57d5ec5a4f579445387622043e43c4b937c31649c16bf3cbea7ed1c2a9fa",
+      "size": 3104
+    },
+    {
+      "mode": 420,
+      "path": "evidence/Testnet-ReadOnly-callback-minimal-20261002.json",
+      "sha256": "8449c5085682e3809b7e5aef254f83173c3ea91ad64d194abb1478898287cf33",
+      "size": 3501
+    },
+    {
+      "mode": 420,
+      "path": "evidence/Testnet-ReadOnly-current-20261001.json",
+      "sha256": "f96be19a263cef7d4536590f304b7f062655a4d8a744a5f3caa82b7c88470cb1",
+      "size": 3807
+    },
+    {
+      "mode": 420,
+      "path": "evidence/Testnet-ReadOnly-current-20261002.json",
+      "sha256": "d7771c3e5f257d49e71ebaaaff23d4d4f6062655260bcdb76d9687131f537a27",
+      "size": 3879
+    },
+    {
+      "mode": 420,
+      "path": "evidence/Testnet-ReadOnly-current-20261003.json",
+      "sha256": "07aeca7098e96cca78b0536dc2ea27cac3d60c8bf0860916ca9a9c163dfcd087",
+      "size": 4902
+    },
+    {
+      "mode": 420,
+      "path": "evidence/Testnet-ReadOnly-long-soak-20261003.json",
+      "sha256": "0012985d2bd6c823ccfa1cd312a602d158c7a9d6eb966e78ae7c10eb4c352107",
+      "size": 5077
+    },
+    {
+      "mode": 420,
+      "path": "evidence/Testnet-ReadOnly-wheel-runtime-20261002.json",
+      "sha256": "7c321d16dc7ffdbba0cb8e1bfd3f3c4199934125ec41a2f54aa095dffe41dcc9",
+      "size": 5834
+    },
+    {
+      "mode": 420,
+      "path": "evidence/V1-native-default-as-quote-owner-20261001.json",
+      "sha256": "fc2fe79547828558b2f3a92363bce3264006343e5b72dceb518bd19382e420c0",
+      "size": 2622
+    },
+    {
+      "mode": 420,
+      "path": "evidence/V2-native-obi-owner-20261001.json",
+      "sha256": "3ef88d5b7f3d29e75a3160b33044ad258123b1ba9b068de49e234c162db9111a",
+      "size": 2512
+    },
+    {
+      "mode": 420,
+      "path": "evidence/V3-native-trade-flow-ofi-owner-20261001.json",
+      "sha256": "ea9975e68f0831f4c3c3acb0ef08f10592f3f3de4f67a12cedd0a7fceabe4dbe",
+      "size": 2705
+    },
+    {
+      "mode": 420,
+      "path": "evidence/V4-microprice-source-api-audit-20261001.json",
+      "sha256": "912b9caff99da3e6386d209855ebf5b665961a7c86486fff7cb009c7c15e22a8",
+      "size": 2452
+    },
+    {
+      "mode": 420,
+      "path": "evidence/V5-sim-scoped-orderbook-metrics-20261001.json",
+      "sha256": "91f1ddcb50fa7c7adac08abc861967f22b73eb76d1aedde8f7f0de0359998be8",
+      "size": 2920
+    },
+    {
+      "mode": 420,
+      "path": "evidence/V6-native-sim-orderbook-attribution-20261001.json",
+      "sha256": "7591ace696136fb44c8fceefdc8a86182635f30080408a87e7d6eb57e3ccdd91",
+      "size": 2919
+    },
+    {
+      "mode": 420,
+      "path": "pyproject.toml",
+      "sha256": "fbc934681146a23abb6efb3e5d1eebba579991f56427eae968bbab9a125ca192",
+      "size": 407
+    },
+    {
+      "mode": 420,
+      "path": "tests/test_canonical_entrypoint.py",
+      "sha256": "266458ad27deb9ed9ea2c4364b722e31d8e32223034eb89e349a056b39a4c1b2",
+      "size": 75542
+    },
+    {
+      "mode": 420,
+      "path": "tests/test_ops_control.py",
+      "sha256": "2d28277a24e418bb3c51cebf8ba68717692b2fc79b0257c2cdf43219336b4782",
+      "size": 2419
+    },
+    {
+      "mode": 420,
+      "path": "tests/test_ops_control_unit.py",
+      "sha256": "d127df4f11ef9e7f4d7f5e4b4aa20c26e529754817933f5536eea3b869acfede",
+      "size": 7125
+    },
+    {
+      "mode": 420,
+      "path": "tests/test_ops_lifecycle.py",
+      "sha256": "6ed5e941f2690c0cc77424a60bdc3c83e9e310ffae7f017ed0c450de047f18f6",
+      "size": 1753
+    },
+    {
+      "mode": 420,
+      "path": "tests/test_release_baseline.py",
+      "sha256": "444a006243a468a87cccfdec0131491dcf9d7a5bfbfa929c9f84cbe8ae4c9c20",
+      "size": 19970
+    },
+    {
+      "mode": 420,
+      "path": "tools/receipt_validator.py",
+      "sha256": "d6800e526cf87a86ddc07dc421227c74f9b8f968450b7c5dd819fc97a4ac1f22",
+      "size": 1342
+    },
+    {
+      "mode": 420,
+      "path": "tools/release_baseline.py",
+      "sha256": "c421deb015900487161cb6fa12467c0f1662a87c0874c8492c93f29a12ccc53e",
+      "size": 15616
+    },
+    {
+      "mode": 420,
+      "path": "tools/self_containment_guard.py",
+      "sha256": "e2e2ac987acb9fb4a0edeb52e96ab9c11aaf27b505c0ca9ed14edfd38da9ad2c",
+      "size": 1887
+    }
+  ],
+  "formal_receipt_manifest": [
+    {
+      "code_revision": "c876627b53f829f5dc1047ead1e80ce7af0d98f4",
+      "gate": "Local_PartialEntry_TerminalFinalization",
+      "orders_submitted": 0,
+      "path": "evidence/Local-PartialEntry-TerminalFinalization-20261003.json",
+      "sha256": "6e7736d95cf7e11acc14b40530ed28e79da671231050d70be14bffac742b823d",
+      "status": "PASS_LOCAL_CURRENT_REVISION"
+    },
+    {
+      "code_revision": "25eca6801d3f660dc5ca91ea6495dac3672c82ea",
+      "gate": "M1_native_nt_cache_database_boundary",
+      "orders_submitted": 0,
+      "path": "evidence/M1-nt-cache-database-boundary-20261001.json",
+      "sha256": "73d5c3d8f200b20477ef8a20978c581d706b90918ca0f9212bca4ef228d519b8",
+      "status": "WIRED_PARTIAL_LOCAL_CURRENT_REVISION"
+    },
+    {
+      "code_revision": "d3f426d4f425219816139df14e0f64d0dc86e0a6",
+      "gate": "M10_native_hedge_calculator_owner_research",
+      "orders_submitted": 0,
+      "path": "evidence/M10-hedge-calculator-owner-20261001.json",
+      "sha256": "7cb49a3da28f6fcd01165596e94d7311928a699189063c2657cacb2492f8b760",
+      "status": "PASS_LOCAL_CURRENT_REVISION"
+    },
+    {
+      "code_revision": "fc55d4645953901fbab22f9091b1f516f9ae181e",
+      "gate": "M2_native_adaptive_spread_owner_research",
+      "orders_submitted": 0,
+      "path": "evidence/M2-adaptive-spread-owner-20261001.json",
+      "sha256": "998ce359b16c1da646083d4b50c6714e4f31019fdf67bba3760017329f9e8c90",
+      "status": "PASS_LOCAL_CURRENT_REVISION"
+    },
+    {
+      "code_revision": "fa28db75874d9ea24e18b61d32d65306fbf411b5",
+      "gate": "M3_native_vpin_owner_research",
+      "orders_submitted": 0,
+      "path": "evidence/M3-vpin-owner-20261001.json",
+      "sha256": "22a906f0e18bff17270231443e59bc50e5657a78cba120b68bc71f4c78e88b2a",
+      "status": "PASS_LOCAL_CURRENT_REVISION"
+    },
+    {
+      "code_revision": "ec8f7caaf3a0d2c1dca39d0149578d6a083e4540",
+      "gate": "M4_native_circuit_breaker_owner_research",
+      "orders_submitted": 0,
+      "path": "evidence/M4-circuit-breaker-owner-20261001.json",
+      "sha256": "be29f7fa527c33aa532ec81c60e056ab405320c5d96c21540af7d1f1543d3cd0",
+      "status": "PASS_LOCAL_CURRENT_REVISION"
+    },
+    {
+      "code_revision": "0172b8f3f54342e722bbdc568f4d7613888bb0a2",
+      "gate": "M5_native_drawdown_tracker_owner_research",
+      "orders_submitted": 0,
+      "path": "evidence/M5-drawdown-tracker-owner-20261001.json",
+      "sha256": "1a6e0bc50357d3031c74517912dbeca9d500437886dfbd5d1da4055c93073511",
+      "status": "PASS_LOCAL_CURRENT_REVISION"
+    },
+    {
+      "code_revision": "568dd9fe74dfb417a02cb69fadf8ba98f0d3bfcc",
+      "gate": "M6_native_portfolio_risk_owner_research",
+      "orders_submitted": 0,
+      "path": "evidence/M6-portfolio-risk-owner-20261001.json",
+      "sha256": "cf70bd8f033ce463d6214b335ac7660676f0172f8114c0c5214a98a0eaddd697",
+      "status": "PASS_LOCAL_CURRENT_REVISION"
+    },
+    {
+      "code_revision": "c17a6218697a0f6d7683a747a81d65e1ca446159",
+      "gate": "M7_native_correlation_matrix_owner_research",
+      "orders_submitted": 0,
+      "path": "evidence/M7-correlation-matrix-owner-20261001.json",
+      "sha256": "c110caabf3ccaf93f9716d69a4f8a4c4b526824d88f541354ed9df1fc7eedf11",
+      "status": "PASS_LOCAL_CURRENT_REVISION"
+    },
+    {
+      "code_revision": "82ede5cb2f7e2431915aa0531ebe2c4572602d64",
+      "gate": "M8_native_multi_underlying_manager_owner_research",
+      "orders_submitted": 0,
+      "path": "evidence/M8-multi-underlying-owner-20261001.json",
+      "sha256": "aad4421816c7d1c28a982d14124f0567d0a05784cd9558ed22ecb68852d6083d",
+      "status": "PASS_LOCAL_CURRENT_REVISION"
+    },
+    {
+      "code_revision": "a2ad0081054d1b0abc1d79b1722382d8ee4e830d",
+      "gate": "M9_native_portfolio_position_projection_owner_research",
+      "orders_submitted": 0,
+      "path": "evidence/M9-portfolio-position-owner-20261001.json",
+      "sha256": "68599876d8188f75043f5024f6ec78ecabd097d8afb888a3c2f6cfdac8f1aa9b",
+      "status": "WIRED_PARTIAL_LOCAL_CURRENT_REVISION"
+    },
+    {
+      "code_revision": "01ca64b968cdf23601b0c453fb149c136f5fae51",
+      "gate": "P0_Provenance_Source_Build_Cleanup",
+      "orders_submitted": 0,
+      "path": "evidence/P0-Provenance-Source-Build-Cleanup-20261003.json",
+      "sha256": "48ba531778b799b6b7b47fe9aedd8b09478726a209152d0b07b5373e2a21c4d8",
+      "status": "PASS_LOCAL_CURRENT_REVISION"
+    },
+    {
+      "code_revision": "1661d2e0ab08a0c6984b9bf4788a4cb4947969bf",
+      "gate": "P1_Lifecycle_Classification_Regressions",
+      "orders_submitted": 0,
+      "path": "evidence/P1-Lifecycle-Classification-Regressions-20261003.json",
+      "sha256": "8c6f37ce09f54b53f6814845f51e16b1672c439c3085852c0021a455641c1df7",
+      "status": "PASS_LOCAL_CURRENT_REVISION"
+    },
+    {
+      "code_revision": "f840c7337d9680dcd7faece5f886c3498f69e718",
+      "gate": "P1_Local_Mock_Venue_Lifecycle_Matrix",
+      "orders_submitted": 0,
+      "path": "evidence/P1-Local-Mock-Venue-Lifecycle-Matrix-20261003.json",
+      "sha256": "3753672e5c28f116489d3510b27c6d8413a322095d78dbcd79550bc25557f480",
+      "status": "PASS_LOCAL_CURRENT_REVISION"
+    },
+    {
+      "code_revision": "3ffc3f877ba340f30891d8a0b5f41517b4c72c0b",
+      "gate": "LongDuration_Testnet_Stability_SeparateGate",
+      "orders_submitted": 1,
+      "path": "evidence/P2-Full-Fill-Multi-Cycle-Stability-Fail-Closed-20261003.json",
+      "sha256": "3e96fb6f6d25443e5b52891faa065a052274e53c74798383648dbaa2163278bb",
+      "status": "FAIL_CLOSED_TESTNET_ORDER_LIFECYCLE"
+    },
+    {
+      "code_revision": "ebf99c88858b4b88e2052bb95cc6ce3fabf7b77c",
+      "gate": "P3_Maker_No_Fill_Timeout_Cancellation",
+      "orders_submitted": 3,
+      "path": "evidence/P3-Maker-No-Fill-Fixture-Divergence-20261003.json",
+      "sha256": "eb837b25008eaa92950f4734cb1f2fdfc4e9b9cb2b0867573895d8897b75b7e3",
+      "status": "PARTIAL_TESTNET_MAKER_NO_FILL_FIXTURE_DIVERGENCE"
+    },
+    {
+      "code_revision": "0e60522f47a4e5fadb83b98c741d65011071d2cb",
+      "gate": "P3_minimal_nt_data_only_canonical_entrypoint",
+      "orders_submitted": 0,
+      "path": "evidence/P3-current-nt-data-only-builder-20260930.json",
+      "sha256": "9f7d4333a84c7953d1712d787a38984dd9fe47e8edac11dddd582ff925577fab",
+      "status": "PASS_LOCAL_NT_DATA_ONLY_BUILDER"
+    },
+    {
+      "code_revision": "b89dd3bd4ae64ed8e0638ae6fa54d308373b1b8e",
+      "gate": "P4_Local_Rejection_Gates",
+      "orders_submitted": 0,
+      "path": "evidence/P4-Local-Rejection-Gates-20261003.json",
+      "sha256": "39c13ae44ee8d0b509f780a43b90d6de589c384acaf7be37c3581bee35f2cecb",
+      "status": "PASS_LOCAL_CURRENT_REVISION"
+    },
+    {
+      "code_revision": "74beffb61e039c12139c6c05bfc6e53262d60665",
+      "gate": "P4_Testnet_Provider_Rejection_Observation",
+      "orders_submitted": 0,
+      "path": "evidence/P4-Testnet-Provider-Rejection-Observation-20261003.json",
+      "sha256": "0e984f63736a76c803dedf116e658abe651938688f213953ade81b5d811cef3a",
+      "status": "PASS_TESTNET_OBSERVATION_ONLY"
+    },
+    {
+      "code_revision": "abfba42226efca8f1c3bb00e3f17173db386e71d",
+      "gate": "P4_runtime_universe_admission_boundary",
+      "orders_submitted": 0,
+      "path": "evidence/P4-runtime-universe-admission-20261001.json",
+      "sha256": "757e24b493e5a13a741691dfcf5b4bb4922f99aaa895e730e07f1b8c5cfb859d",
+      "status": "PASS_LOCAL_CURRENT_REVISION"
+    },
+    {
+      "code_revision": "ea07622c70fd2522d71501f9ba0e9a678538e5b9",
+      "gate": "P4_scoped_sim_source_boundary_reaudit",
+      "orders_submitted": 0,
+      "path": "evidence/P4-scoped-sim-source-reaudit-20261001.json",
+      "sha256": "960e8a6e0742f13c353feeaa4cd1aeb37f9c129281756e0b73313b4b298d3db2",
+      "status": "PASS_LOCAL_SCOPED_VENDOR_SOURCE"
+    },
+    {
+      "code_revision": "611559a5d485021e639794b7c18f89859d99be32",
+      "gate": "P5_Multi_Instrument_Isolation",
+      "orders_submitted": 0,
+      "path": "evidence/P5-Multi-Instrument-Isolation-20261003.json",
+      "sha256": "74e8996d80248360ceb56a7c4f63341e402a06e450bd8ac1efb8fd8a93e657b7",
+      "status": "PASS_TESTNET_READONLY_MULTI_INSTRUMENT_ISOLATION"
+    },
+    {
+      "code_revision": "e90564a11aa6c6211eb868b30acedc2589a961a6",
+      "gate": "P5_nt_data_only_canonical_callback",
+      "orders_submitted": 0,
+      "path": "evidence/P5-nt-data-only-callback-20261001.json",
+      "sha256": "c755a20a8642cb89ac11f45a7c467acc491fefbb8c25bb053ef27af83f1dcebe",
+      "status": "PASS_LOCAL_NT_DATA_ONLY_CALLBACK"
+    },
+    {
+      "code_revision": "ed802e51ee038346e8ef9d825cdd04b1ad5be988",
+      "gate": "P6_Local_Active_Position_Trading_Stream_Reconnect_Contract",
+      "orders_submitted": 0,
+      "path": "evidence/P6-Local-Active-Position-Reconnect-Contract-20261003.json",
+      "sha256": "c202ba21af6d92e0e5d6f965c134eb947c340d0ff46b77eee7758340361f19a7",
+      "status": "PASS_LOCAL_CURRENT_REVISION"
+    },
+    {
+      "code_revision": "a51c9c3a6bf627367d4a729532ba74ddd6fa1cf0",
+      "gate": "P6_Canonical_Active_Position_Trading_Stream_Wiring",
+      "orders_submitted": 2,
+      "path": "evidence/P6-Testnet-Active-Position-Reconnect-20261003.json",
+      "sha256": "f528e2a452491a1ac21964ffff94144edae10868236aacabec850beced965c3a",
+      "status": "PASS_TESTNET_ACTIVE_POSITION_RECONNECT"
+    },
+    {
+      "code_revision": "a0451b1c719a87ff624c5d7a3bc26fa0fc09eeb7",
+      "gate": "Testnet_OrderLifecycle_SeparateAuthorization",
+      "orders_submitted": 1,
+      "path": "evidence/P6-Testnet-Active-Position-Reconnect-No-Fill-20261003.json",
+      "sha256": "39dae8bc819cb1e63eb0c26a29ba13cc1a2a30102ffc8ae3080f3e9788bcb5b5",
+      "status": "PARTIAL_PASS_TESTNET_MAKER_NO_FILL"
+    },
+    {
+      "code_revision": "b8f22bca09eb71e6833bb8a425450e6b0da66270",
+      "gate": "P7_canonical_circuit_breaker_wiring",
+      "orders_submitted": 0,
+      "path": "evidence/P7-Canonical-Circuit-Breaker-Wiring-20261003.json",
+      "sha256": "bfb9190186e89d3d50b106d653aa5eeada419bd1f0697ea26882cc09523eb322",
+      "status": "PASS_LOCAL_CURRENT_REVISION"
+    },
+    {
+      "code_revision": "551761f9c5d961500ead91d045b1ad34079f3bee",
+      "gate": "P8_paper_shadow_attribution",
+      "orders_submitted": 0,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261003-current.json",
+      "sha256": "d8972654dc1290d54ba5ee62ea12b288da64dc30415d24c57a8972d515b8105d",
+      "status": "BLOCKED_NATIVE_ATTRIBUTION_FIELDS"
+    },
+    {
+      "code_revision": "b3e2c0b88840ca2224056c64774e62f9ce72563b",
+      "gate": "P8_paper_shadow_attribution",
+      "orders_submitted": 0,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261003-partial.json",
+      "sha256": "83410f8af6567bd0adf887f370c0975d345ebe1a9f8febd6b8181e87541a95c2",
+      "status": "WIRED_PARTIAL_LOCAL_CURRENT_REVISION"
+    },
+    {
+      "code_revision": "175799948c672ac19c4cfecc1ccb65cece25fe92",
+      "gate": "P8_paper_shadow_attribution",
+      "orders_submitted": 0,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261003.json",
+      "sha256": "df3b82e06f2da1baa21e5c8cc2c75dbbcc42117213540f61a1cb3deaada4e7e9",
+      "status": "BLOCKED_NATIVE_ATTRIBUTION_FIELDS"
+    },
+    {
+      "code_revision": "2eaa7d8db213eb79d0eb558cc5378dcde102dfaf",
+      "gate": "P8_paper_shadow_attribution",
+      "orders_submitted": 0,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261004-current-wire.json",
+      "sha256": "e222686f3e07c24a69bad4451004a12308607ee5069e6933106dd5c3b654bc7a",
+      "status": "WIRED_WITH_DATA_DEPENDENCY"
+    },
+    {
+      "code_revision": "8d580d997f83098839b54247d135c11523fe84f8",
+      "gate": "P8_paper_shadow_attribution",
+      "orders_submitted": 0,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261004-current.json",
+      "sha256": "c1f82cb2084d43e1e656bb3aac3a3f4dfad14b1adbaed078b4fb880b43b3b280",
+      "status": "BLOCKED_NATIVE_ATTRIBUTION_FIELDS"
+    },
+    {
+      "code_revision": "62952beb5a5ec736fc6aaf5d2f1d228c57770cf1",
+      "gate": "P8_paper_shadow_attribution",
+      "orders_submitted": 0,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261004-horizon-current.json",
+      "sha256": "77db5c55c66b26981a762888743a365120a5d0916ba2c642887aa6cd27c39da0",
+      "status": "BLOCKED_NATIVE_ATTRIBUTION_FIELDS"
+    },
+    {
+      "code_revision": "740bf803d1e71f4de55c7dae2979edb79178738c",
+      "gate": "P8_paper_shadow_attribution",
+      "orders_submitted": 0,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261004-lint-current.json",
+      "sha256": "6743003de238dd34c4c9a011766cafb01bf6602b8f0b9d70db0c2d14dee95fce",
+      "status": "BLOCKED_NATIVE_ATTRIBUTION_FIELDS"
+    },
+    {
+      "code_revision": "01efac1fdeb8c8f5efb331b107c84233aada4cf1",
+      "gate": "P8_paper_shadow_attribution",
+      "orders_submitted": 0,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261004-owner-caller-audit.json",
+      "sha256": "6d995a9ad11d846c2d0ddf081bb5ad3bc2feadd5bfa71b10c66713b2fc89dccb",
+      "status": "BLOCKED_NATIVE_ATTRIBUTION_FIELDS"
+    },
+    {
+      "code_revision": "31aae3c90b7c6ccb9506560ee197e62bec7453d4",
+      "gate": "P8_paper_shadow_attribution",
+      "orders_submitted": 0,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261006-layered-final.json",
+      "sha256": "82ff5bf20b4666ddcf91f238908a560ca71f1725fa971885a77067b1b5384887",
+      "status": "WIRED_WITH_LAYERED_OWNERS"
+    },
+    {
+      "code_revision": "acc5d3d27410da97355c04519cb335127ab9c158",
+      "gate": "P8_paper_shadow_nt_livenode_callback_event_cohort",
+      "orders_submitted": 0,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261006-nt-callback-final.json",
+      "sha256": "2a88234f5a6610ee157671209627931c865d84f075afac9394fb695bde167047",
+      "status": "WIRED_WITH_DATA_DEPENDENCY"
+    },
+    {
+      "code_revision": "d98d1567aad72ccc9c47fffa3e565a42782356d2",
+      "gate": "P8_paper_shadow_nt_orderfilled_positionclosed_event_cohort",
+      "orders_submitted": 1,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261006-orderfilled-positionclosed-cohort.json",
+      "sha256": "9841610f7aaadb178f7ab42764ab8ba8cdbe934ab3c256b3a672b2a9243c45ee",
+      "status": "PARTIAL_COHORT_OBSERVATION_ONLY"
+    },
+    {
+      "code_revision": "0c62a0b89dc585787f3a194725b63193824c6a05",
+      "gate": "P8_paper_shadow_attribution",
+      "orders_submitted": 0,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261006-owner-boundary.json",
+      "sha256": "4e28edcda64e93ac9da689647bb2248a192a5f6ec34a757009a98df59a7f498e",
+      "status": "BLOCKED_NATIVE_ATTRIBUTION_FIELDS"
+    },
+    {
+      "code_revision": "70190049e5e5b95c2bf42e730a787d5ff61fc3d2",
+      "gate": "P8_paper_shadow_attribution",
+      "orders_submitted": 0,
+      "path": "evidence/P8-Paper-Shadow-Attribution-20261006-runtime-cohort-final.json",
+      "sha256": "816fb03da74a8c203a7209d414e3d9acc3d5eed50cf40301a00d5b07f4213d91",
+      "status": "WIRED_WITH_LAYERED_OWNERS"
+    },
+    {
+      "code_revision": "033da31ccacca5ae3d6a6b4cf27bdcf7c4a7dfb5",
+      "gate": "Testnet_OrderLifecycle_SeparateAuthorization",
+      "orders_submitted": 0,
+      "path": "evidence/P9-Fresh-Testnet-Lifecycle-20261004-cache-fallback-blocker.json",
+      "sha256": "7c669cbff9b23dd8a18a8ebb5b57d1da194236502ecccb5b0d3d2c7bf0cdc221",
+      "status": "FAIL_CLOSED_TESTNET_ORDER_LIFECYCLE"
+    },
+    {
+      "code_revision": "335c1632165ba938c39cc1a628e5cbbcf21b588c",
+      "gate": "Testnet_OrderLifecycle_SeparateAuthorization",
+      "orders_submitted": 0,
+      "path": "evidence/P9-Fresh-Testnet-Lifecycle-20261004-fail-closed.json",
+      "sha256": "35a731eacd6ea65a4ea88de458d6102c9d3d62906da081dc2c6d0d17aca832e3",
+      "status": "FAIL_CLOSED_TESTNET_ORDER_LIFECYCLE"
+    },
+    {
+      "code_revision": "335c1632165ba938c39cc1a628e5cbbcf21b588c",
+      "gate": "Testnet_OrderLifecycle_SeparateAuthorization",
+      "orders_submitted": 0,
+      "path": "evidence/P9-Fresh-Testnet-Lifecycle-20261004-instrument-status-blocker.json",
+      "sha256": "ca6f594ec71c17ec25ffbc5c6103ca04982d155d1c2419ef3f0bc9403c94189c",
+      "status": "BLOCKED_NATIVE_INSTRUMENT_STATUS_DELIVERY"
+    },
+    {
+      "code_revision": "7460093dc0980625f2a006e910b2baa5a778d4a5",
+      "gate": "P9_Fresh_Bounded_Testnet_Lifecycle",
+      "orders_submitted": 1,
+      "path": "evidence/P9-Fresh-Testnet-Lifecycle-20261005-current.json",
+      "sha256": "a97d293f196babf2e6725aa58884d055ec935a128caef58d7f4dfd4dc2cb575f",
+      "status": "PARTIAL_TESTNET_MAKER_NO_FILL_OBSERVATION"
+    },
+    {
+      "code_revision": "1070299e701a15dc84a928b60d60738a4bfe9c6c",
+      "gate": "P9_native_initial_instrument_status_delivery",
+      "orders_submitted": 0,
+      "path": "evidence/P9-Native-Instrument-Status-Initial-Emission-20261005-blocked-build.json",
+      "sha256": "17c8fa7b87ba69f959d9cb6341d99186b8bc82f9cddb9450ab4c3e663ca5ca95",
+      "status": "BLOCKED_BUILD_TIMEOUT"
+    },
+    {
+      "code_revision": "a9d4f374de13fdbbda8a4f0926b44afb5303f0cb",
+      "gate": "P9_Fresh_Bounded_Testnet_Lifecycle",
+      "orders_submitted": 0,
+      "path": "evidence/P9-Native-Status-Query-20261005-runtime-unavailable.json",
+      "sha256": "99937b0d1b1b4c5e37ee0967b4c0499e404456123b36b3c5ea2c60abb08df4b2",
+      "status": "BLOCKED_NATIVE_STATUS_QUERY_RUNTIME_UNAVAILABLE"
+    },
+    {
+      "code_revision": "07394ae8dd6a3a90ca4aaf12fb57ad93a14b69ed",
+      "gate": "LongDuration_Testnet_Stability_SeparateGate",
+      "orders_submitted": 0,
+      "path": "evidence/P9-Stability-20261005-current.json",
+      "sha256": "259da17efb6de4485deeab4d8abea09bf8fa187a58dbd123036537ba73671e5d",
+      "status": "BLOCKED_TESTNET_INSUFFICIENT_FREE_BALANCE"
+    },
+    {
+      "code_revision": "a39264272b9ec7c604d28ed8fdc567919c8ca8c2",
+      "gate": "LongDuration_Testnet_Stability_SeparateGate",
+      "orders_submitted": 2,
+      "path": "evidence/P9-Stability-20261005-pre-fix-late-fill.json",
+      "sha256": "4a71b080a32241bbf30640f92442b4c52651675e1a998564ea9d58fffc58def0",
+      "status": "FAIL_CLOSED_TESTNET_ORDER_LIFECYCLE_LATE_FILL_RACE"
+    },
+    {
+      "code_revision": "19910bd8dbbec38b9187432951b27bed4fa3cdc9",
+      "gate": "LongDuration_Testnet_Stability_SeparateGate",
+      "orders_submitted": 1,
+      "path": "evidence/P9-Stability-20261006-no-fill-fail-closed.json",
+      "sha256": "978d00f2ad6ed906eb0c186b1d8673ec5273f6a310dd9180827ca2c43cb453ee",
+      "status": "FAIL_CLOSED_TESTNET_ORDER_LIFECYCLE"
+    },
+    {
+      "code_revision": "ec9d0c12c8a1e0a89474762a3d2d361d08ae873b",
+      "gate": "R1_current_head_receipt_rebind",
+      "orders_submitted": 0,
+      "path": "evidence/R1-current-head-receipt-20261001-203917.json",
+      "sha256": "e73c7379171475bb9ea2d2a12b57633db312d12a4a8c0515ef6993f98636f575",
+      "status": "PASS_LOCAL_CURRENT_HEAD_RECEIPT_REBIND"
+    },
+    {
+      "code_revision": "3e8899a5cb5aa4e37cc9c043332720cc1d72ac17",
+      "gate": "R1_current_head_receipt_rebind",
+      "orders_submitted": 0,
+      "path": "evidence/R1-current-head-receipt-rebind-20261001.json",
+      "sha256": "a794be74f657803e2d8277c182a0e03baccd36cb6a503504732a40c9db81994a",
+      "status": "PASS_LOCAL_CURRENT_HEAD_RECEIPT_REBIND"
+    },
+    {
+      "code_revision": "c9f416c3eeb92763d04761ccc0de30b6d6f2d6cf",
+      "gate": "SIM_scoped_metrics_engine_orderbook_core",
+      "orders_submitted": 0,
+      "path": "evidence/SIM-scoped-metrics-orderbook-20261001.json",
+      "sha256": "fba61db990bf344775d572c7f92a82476a134b0516fab314d576d4e17c277392",
+      "status": "PASS_LOCAL_SCOPED_VENDOR_SOURCE"
+    },
+    {
+      "code_revision": "66cca2c48ebd396a1a19b59f3a52fc5bc66a36e7",
+      "gate": "Testnet_ExecutionClient_Reconnect_ReadOnly",
+      "orders_submitted": 0,
+      "path": "evidence/Testnet-ExecutionClient-Reconnect-ReadOnly-20261003.json",
+      "sha256": "51a1bb4b703413f9557a27e6a104542fa54c7756d07fe70f453de74d15e69dd8",
+      "status": "PASS_TESTNET_RECEIPT_ONLY"
+    },
+    {
+      "code_revision": "198072e77b7732815b9c68b61f15333da702d1bf",
+      "gate": "Testnet_OrderLifecycle_SeparateAuthorization",
+      "orders_submitted": 2,
+      "path": "evidence/Testnet-OrderLifecycle-current-20261003.json",
+      "sha256": "31cdeaf93ace5a24174dc531eb3cb727eeede54dc49b6533a3aceeb1cc4738ff",
+      "status": "PASS_TESTNET_ORDER_LIFECYCLE"
+    },
+    {
+      "code_revision": "83acdf9c034bf1cf879df05cc9ae614fb6ba6cae",
+      "gate": "Testnet_OrderLifecycle_SeparateAuthorization",
+      "orders_submitted": 0,
+      "path": "evidence/Testnet-OrderLifecycle-failed-no-market-quote-20261002.json",
+      "sha256": "f02c61a87a2246d2d8a65123cdc81a015ac9c1fb85fc29afd7e9da103b3ecbe9",
+      "status": "FAIL_CLOSED_TESTNET_ORDER_LIFECYCLE_NO_MARKET_QUOTE"
+    },
+    {
+      "code_revision": "d8c356704c102710e17f01bdb930e84d404d0fdb",
+      "gate": "LongDuration_Testnet_Stability_SeparateGate",
+      "orders_submitted": 4,
+      "path": "evidence/Testnet-OrderLifecycle-stability-fail-closed-20261003.json",
+      "sha256": "4a2a615bf0ab3da55c951c6069d96475ade53319f02c14539b72256ecba34990",
+      "status": "FAIL_CLOSED_TESTNET_ORDER_LIFECYCLE"
+    },
+    {
+      "code_revision": "e9a9c3d113da8819dfe5c0a871fbffa50d11b0dc",
+      "gate": "LongDuration_Testnet_Stability_SeparateGate",
+      "orders_submitted": 4,
+      "path": "evidence/Testnet-OrderLifecycle-stability-partial-20261003.json",
+      "sha256": "5758bdd52b26a3e78ad6d687b7d37756171882920fcc185d89388b6a2561d5db",
+      "status": "PARTIAL_PASS_TESTNET_ORDER_LIFECYCLE_STABILITY_PARTIAL_FILL"
+    },
+    {
+      "code_revision": "9087d367c1c08e2dc116f3c8aa4a86f5ded629ea",
+      "gate": "Testnet_ReadOnly",
+      "orders_submitted": 0,
+      "path": "evidence/Testnet-ReadOnly-blocked-20261001.json",
+      "sha256": "1bff57d5ec5a4f579445387622043e43c4b937c31649c16bf3cbea7ed1c2a9fa",
+      "status": "BLOCKED_NOT_CONFIGURED"
+    },
+    {
+      "code_revision": "9aadebcb77a510b6435660e975a7e622bc3574ed",
+      "gate": "P5_minimal_callback_observation",
+      "orders_submitted": 0,
+      "path": "evidence/Testnet-ReadOnly-callback-minimal-20261002.json",
+      "sha256": "8449c5085682e3809b7e5aef254f83173c3ea91ad64d194abb1478898287cf33",
+      "status": "PASS_TESTNET_READONLY_CALLBACK_MINIMAL"
+    },
+    {
+      "code_revision": "32d4263d80c54de5239355dcd430b5ada08261e5",
+      "gate": "Testnet_ReadOnly",
+      "orders_submitted": 0,
+      "path": "evidence/Testnet-ReadOnly-current-20261001.json",
+      "sha256": "f96be19a263cef7d4536590f304b7f062655a4d8a744a5f3caa82b7c88470cb1",
+      "status": "PASS_TESTNET_READONLY_NATIVE_RECONCILIATION"
+    },
+    {
+      "code_revision": "19b9cac2134342a51571fdaa298289aea5971f2e",
+      "gate": "Testnet_ReadOnly",
+      "orders_submitted": 0,
+      "path": "evidence/Testnet-ReadOnly-current-20261002.json",
+      "sha256": "d7771c3e5f257d49e71ebaaaff23d4d4f6062655260bcdb76d9687131f537a27",
+      "status": "PASS_TESTNET_READONLY_NATIVE_RECONCILIATION"
+    },
+    {
+      "code_revision": "158d7eff91e5f0ffbe64ed8007208c03a68551ae",
+      "gate": "Testnet_ReadOnly_Current_Revision",
+      "orders_submitted": 0,
+      "path": "evidence/Testnet-ReadOnly-current-20261003.json",
+      "sha256": "07aeca7098e96cca78b0536dc2ea27cac3d60c8bf0860916ca9a9c163dfcd087",
+      "status": "PASS_TESTNET_READONLY_NATIVE_RECONCILIATION_CALLBACK_OBSERVED"
+    },
+    {
+      "code_revision": "aa826279a366b953a6a302a635d7a29bc166b4c9",
+      "gate": "Testnet_ReadOnly_Long_Soak",
+      "orders_submitted": 0,
+      "path": "evidence/Testnet-ReadOnly-long-soak-20261003.json",
+      "sha256": "0012985d2bd6c823ccfa1cd312a602d158c7a9d6eb966e78ae7c10eb4c352107",
+      "status": "PASS_TESTNET_READONLY_LONG_SOAK"
+    },
+    {
+      "code_revision": "4be6f19cb6628ee9d8219a06bed811d1cf173ba8",
+      "gate": "Testnet_ReadOnly_Wheel_Runtime_Comparison",
+      "orders_submitted": 0,
+      "path": "evidence/Testnet-ReadOnly-wheel-runtime-20261002.json",
+      "sha256": "7c321d16dc7ffdbba0cb8e1bfd3f3c4199934125ec41a2f54aa095dffe41dcc9",
+      "status": "PASS_TESTNET_READONLY_NATIVE_RECONCILIATION_WHEEL_RUNTIME_CALLBACK_UNPROVEN"
+    },
+    {
+      "code_revision": "8ac9ce0eafec4a72165ed8a2e9679547cf331387",
+      "gate": "V1_native_default_quote_owner_research",
+      "orders_submitted": 0,
+      "path": "evidence/V1-native-default-as-quote-owner-20261001.json",
+      "sha256": "fc2fe79547828558b2f3a92363bce3264006343e5b72dceb518bd19382e420c0",
+      "status": "PASS_LOCAL_CURRENT_REVISION"
+    },
+    {
+      "code_revision": "160127966eeca97d97a5e6830a530e4f98873382",
+      "gate": "V2_native_obi_owner_research",
+      "orders_submitted": 0,
+      "path": "evidence/V2-native-obi-owner-20261001.json",
+      "sha256": "3ef88d5b7f3d29e75a3160b33044ad258123b1ba9b068de49e234c162db9111a",
+      "status": "PASS_LOCAL_CURRENT_REVISION"
+    },
+    {
+      "code_revision": "c4cb1c8f943c51d37b4fa9f3b0af53c4dd20d9c2",
+      "gate": "V3_native_trade_flow_ofi_owner_research",
+      "orders_submitted": 0,
+      "path": "evidence/V3-native-trade-flow-ofi-owner-20261001.json",
+      "sha256": "ea9975e68f0831f4c3c3acb0ef08f10592f3f3de4f67a12cedd0a7fceabe4dbe",
+      "status": "PASS_LOCAL_CURRENT_REVISION"
+    },
+    {
+      "code_revision": "d93f15d17252e7cab5ee6efbfbf6054abf7d8eda",
+      "gate": "V4_microprice_native_source_api_audit",
+      "orders_submitted": 0,
+      "path": "evidence/V4-microprice-source-api-audit-20261001.json",
+      "sha256": "912b9caff99da3e6386d209855ebf5b665961a7c86486fff7cb009c7c15e22a8",
+      "status": "BLOCKED_NATIVE_SOURCE_API"
+    },
+    {
+      "code_revision": "3086a32a472fbca794bfecf17fb445d8650b02a9",
+      "gate": "V5_sim_scoped_orderbook_core_metrics_attribution_boundary",
+      "orders_submitted": 0,
+      "path": "evidence/V5-sim-scoped-orderbook-metrics-20261001.json",
+      "sha256": "91f1ddcb50fa7c7adac08abc861967f22b73eb76d1aedde8f7f0de0359998be8",
+      "status": "PASS_LOCAL_SCOPED_VENDOR_SOURCE"
+    },
+    {
+      "code_revision": "9c00c479293ecd8ef5685ea65b2e41619b5ad791",
+      "gate": "V6_native_sim_orderbook_attribution_owner_research",
+      "orders_submitted": 0,
+      "path": "evidence/V6-native-sim-orderbook-attribution-20261001.json",
+      "sha256": "7591ace696136fb44c8fceefdc8a86182635f30080408a87e7d6eb57e3ccdd91",
+      "status": "PASS_LOCAL_CURRENT_REVISION"
+    }
+  ],
+  "full_release_baseline": "NOT_VERIFIED",
+  "git": {
+    "dirty_tracked_paths": [],
+    "tracked_clean": true
+  },
+  "orders_submitted": 0,
+  "production_readiness": "NOT_READY",
+  "remote": {
+    "names": [],
+    "present": false,
+    "synchronization": "NOT_VERIFIED"
+  },
+  "schema_version": 1,
+  "source_manifest": {
+    "path": "evidence/SOURCE-MANIFEST.json",
+    "sha256": "0c04556bf1e6d04065b06d39a411389ba70e1e141a13d761a59ec6082a08de45"
+  },
+  "sources": [
+    {
+      "checkout_revision": "36899f3e910997400bc95c3a8f3606776c002fbe",
+      "declared_tree_hash_validation": "NOT_VERIFIED",
+      "declared_tree_sha256": "0fd3a7e027187590c95e6d73f5fa8c0771eb9b052b719ccb90145d93ff3f4719",
+      "dirty_tracked_paths": [],
+      "gitlink_revision": "36899f3e910997400bc95c3a8f3606776c002fbe",
+      "name": "market-maker-rs",
+      "path": "vendor/market-maker-rs",
+      "revision": "36899f3e910997400bc95c3a8f3606776c002fbe",
+      "tracked_clean": true
+    },
+    {
+      "checkout_revision": "ca9fe4c1dd0b14587e0658ad23d41b7ba836d447",
+      "declared_tree_hash_validation": "NOT_VERIFIED",
+      "declared_tree_sha256": "22038aedfc623ce15b0dcf777bc7ff0908d36c62f405625cd0ecb532728dd5f5",
+      "dirty_tracked_paths": [],
+      "gitlink_revision": "ca9fe4c1dd0b14587e0658ad23d41b7ba836d447",
+      "name": "microstructure-sim",
+      "path": "vendor/microstructure-sim",
+      "revision": "ca9fe4c1dd0b14587e0658ad23d41b7ba836d447",
+      "tracked_clean": true
+    },
+    {
+      "checkout_revision": "9a34c92e8db532a0f463a76c0d65580ea8a4881a",
+      "declared_tree_hash_validation": "NOT_VERIFIED",
+      "declared_tree_sha256": "66ff8fc354733273769bbe4bbfd6ec95d42049c6ba41f4954bc5c8b9b10cde5f",
+      "dirty_tracked_paths": [],
+      "gitlink_revision": "9a34c92e8db532a0f463a76c0d65580ea8a4881a",
+      "name": "nautilus-trader",
+      "path": "vendor/nautilus-trader",
+      "revision": "9a34c92e8db532a0f463a76c0d65580ea8a4881a",
+      "tracked_clean": true
+    }
+  ],
+  "status": "LOCAL_RELEASE_CANDIDATE"
+}

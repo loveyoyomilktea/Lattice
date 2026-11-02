@@ -1,0 +1,77 @@
+{
+  "status": "PARTIAL_TESTNET_ORDER_ACCEPT_CANCEL_OBSERVED",
+  "code_revision": "143a681e5c71c132a48c2fca08a65c515b825e5f",
+  "worktree_dirty": true,
+  "caller": "app/lattice_live.py --run-order-lifecycle --terminate-on-lifecycle-terminal",
+  "mode": "LEGACY",
+  "symbols": [
+    "ETHUSDT",
+    "SOLUSDT",
+    "BNBUSDT",
+    "XRPUSDT",
+    "ADAUSDT",
+    "LINKUSDT",
+    "AVAXUSDT",
+    "LTCUSDT",
+    "DOTUSDT",
+    "BCHUSDT"
+  ],
+  "orders_submitted": 7,
+  "native_event_counts": {
+    "OrderSubmitted": 7,
+    "OrderAccepted": 7,
+    "OrderCanceled": 7
+  },
+  "event_count_source": "exact NT Strategy <--[EVT] records, unique client_order_id; not substring counts",
+  "process_exit": 124,
+  "runner_final_receipt_available": false,
+  "fills_observed": 0,
+  "quote_spread_exceeds_max_log_occurrences": 0,
+  "preflight_status": "PASS_TESTNET_NATIVE_READBACK_CAPABILITY",
+  "post_readback_status": "PASS_TESTNET_NATIVE_READBACK_CAPABILITY",
+  "remote_zero_verified": true,
+  "readback_scope_count": 10,
+  "trading_enabled_after": false,
+  "local_tests": "434 passed, 47 subtests passed",
+  "production_readiness": "DEFERRED",
+  "continuous": "NOT_EXERCISED",
+  "log_sha256": {
+    "preflight.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "order-run.stdout.log": "148ee6d653a29f99bb2d1339ae620c86008ba8ae041a476d87a07f30a00eb797",
+    "post-readback.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "preflight.stdout.log": "e1254eddfef95b1003836003d2dcaa713c123142c9cd51581a921200660ce405",
+    "order-run.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "post-readback.stdout.log": "dca74526b7b8a9199cee8ef07907a3495020915bfb3ba56e92a41f246ffa5c2f"
+  },
+  "runtime_source_sha256": {
+    "app/lattice_live.py": "636294a67b0a40c66f47ac41604102f4edb2379daad19abc578d536c9e756155",
+    "app/maker_readback.py": "9a1d2e2933a787e6242c0d86575c4998e13325b0f27f5663d0cfa4fdc8e181cf",
+    "tests/test_canonical_entrypoint.py": "a99e541330c23c030b3926f87480ba26b84dbb88b4e0bced23b337a55fe602aa",
+    "target/release/lattice_py.so": "b752462d383df436f38936ad404c2ed635753e93c27bc1e12d3776512b76084a"
+  },
+  "entry_semantics": {
+    "initialized_count": 7,
+    "all_observed_entry_post_only": true
+  },
+  "acceptance": {
+    "crypto_universe": true,
+    "orders_submitted_positive": true,
+    "entry_accepted_canceled_observed": true,
+    "fill_observed": false,
+    "complete_cohort": false,
+    "autonomous_exit": false,
+    "independent_remote_zero": true,
+    "spread_gate_log_occurrences_zero": true
+  },
+  "unexercised_symbols": [
+    "ETHUSDT",
+    "SOLUSDT",
+    "LTCUSDT"
+  ],
+  "diagnosis": [
+    "7 maker entries accepted then canceled; no fills",
+    "3 configured symbols have no submit event; no final callback receipt, so their exact signal/admission blocker is unproven",
+    "quote-expiry alert in past recorded for BCH, immediately canceled; changing expiry/caller timing excluded",
+    "no autonomous complete-cohort exit within90s; stop race excluded; no retry"
+  ]
+}

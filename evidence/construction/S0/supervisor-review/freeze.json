@@ -1,0 +1,38 @@
+{
+  "status": "FOCUSED_GREEN_FROZEN",
+  "scope": "local supervisor engineering regression only; no native or venue acceptance",
+  "command": ".venv-nt-wheel/bin/python -m pytest tests/test_production_activation_contract.py -v -s",
+  "result": {
+    "passed": 16,
+    "exit_code": 0
+  },
+  "red_evidence": [
+    "review-1-red.log",
+    "review-2-red.log"
+  ],
+  "green_evidence": [
+    "review-1-green.log",
+    "focused-green.log"
+  ],
+  "preserved_intermediate_failure": "focused-intermediate-failure.log",
+  "source_sha256": {
+    "tools/verify_production_lifecycle.py": "553a1e616e58eb1f7bf7ace32670d1f04c2b2d6b125213144f937a992c3bdce4",
+    "tests/test_production_activation_contract.py": "fe4eb0ffdf7f019cf7edf156c314feef6e3d3fbc80d3391ae4a16b8dc859a499"
+  },
+  "boundaries": {
+    "full_suite_run": false,
+    "native_build": false,
+    "network": false,
+    "commit": false,
+    "production_cli": "ACTIVATION_NATIVE_ENFORCEMENT_UNAVAILABLE",
+    "native_nodes": "UNPROVEN; never synthesized"
+  },
+  "notes": [
+    "review #1 RED observed callback_returned=false, child_alive_after_supervision=true; test teardown killed and reaped real local subprocess",
+    "review #1 GREEN observed callback_returned=true, child_alive_after_supervision=false, child_reaped=true, SUPERVISOR_SIGNAL",
+    "review #2 RED observed worker ValueError escaping finally and no result",
+    "review #2 GREEN observed no config read, handler install or spawn; persisted MAIN_THREAD_REQUIRED receipt",
+    "initial environment discovery: bare python missing; system python3 and .venv lack pytest; existing .venv-nt-wheel used without install",
+    "intermediate focused failure exposed test double returning success after two polling calls; timeout double now remains alive until kill, matching existing real SIGINT-ignoring child test"
+  ]
+}

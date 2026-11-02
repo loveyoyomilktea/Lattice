@@ -1,0 +1,312 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "CALLER_PRE_ENTRY_GENERATION_AND_TIMING",
+  "status": "PARTIAL_CALLER_FIXED_TESTNET_USABLE_QUOTE_BLOCKED",
+  "code_revision": "adf814a9731e518d66d061a4e02d07fe03ac6857",
+  "runner_exit_code": 1,
+  "environment": "TESTNET_ORDER_LIFECYCLE",
+  "owner": "NT native signed preflight; project per-symbol consumer snapshot",
+  "caller": "app/lattice_live.py canonical on_quote and coordinator",
+  "orders_submitted": 1,
+  "execution_client": true,
+  "acceptance": {
+    "local_regression": "246 passed",
+    "per_symbol_retained_generation": "PASS_LOCAL",
+    "quote_before_proof_gate": "PASS_LOCAL",
+    "ETH_entry": "ACCEPTED_CANCELED_NO_FILL",
+    "SOL_entry": "NOT_REACHED_USABLE_QUOTE",
+    "both_symbols_entry": false,
+    "independent_readback_clean": true
+  },
+  "errors": [
+    "lifecycle observation remains fail closed"
+  ],
+  "evidence_boundary": "Local caller regressions pass. ETH startup generation 0 used within five seconds, not a running refresh-generation proof. SOL never reached usable quote; both-symbol real entry acceptance incomplete. External safety SIGINT, runner exit 1. No repeat order run.",
+  "testnet": "PARTIAL_WITH_NEW_OUT_OF_SCOPE_QUOTE_BLOCKERS",
+  "production_readiness": "NOT_READY",
+  "per_symbol": {
+    "ETHUSDT": {
+      "entry": {
+        "client_order_id": "O-20261009-112732-001-001-1",
+        "status": "CANCELED",
+        "submit_event_count": 1,
+        "submitted": true,
+        "terminal": true,
+        "terminal_event": "order_canceled",
+        "terminal_reason": null,
+        "venue_order_id": "16818275876"
+      },
+      "proof_used": [
+        {
+          "expected_request_id": null,
+          "request_generation_matched": null,
+          "proof_ages_ms": [
+            4732.917914
+          ],
+          "generations": [
+            0
+          ]
+        }
+      ],
+      "terminal_reason": "entry_canceled_no_fill",
+      "failure": null,
+      "blocked_reasons": {
+        "VOLATILITY_WARMUP": 18,
+        "non-monotonic NT quote timestamp": 217
+      }
+    },
+    "SOLUSDT": {
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "proof_used": [],
+      "terminal_reason": null,
+      "failure": null,
+      "blocked_reasons": {
+        "VOLATILITY_WARMUP": 268,
+        "non-monotonic NT quote timestamp": 317,
+        "QUOTE_SPREAD_EXCEEDS_MAX": 325,
+        "VOLATILITY_NOT_POSITIVE": 118
+      }
+    }
+  },
+  "order_process": {
+    "pid": 526355,
+    "command": [
+      ".venv-nt-wheel/bin/python",
+      "app/lattice_live.py",
+      "--config",
+      "config/testnet.json",
+      "--run-order-lifecycle",
+      "--terminate-on-lifecycle-terminal"
+    ],
+    "code_revision": "adf814a9731e518d66d061a4e02d07fe03ac6857",
+    "started_at_ns": 1791545246289947414,
+    "ended_at_ns": 1791545437824377297,
+    "elapsed_secs": 191.53443007200258,
+    "exit_code": 1,
+    "observation_limit_secs": 180,
+    "external_safety_stop": {
+      "reason": "180_second_observation_limit",
+      "at_elapsed_secs": 180.068985712016,
+      "signal": "SIGINT",
+      "owner": "native Node signal handler / managed stop"
+    },
+    "config_before_sha256": "538f80517ab24522f1696e78f24de8ef474f32766037aa7a879ca8fec46f7c5b",
+    "config_after_sha256": "538f80517ab24522f1696e78f24de8ef474f32766037aa7a879ca8fec46f7c5b"
+  },
+  "independent_readback": {
+    "process": {
+      "pid": 526587,
+      "command": [
+        ".venv-nt-wheel/bin/python",
+        "app/lattice_live.py",
+        "--config",
+        "config/testnet.json",
+        "--run-order-lifecycle",
+        "--verify-zero-position-termination"
+      ],
+      "code_revision": "adf814a9731e518d66d061a4e02d07fe03ac6857",
+      "started_at_ns": 1791545471946434129,
+      "ended_at_ns": 1791545484619039745,
+      "elapsed_secs": 12.672605975996703,
+      "exit_code": 0,
+      "observation_limit_secs": 180,
+      "external_safety_stop": null,
+      "config_before_sha256": "538f80517ab24522f1696e78f24de8ef474f32766037aa7a879ca8fec46f7c5b",
+      "config_after_sha256": "538f80517ab24522f1696e78f24de8ef474f32766037aa7a879ca8fec46f7c5b"
+    },
+    "terminal": {
+      "captured_at_ns": 1791545484548050935,
+      "errors": [],
+      "partial_reasons": [],
+      "per_symbol": {
+        "ETHUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "ETHUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "ETHUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791545484548034478
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791545483533357819,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791545483422278202,
+          "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+          "status": "CLEAN"
+        },
+        "SOLUSDT": {
+          "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+          "errors": [],
+          "instrument_id": "SOLUSDT-PERP.BINANCE",
+          "local_compare": {
+            "instrument_id": "SOLUSDT-PERP.BINANCE",
+            "nt_cache_inflight_orders_count": 0,
+            "nt_cache_open_orders_count": 0,
+            "nt_cache_open_positions_count": 0,
+            "nt_cache_terminal_clean": true,
+            "remote_reconciliation_exercised": false,
+            "snapshot_at_ns": 1791545484548034478
+          },
+          "local_verified": true,
+          "native_proof": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "partial_reasons": [],
+          "received_at_ns": 1791545483533357819,
+          "remote_zero_verified": true,
+          "requested_at_ns": 1791545483422278202,
+          "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+          "status": "CLEAN"
+        }
+      },
+      "raw_receipts": {
+        "BINANCE": {
+          "account_id": "BINANCE-001",
+          "clean": true,
+          "client_id": "BINANCE",
+          "coverage_complete": true,
+          "error": null,
+          "expected_instruments": [
+            "ETHUSDT-PERP.BINANCE",
+            "SOLUSDT-PERP.BINANCE"
+          ],
+          "missing_instruments": [],
+          "native_query_source": "BINANCE_FUTURES_SIGNED_HTTP",
+          "per_instrument": {
+            "ETHUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "SOLUSDT-PERP.BINANCE": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            }
+          },
+          "phase": "TERMINAL",
+          "queried_instruments": [
+            "ETHUSDT-PERP.BINANCE",
+            "SOLUSDT-PERP.BINANCE"
+          ],
+          "query_failures": {},
+          "received": true,
+          "received_at_ns": 1791545483533357819,
+          "report_id": "486dce1c-a158-44f4-9229-d983346c0dc6",
+          "reports_complete": true,
+          "requested_at_ns": 1791545483422278202,
+          "status": "COMPLETE",
+          "unexpected_instruments": []
+        }
+      },
+      "remote_zero_verified": true,
+      "requested_after_ns": 1791545472337158287,
+      "status": "PASS_TESTNET_NATIVE_REMOTE_READBACK"
+    }
+  },
+  "new_blockers": {
+    "scope": "KNOWN_OUTSIDE_CALLER_GENERATION_AND_PROOF_TIMING_REPAIR",
+    "items": [
+      "SOL VOLATILITY_WARMUP / VOLATILITY_NOT_POSITIVE / QUOTE_SPREAD_EXCEEDS_MAX prevented usable quote",
+      "non-monotonic NT quote timestamp observations",
+      "all-symbol autonomous terminal not reached; native SIGINT safety stop at 180 seconds",
+      "Redis Unknown currency errors unchanged"
+    ]
+  },
+  "changes": [
+    "Retain exact matching native receipt as per-symbol detached snapshot; original timestamps and exact generation retained",
+    "Move proof request/use gate after usable native quote and venue admission, immediately before order construction",
+    "Fresh local triple-query and fixed five-second validity rechecked on each use",
+    "No new wire, wheel, stop guard, Redis or private config changes"
+  ],
+  "wheel": {
+    "path": "/root/lattice-native-integration/runtime/pre-entry-refresh-20261009/dist-canonical/nautilus_trader-2.0.0rc4-cp312-cp312-manylinux_2_39_x86_64.whl",
+    "sha256": "0619c77e8838c899d26c41fada013d2404fe92d1e85543776167920036e60021"
+  },
+  "native": {
+    "path": "/root/lattice-native-integration/.venv-nt-wheel/lib/python3.12/site-packages/nautilus_trader/_libnautilus.cpython-312-x86_64-linux-gnu.so",
+    "sha256": "ea5219d5b86cdf177ad7c946aff6ca47ac15b6f1ba5a6241bd3165d691613103"
+  },
+  "artifacts": {
+    "/root/lattice-native-integration/runtime/caller-timing-20261009/preflight.stderr.log": {
+      "sha256": "1777b957e782b8ed57e6c721c4af9c7915c1bfe1440467ccf29136a32fa98075",
+      "size": 219697
+    },
+    "/root/lattice-native-integration/runtime/caller-timing-20261009/local-full.log": {
+      "sha256": "f276c828a267e8792dd0527a049c4a4109bbacc47939f007be37a4156dae7099",
+      "size": 341
+    },
+    "/root/lattice-native-integration/runtime/caller-timing-20261009/order.process.json": {
+      "sha256": "b06556fdebb8c41e4f909e89a721c58eb25dd0bc48b0382399e25a85aa6e202c",
+      "size": 830
+    },
+    "/root/lattice-native-integration/runtime/caller-timing-20261009/independent-readback.stdout.log": {
+      "sha256": "fe03a5207a71916470556eb18d68d939cb7800e7eb52c1f7deb9c0ca0d9afe48",
+      "size": 112253
+    },
+    "/root/lattice-native-integration/runtime/caller-timing-20261009/order.receipt.json": {
+      "sha256": "a728a1162cda9363e6e52ee60d57420453dd7ae5c2d46503af28c0a9c040c7ca",
+      "size": 524496
+    },
+    "/root/lattice-native-integration/runtime/caller-timing-20261009/independent-readback.receipt.json": {
+      "sha256": "9710c4c779a263e685a08042ef1357e91a5d2fe745b9059d7548454279f7e1e0",
+      "size": 35380
+    },
+    "/root/lattice-native-integration/runtime/caller-timing-20261009/preflight.receipt.json": {
+      "sha256": "1eb896e02afcd216b43130e07b6bd276bf140e7b1d0b905267cda47d5d689d27",
+      "size": 35380
+    },
+    "/root/lattice-native-integration/runtime/caller-timing-20261009/independent-readback.process.json": {
+      "sha256": "323fab5cb1d18a076e66e049e076b4139fa45761b9adf1fa4fe6f71674e299f6",
+      "size": 662
+    },
+    "/root/lattice-native-integration/runtime/caller-timing-20261009/order.stdout.log": {
+      "sha256": "a81c89fce9822e853c4d91cdfeb16b558671b27b36495d47750aecd676c1f10b",
+      "size": 435406
+    },
+    "/root/lattice-native-integration/runtime/caller-timing-20261009/order.stderr.log": {
+      "sha256": "c79f5fdc03f12d537b486a99d4a8f08879dd8f462e24c2d43fd783c428079e43",
+      "size": 219697
+    },
+    "/root/lattice-native-integration/runtime/caller-timing-20261009/preflight.process.json": {
+      "sha256": "c5d9892dbbea19f382380ca1ac154338b80e5e75e9c3676e16eeb6496a315e03",
+      "size": 662
+    },
+    "/root/lattice-native-integration/runtime/caller-timing-20261009/preflight.stdout.log": {
+      "sha256": "46b7ad20bb52808947600de445a1547ac9273687b2cbe58dbdc371ceba0fa827",
+      "size": 112379
+    },
+    "/root/lattice-native-integration/runtime/caller-timing-20261009/independent-readback.stderr.log": {
+      "sha256": "5da13dbde27588003ff9304ef5de42a065d0d408271e459c714f7b7aa95f0df6",
+      "size": 219697
+    }
+  },
+  "private_config_sha256": "538f80517ab24522f1696e78f24de8ef474f32766037aa7a879ca8fec46f7c5b",
+  "old_evidence_sha256": "8b180cb50b53cf525f30f2b21c8a9f81e2bef73d26ec85071368f5e49875a36b"
+}

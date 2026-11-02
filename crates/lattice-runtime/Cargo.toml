@@ -1,0 +1,8 @@
+[package]
+name = "lattice-runtime"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+rust_decimal = "1.36"

@@ -1,0 +1,26 @@
+{
+  "code_revision": "7be1805c751f361309837227fec462a64719686c",
+  "offline_health_status": "STOPPED",
+  "offline_runner_exit_code": 0,
+  "orders_submitted": 0,
+  "production_readiness": "NOT_READY",
+  "restart_refusal": {
+    "code_revision": "7be1805c751f361309837227fec462a64719686c",
+    "execution_client": false,
+    "network_started": false,
+    "orders_submitted": 0,
+    "production_readiness": "NOT_READY",
+    "reason": "OPS_KILL_SWITCH_BLOCKED",
+    "runner_exit_code": 1,
+    "status": "FAIL_CLOSED_LOCAL_OPS"
+  },
+  "restart_refused_exit_code": 1,
+  "venue_requests": 0,
+  "watchdog": {
+    "external_alert_delivered": false,
+    "observed_at": 1791279830.0108578,
+    "reason": "HEARTBEAT_STALE_OR_INVALID",
+    "status": "FAIL_CLOSED_LOCAL_WATCHDOG"
+  },
+  "watchdog_fault_injection_exit_code": 1
+}

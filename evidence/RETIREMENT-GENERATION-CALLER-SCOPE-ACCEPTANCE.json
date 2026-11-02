@@ -1,0 +1,93 @@
+{
+  "status": "PARTIAL_FULL_LIFECYCLE",
+  "hot_membership_structure": "PASS_PRODUCTION_SAME_LIVENODE_REMOVE_ADD_REMOVE",
+  "operations": {
+    "generation-first-remove": {
+      "completed": true,
+      "status": "COMPLETED",
+      "phase": "REMOVED",
+      "member_epoch": null,
+      "scope_status": "Applied",
+      "barriers": [],
+      "receipt_path": "/root/lattice-native-integration/runtime/retirement-generation/live/generation-first-remove.json",
+      "sha256": "78f0d5efa068357a5dacf06e49ed7253bf0cff892e8db454b7e27c9ff89fd953"
+    },
+    "generation-true-add": {
+      "completed": true,
+      "status": "COMPLETED",
+      "phase": "ACTIVE",
+      "member_epoch": 4,
+      "scope_status": "Applied",
+      "barriers": null,
+      "receipt_path": "/root/lattice-native-integration/runtime/retirement-generation/live/generation-true-add.json",
+      "sha256": "1474f3ae90cee6f7a2d8b7b6b270c5459bca780495c8080870c00df51071bf9d"
+    },
+    "generation-post-add-remove": {
+      "completed": true,
+      "status": "COMPLETED",
+      "phase": "REMOVED",
+      "member_epoch": null,
+      "scope_status": "Applied",
+      "barriers": [],
+      "receipt_path": "/root/lattice-native-integration/runtime/retirement-generation/live/generation-post-add-remove.json",
+      "sha256": "2f64b196532c78d748ee4e3a77eba1589099956e122835b59493d3b5b60f4646"
+    }
+  },
+  "order_enabled_original": {
+    "exit_code": 1,
+    "external_timeout": false,
+    "orders_submitted": 0,
+    "failure": "terminal history/current scope coverage mismatch",
+    "receipt_preserved": "evidence/RETIREMENT-GENERATION-HOT-ACCEPTANCE.json"
+  },
+  "independent_31_remote_clean": true,
+  "readonly_after_caller_fix": {
+    "status": "PASS_PRODUCTION_ZERO_POSITION_TERMINATION",
+    "runner_exit_code": 0,
+    "errors": [],
+    "orders_submitted": 0,
+    "history_count": 31,
+    "fresh_scope_count": 30,
+    "remote_zero_verified": true,
+    "retired_ETH_status": "ARCHIVED_REMOVAL_CLEAN",
+    "retired_ETH_current_remote_zero": null,
+    "receipt_path": "/root/lattice-native-integration/runtime/retirement-generation/readonly-recovery-after-scope-fix-receipt.json"
+  },
+  "scenarios": {
+    "S1": "BLOCKED_INDEPENDENT_WARMUP",
+    "S2": "TRUE_ADD_ACTIVE_EPOCH_4_PERMIT_OPEN_NO_ENTRY_OBSERVED",
+    "S3": "PASS_FLAT_REMOVE_ADD_REMOVE_NATIVE_APPLIED_PERSISTENCE_V102",
+    "S4": "NOT_EXERCISED_NO_POSITION",
+    "S5": "PASS_READONLY_RECOVERY_AFTER_CALLER_SCOPE_FIX"
+  },
+  "tests": {
+    "node": 332,
+    "adapter": 250,
+    "python": 677,
+    "python_subtests": 47
+  },
+  "artifact": {
+    "source_revision": "8650f203c0d7af7357aef8c1b2f016a7d4be27a6",
+    "wheel": "/root/lattice-native-integration/runtime/nt-source-p9/dist-canonical/nautilus_trader-2.0.0rc4-cp312-cp312-manylinux_2_39_x86_64.whl",
+    "wheel_sha256": "d6342001f3e2baa4ec33df193e47e7be3a1429fb159b8e6ba842499c81c538c8",
+    "native": "/root/lattice-native-integration/.venv-nt-wheel/lib/python3.12/site-packages/nautilus_trader/_libnautilus.cpython-312-x86_64-linux-gnu.so",
+    "native_sha256": "b8f963592c276e76ccc1ff94631d116295d0d49f14dfff83c60becc4515fe395",
+    "native_size": 248802184
+  },
+  "commits": {
+    "native": "8650f203c0d7af7357aef8c1b2f016a7d4be27a6",
+    "vendor_pointer": "2ae9c6f",
+    "old_failure_evidence": "94ed6c6",
+    "caller": "b27c9b4"
+  },
+  "wheel_build_count_this_round": 1,
+  "order_enabled_attempt_count": 1,
+  "production_readiness": "DEFERRED",
+  "gate_false": true,
+  "limitations": [
+    "original order-enabled runner remains exit 1; later readonly success does not upgrade it",
+    "no real entry/fill/positioned removal evidence",
+    "reconnect and stop-race boundaries unchanged",
+    "no multi-client atomic commit claim"
+  ]
+}

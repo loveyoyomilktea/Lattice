@@ -1,0 +1,24 @@
+test_v3_invalid_contract_halts_without_advancing_account_cut (test_protection_restore_v2.ProtectionRestoreV2Tests.test_v3_invalid_contract_halts_without_advancing_account_cut) ... 
+  test_v3_invalid_contract_halts_without_advancing_account_cut (test_protection_restore_v2.ProtectionRestoreV2Tests.test_v3_invalid_contract_halts_without_advancing_account_cut) (changes={'processing_upper_ms': 1999, 'processing_lower_ms': 1900}) ... FAIL
+test_v3_invalid_contract_halts_without_advancing_account_cut (test_protection_restore_v2.ProtectionRestoreV2Tests.test_v3_invalid_contract_halts_without_advancing_account_cut) ... FAIL
+
+======================================================================
+FAIL: test_v3_invalid_contract_halts_without_advancing_account_cut (test_protection_restore_v2.ProtectionRestoreV2Tests.test_v3_invalid_contract_halts_without_advancing_account_cut) (changes={'processing_upper_ms': 1999, 'processing_lower_ms': 1900})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/lattice-native-integration/tests/test_protection_restore_v2.py", line 82, in test_v3_invalid_contract_halts_without_advancing_account_cut
+    with self.subTest(changes=changes), self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_v3_invalid_contract_halts_without_advancing_account_cut (test_protection_restore_v2.ProtectionRestoreV2Tests.test_v3_invalid_contract_halts_without_advancing_account_cut)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/lattice-native-integration/tests/test_protection_restore_v2.py", line 86, in test_v3_invalid_contract_halts_without_advancing_account_cut
+    self.assertEqual(after[key], before[key])
+AssertionError: 2000 != 1000
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (failures=2)

@@ -1,0 +1,3803 @@
+From 3fa977e8f066b417cde56a92bc49b26b2e3db32c Mon Sep 17 00:00:00 2001
+From: Local Development <local@localhost>
+Date: Mon, 12 Oct 2026 23:29:23 +0800
+Subject: [PATCH] Fence complete Binance data membership generations with
+ native ACKs
+
+---
+ crates/adapters/binance/src/futures/data.rs   | 1002 ++++++++++++++++-
+ .../adapters/binance/src/futures/execution.rs |   95 ++
+ .../adapters/binance/src/futures/metadata.rs  |   66 ++
+ crates/adapters/binance/src/futures/mod.rs    |    2 +
+ .../adapters/binance/src/futures/producer.rs  |  385 +++++++
+ .../src/futures/websocket/streams/client.rs   |  400 ++++++-
+ .../src/futures/websocket/streams/handler.rs  |  369 +++++-
+ .../src/futures/websocket/streams/mod.rs      |    2 +
+ .../src/futures/websocket/streams/outcome.rs  |  403 +++++++
+ .../futures/websocket/streams/retirement.rs   |   41 +
+ crates/adapters/binance/tests/futures.rs      |    2 +
+ .../binance/tests/futures/data_client.rs      |   38 +
+ .../binance/tests/futures/exec_client.rs      |   73 ++
+ .../binance/tests/futures/retirement.rs       |   33 +
+ 14 files changed, 2813 insertions(+), 98 deletions(-)
+ create mode 100644 crates/adapters/binance/src/futures/metadata.rs
+ create mode 100644 crates/adapters/binance/src/futures/producer.rs
+ create mode 100644 crates/adapters/binance/src/futures/websocket/streams/outcome.rs
+ create mode 100644 crates/adapters/binance/src/futures/websocket/streams/retirement.rs
+ create mode 100644 crates/adapters/binance/tests/futures/retirement.rs
+
+diff --git a/crates/adapters/binance/src/futures/data.rs b/crates/adapters/binance/src/futures/data.rs
+index 7b003be0c6..62b4db3576 100644
+--- a/crates/adapters/binance/src/futures/data.rs
++++ b/crates/adapters/binance/src/futures/data.rs
+@@ -28,10 +28,14 @@ use ahash::AHashMap;
+ use anyhow::Context;
+ use futures_util::{StreamExt, pin_mut};
+ use nautilus_common::{
+-    clients::DataClient,
+-    live::runner::get_data_event_sender,
++    clients::{
++        DataClient, DataMembershipAck, DataMembershipBinding, DataMembershipFenceFuture,
++        DataMembershipFenceReceipt, DataMembershipPrepare, DataMembershipPrepareFuture,
++        DataMembershipPrepared,
++    },
++    live::runner::{DataEventProducerError, get_data_event_sender},
+     messages::{
+-        DataEvent,
++        DataCallbackReceipt, DataEvent, DataEventGeneration,
+         data::{
+             BarsResponse, BookResponse, CustomDataResponse, DataResponse, FundingRatesResponse,
+             InstrumentResponse, InstrumentsResponse, RequestBars, RequestBookSnapshot,
+@@ -56,7 +60,10 @@ use nautilus_live::{
+     task::{TaskGroup, TaskGroupGuard, TaskSpawner},
+ };
+ use nautilus_model::{
+-    data::{BookOrder, CustomData, Data, DataType, OrderBookDelta, OrderBookDeltas, QuoteTick},
++    data::{
++        BookOrder, CustomData, Data, DataType, InstrumentStatus, OrderBookDelta, OrderBookDeltas,
++        QuoteTick,
++    },
+     enums::{
+         AggregationSource, BookAction, BookType, MarketStatusAction, OrderSide, PriceType,
+         RecordFlag,
+@@ -70,6 +77,8 @@ use rust_decimal::Decimal;
+ use tokio_util::sync::CancellationToken;
+ use ustr::Ustr;
+ 
++use super::producer::ProducerRegistry;
++
+ use crate::{
+     common::{
+         bar::{binance_bar_data_type, parse_binance_bar_type},
+@@ -81,7 +90,6 @@ use crate::{
+             parse_required_price_at_precision, parse_required_quantity_at_precision,
+             quote_to_l1_deltas,
+         },
+-        status::diff_and_emit_statuses,
+         symbol::{format_binance_stream_symbol, format_binance_symbol},
+         urls::{get_usdm_ws_route_base_url, get_ws_public_base_url},
+     },
+@@ -137,6 +145,41 @@ impl BookBuffer {
+     }
+ }
+ 
++/// Completion of a native data catalogue refresh.
++///
++/// Instrument events are queued to DataEngine. This does not attest to Cache persistence,
++/// execution metadata, venue subscription ACKs, or strategy readiness.
++#[derive(Debug, Clone)]
++pub struct BinanceFuturesMetadataReceipt {
++    pub generation: u64,
++    pub instruments: Vec<InstrumentId>,
++    pub data_parser_ready: bool,
++    pub public_parser_ready: bool,
++}
++
++#[derive(Debug, Clone)]
++struct NativeMembership {
++    prepared: DataMembershipPrepared,
++    market: Vec<super::websocket::streams::outcome::SubscriptionReceipt>,
++    public: Vec<super::websocket::streams::outcome::SubscriptionReceipt>,
++}
++
++fn membership_acks(
++    pool: &str,
++    receipts: &[super::websocket::streams::outcome::SubscriptionReceipt],
++) -> Vec<DataMembershipAck> {
++    receipts
++        .iter()
++        .map(|receipt| DataMembershipAck {
++            connection_id: pool.to_string(),
++            connection_epoch: receipt.connection_epoch,
++            request_id: receipt.request_id,
++            ack_sequence: receipt.ack_sequence.expect("verified venue ACK"),
++            streams: receipt.streams.clone(),
++        })
++        .collect()
++}
++
+ /// Binance Futures data client for USD-M and COIN-M markets.
+ #[derive(Debug)]
+ pub struct BinanceFuturesDataClient {
+@@ -147,13 +190,18 @@ pub struct BinanceFuturesDataClient {
+     http_client: BinanceFuturesHttpClient,
+     ws_client: BinanceFuturesWebSocketClient,
+     ws_public_client: BinanceFuturesWebSocketClient,
+-    data_sender: tokio::sync::mpsc::UnboundedSender<DataEvent>,
++    data_sender: ProducerRegistry,
+     is_connected: AtomicBool,
+     cancellation_token: CancellationToken,
+     session_tasks: TaskGroup,
+     command_tasks: TaskGroup,
+     shutdown_errors: Vec<String>,
+     instruments: Arc<AtomicMap<InstrumentId, InstrumentAny>>,
++    metadata_generation: Arc<tokio::sync::Mutex<u64>>,
++    membership_session: String,
++    memberships_prepared: Arc<parking_lot::Mutex<AHashMap<InstrumentId, NativeMembership>>>,
++    membership_gate: Arc<tokio::sync::Mutex<()>>,
++    callback_receipt_baselines: parking_lot::Mutex<AHashMap<InstrumentId, Vec<(u64, u64)>>>,
+     status_cache: Arc<AtomicMap<InstrumentId, MarketStatusAction>>,
+     book_buffers: Arc<AtomicMap<InstrumentId, BookBuffer>>,
+     book_subscriptions: Arc<AtomicMap<InstrumentId, u32>>,
+@@ -192,7 +240,7 @@ impl BinanceFuturesDataClient {
+         }
+ 
+         let clock = get_atomic_clock_realtime();
+-        let data_sender = get_data_event_sender();
++        let data_sender = ProducerRegistry::new(get_data_event_sender());
+         let socket_factory = SocketControlFactory::new(client_id, Some(*BINANCE_VENUE));
+ 
+         let http_client = BinanceFuturesHttpClient::new(
+@@ -273,6 +321,11 @@ impl BinanceFuturesDataClient {
+             command_tasks,
+             shutdown_errors: Vec::new(),
+             instruments: Arc::new(AtomicMap::new()),
++            metadata_generation: Arc::new(tokio::sync::Mutex::new(0)),
++            membership_session: nautilus_core::UUID4::new().to_string(),
++            memberships_prepared: Arc::default(),
++            membership_gate: Arc::default(),
++            callback_receipt_baselines: parking_lot::Mutex::new(AHashMap::new()),
+             status_cache: Arc::new(AtomicMap::new()),
+             book_buffers: Arc::new(AtomicMap::new()),
+             book_subscriptions: Arc::new(AtomicMap::new()),
+@@ -292,9 +345,9 @@ impl BinanceFuturesDataClient {
+         *BINANCE_VENUE
+     }
+ 
+-    fn send_data(sender: &tokio::sync::mpsc::UnboundedSender<DataEvent>, data: Data) {
++    fn send_data(sender: &ProducerRegistry, data: Data) {
+         if let Err(e) = sender.send(DataEvent::Data(data)) {
+-            log::error!("Failed to emit data event: {e}");
++            log::error!("Failed to emit data event: {e:?}");
+         }
+     }
+ 
+@@ -393,18 +446,163 @@ impl BinanceFuturesDataClient {
+         Ok(())
+     }
+ 
++    /// Refreshes data metadata and both WS parser caches within the supplied deadline.
++    ///
++    /// # Errors
++    ///
++    /// Returns an error on timeout, venue failure, or instrument event delivery failure.
++    pub async fn refresh_metadata(
++        &mut self,
++        deadline: Duration,
++    ) -> anyhow::Result<BinanceFuturesMetadataReceipt> {
++        tokio::time::timeout(
++            deadline,
++            Self::refresh_instrument_catalogue(
++                &self.http_client,
++                &self.config.instrument_provider,
++                &self.instruments,
++                &self.metadata_generation,
++                &self.status_cache,
++                &self.ws_client,
++                &self.ws_public_client,
++                &self.data_sender,
++                self.clock,
++                true,
++            ),
++        )
++        .await
++        .context("Binance Futures metadata refresh timed out")?
++    }
++
++    /// Starts a fresh callback generation for an admitted instrument.
++    ///
++    /// # Errors
++    ///
++    /// Rejects active or reused membership epochs.
++    pub fn start_callback_generation(
++        &self,
++        generation: DataEventGeneration,
++    ) -> Result<(), DataEventProducerError> {
++        let (market, public) = self.subscription_receipts(Duration::MAX);
++        let baseline = market
++            .iter()
++            .chain(public.iter())
++            .map(|receipt| (receipt.request_id, receipt.connection_epoch))
++            .collect();
++        self.data_sender.start(generation)?;
++        let symbol = format_binance_stream_symbol(&generation.instrument_id);
++        self.ws_client.bind_callback_owner(
++            self.data_sender.clone(),
++            symbol.clone(),
++            generation.membership_epoch,
++        );
++        self.ws_public_client.bind_callback_owner(
++            self.data_sender.clone(),
++            symbol,
++            generation.membership_epoch,
++        );
++        self.callback_receipt_baselines
++            .lock()
++            .insert(generation.instrument_id, baseline);
++        Ok(())
++    }
++
++    /// Fences an instrument after an acknowledged native unsubscribe and queues an owner marker.
++    ///
++    /// The returned receipt remains incomplete until the canonical runner consumes the marker.
++    ///
++    /// # Errors
++    ///
++    /// Rejects missing, foreign, invalidated, or unacknowledged receipts and stale membership epochs.
++    pub fn fence_callback_generation(
++        &self,
++        generation: DataEventGeneration,
++        receipt: Option<&super::websocket::streams::outcome::SubscriptionReceipt>,
++        deadline: Duration,
++    ) -> Result<DataCallbackReceipt, DataEventProducerError> {
++        let supplied = receipt.ok_or(DataEventProducerError::Fenced)?;
++        if self
++            .callback_receipt_baselines
++            .lock()
++            .get(&generation.instrument_id)
++            .is_none_or(|baseline| {
++                baseline.contains(&(supplied.request_id, supplied.connection_epoch))
++            })
++        {
++            return Err(DataEventProducerError::Fenced);
++        }
++
++        let (market, public) = self.subscription_receipts(deadline);
++        let native = market
++            .iter()
++            .chain(public.iter())
++            .find(|native| {
++                native.same_request(supplied)
++                    && native.request_id == supplied.request_id
++                    && native.connection_epoch == supplied.connection_epoch
++                    && native.subscribe == supplied.subscribe
++                    && native.streams == supplied.streams
++                    && native.status == supplied.status
++                    && native.ack_sequence == supplied.ack_sequence
++            })
++            .ok_or(DataEventProducerError::Fenced)?;
++        let symbol = format_binance_stream_symbol(&generation.instrument_id);
++        if !native.drained_for(&symbol, generation.membership_epoch) {
++            return Err(DataEventProducerError::Fenced);
++        }
++        self.data_sender
++            .fence_after_unsubscribe(generation, Some(native), &symbol)
++    }
++
++    /// Requires the canonical runner to have consumed the fenced generation marker.
++    ///
++    /// # Errors
++    ///
++    /// Rejects absent, stale, or incomplete owner receipts.
++    pub fn require_callback_barrier(
++        &self,
++        generation: DataEventGeneration,
++        receipt: Option<&DataCallbackReceipt>,
++    ) -> Result<(), super::websocket::streams::retirement::CallbackBarrierError> {
++        let receipt = receipt.ok_or(
++            super::websocket::streams::retirement::CallbackBarrierError::OwnerConsumptionUnavailable,
++        )?;
++        if receipt.generation() != generation || !receipt.is_consumed() {
++            return Err(super::websocket::streams::retirement::CallbackBarrierError::OwnerConsumptionUnavailable);
++        }
++        Ok(())
++    }
++
++    /// Returns transport receipts from the market and public stream pools, respectively.
++    pub fn subscription_receipts(
++        &self,
++        deadline: Duration,
++    ) -> (
++        Vec<super::websocket::streams::outcome::SubscriptionReceipt>,
++        Vec<super::websocket::streams::outcome::SubscriptionReceipt>,
++    ) {
++        (
++            self.ws_client.subscription_receipts(deadline),
++            self.ws_public_client.subscription_receipts(deadline),
++        )
++    }
++
+     #[expect(clippy::too_many_arguments)]
+     async fn refresh_instrument_catalogue(
+         http: &BinanceFuturesHttpClient,
+         provider: &crate::config::BinanceInstrumentProviderConfig,
+         instruments_cache: &Arc<AtomicMap<InstrumentId, InstrumentAny>>,
++        metadata_generation: &Arc<tokio::sync::Mutex<u64>>,
+         status_cache: &Arc<AtomicMap<InstrumentId, MarketStatusAction>>,
+         ws: &BinanceFuturesWebSocketClient,
+         ws_public: &BinanceFuturesWebSocketClient,
+-        sender: &tokio::sync::mpsc::UnboundedSender<DataEvent>,
++        sender: &ProducerRegistry,
+         clock: &'static AtomicTime,
+         emit_status_changes: bool,
+-    ) -> anyhow::Result<Vec<InstrumentAny>> {
++    ) -> anyhow::Result<BinanceFuturesMetadataReceipt> {
++        let snapshot = sender.snapshot();
++        let sender = &snapshot;
++        let mut generation = metadata_generation.lock().await;
+         let instruments = http
+             .request_instruments_with_config(provider)
+             .await
+@@ -446,12 +644,31 @@ impl BinanceFuturesDataClient {
+         }
+ 
+         for instrument in &instruments {
+-            if let Err(e) = sender.send(DataEvent::Instrument(instrument.clone())) {
+-                log::warn!("Failed to send refreshed Binance Futures instrument: {e}");
++            match sender.send(DataEvent::Instrument(instrument.clone())) {
++                Ok(()) | Err(DataEventProducerError::Fenced) => {}
++                Err(e) => {
++                    anyhow::bail!("failed to queue refreshed Binance Futures instrument: {e:?}")
++                }
+             }
+         }
+ 
+-        Ok(instruments)
++        *generation += 1;
++        Ok(BinanceFuturesMetadataReceipt {
++            generation: *generation,
++            instruments: instruments
++                .iter()
++                .map(|instrument| instrument.id())
++                .collect(),
++            data_parser_ready: instruments.iter().all(|instrument| {
++                ws.get_instrument(instrument.raw_symbol().as_str())
++                    .is_some_and(|cached| cached.id() == instrument.id())
++            }),
++            public_parser_ready: instruments.iter().all(|instrument| {
++                ws_public
++                    .get_instrument(instrument.raw_symbol().as_str())
++                    .is_some_and(|cached| cached.id() == instrument.id())
++            }),
++        })
+     }
+ 
+     fn custom_liquidation_instrument_id(
+@@ -634,7 +851,7 @@ impl BinanceFuturesDataClient {
+     #[expect(clippy::too_many_arguments)]
+     fn handle_ws_message(
+         msg: BinanceFuturesWsStreamsMessage,
+-        data_sender: &tokio::sync::mpsc::UnboundedSender<DataEvent>,
++        data_sender: &ProducerRegistry,
+         instruments: &Arc<AtomicMap<InstrumentId, InstrumentAny>>,
+         ws_instruments: &Arc<AtomicMap<Ustr, InstrumentAny>>,
+         book_buffers: &Arc<AtomicMap<InstrumentId, BookBuffer>>,
+@@ -649,12 +866,16 @@ impl BinanceFuturesDataClient {
+         clock: &'static AtomicTime,
+         command_spawner: &TaskSpawner,
+     ) {
++        let snapshot = data_sender.snapshot();
++        let data_sender = &snapshot;
+         let ts_init = clock.get_time_ns();
+         let cache = ws_instruments.load();
+ 
+         match msg {
+             BinanceFuturesWsStreamsMessage::AggTrade(ref trade_msg) => {
+                 if let Some(instrument) = cache.get(&trade_msg.symbol) {
++                    let bound_sender = data_sender.for_instrument(instrument.id());
++                    let data_sender = &bound_sender;
+                     match parse_agg_trade(trade_msg, instrument, ts_init) {
+                         Ok(trade) => Self::send_data(data_sender, Data::Trade(trade)),
+                         Err(e) => log::warn!("Failed to parse aggregate trade: {e}"),
+@@ -663,6 +884,8 @@ impl BinanceFuturesDataClient {
+             }
+             BinanceFuturesWsStreamsMessage::Trade(ref trade_msg) => {
+                 if let Some(instrument) = cache.get(&trade_msg.symbol) {
++                    let bound_sender = data_sender.for_instrument(instrument.id());
++                    let data_sender = &bound_sender;
+                     match parse_trade(trade_msg, instrument, ts_init) {
+                         Ok(trade) => Self::send_data(data_sender, Data::Trade(trade)),
+                         Err(e) => log::warn!("Failed to parse trade: {e}"),
+@@ -671,6 +894,8 @@ impl BinanceFuturesDataClient {
+             }
+             BinanceFuturesWsStreamsMessage::BookTicker(ref ticker_msg) => {
+                 if let Some(instrument) = cache.get(&ticker_msg.symbol) {
++                    let bound_sender = data_sender.for_instrument(instrument.id());
++                    let data_sender = &bound_sender;
+                     match parse_book_ticker(ticker_msg, instrument, ts_init) {
+                         Ok(quote) => Self::send_top_of_book(
+                             data_sender,
+@@ -684,6 +909,8 @@ impl BinanceFuturesDataClient {
+             }
+             BinanceFuturesWsStreamsMessage::DepthUpdate(ref depth_msg) => {
+                 if let Some(instrument) = cache.get(&depth_msg.symbol) {
++                    let bound_sender = data_sender.for_instrument(instrument.id());
++                    let data_sender = &bound_sender;
+                     match parse_depth_update(depth_msg, instrument, ts_init) {
+                         Ok(deltas) => {
+                             let instrument_id = deltas.instrument_id;
+@@ -721,13 +948,15 @@ impl BinanceFuturesDataClient {
+             }
+             BinanceFuturesWsStreamsMessage::MarkPrice(ref mark_msg) => {
+                 if let Some(instrument) = cache.get(&mark_msg.symbol) {
++                    let bound_sender = data_sender.for_instrument(instrument.id());
++                    let data_sender = &bound_sender;
+                     match parse_mark_price(mark_msg, instrument, ts_init) {
+                         Ok((mark_update, index_update, funding_update, custom_update)) => {
+                             Self::send_data(data_sender, Data::MarkPrice(mark_update));
+                             Self::send_data(data_sender, Data::IndexPrice(index_update));
+                             if let Err(e) = data_sender.send(DataEvent::FundingRate(funding_update))
+                             {
+-                                log::error!("Failed to emit funding rate: {e}");
++                                log::error!("Failed to emit funding rate: {e:?}");
+                             }
+                             let data_type = mark_price_data_type(instrument.id());
+                             Self::send_data(
+@@ -741,6 +970,8 @@ impl BinanceFuturesDataClient {
+             }
+             BinanceFuturesWsStreamsMessage::Kline(ref kline_msg) => {
+                 if let Some(instrument) = cache.get(&kline_msg.symbol) {
++                    let bound_sender = data_sender.for_instrument(instrument.id());
++                    let data_sender = &bound_sender;
+                     match parse_kline(kline_msg, instrument, ts_init) {
+                         Ok(Some(bar)) => {
+                             Self::send_data(data_sender, Data::Bar(bar.bar()));
+@@ -757,6 +988,8 @@ impl BinanceFuturesDataClient {
+             }
+             BinanceFuturesWsStreamsMessage::ForceOrder(ref liq_msg) => {
+                 if let Some(instrument) = cache.get(&liq_msg.order.symbol) {
++                    let bound_sender = data_sender.for_instrument(instrument.id());
++                    let data_sender = &bound_sender;
+                     let ts_event = parse_millis_or_init(
+                         liq_msg.event_time,
+                         "Futures liquidation event time",
+@@ -844,6 +1077,8 @@ impl BinanceFuturesDataClient {
+             }
+             BinanceFuturesWsStreamsMessage::Ticker(ref ticker_msg) => {
+                 if let Some(instrument) = cache.get(&ticker_msg.symbol) {
++                    let bound_sender = data_sender.for_instrument(instrument.id());
++                    let data_sender = &bound_sender;
+                     let instrument_id = instrument.id();
+                     if !ticker_refs.load().contains_key(&instrument_id) {
+                         return;
+@@ -899,7 +1134,7 @@ impl BinanceFuturesDataClient {
+                     );
+ 
+                     let http = http_client.clone();
+-                    let sender = data_sender.clone();
++                    let sender = data_sender.for_instrument(instrument_id);
+                     let buffers = book_buffers.clone();
+                     let insts = instruments.clone();
+ 
+@@ -926,7 +1161,7 @@ impl BinanceFuturesDataClient {
+     }
+ 
+     fn send_top_of_book(
+-        data_sender: &tokio::sync::mpsc::UnboundedSender<DataEvent>,
++        data_sender: &ProducerRegistry,
+         l1_book_subscriptions: &Arc<AtomicMap<InstrumentId, u32>>,
+         quote: QuoteTick,
+         sequence: u64,
+@@ -941,7 +1176,7 @@ impl BinanceFuturesDataClient {
+     #[expect(clippy::too_many_arguments)]
+     async fn fetch_and_emit_snapshot(
+         http: BinanceFuturesHttpClient,
+-        sender: tokio::sync::mpsc::UnboundedSender<DataEvent>,
++        sender: ProducerRegistry,
+         buffers: Arc<AtomicMap<InstrumentId, BookBuffer>>,
+         instruments: Arc<AtomicMap<InstrumentId, InstrumentAny>>,
+         instrument_id: InstrumentId,
+@@ -966,7 +1201,7 @@ impl BinanceFuturesDataClient {
+     #[expect(clippy::too_many_arguments)]
+     async fn fetch_and_emit_snapshot_inner(
+         http: BinanceFuturesHttpClient,
+-        sender: tokio::sync::mpsc::UnboundedSender<DataEvent>,
++        sender: ProducerRegistry,
+         buffers: Arc<AtomicMap<InstrumentId, BookBuffer>>,
+         instruments: Arc<AtomicMap<InstrumentId, InstrumentAny>>,
+         instrument_id: InstrumentId,
+@@ -1176,14 +1411,14 @@ impl BinanceFuturesDataClient {
+                 if let Err(e) =
+                     sender.send(DataEvent::Data(Data::Deltas(Box::new(snapshot_deltas))))
+                 {
+-                    log::error!("Failed to send snapshot: {e}");
++                    log::error!("Failed to send snapshot: {e:?}");
+                 }
+ 
+                 for update in replay_ready {
+                     if let Err(e) =
+                         sender.send(DataEvent::Data(Data::Deltas(Box::new(update.deltas))))
+                     {
+-                        log::error!("Failed to send replayed deltas: {e}");
++                        log::error!("Failed to send replayed deltas: {e:?}");
+                     }
+                 }
+ 
+@@ -1261,7 +1496,7 @@ impl BinanceFuturesDataClient {
+                         if let Err(e) =
+                             sender.send(DataEvent::Data(Data::Deltas(Box::new(update.deltas))))
+                         {
+-                            log::error!("Failed to send replayed deltas: {e}");
++                            log::error!("Failed to send replayed deltas: {e:?}");
+                         }
+                     }
+                 }
+@@ -1307,6 +1542,47 @@ impl BinanceFuturesDataClient {
+     }
+ }
+ 
++fn diff_and_emit_statuses(
++    new_statuses: &AHashMap<InstrumentId, MarketStatusAction>,
++    cached_statuses: &mut AHashMap<InstrumentId, MarketStatusAction>,
++    sender: &ProducerRegistry,
++    ts_event: UnixNanos,
++    ts_init: UnixNanos,
++) {
++    let removed = cached_statuses
++        .keys()
++        .filter(|id| !new_statuses.contains_key(id))
++        .copied()
++        .collect::<Vec<_>>();
++    let changed = new_statuses
++        .iter()
++        .filter_map(|(id, action)| {
++            (cached_statuses.get(id) != Some(action)).then_some((*id, *action))
++        })
++        .collect::<Vec<_>>();
++    for (id, action) in changed.into_iter().chain(
++        removed
++            .iter()
++            .map(|id| (*id, MarketStatusAction::NotAvailableForTrading)),
++    ) {
++        let status = InstrumentStatus::new(
++            id,
++            action,
++            ts_event,
++            ts_init,
++            None,
++            None,
++            Some(matches!(action, MarketStatusAction::Trading)),
++            None,
++            None,
++        );
++        if let Err(e) = sender.send(DataEvent::InstrumentStatus(status)) {
++            log::debug!("Instrument status delivery rejected for {id}: {e:?}");
++        }
++    }
++    *cached_statuses = new_statuses.clone();
++}
++
+ fn upsert_instrument(
+     cache: &Arc<AtomicMap<InstrumentId, InstrumentAny>>,
+     instrument: InstrumentAny,
+@@ -1572,6 +1848,7 @@ impl DataClient for BinanceFuturesDataClient {
+             &self.http_client,
+             &self.config.instrument_provider,
+             &self.instruments,
++            &self.metadata_generation,
+             &self.status_cache,
+             &self.ws_client,
+             &self.ws_public_client,
+@@ -1596,8 +1873,11 @@ impl DataClient for BinanceFuturesDataClient {
+             })?;
+             log::info!("Binance Futures public WebSocket connected");
+ 
+-            let stream = self.ws_client.stream();
+-            let sender = self.data_sender.clone();
++            self.ws_client
++                .bind_callback_owner(self.data_sender.clone(), String::new(), 0);
++            self.ws_public_client
++                .bind_callback_owner(self.data_sender.clone(), String::new(), 0);
++            let stream = self.ws_client.owned_stream();
+             let insts = self.instruments.clone();
+             let ws_insts = self.ws_client.instruments_cache();
+             let buffers = self.book_buffers.clone();
+@@ -1622,10 +1902,11 @@ impl DataClient for BinanceFuturesDataClient {
+ 
+                 loop {
+                     tokio::select! {
+-                        Some(message) = stream.next() => {
++                        Some((message, owner)) = stream.next() => {
++                            let Some(owner) = owner else { continue };
+                             Self::handle_ws_message(
+                                 message,
+-                                &sender,
++                                &owner,
+                                 &insts,
+                                 &ws_insts,
+                                 &buffers,
+@@ -1652,8 +1933,7 @@ impl DataClient for BinanceFuturesDataClient {
+                 .spawn(future)
+                 .context("failed to register Binance Futures market stream task")?;
+ 
+-            let pub_stream = self.ws_public_client.stream();
+-            let pub_sender = self.data_sender.clone();
++            let pub_stream = self.ws_public_client.owned_stream();
+             let pub_insts = self.instruments.clone();
+             let pub_ws_insts = self.ws_public_client.instruments_cache();
+             let pub_buffers = self.book_buffers.clone();
+@@ -1677,10 +1957,11 @@ impl DataClient for BinanceFuturesDataClient {
+ 
+                 loop {
+                     tokio::select! {
+-                        Some(message) = pub_stream.next() => {
++                        Some((message, owner)) = pub_stream.next() => {
++                            let Some(owner) = owner else { continue };
+                             Self::handle_ws_message(
+                                 message,
+-                                &pub_sender,
++                                &owner,
+                                 &pub_insts,
+                                 &pub_ws_insts,
+                                 &pub_buffers,
+@@ -1724,6 +2005,7 @@ impl DataClient for BinanceFuturesDataClient {
+                     loop {
+                         tokio::select! {
+                             _ = interval.tick() => {
++                                let poll_sender = poll_sender.snapshot();
+                                 match poll_http.request_symbol_statuses().await {
+                                     Ok(symbol_statuses) => {
+                                         let ts = poll_clock.get_time_ns();
+@@ -1772,6 +2054,7 @@ impl DataClient for BinanceFuturesDataClient {
+                 let http = self.http_client.clone();
+                 let provider = self.config.instrument_provider.clone();
+                 let instruments = self.instruments.clone();
++                let metadata_generation = self.metadata_generation.clone();
+                 let statuses = self.status_cache.clone();
+                 let ws = self.ws_client.clone();
+                 let ws_public = self.ws_public_client.clone();
+@@ -1790,6 +2073,7 @@ impl DataClient for BinanceFuturesDataClient {
+                                     &http,
+                                     &provider,
+                                     &instruments,
++                                    &metadata_generation,
+                                     &statuses,
+                                     &ws,
+                                     &ws_public,
+@@ -1965,6 +2249,296 @@ impl DataClient for BinanceFuturesDataClient {
+         Ok(())
+     }
+ 
++    fn begin_membership_prepare(
++        &mut self,
++        request: DataMembershipPrepare,
++    ) -> anyhow::Result<DataMembershipPrepareFuture> {
++        anyhow::ensure!(self.is_connected(), "membership client disconnected");
++        anyhow::ensure!(
++            request.generation.membership_epoch > 0,
++            "membership epoch zero is reserved"
++        );
++        anyhow::ensure!(
++            request.generation.instrument_id.venue == *BINANCE_VENUE,
++            "foreign membership venue"
++        );
++        let (market_streams, public_streams) = membership_stream_plan(
++            request.generation.instrument_id,
++            self.client_id,
++            &request.subscriptions,
++        )?;
++        let ws = self.ws_client.clone();
++        let public = self.ws_public_client.clone();
++        let http = self.http_client.clone();
++        let provider = self.config.instrument_provider.clone();
++        let instruments = self.instruments.clone();
++        let metadata_generation = self.metadata_generation.clone();
++        let statuses = self.status_cache.clone();
++        let sender = self.data_sender.clone();
++        let stored = self.memberships_prepared.clone();
++        let gate = self.membership_gate.clone();
++        let session = self.membership_session.clone();
++        let client_id = self.client_id;
++        let clock = self.clock;
++        let token = self.cancellation_token.clone();
++        let buffers = self.book_buffers.clone();
++        let books = self.book_subscriptions.clone();
++        let l1_books = self.l1_book_subscriptions.clone();
++        let quotes = self.quote_refs.clone();
++        let marks = self.mark_price_refs.clone();
++        let tasks = self.command_tasks.spawner()?;
++        Ok(Box::pin(async move {
++            tokio::time::timeout(request.deadline, async move {
++                let _guard = gate.lock().await;
++                anyhow::ensure!(!token.is_cancelled(), "membership session ended");
++                let generation = request.generation;
++                let id = generation.instrument_id;
++                anyhow::ensure!(
++                    !stored.lock().contains_key(&id),
++                    "membership already prepared"
++                );
++                let refresh = Self::refresh_instrument_catalogue(
++                    &http,
++                    &provider,
++                    &instruments,
++                    &metadata_generation,
++                    &statuses,
++                    &ws,
++                    &public,
++                    &sender,
++                    clock,
++                    true,
++                )
++                .await?;
++                let instrument = instruments
++                    .get_cloned(&id)
++                    .context("exact membership instrument absent from refreshed catalogue")?;
++                anyhow::ensure!(
++                    refresh.instruments.contains(&id)
++                        && refresh.data_parser_ready
++                        && refresh.public_parser_ready,
++                    "membership parser readback failed"
++                );
++                anyhow::ensure!(
++                    ws.get_instrument(instrument.raw_symbol().as_str())
++                        .is_some_and(|i| i == instrument)
++                        && public
++                            .get_instrument(instrument.raw_symbol().as_str())
++                            .is_some_and(|i| i == instrument),
++                    "exact membership parser metadata mismatch"
++                );
++                sender
++                    .start(generation)
++                    .map_err(|e| anyhow::anyhow!("membership generation rejected: {e:?}"))?;
++                let symbol = format_binance_stream_symbol(&id);
++                ws.bind_callback_owner(sender.clone(), symbol.clone(), generation.membership_epoch);
++                public.bind_callback_owner(
++                    sender.clone(),
++                    symbol.clone(),
++                    generation.membership_epoch,
++                );
++                // Initialise the same native parser/book tracking used by legacy subscriptions.
++                for command in &request.subscriptions {
++                    use nautilus_common::messages::data::SubscribeCommand as C;
++                    match command {
++                        C::Quotes(_) => {
++                            quotes.insert(id, 1);
++                        }
++                        C::BookDeltas(c) if c.book_type == BookType::L1_MBP => {
++                            l1_books.insert(id, 1);
++                            quotes.insert(id, 1);
++                        }
++                        C::BookDeltas(c) => {
++                            let depth = c.depth.map_or(1000, |d| d.get() as u32);
++                            books.insert(id, depth);
++                            let epoch = generation.membership_epoch;
++                            buffers.insert(id, BookBuffer::new(epoch));
++                            let http = http.clone();
++                            let sender = sender.for_instrument(id);
++                            let buffers = buffers.clone();
++                            let instruments = instruments.clone();
++                            tasks.spawn(async move {
++                                Self::fetch_and_emit_snapshot(
++                                    http,
++                                    sender,
++                                    buffers,
++                                    instruments,
++                                    id,
++                                    depth,
++                                    epoch,
++                                    clock,
++                                )
++                                .await;
++                            })?;
++                        }
++                        C::MarkPrices(_) | C::IndexPrices(_) | C::FundingRates(_) => {
++                            marks.insert(id, 1);
++                        }
++                        _ => {}
++                    }
++                }
++                let market_admitted = ws
++                    .membership_command(
++                        market_streams,
++                        symbol.clone(),
++                        generation.membership_epoch,
++                        true,
++                    )
++                    .await?;
++                let public_admitted = public
++                    .membership_command(
++                        public_streams,
++                        symbol.clone(),
++                        generation.membership_epoch,
++                        true,
++                    )
++                    .await?;
++                let market = ws
++                    .wait_membership(&market_admitted, &symbol, generation.membership_epoch, true)
++                    .await?;
++                let public_receipts = public
++                    .wait_membership(&public_admitted, &symbol, generation.membership_epoch, true)
++                    .await?;
++                anyhow::ensure!(!token.is_cancelled(), "membership session ended");
++                let mut acks = membership_acks(MARKET_STREAMS_ENDPOINT, &market);
++                acks.extend(membership_acks(PUBLIC_STREAMS_ENDPOINT, &public_receipts));
++                let prepared = DataMembershipPrepared {
++                    binding: DataMembershipBinding {
++                        client_id,
++                        session_id: session,
++                        generation,
++                    },
++                    instrument,
++                    metadata_generation: refresh.generation,
++                    subscribe_acks: acks,
++                };
++                stored.lock().insert(
++                    id,
++                    NativeMembership {
++                        prepared: prepared.clone(),
++                        market,
++                        public: public_receipts,
++                    },
++                );
++                Ok(prepared)
++            })
++            .await
++            .context("membership preparation deadline expired")?
++        }))
++    }
++
++    fn begin_membership_fence(
++        &mut self,
++        prepared: DataMembershipPrepared,
++        deadline: Duration,
++    ) -> anyhow::Result<DataMembershipFenceFuture> {
++        anyhow::ensure!(self.is_connected(), "membership client disconnected");
++        anyhow::ensure!(
++            prepared.binding.client_id == self.client_id
++                && prepared.binding.session_id == self.membership_session,
++            "foreign membership session"
++        );
++        let id = prepared.binding.generation.instrument_id;
++        let issued = self
++            .memberships_prepared
++            .lock()
++            .get(&id)
++            .cloned()
++            .context("membership was not issued by this client")?;
++        anyhow::ensure!(
++            issued.prepared.binding == prepared.binding
++                && issued.prepared.metadata_generation == prepared.metadata_generation
++                && issued.prepared.subscribe_acks == prepared.subscribe_acks
++                && issued.prepared.instrument == prepared.instrument,
++            "modified membership evidence"
++        );
++        let ws = self.ws_client.clone();
++        let public = self.ws_public_client.clone();
++        let stored = self.memberships_prepared.clone();
++        let gate = self.membership_gate.clone();
++        let sender = self.data_sender.clone();
++        let token = self.cancellation_token.clone();
++        let buffers = self.book_buffers.clone();
++        let books = self.book_subscriptions.clone();
++        let l1_books = self.l1_book_subscriptions.clone();
++        let quotes = self.quote_refs.clone();
++        let marks = self.mark_price_refs.clone();
++        let tickers = self.ticker_refs.clone();
++        let force_orders = self.force_order_refs.clone();
++        Ok(Box::pin(async move {
++            tokio::time::timeout(deadline, async move {
++                let _guard = gate.lock().await;
++                anyhow::ensure!(!token.is_cancelled(), "membership session ended");
++                let generation = prepared.binding.generation;
++                let symbol = format_binance_stream_symbol(&id);
++                // Verify the original native receipt identities against current stored connection evidence.
++                ws.wait_membership(&issued.market, &symbol, generation.membership_epoch, true)
++                    .await?;
++                public
++                    .wait_membership(&issued.public, &symbol, generation.membership_epoch, true)
++                    .await?;
++                let market_streams = ws.instrument_streams(&symbol);
++                let public_streams = public.instrument_streams(&symbol);
++                let market_admitted = ws
++                    .membership_command(
++                        market_streams.clone(),
++                        symbol.clone(),
++                        generation.membership_epoch,
++                        false,
++                    )
++                    .await?;
++                let public_admitted = public
++                    .membership_command(
++                        public_streams.clone(),
++                        symbol.clone(),
++                        generation.membership_epoch,
++                        false,
++                    )
++                    .await?;
++                let market = ws
++                    .wait_membership(
++                        &market_admitted,
++                        &symbol,
++                        generation.membership_epoch,
++                        false,
++                    )
++                    .await?;
++                let public_receipts = public
++                    .wait_membership(
++                        &public_admitted,
++                        &symbol,
++                        generation.membership_epoch,
++                        false,
++                    )
++                    .await?;
++                anyhow::ensure!(!token.is_cancelled(), "membership session ended");
++                // Whole-instrument producer fence queues the owner marker only after BOTH FIFO drains.
++                let callbacks = sender
++                    .fence(generation)
++                    .map_err(|e| anyhow::anyhow!("membership callback fence failed: {e:?}"))?;
++                ws.forget_streams(&market_streams);
++                public.forget_streams(&public_streams);
++                buffers.remove(&id);
++                books.remove(&id);
++                l1_books.remove(&id);
++                quotes.remove(&id);
++                marks.remove(&id);
++                tickers.remove(&id);
++                force_orders.remove(&id);
++                stored.lock().remove(&id);
++                let mut acks = membership_acks(MARKET_STREAMS_ENDPOINT, &market);
++                acks.extend(membership_acks(PUBLIC_STREAMS_ENDPOINT, &public_receipts));
++                Ok(DataMembershipFenceReceipt {
++                    binding: prepared.binding,
++                    unsubscribe_acks: acks,
++                    callbacks,
++                })
++            })
++            .await
++            .context("membership fencing deadline expired")?
++        }))
++    }
++
+     fn subscribe_instruments(&mut self, _cmd: SubscribeInstruments) -> anyhow::Result<()> {
+         log::debug!(
+             "subscribe_instruments: Binance Futures instruments are fetched via HTTP on connect"
+@@ -2045,7 +2619,7 @@ impl DataClient for BinanceFuturesDataClient {
+ 
+         // Spawn task to fetch HTTP snapshot and replay buffered deltas
+         let http = self.http_client.clone();
+-        let sender = self.data_sender.clone();
++        let sender = self.data_sender.snapshot();
+         let buffers = self.book_buffers.clone();
+         let instruments = self.instruments.clone();
+         let clock = self.clock;
+@@ -2594,7 +3168,7 @@ impl DataClient for BinanceFuturesDataClient {
+ 
+     fn request_instruments(&self, request: RequestInstruments) -> anyhow::Result<()> {
+         let http = self.http_client.clone();
+-        let sender = self.data_sender.clone();
++        let sender = self.data_sender.snapshot();
+         let instruments_cache = self.instruments.clone();
+         let request_id = request.request_id;
+         let client_id = request.client_id.unwrap_or(self.client_id);
+@@ -2626,7 +3200,7 @@ impl DataClient for BinanceFuturesDataClient {
+                     ));
+ 
+                     if let Err(e) = sender.send(DataEvent::Response(response)) {
+-                        log::error!("Failed to send instruments response: {e}");
++                        log::error!("Failed to send instruments response: {e:?}");
+                     }
+                 }
+                 Err(e) => log::error!("Instruments request failed: {e:?}"),
+@@ -2638,9 +3212,9 @@ impl DataClient for BinanceFuturesDataClient {
+ 
+     fn request_instrument(&self, request: RequestInstrument) -> anyhow::Result<()> {
+         let http = self.http_client.clone();
+-        let sender = self.data_sender.clone();
+         let instruments = self.instruments.clone();
+         let instrument_id = request.instrument_id;
++        let sender = self.data_sender.for_instrument(instrument_id);
+         let request_id = request.request_id;
+         let client_id = request.client_id.unwrap_or(self.client_id);
+         let start = request.start;
+@@ -2675,7 +3249,7 @@ impl DataClient for BinanceFuturesDataClient {
+                         )));
+ 
+                         if let Err(e) = sender.send(DataEvent::Response(response)) {
+-                            log::error!("Failed to send instrument response: {e}");
++                            log::error!("Failed to send instrument response: {e:?}");
+                         }
+                     } else {
+                         log::error!("Instrument not found: {instrument_id}");
+@@ -2711,7 +3285,7 @@ impl DataClient for BinanceFuturesDataClient {
+                 "historical BinanceBar requests require time aggregation"
+             );
+             let http = self.http_client.clone();
+-            let sender = self.data_sender.clone();
++            let sender = self.data_sender.for_instrument(bar_type.instrument_id());
+             let request_id = request.request_id;
+             let client_id = request.client_id;
+             let start = request.start;
+@@ -2738,7 +3312,7 @@ impl DataClient for BinanceFuturesDataClient {
+                         ));
+ 
+                         if let Err(e) = sender.send(DataEvent::Response(response)) {
+-                            log::error!("Failed to send BinanceBar response: {e}");
++                            log::error!("Failed to send BinanceBar response: {e:?}");
+                         }
+                     }
+                     Err(e) => log::error!("BinanceBar request failed for {bar_type}: {e:?}"),
+@@ -2769,7 +3343,7 @@ impl DataClient for BinanceFuturesDataClient {
+         };
+ 
+         let http = self.http_client.clone();
+-        let sender = self.data_sender.clone();
++        let sender = self.data_sender.for_instrument(instrument_id);
+         let request_id = request.request_id;
+         let client_id = request.client_id;
+         let params = request.params;
+@@ -2955,7 +3529,7 @@ impl DataClient for BinanceFuturesDataClient {
+             if let Some(response) = response
+                 && let Err(e) = sender.send(DataEvent::Response(response))
+             {
+-                log::error!("Failed to send custom data response: {e}");
++                log::error!("Failed to send custom data response: {e:?}");
+             }
+         });
+ 
+@@ -2964,8 +3538,8 @@ impl DataClient for BinanceFuturesDataClient {
+ 
+     fn request_trades(&self, request: RequestTrades) -> anyhow::Result<()> {
+         let http = self.http_client.clone();
+-        let sender = self.data_sender.clone();
+         let instrument_id = request.instrument_id;
++        let sender = self.data_sender.for_instrument(instrument_id);
+         let limit = request.limit.map(|n| n.get() as u32);
+         let request_id = request.request_id;
+         let client_id = request.client_id.unwrap_or(self.client_id);
+@@ -3002,7 +3576,7 @@ impl DataClient for BinanceFuturesDataClient {
+                     ));
+ 
+                     if let Err(e) = sender.send(DataEvent::Response(response)) {
+-                        log::error!("Failed to send trades response: {e}");
++                        log::error!("Failed to send trades response: {e:?}");
+                     }
+                 }
+                 Err(e) => log::error!("Trade request failed: {e:?}"),
+@@ -3014,8 +3588,8 @@ impl DataClient for BinanceFuturesDataClient {
+ 
+     fn request_funding_rates(&self, request: RequestFundingRates) -> anyhow::Result<()> {
+         let http = self.http_client.clone();
+-        let sender = self.data_sender.clone();
+         let instrument_id = request.instrument_id;
++        let sender = self.data_sender.for_instrument(instrument_id);
+         let start = request.start;
+         let end = request.end;
+         let limit = request.limit.map(|n| n.get() as u32);
+@@ -3045,7 +3619,7 @@ impl DataClient for BinanceFuturesDataClient {
+                     ));
+ 
+                     if let Err(e) = sender.send(DataEvent::Response(response)) {
+-                        log::error!("Failed to send funding rates response: {e}");
++                        log::error!("Failed to send funding rates response: {e:?}");
+                     }
+                 }
+                 Err(e) => log::error!("Funding rates request failed for {instrument_id}: {e:?}"),
+@@ -3057,8 +3631,8 @@ impl DataClient for BinanceFuturesDataClient {
+ 
+     fn request_bars(&self, request: RequestBars) -> anyhow::Result<()> {
+         let http = self.http_client.clone();
+-        let sender = self.data_sender.clone();
+         let bar_type = request.bar_type;
++        let sender = self.data_sender.for_instrument(bar_type.instrument_id());
+         let start = request.start;
+         let end = request.end;
+         let limit = request.limit.map(|n| n.get() as u32);
+@@ -3098,7 +3672,7 @@ impl DataClient for BinanceFuturesDataClient {
+                     ));
+ 
+                     if let Err(e) = sender.send(DataEvent::Response(response)) {
+-                        log::error!("Failed to send bars response: {e}");
++                        log::error!("Failed to send bars response: {e:?}");
+                     }
+                 }
+                 Err(e) => log::error!("Bar request failed: {e:?}"),
+@@ -3115,8 +3689,8 @@ impl DataClient for BinanceFuturesDataClient {
+             "invalid Binance Futures order-book depth {depth}; valid values are {BINANCE_BOOK_DEPTHS:?}"
+         );
+         let http = self.http_client.clone();
+-        let sender = self.data_sender.clone();
+         let instrument_id = request.instrument_id;
++        let sender = self.data_sender.for_instrument(instrument_id);
+         let request_id = request.request_id;
+         let client_id = request.client_id.unwrap_or(self.client_id);
+         let params = request.params;
+@@ -3137,7 +3711,7 @@ impl DataClient for BinanceFuturesDataClient {
+                     ));
+ 
+                     if let Err(e) = sender.send(DataEvent::Response(response)) {
+-                        log::error!("Failed to send book snapshot response: {e}");
++                        log::error!("Failed to send book snapshot response: {e:?}");
+                     }
+                 }
+                 Err(e) => log::error!("Book snapshot request failed for {instrument_id}: {e:?}"),
+@@ -3327,6 +3901,90 @@ fn ticker_stream(instrument_id: &InstrumentId) -> String {
+     format!("{}@ticker", format_binance_stream_symbol(instrument_id))
+ }
+ 
++/// Validates exact routing and derives every requested native stream before side effects.
++fn membership_stream_plan(
++    id: InstrumentId,
++    client: ClientId,
++    commands: &[nautilus_common::messages::data::SubscribeCommand],
++) -> anyhow::Result<(Vec<String>, Vec<String>)> {
++    use nautilus_common::messages::data::SubscribeCommand as C;
++    let symbol = format_binance_stream_symbol(&id);
++    let mut market = Vec::new();
++    let mut public = Vec::new();
++    for command in commands {
++        anyhow::ensure!(
++            command.venue().is_none_or(|venue| *venue == id.venue),
++            "foreign membership command venue"
++        );
++        anyhow::ensure!(
++            command.client_id().is_none_or(|value| *value == client),
++            "foreign membership client"
++        );
++        let (target, stream, is_public) = match command {
++            C::Quotes(c) => (c.instrument_id, Some(format!("{symbol}@bookTicker")), true),
++            C::Trades(c) => (c.instrument_id, Some(format!("{symbol}@aggTrade")), false),
++            C::BookDeltas(c) => {
++                anyhow::ensure!(
++                    c.book_type == BookType::L1_MBP || c.book_type == BookType::L2_MBP,
++                    "unsupported membership book type"
++                );
++                anyhow::ensure!(
++                    c.depth
++                        .is_none_or(|depth| BINANCE_BOOK_DEPTHS.contains(&(depth.get() as u32))),
++                    "unsupported membership book depth"
++                );
++                (
++                    c.instrument_id,
++                    Some(if c.book_type == BookType::L1_MBP {
++                        format!("{symbol}@bookTicker")
++                    } else {
++                        format!("{symbol}@depth@0ms")
++                    }),
++                    true,
++                )
++            }
++            C::Bars(c) => {
++                let interval = bar_spec_to_binance_interval(c.bar_type.spec())?;
++                anyhow::ensure!(
++                    interval != crate::common::enums::BinanceKlineInterval::Second1,
++                    "unsupported membership bar interval"
++                );
++                (
++                    c.bar_type.instrument_id(),
++                    Some(format!("{symbol}@kline_{}", interval.as_str())),
++                    false,
++                )
++            }
++            C::MarkPrices(c) => (
++                c.instrument_id,
++                Some(format!("{symbol}@markPrice@1s")),
++                true,
++            ),
++            C::IndexPrices(c) => (
++                c.instrument_id,
++                Some(format!("{symbol}@markPrice@1s")),
++                true,
++            ),
++            C::FundingRates(c) => (
++                c.instrument_id,
++                Some(format!("{symbol}@markPrice@1s")),
++                true,
++            ),
++            C::Instrument(c) => (c.instrument_id, None, false),
++            C::InstrumentStatus(c) => (c.instrument_id, None, false),
++            _ => anyhow::bail!("unsupported exact membership subscription"),
++        };
++        anyhow::ensure!(target == id, "foreign membership instrument");
++        if let Some(stream) = stream {
++            let pool = if is_public { &mut public } else { &mut market };
++            if !pool.contains(&stream) {
++                pool.push(stream);
++            }
++        }
++    }
++    Ok((market, public))
++}
++
+ #[cfg(test)]
+ mod tests {
+     use rstest::rstest;
+@@ -3334,6 +3992,254 @@ mod tests {
+ 
+     use super::*;
+ 
++    #[tokio::test]
++    async fn typed_membership_prepare_fence_readd_uses_both_native_pools() {
++        use axum::{
++            Router,
++            extract::ws::{Message, WebSocketUpgrade},
++            response::IntoResponse,
++            routing::get,
++        };
++        use nautilus_common::messages::data::SubscribeCommand;
++        use nautilus_core::UUID4;
++        let observed = Arc::new(parking_lot::Mutex::new(Vec::<(String, Vec<String>)>::new()));
++        let records = observed.clone();
++        let fixture: serde_json::Value = serde_json::from_str(include_str!(
++            "../../test_data/futures/http_json/exchange_info_usdm.json"
++        ))
++        .unwrap();
++        let router = Router::new()
++            .route(
++                "/fapi/v1/exchangeInfo",
++                get(move || {
++                    let fixture = fixture.clone();
++                    async move { axum::Json(fixture) }
++                }),
++            )
++            .route(
++                "/ws",
++                get(move |upgrade: WebSocketUpgrade| {
++                    let records = records.clone();
++                    async move {
++                        upgrade
++                            .on_upgrade(move |mut socket| async move {
++                                while let Some(Ok(Message::Text(text))) = socket.recv().await {
++                                    let value: serde_json::Value =
++                                        serde_json::from_str(&text).unwrap();
++                                    let streams = value["params"]
++                                        .as_array()
++                                        .unwrap()
++                                        .iter()
++                                        .map(|v| v.as_str().unwrap().to_string())
++                                        .collect();
++                                    records
++                                        .lock()
++                                        .push((value["method"].as_str().unwrap().into(), streams));
++                                    socket
++                                        .send(Message::Text(
++                                            serde_json::json!({"id": value["id"], "result": null})
++                                                .to_string()
++                                                .into(),
++                                        ))
++                                        .await
++                                        .unwrap();
++                                }
++                            })
++                            .into_response()
++                    }
++                }),
++            );
++        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
++        let address = listener.local_addr().unwrap();
++        let server = tokio::spawn(async move {
++            axum::serve(listener, router).await.unwrap();
++        });
++        let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();
++        nautilus_common::live::runner::set_data_event_sender(tx);
++        let client_id = ClientId::from("BINANCE");
++        let mut client = BinanceFuturesDataClient::new(
++            client_id,
++            BinanceDataClientConfig {
++                base_url_http: Some(format!("http://{address}")),
++                base_url_ws: Some(format!("ws://{address}/ws")),
++                ..Default::default()
++            },
++            BinanceProductType::UsdM,
++        )
++        .unwrap();
++        client.connect().await.unwrap();
++        let id = InstrumentId::from("BTCUSDT-PERP.BINANCE");
++        let commands = || {
++            vec![
++                SubscribeCommand::Quotes(SubscribeQuotes::new(
++                    id,
++                    Some(client_id),
++                    None,
++                    UUID4::new(),
++                    UnixNanos::from(0),
++                    None,
++                    None,
++                )),
++                SubscribeCommand::Trades(SubscribeTrades::new(
++                    id,
++                    Some(client_id),
++                    None,
++                    UUID4::new(),
++                    UnixNanos::from(0),
++                    None,
++                    None,
++                )),
++            ]
++        };
++        let future = client
++            .begin_membership_prepare(DataMembershipPrepare {
++                generation: DataEventGeneration {
++                    instrument_id: id,
++                    membership_epoch: 1,
++                },
++                subscriptions: commands(),
++                deadline: Duration::from_secs(3),
++            })
++            .unwrap();
++        // The client can be queried while its owned task is pending: no RefMut borrow escapes.
++        assert!(client.is_connected());
++        let prepared = future.await.unwrap();
++        assert_eq!(prepared.subscribe_acks.len(), 2);
++        assert_eq!(prepared.instrument.id(), id);
++        let mut altered = prepared.clone();
++        altered.metadata_generation += 1;
++        assert!(
++            client
++                .begin_membership_fence(altered, Duration::from_secs(3))
++                .is_err()
++        );
++        let other_id = InstrumentId::from("XAUUSDT-PERP.BINANCE");
++        let other = client
++            .begin_membership_prepare(DataMembershipPrepare {
++                generation: DataEventGeneration {
++                    instrument_id: other_id,
++                    membership_epoch: 1,
++                },
++                subscriptions: vec![SubscribeCommand::Quotes(SubscribeQuotes::new(
++                    other_id,
++                    Some(client_id),
++                    None,
++                    UUID4::new(),
++                    UnixNanos::from(0),
++                    None,
++                    None,
++                ))],
++                deadline: Duration::from_secs(3),
++            })
++            .unwrap()
++            .await
++            .unwrap();
++        // Add another native stream through the legacy path; fence must cover it too.
++        client
++            .ws_client
++            .subscribe(vec!["btcusdt@kline_1m".into()])
++            .await
++            .unwrap();
++        let fenced = client
++            .begin_membership_fence(prepared.clone(), Duration::from_secs(3))
++            .unwrap()
++            .await
++            .unwrap();
++        assert_eq!(fenced.unsubscribe_acks.len(), 2);
++        assert_eq!(
++            fenced
++                .unsubscribe_acks
++                .iter()
++                .map(|a| a.streams.len())
++                .sum::<usize>(),
++            3
++        );
++        assert!(!fenced.callbacks.is_consumed());
++        assert_eq!(
++            client.ws_public_client.instrument_streams("xauusdt"),
++            vec!["xauusdt@bookTicker"]
++        );
++        assert!(
++            client
++                .data_sender
++                .for_instrument(other_id)
++                .send(DataEvent::Instrument(other.instrument.clone()))
++                .is_ok()
++        );
++        while let Ok(event) = rx.try_recv() {
++            if let DataEvent::CallbackBarrier(barrier) = event {
++                barrier.complete();
++            }
++        }
++        assert!(fenced.callbacks.is_consumed());
++        assert!(
++            client
++                .begin_membership_fence(prepared, Duration::from_secs(3))
++                .is_err()
++        );
++        let readd = client
++            .begin_membership_prepare(DataMembershipPrepare {
++                generation: DataEventGeneration {
++                    instrument_id: id,
++                    membership_epoch: 2,
++                },
++                subscriptions: commands(),
++                deadline: Duration::from_secs(3),
++            })
++            .unwrap()
++            .await
++            .unwrap();
++        assert_eq!(readd.binding.generation.membership_epoch, 2);
++        assert!(readd.subscribe_acks.iter().all(|ack| {
++            ack.request_id
++                > fenced
++                    .unsubscribe_acks
++                    .iter()
++                    .map(|a| a.request_id)
++                    .min()
++                    .unwrap()
++        }));
++        while rx.try_recv().is_ok() {}
++        client.disconnect().await.unwrap();
++        server.abort();
++    }
++
++    #[test]
++    fn membership_plan_rejects_foreign_command_venue() {
++        use nautilus_common::messages::data::SubscribeCommand;
++        use nautilus_core::UUID4;
++        let id = InstrumentId::from("BTCUSDT-PERP.BINANCE");
++        let client = ClientId::from("BINANCE");
++        let command = SubscribeCommand::Quotes(SubscribeQuotes::new(
++            id,
++            Some(client),
++            Some(Venue::from("OTHER")),
++            UUID4::new(),
++            UnixNanos::from(0),
++            None,
++            None,
++        ));
++        assert!(membership_stream_plan(id, client, &[command]).is_err());
++    }
++
++    #[test]
++    fn membership_plan_rejects_foreign_identity_before_side_effects() {
++        use nautilus_common::messages::data::SubscribeCommand;
++        use nautilus_core::UUID4;
++        let id = InstrumentId::from("BTCUSDT-PERP.BINANCE");
++        let client = ClientId::from("BINANCE");
++        let command = SubscribeCommand::Quotes(SubscribeQuotes::new(
++            InstrumentId::from("ETHUSDT-PERP.BINANCE"),
++            Some(client),
++            None,
++            UUID4::new(),
++            UnixNanos::from(0),
++            None,
++            None,
++        ));
++        assert!(membership_stream_plan(id, client, &[command]).is_err());
++    }
++
+     #[rstest]
+     #[case(0, 250)]
+     #[case(1, 500)]
+diff --git a/crates/adapters/binance/src/futures/execution.rs b/crates/adapters/binance/src/futures/execution.rs
+index 26749631df..220cb8fe1a 100644
+--- a/crates/adapters/binance/src/futures/execution.rs
++++ b/crates/adapters/binance/src/futures/execution.rs
+@@ -193,6 +193,16 @@ pub struct BinanceFuturesExecutionClient {
+     pending_tasks: TaskGroup,
+     is_hedge_mode: AtomicBool,
+     shutdown_errors: Vec<String>,
++    metadata_generation: Arc<tokio::sync::Mutex<u64>>,
++}
++
++/// Completion of an execution-owned catalogue refresh and synchronous owner Cache update.
++#[derive(Debug, Clone)]
++pub struct BinanceFuturesExecutionMetadataReceipt {
++    pub generation: u64,
++    pub instruments: Vec<InstrumentId>,
++    pub execution_parser_ready: bool,
++    pub cache_ready: bool,
+ }
+ 
+ impl BinanceFuturesExecutionClient {
+@@ -304,7 +314,90 @@ impl BinanceFuturesExecutionClient {
+             pending_tasks,
+             is_hedge_mode: AtomicBool::new(false),
+             shutdown_errors: Vec::new(),
++            metadata_generation: Arc::new(tokio::sync::Mutex::new(0)),
++        })
++    }
++
++    /// Refreshes the execution provider and applies metadata through the synchronous Cache owner.
++    ///
++    /// The callback must update the canonical Cache before returning. Queue submission alone does
++    /// not complete an update. Readback compares the full parsed instruments; this receipt does not
++    /// certify durable database persistence. The deadline bounds async waiting, while the owner
++    /// callback must itself remain bounded because synchronous work cannot be preempted.
++    ///
++    /// # Errors
++    ///
++    /// Returns an error on timeout, provider failure, owner update failure, or readiness mismatch.
++    pub async fn refresh_metadata<F>(
++        &mut self,
++        deadline: Duration,
++        update_cache: F,
++    ) -> anyhow::Result<BinanceFuturesExecutionMetadataReceipt>
++    where
++        F: FnOnce(&[InstrumentAny]) -> anyhow::Result<()>,
++    {
++        tokio::time::timeout(deadline, async {
++            let mut generation = self.metadata_generation.lock().await;
++            let instruments = self
++                .http_client
++                .request_instruments_with_config(&self.config.instrument_provider)
++                .await
++                .context("failed to refresh Binance Futures execution metadata")?;
++            anyhow::ensure!(
++                !instruments.is_empty(),
++                "empty Binance Futures execution catalogue"
++            );
++            update_cache(&instruments)
++                .context("failed to synchronously update Binance Futures execution Cache")?;
++            let execution_parser_ready = instruments.iter().all(|instrument| {
++                self.http_client
++                    .instrument_reconciliation(&instrument.id())
++                    .is_some_and(|cached| {
++                        match (
++                            serde_json::to_value(&cached),
++                            serde_json::to_value(instrument),
++                        ) {
++                            (Ok(cached), Ok(expected)) => cached == expected,
++                            _ => false,
++                        }
++                    })
++                    && self
++                        .http_client
++                        .instruments_cache()
++                        .contains_key(&instrument.raw_symbol().inner())
++            });
++            let cache_ready = {
++                let cache = self.core.cache();
++                instruments.iter().all(|instrument| {
++                    cache.instrument(&instrument.id()).is_some_and(|cached| {
++                        match (
++                            serde_json::to_value(&cached),
++                            serde_json::to_value(instrument),
++                        ) {
++                            (Ok(cached), Ok(expected)) => cached == expected,
++                            _ => false,
++                        }
++                    })
++                })
++            };
++            let generation = super::metadata::complete_metadata_refresh(
++                &mut generation,
++                execution_parser_ready,
++                cache_ready,
++            )
++            .map_err(anyhow::Error::msg)?;
++            Ok(BinanceFuturesExecutionMetadataReceipt {
++                generation,
++                instruments: instruments
++                    .iter()
++                    .map(|instrument| instrument.id())
++                    .collect(),
++                execution_parser_ready,
++                cache_ready,
++            })
+         })
++        .await
++        .context("Binance Futures execution metadata refresh timed out")?
+     }
+ 
+     /// Returns whether the account is in hedge mode (dual side position).
+@@ -1984,6 +2077,7 @@ impl ExecutionClient for BinanceFuturesExecutionClient {
+         if refresh_secs > 0 {
+             let http_client = self.http_client.clone();
+             let provider = self.config.instrument_provider.clone();
++            let metadata_generation = self.metadata_generation.clone();
+ 
+             self.session_tasks.spawn(async move {
+                 let mut interval = tokio::time::interval(Duration::from_secs(refresh_secs));
+@@ -1992,6 +2086,7 @@ impl ExecutionClient for BinanceFuturesExecutionClient {
+                 loop {
+                     interval.tick().await;
+ 
++                    let _generation = metadata_generation.lock().await;
+                     match http_client.request_instruments_with_config(&provider).await {
+                         Ok(instruments) => log::debug!(
+                             "Refreshed Binance Futures execution instruments: count={}",
+diff --git a/crates/adapters/binance/src/futures/metadata.rs b/crates/adapters/binance/src/futures/metadata.rs
+new file mode 100644
+index 0000000000..c188c9623a
+--- /dev/null
++++ b/crates/adapters/binance/src/futures/metadata.rs
+@@ -0,0 +1,66 @@
++// -------------------------------------------------------------------------------------------------
++//  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
++//  https://nautechsystems.io
++//
++//  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
++//  You may not use this file except in compliance with the License.
++//  You may obtain a copy of the License at https://www.gnu.org/licenses/lgpl-3.0.en.html
++//
++//  Unless required by applicable law or agreed to in writing, software
++//  distributed under the License is distributed on an "AS IS" BASIS,
++//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++//  See the License for the specific language governing permissions and
++//  limitations under the License.
++// -------------------------------------------------------------------------------------------------
++
++/// Advances a completion generation only after both native and owner Cache readback succeed.
++pub(crate) fn complete_metadata_refresh(
++    generation: &mut u64,
++    execution_parser_ready: bool,
++    cache_ready: bool,
++) -> Result<u64, &'static str> {
++    if !execution_parser_ready {
++        return Err("Binance Futures execution parser readback failed");
++    }
++    if !cache_ready {
++        return Err("Binance Futures execution Cache readback failed");
++    }
++    *generation = generation
++        .checked_add(1)
++        .ok_or("metadata generation exhausted")?;
++    Ok(*generation)
++}
++
++#[cfg(test)]
++mod tests {
++    #[rstest::rstest]
++    fn parser_failure_does_not_advance_completion_generation() {
++        let mut generation = 4;
++        assert!(super::complete_metadata_refresh(&mut generation, false, true).is_err());
++        assert_eq!(generation, 4);
++    }
++
++    #[rstest::rstest]
++    fn successful_readbacks_advance_completion_generation_once() {
++        let mut generation = 4;
++        assert_eq!(
++            super::complete_metadata_refresh(&mut generation, true, true),
++            Ok(5)
++        );
++        assert_eq!(generation, 5);
++    }
++
++    #[rstest::rstest]
++    fn exhausted_generation_is_rejected_without_wrapping() {
++        let mut generation = u64::MAX;
++        assert!(super::complete_metadata_refresh(&mut generation, true, true).is_err());
++        assert_eq!(generation, u64::MAX);
++    }
++
++    #[rstest::rstest]
++    fn failed_cache_readiness_does_not_advance_completion_generation() {
++        let mut generation = 4;
++        assert!(super::complete_metadata_refresh(&mut generation, true, false).is_err());
++        assert_eq!(generation, 4);
++    }
++}
+diff --git a/crates/adapters/binance/src/futures/mod.rs b/crates/adapters/binance/src/futures/mod.rs
+index a923473a17..5c6e435dd9 100644
+--- a/crates/adapters/binance/src/futures/mod.rs
++++ b/crates/adapters/binance/src/futures/mod.rs
+@@ -39,6 +39,8 @@ pub mod conversions;
+ pub mod data;
+ pub mod execution;
+ pub mod http;
++mod metadata;
++mod producer;
+ pub mod websocket;
+ 
+ pub use data::BinanceFuturesDataClient;
+diff --git a/crates/adapters/binance/src/futures/producer.rs b/crates/adapters/binance/src/futures/producer.rs
+new file mode 100644
+index 0000000000..f01368ceee
+--- /dev/null
++++ b/crates/adapters/binance/src/futures/producer.rs
+@@ -0,0 +1,385 @@
++// -------------------------------------------------------------------------------------------------
++//  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
++//  https://nautechsystems.io
++//
++//  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
++//  You may not use this file except in compliance with the License.
++//  You may obtain a copy of the License at https://www.gnu.org/licenses/lgpl-3.0.en.html
++//
++//  Unless required by applicable law or agreed to in writing, software
++//  distributed under the License is distributed on an "AS IS" BASIS,
++//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++//  See the License for the specific language governing permissions and
++//  limitations under the License.
++// -------------------------------------------------------------------------------------------------
++
++//! Per-instrument market data producer generations.
++
++use nautilus_common::{
++    live::runner::{DataEventProducer, DataEventProducerError},
++    messages::{DataCallbackReceipt, DataEvent, DataEventGeneration, data::DataResponse},
++};
++use nautilus_model::{identifiers::InstrumentId, instruments::Instrument};
++use parking_lot::Mutex;
++use std::{collections::HashMap, sync::Arc};
++
++#[derive(Debug, Clone)]
++pub(crate) struct ProducerRegistry {
++    sender: tokio::sync::mpsc::UnboundedSender<DataEvent>,
++    state: Arc<Mutex<HashMap<InstrumentId, (u64, DataEventProducer, bool)>>>,
++    bindings: Option<Arc<HashMap<InstrumentId, u64>>>,
++    instrument: Option<InstrumentId>,
++}
++impl ProducerRegistry {
++    pub(super) fn new(sender: tokio::sync::mpsc::UnboundedSender<DataEvent>) -> Self {
++        Self {
++            sender,
++            state: Arc::default(),
++            bindings: None,
++            instrument: None,
++        }
++    }
++    pub(super) fn start(
++        &self,
++        generation: DataEventGeneration,
++    ) -> Result<(), DataEventProducerError> {
++        let mut state = self.state.lock();
++        if state
++            .get(&generation.instrument_id)
++            .is_some_and(|(epoch, _, retired)| {
++                (*epoch != 0 && !*retired) || generation.membership_epoch <= *epoch
++            })
++        {
++            return Err(DataEventProducerError::Fenced);
++        }
++        state.insert(
++            generation.instrument_id,
++            (
++                generation.membership_epoch,
++                DataEventProducer::new(self.sender.clone(), generation),
++                false,
++            ),
++        );
++        Ok(())
++    }
++    pub(super) fn snapshot(&self) -> Self {
++        let bindings = self.bindings.clone().unwrap_or_else(|| {
++            Arc::new(
++                self.state
++                    .lock()
++                    .iter()
++                    .map(|(id, (epoch, _, _))| (*id, *epoch))
++                    .collect(),
++            )
++        });
++        Self {
++            bindings: Some(bindings),
++            ..self.clone()
++        }
++    }
++    pub(super) fn for_instrument(&self, instrument_id: InstrumentId) -> Self {
++        Self {
++            instrument: Some(instrument_id),
++            ..self.snapshot()
++        }
++    }
++    pub(super) fn send(&self, mut event: DataEvent) -> Result<(), DataEventProducerError> {
++        let mut state = self.state.lock();
++        let expected = |id: InstrumentId| {
++            self.bindings.as_ref().map_or_else(
++                || state.get(&id).map_or(0, |v| v.0),
++                |bindings| bindings.get(&id).copied().unwrap_or(0),
++            )
++        };
++        if let DataEvent::Response(DataResponse::Instruments(response)) = &mut event {
++            response.data.retain(|instrument| {
++                let id = instrument.id();
++                state
++                    .get(&id)
++                    .is_none_or(|(epoch, _, retired)| !*retired && *epoch == expected(id))
++            });
++            // Batch delivery and all instrument fences share this lock
++            return self
++                .sender
++                .send(event)
++                .map_err(|_| DataEventProducerError::OwnerUnavailable);
++        }
++        let id = self
++            .instrument
++            .or_else(|| match &event {
++                DataEvent::Data(data) => Some(data.instrument_id()),
++                DataEvent::Instrument(instrument) => Some(instrument.id()),
++                DataEvent::InstrumentStatus(status) => Some(status.instrument_id),
++                DataEvent::FundingRate(rate) => Some(rate.instrument_id),
++                DataEvent::Response(response) => match response {
++                    DataResponse::Instrument(r) => Some(r.instrument_id),
++                    DataResponse::Trades(r) => Some(r.instrument_id),
++                    DataResponse::Bars(r) => Some(r.bar_type.instrument_id()),
++                    DataResponse::Book(r) => Some(r.instrument_id),
++                    DataResponse::FundingRates(r) => Some(r.instrument_id),
++                    _ => None,
++                },
++                _ => None,
++            })
++            .ok_or(DataEventProducerError::Fenced)?;
++        let epoch = expected(id);
++        let entry = state.entry(id).or_insert_with(|| {
++            (
++                0,
++                DataEventProducer::new(
++                    self.sender.clone(),
++                    DataEventGeneration {
++                        instrument_id: id,
++                        membership_epoch: 0,
++                    },
++                ),
++                false,
++            )
++        });
++        if entry.2 || entry.0 != epoch {
++            return Err(DataEventProducerError::Fenced);
++        }
++        entry.1.send(event)
++    }
++    pub(super) fn fence_after_unsubscribe(
++        &self,
++        generation: DataEventGeneration,
++        receipt: Option<&super::websocket::streams::outcome::SubscriptionReceipt>,
++        symbol: &str,
++    ) -> Result<DataCallbackReceipt, DataEventProducerError> {
++        use super::websocket::streams::outcome::SubscriptionOutcome;
++        let receipt = receipt.ok_or(DataEventProducerError::Fenced)?;
++        if receipt.subscribe
++            || receipt.status != SubscriptionOutcome::Acknowledged
++            || receipt.ack_sequence.is_none()
++            || receipt.streams.is_empty()
++            || receipt.streams.iter().any(|stream| {
++                stream
++                    .split_once('@')
++                    .is_none_or(|(name, _)| name != symbol)
++            })
++        {
++            return Err(DataEventProducerError::Fenced);
++        }
++        self.fence(generation)
++    }
++    pub(super) fn fence(
++        &self,
++        generation: DataEventGeneration,
++    ) -> Result<DataCallbackReceipt, DataEventProducerError> {
++        let mut state = self.state.lock();
++        let entry = state
++            .get_mut(&generation.instrument_id)
++            .ok_or(DataEventProducerError::Fenced)?;
++        if entry.0 != generation.membership_epoch || entry.2 {
++            return Err(DataEventProducerError::Fenced);
++        }
++        entry.2 = true;
++        entry.1.fence()
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use nautilus_model::{data::OrderBookDelta, identifiers::InstrumentId};
++
++    fn event(id: InstrumentId) -> DataEvent {
++        DataEvent::Data(nautilus_model::data::Data::Delta(OrderBookDelta::clear(
++            id,
++            1,
++            0.into(),
++            0.into(),
++        )))
++    }
++
++    #[rstest::rstest]
++    fn fencing_one_instrument_preserves_other_producers() {
++        let (sender, mut receiver) = tokio::sync::mpsc::unbounded_channel();
++        let registry = ProducerRegistry::new(sender);
++        let btc = InstrumentId::from("BTCUSDT-PERP.BINANCE");
++        let eth = InstrumentId::from("ETHUSDT-PERP.BINANCE");
++        registry
++            .start(DataEventGeneration {
++                instrument_id: btc,
++                membership_epoch: 1,
++            })
++            .unwrap();
++        registry
++            .start(DataEventGeneration {
++                instrument_id: eth,
++                membership_epoch: 1,
++            })
++            .unwrap();
++        let pending = registry.snapshot();
++        pending.send(event(btc)).unwrap();
++        let receipt = registry
++            .fence(DataEventGeneration {
++                instrument_id: btc,
++                membership_epoch: 1,
++            })
++            .unwrap();
++        assert!(!receipt.is_consumed());
++        assert!(pending.send(event(btc)).is_err());
++        pending.send(event(eth)).unwrap();
++        assert!(matches!(receiver.try_recv().unwrap(), DataEvent::Data(_)));
++        assert!(matches!(
++            receiver.try_recv().unwrap(),
++            DataEvent::CallbackBarrier(_)
++        ));
++        assert!(matches!(receiver.try_recv().unwrap(), DataEvent::Data(_)));
++        assert!(receiver.try_recv().is_err());
++    }
++    #[rstest::rstest]
++    fn readd_rejects_late_work_and_reused_epochs() {
++        let (sender, _receiver) = tokio::sync::mpsc::unbounded_channel();
++        let registry = ProducerRegistry::new(sender);
++        let id = InstrumentId::from("BTCUSDT-PERP.BINANCE");
++        let first = DataEventGeneration {
++            instrument_id: id,
++            membership_epoch: 1,
++        };
++        registry.start(first).unwrap();
++        let pending = registry.for_instrument(id);
++        registry.fence(first).unwrap();
++        assert!(registry.start(first).is_err());
++        registry
++            .start(DataEventGeneration {
++                membership_epoch: 2,
++                ..first
++            })
++            .unwrap();
++        assert!(pending.send(event(id)).is_err());
++        registry.for_instrument(id).send(event(id)).unwrap();
++        assert!(registry.fence(first).is_err());
++    }
++
++    #[rstest::rstest]
++    fn missing_unsubscribe_receipt_cannot_fence() {
++        let (sender, _receiver) = tokio::sync::mpsc::unbounded_channel();
++        let registry = ProducerRegistry::new(sender);
++        let id = InstrumentId::from("BTCUSDT-PERP.BINANCE");
++        let generation = DataEventGeneration {
++            instrument_id: id,
++            membership_epoch: 1,
++        };
++        registry.start(generation).unwrap();
++        assert!(
++            registry
++                .fence_after_unsubscribe(generation, None, "btcusdt")
++                .is_err()
++        );
++        registry.for_instrument(id).send(event(id)).unwrap();
++    }
++    #[rstest::rstest]
++    fn acknowledged_unsubscribe_fences_only_its_instrument() {
++        use super::super::websocket::streams::outcome::SubscriptionReceipts;
++        let (sender, _receiver) = tokio::sync::mpsc::unbounded_channel();
++        let registry = ProducerRegistry::new(sender);
++        let id = InstrumentId::from("BTCUSDT-PERP.BINANCE");
++        let generation = DataEventGeneration {
++            instrument_id: id,
++            membership_epoch: 1,
++        };
++        registry.start(generation).unwrap();
++        let mut receipts = SubscriptionReceipts::default();
++        receipts.begin(1, 1, false, vec!["ethusdt@trade".into()]);
++        receipts.resolve(1, 1, Ok(()), 2);
++        let wrong = receipts
++            .snapshot(std::time::Duration::from_secs(1))
++            .remove(0);
++        assert!(
++            registry
++                .fence_after_unsubscribe(generation, Some(&wrong), "btcusdt")
++                .is_err()
++        );
++        receipts.begin(2, 1, false, vec!["btcusdt@trade".into()]);
++        let pending = receipts
++            .snapshot(std::time::Duration::from_secs(1))
++            .remove(1);
++        assert!(
++            registry
++                .fence_after_unsubscribe(generation, Some(&pending), "btcusdt")
++                .is_err()
++        );
++        receipts.resolve(2, 1, Ok(()), 3);
++        let valid = receipts
++            .snapshot(std::time::Duration::from_secs(1))
++            .remove(1);
++        let receipt = registry
++            .fence_after_unsubscribe(generation, Some(&valid), "btcusdt")
++            .unwrap();
++        assert_eq!(receipt.generation(), generation);
++        assert!(!receipt.is_consumed());
++        assert!(registry.for_instrument(id).send(event(id)).is_err());
++    }
++
++    #[rstest::rstest]
++    fn explicit_membership_replaces_catalogue_epoch_zero() {
++        let (sender, _receiver) = tokio::sync::mpsc::unbounded_channel();
++        let registry = ProducerRegistry::new(sender);
++        let id = InstrumentId::from("BTCUSDT-PERP.BINANCE");
++        let catalogue = registry.snapshot();
++        catalogue.send(event(id)).unwrap();
++        registry
++            .start(DataEventGeneration {
++                instrument_id: id,
++                membership_epoch: 1,
++            })
++            .unwrap();
++        assert!(catalogue.send(event(id)).is_err());
++        registry.for_instrument(id).send(event(id)).unwrap();
++    }
++
++    #[rstest::rstest]
++    fn batch_catalogue_excludes_retired_instruments() {
++        use nautilus_common::messages::data::{DataResponse, InstrumentsResponse};
++        use nautilus_model::{
++            identifiers::{ClientId, Venue},
++            instruments::{CurrencyPair, InstrumentAny},
++        };
++        let (sender, mut receiver) = tokio::sync::mpsc::unbounded_channel();
++        let registry = ProducerRegistry::new(sender);
++        let btc = InstrumentAny::CurrencyPair(
++            CurrencyPair::builder()
++                .instrument_id(InstrumentId::from("BTCUSDT.BINANCE"))
++                .raw_symbol(nautilus_model::identifiers::Symbol::from("BTCUSDT"))
++                .base_currency(nautilus_model::types::Currency::BTC())
++                .quote_currency(nautilus_model::types::Currency::USDT())
++                .price_precision(2)
++                .size_precision(3)
++                .price_increment(nautilus_model::types::Price::from("0.01"))
++                .size_increment(nautilus_model::types::Quantity::from("0.001"))
++                .ts_event(0.into())
++                .ts_init(0.into())
++                .build()
++                .unwrap(),
++        );
++        let generation = DataEventGeneration {
++            instrument_id: btc.id(),
++            membership_epoch: 1,
++        };
++        registry.start(generation).unwrap();
++        let pending = registry.snapshot();
++        registry.fence(generation).unwrap();
++        receiver.try_recv().unwrap();
++        let response = InstrumentsResponse::new(
++            Default::default(),
++            ClientId::from("BINANCE"),
++            Venue::from("BINANCE"),
++            vec![btc],
++            None,
++            None,
++            0.into(),
++            None,
++        );
++        pending
++            .send(DataEvent::Response(DataResponse::Instruments(response)))
++            .unwrap();
++        let DataEvent::Response(DataResponse::Instruments(response)) = receiver.try_recv().unwrap()
++        else {
++            panic!("expected catalogue response")
++        };
++        assert!(response.data.is_empty());
++    }
++}
+diff --git a/crates/adapters/binance/src/futures/websocket/streams/client.rs b/crates/adapters/binance/src/futures/websocket/streams/client.rs
+index 1253d931cd..318d4df55a 100644
+--- a/crates/adapters/binance/src/futures/websocket/streams/client.rs
++++ b/crates/adapters/binance/src/futures/websocket/streams/client.rs
+@@ -42,20 +42,22 @@ use nautilus_model::instruments::{Instrument, InstrumentAny};
+ use nautilus_network::{
+     mode::ConnectionMode,
+     websocket::{
+-        PingHandler, SubscriptionState, TransportBackend, WebSocketClient, WebSocketConfig,
+-        channel_message_handler,
++        EpochMessageHandler, PingHandler, SubscriptionState, TransportBackend, WebSocketClient,
++        WebSocketConfig,
+     },
+ };
+ use parking_lot::Mutex;
+-use tokio_tungstenite::tungstenite::Message;
+ use tokio_util::sync::CancellationToken;
+ use ustr::Ustr;
+ 
+ use super::{
+     error::{BinanceWsError, BinanceWsResult},
+-    handler::BinanceFuturesDataWsFeedHandler,
++    handler::{BinanceFuturesDataWsFeedHandler, OwnedWsMessage},
+     messages::{BinanceFuturesWsStreamsCommand, BinanceFuturesWsStreamsMessage},
++    outcome::{IngressBinding, SubscriptionReceipt, SubscriptionReceipts},
+ };
++use crate::futures::producer::ProducerRegistry;
++
+ use crate::common::{
+     consts::{
+         BINANCE_API_KEY_HEADER, BINANCE_RATE_LIMIT_KEY_SUBSCRIPTION, BINANCE_WS_CONNECTION_QUOTA,
+@@ -72,10 +74,11 @@ pub const MAX_STREAMS_PER_CONNECTION: usize = 200;
+ /// Maximum connections per pool.
+ const MAX_CONNECTIONS: usize = 20;
+ 
+-// State for a single WebSocket connection within the pool
+ struct ConnectionSlot {
+     cmd_tx: tokio::sync::mpsc::UnboundedSender<BinanceFuturesWsStreamsCommand>,
+     streams: Vec<String>,
++    membership_tx: tokio::sync::mpsc::UnboundedSender<super::outcome::MembershipCommand>,
++    transport_epoch: Arc<AtomicU64>,
+     subscriptions_state: SubscriptionState,
+     handler_task: TaskSlot<()>,
+     bytes_task: TaskSlot<()>,
+@@ -100,10 +103,12 @@ pub struct BinanceFuturesWebSocketClient {
+     signal: Arc<AtomicBool>,
+     slots: Arc<ConnectionSlots>,
+     connect_lock: Arc<tokio::sync::Mutex<()>>,
+-    out_tx: Arc<Mutex<Option<tokio::sync::mpsc::UnboundedSender<BinanceFuturesWsStreamsMessage>>>>,
+-    out_rx:
+-        Arc<Mutex<Option<tokio::sync::mpsc::UnboundedReceiver<BinanceFuturesWsStreamsMessage>>>>,
++    out_tx: Arc<Mutex<Option<tokio::sync::mpsc::UnboundedSender<OwnedWsMessage>>>>,
++    out_rx: Arc<Mutex<Option<tokio::sync::mpsc::UnboundedReceiver<OwnedWsMessage>>>>,
+     request_id_counter: Arc<AtomicU64>,
++    subscription_receipts: Arc<Mutex<SubscriptionReceipts>>,
++    ingress_owner: Arc<Mutex<Option<ProducerRegistry>>>,
++    memberships: Arc<Mutex<Vec<(String, u64)>>>,
+     instruments_cache: Arc<AtomicMap<Ustr, InstrumentAny>>,
+     transport_backend: TransportBackend,
+     proxy_url: Option<String>,
+@@ -167,6 +172,9 @@ impl BinanceFuturesWebSocketClient {
+             out_tx: Arc::new(Mutex::new(None)),
+             out_rx: Arc::new(Mutex::new(None)),
+             request_id_counter: Arc::new(AtomicU64::new(1)),
++            subscription_receipts: Arc::new(Mutex::new(SubscriptionReceipts::default())),
++            ingress_owner: Arc::new(Mutex::new(None)),
++            memberships: Arc::new(Mutex::new(Vec::new())),
+             instruments_cache: Arc::new(AtomicMap::new()),
+             transport_backend,
+             proxy_url: None,
+@@ -285,7 +293,20 @@ impl BinanceFuturesWebSocketClient {
+         self.close_connections().await
+     }
+ 
++    pub(crate) fn bind_callback_owner(&self, owner: ProducerRegistry, symbol: String, epoch: u64) {
++        *self.ingress_owner.lock() = Some(owner.snapshot());
++        let mut memberships = self.memberships.lock();
++        memberships.retain(|(name, _)| *name != symbol);
++        memberships.push((symbol, epoch));
++    }
++
++    /// Returns bounded transport outcomes; ACK sequence does not prove callback quiescence.
++    pub fn subscription_receipts(&self, deadline: std::time::Duration) -> Vec<SubscriptionReceipt> {
++        self.subscription_receipts.lock().snapshot(deadline)
++    }
++
+     pub(crate) fn begin_shutdown(&self) {
++        self.subscription_receipts.lock().invalidate();
+         let slots = self.slots.lock();
+         self.signal.store(true, Ordering::Release);
+ 
+@@ -476,6 +497,153 @@ impl BinanceFuturesWebSocketClient {
+         Ok(())
+     }
+ 
++    /// All streams currently assigned to this exact instrument, including legacy streams.
++    pub(crate) fn instrument_streams(&self, symbol: &str) -> Vec<String> {
++        self.slots
++            .lock()
++            .iter()
++            .flat_map(|slot| slot.streams.iter())
++            .filter(|s| s.split_once('@').is_some_and(|(name, _)| name == symbol))
++            .cloned()
++            .collect()
++    }
++
++    /// Captures command generation, native request identity and connection before queue admission.
++    pub(crate) async fn membership_command(
++        &self,
++        streams: Vec<String>,
++        symbol: String,
++        epoch: u64,
++        subscribe: bool,
++    ) -> BinanceWsResult<Vec<SubscriptionReceipt>> {
++        use super::outcome::MembershipCommand;
++        let _guard = self.connect_lock.lock().await;
++        if self.signal.load(Ordering::Acquire) {
++            return Err(BinanceWsError::ClientError(
++                "stream pool shutting down".into(),
++            ));
++        }
++        if subscribe {
++            loop {
++                let (capacity, count) = {
++                    let slots = self.slots.lock();
++                    (
++                        slots
++                            .iter()
++                            .map(|s| MAX_STREAMS_PER_CONNECTION - s.streams.len())
++                            .sum::<usize>(),
++                        slots.len(),
++                    )
++                };
++                if capacity >= streams.len() {
++                    break;
++                }
++                if count == MAX_CONNECTIONS {
++                    return Err(BinanceWsError::ClientError("stream pool exhausted".into()));
++                }
++                let slot = self.create_connection(count).await?;
++                self.slots.lock().push(slot);
++            }
++        }
++        let mut slots = self.slots.lock();
++        let mut batches: Vec<(usize, Vec<String>)> = Vec::new();
++        for stream in streams {
++            let assigned = slots.iter().position(|slot| slot.streams.contains(&stream));
++            let index = assigned
++                .or_else(|| {
++                    subscribe
++                        .then(|| {
++                            slots
++                                .iter()
++                                .position(|slot| slot.streams.len() < MAX_STREAMS_PER_CONNECTION)
++                        })
++                        .flatten()
++                })
++                .ok_or_else(|| {
++                    BinanceWsError::ClientError(format!("stream not assigned: {stream}"))
++                })?;
++            if subscribe && assigned.is_none() {
++                slots[index].streams.push(stream.clone());
++            }
++            if let Some((_, batch)) = batches.iter_mut().find(|(i, _)| *i == index) {
++                batch.push(stream);
++            } else {
++                batches.push((index, vec![stream]));
++            }
++        }
++        let mut admitted = Vec::new();
++        for (index, batch) in batches {
++            let connection_epoch = slots[index].transport_epoch.load(Ordering::Acquire);
++            let request_id = self.request_id_counter.fetch_add(1, Ordering::Relaxed);
++            {
++                let mut receipts = self.subscription_receipts.lock();
++                receipts.begin(request_id, connection_epoch, subscribe, batch.clone());
++                receipts.bind_memberships(
++                    request_id,
++                    connection_epoch,
++                    vec![(symbol.clone(), epoch)],
++                );
++                admitted.push(receipts.snapshot(std::time::Duration::MAX).pop().unwrap());
++            }
++            slots[index]
++                .membership_tx
++                .send(MembershipCommand {
++                    request_id,
++                    connection_epoch,
++                    subscribe,
++                    streams: batch.clone(),
++                })
++                .map_err(|e| BinanceWsError::ClientError(e.to_string()))?;
++            // Keep unsubscribe assignments until their ACK is observed. Reconnect can replay them
++            // while pending; the typed operation then fails closed on the old connection receipt.
++        }
++        Ok(admitted)
++    }
++
++    pub(crate) fn forget_streams(&self, streams: &[String]) {
++        for slot in self.slots.lock().iter_mut() {
++            slot.streams.retain(|s| !streams.contains(s));
++        }
++    }
++
++    pub(crate) async fn wait_membership(
++        &self,
++        admitted: &[SubscriptionReceipt],
++        symbol: &str,
++        epoch: u64,
++        subscribe: bool,
++    ) -> BinanceWsResult<Vec<SubscriptionReceipt>> {
++        use super::outcome::{SubscriptionOutcome, verified_coverage};
++        loop {
++            let snapshot = self.subscription_receipts(std::time::Duration::MAX);
++            let native = admitted
++                .iter()
++                .map(|a| snapshot.iter().find(|n| n.same_request(a)).cloned())
++                .collect::<Option<Vec<_>>>()
++                .ok_or_else(|| BinanceWsError::ClientError("native receipt evicted".into()))?;
++            if native.iter().any(|n| {
++                matches!(
++                    n.status,
++                    SubscriptionOutcome::Failed(_)
++                        | SubscriptionOutcome::Invalidated
++                        | SubscriptionOutcome::TimedOut
++                )
++            }) {
++                return Err(BinanceWsError::ClientError(format!(
++                    "membership request failed: {native:?}"
++                )));
++            }
++            let streams = admitted
++                .iter()
++                .flat_map(|r| r.streams.iter().cloned())
++                .collect::<Vec<_>>();
++            if verified_coverage(&native, &streams, symbol, epoch, subscribe) {
++                return Ok(native);
++            }
++            tokio::time::sleep(std::time::Duration::from_millis(1)).await;
++        }
++    }
++
+     /// Unsubscribes from the specified streams.
+     ///
+     /// # Errors
+@@ -529,10 +697,36 @@ impl BinanceFuturesWebSocketClient {
+     /// return an empty stream.
+     pub fn stream(&self) -> impl Stream<Item = BinanceFuturesWsStreamsMessage> + 'static {
+         let out_rx = self.out_rx.lock().take();
++        let self_receipts = self.subscription_receipts.clone();
+         async_stream::stream! {
+             if let Some(mut rx) = out_rx {
+                 while let Some(msg) = rx.recv().await {
+-                    yield msg;
++                    match msg {
++                        OwnedWsMessage::Data(msg, _) => yield msg,
++                        OwnedWsMessage::Ack { request_id, connection_epoch, sequence } => {
++                            self_receipts.lock().consume_ack(request_id, connection_epoch, sequence);
++                        }
++                    }
++                }
++            }
++        }
++    }
++
++    pub(crate) fn owned_stream(
++        &self,
++    ) -> impl Stream<Item = (BinanceFuturesWsStreamsMessage, Option<ProducerRegistry>)> + 'static
++    {
++        let out_rx = self.out_rx.lock().take();
++        let receipts = self.subscription_receipts.clone();
++        async_stream::stream! {
++            if let Some(mut rx) = out_rx {
++                while let Some(msg) = rx.recv().await {
++                    match msg {
++                        OwnedWsMessage::Data(msg, owner) => yield (msg, owner),
++                        OwnedWsMessage::Ack { request_id, connection_epoch, sequence } => {
++                            receipts.lock().consume_ack(request_id, connection_epoch, sequence);
++                        }
++                    }
+                 }
+             }
+         }
+@@ -579,7 +773,32 @@ impl BinanceFuturesWebSocketClient {
+             BinanceWsError::ClientError("Output channel not initialized".to_string())
+         })?;
+ 
+-        let (raw_handler, raw_rx) = channel_message_handler();
++        let (ingress_tx, ingress_rx) = tokio::sync::mpsc::unbounded_channel();
++        let owner = self.ingress_owner.clone();
++        let receipts = self.subscription_receipts.clone();
++        let counter = self.request_id_counter.clone();
++        let binding = IngressBinding::new(counter.fetch_add(1, Ordering::Relaxed), None);
++        let initial_epoch = binding.connection_epoch;
++        let binding = Arc::new(Mutex::new(binding));
++        let transport_epoch = Arc::new(AtomicU64::new(initial_epoch));
++        let callback_epoch = transport_epoch.clone();
++        let raw_handler: EpochMessageHandler = Arc::new(move |reader_epoch, msg| {
++            let data = match msg {
++                nautilus_network::transport::Message::Binary(data)
++                | nautilus_network::transport::Message::Text(data) => data.to_vec(),
++                _ => return,
++            };
++            let mut binding = binding.lock();
++            if reader_epoch > binding.reader_epoch {
++                receipts.lock().invalidate_epoch(binding.connection_epoch);
++                binding.connection_epoch = counter.fetch_add(1, Ordering::Relaxed);
++                callback_epoch.store(binding.connection_epoch, Ordering::Release);
++            }
++            binding.owner = owner.lock().clone();
++            if let Some(frame) = binding.capture(reader_epoch, data) {
++                let _ = ingress_tx.send(frame);
++            }
++        });
+         let ping_handler: PingHandler = Arc::new(move |_| {});
+ 
+         let headers = if let Some(ref cred) = self.credential {
+@@ -625,9 +844,9 @@ impl BinanceFuturesWebSocketClient {
+                 };
+                 factory.control(endpoint)
+             });
+-        let client = WebSocketClient::builder()
++        let client = WebSocketClient::epoch_builder()
+             .config(config)
+-            .message_handler(raw_handler)
++            .epoch_handler(raw_handler)
+             .ping_handler(ping_handler)
+             .keyed_quotas(keyed_quotas)
+             .default_quota(*BINANCE_WS_CONNECTION_QUOTA)
+@@ -642,46 +861,26 @@ impl BinanceFuturesWebSocketClient {
+         let cancellation_token = CancellationToken::new();
+ 
+         let (cmd_tx, cmd_rx) = tokio::sync::mpsc::unbounded_channel();
++        let (membership_tx, membership_rx) = tokio::sync::mpsc::unbounded_channel();
+ 
+-        // Convert raw Message frames to Vec<u8> for the JSON handler
+-        let (bytes_tx, bytes_rx) = tokio::sync::mpsc::unbounded_channel::<Vec<u8>>();
+-
++        let (_bytes_tx, bytes_rx) = tokio::sync::mpsc::unbounded_channel();
++        let (legacy_out_tx, _legacy_out_rx) = tokio::sync::mpsc::unbounded_channel();
+         let mut bytes_task = TaskSlot::new();
+-        if let Err(e) = bytes_task.spawn(async move {
+-            let mut raw_rx = raw_rx;
+-            while let Some(msg) = raw_rx.recv().await {
+-                let data = match msg {
+-                    Message::Binary(data) => data.to_vec(),
+-                    Message::Text(text) => text.as_bytes().to_vec(),
+-                    Message::Close(_) => break,
+-                    Message::Ping(_) | Message::Pong(_) | Message::Frame(_) => continue,
+-                };
+-
+-                if bytes_tx.send(data).is_err() {
+-                    break;
+-                }
+-            }
+-        }) {
+-            let shutdown_error =
+-                finish_slot_task(&mut bytes_task, "Binance futures WS bytes").await;
+-            return Err(BinanceWsError::ClientError(match shutdown_error {
+-                Some(shutdown_error) => format!(
+-                    "Failed to start futures WS bytes task: {e}; startup rollback failed: \
+-                     {shutdown_error}"
+-                ),
+-                None => format!("Failed to start futures WS bytes task: {e}"),
+-            }));
+-        }
+ 
+         let mut handler = BinanceFuturesDataWsFeedHandler::new(
+             self.signal.clone(),
+             cmd_rx,
+             bytes_rx,
+-            out_tx.clone(),
++            legacy_out_tx,
+             subscriptions_state.clone(),
+             self.request_id_counter.clone(),
+         );
+ 
++        handler.set_receipts(self.subscription_receipts.clone());
++        handler.set_ingress(ingress_rx, out_tx.clone(), self.memberships.clone());
++        handler.set_connection_epoch(initial_epoch);
++        handler.set_membership_commands(membership_rx, transport_epoch.clone());
++
+         cmd_tx
+             .send(BinanceFuturesWsStreamsCommand::SetClient(client))
+             .map_err(|e| BinanceWsError::ClientError(format!("Failed to set client: {e}")))?;
+@@ -714,13 +913,13 @@ impl BinanceFuturesWebSocketClient {
+                                         log::error!("Failed to resubscribe after reconnect: {e}");
+                                     }
+ 
+-                                if out_tx.send(BinanceFuturesWsStreamsMessage::Reconnected).is_err() {
++                                if out_tx.send(OwnedWsMessage::Data(BinanceFuturesWsStreamsMessage::Reconnected, handler.frame_owner.clone())).is_err() {
+                                     log::debug!("Output channel closed");
+                                     break;
+                                 }
+                             }
+                             Some(msg) => {
+-                                if out_tx.send(msg).is_err() {
++                                if out_tx.send(OwnedWsMessage::Data(msg, handler.frame_owner.clone())).is_err() {
+                                     log::debug!("Output channel closed");
+                                     break;
+                                 }
+@@ -769,6 +968,8 @@ impl BinanceFuturesWebSocketClient {
+ 
+         Ok(ConnectionSlot {
+             cmd_tx,
++            membership_tx,
++            transport_epoch,
+             streams: Vec::new(),
+             subscriptions_state,
+             handler_task,
+@@ -849,6 +1050,116 @@ mod tests {
+ 
+     use super::*;
+ 
++    #[tokio::test]
++    async fn membership_admission_rejects_a_replaced_sending_connection() {
++        let mut receipts = SubscriptionReceipts::default();
++        receipts.begin(99, 10, true, vec!["btc@trade".into()]);
++        receipts.bind_memberships(99, 10, vec![("btc".into(), 7)]);
++        let receipts = Arc::new(Mutex::new(receipts));
++        let (_cmd_tx, cmd_rx) = tokio::sync::mpsc::unbounded_channel();
++        let (_raw_tx, raw_rx) = tokio::sync::mpsc::unbounded_channel();
++        let (out_tx, _out_rx) = tokio::sync::mpsc::unbounded_channel();
++        let mut handler = BinanceFuturesDataWsFeedHandler::new(
++            Arc::new(AtomicBool::new(false)),
++            cmd_rx,
++            raw_rx,
++            out_tx,
++            SubscriptionState::new('@'),
++            Arc::new(AtomicU64::new(1)),
++        );
++        handler.set_receipts(receipts.clone());
++        let (membership_tx, membership_rx) = tokio::sync::mpsc::unbounded_channel();
++        let transport = Arc::new(AtomicU64::new(10));
++        handler.set_membership_commands(membership_rx, transport.clone());
++        membership_tx
++            .send(
++                crate::futures::websocket::streams::outcome::MembershipCommand {
++                    request_id: 99,
++                    connection_epoch: 10,
++                    subscribe: true,
++                    streams: vec!["btc@trade".into()],
++                },
++            )
++            .unwrap();
++        transport.store(11, Ordering::Release);
++        let _ = tokio::time::timeout(std::time::Duration::from_millis(20), handler.next()).await;
++        assert!(matches!(
++            receipts.lock().snapshot(std::time::Duration::MAX)[0].status,
++            crate::futures::websocket::streams::outcome::SubscriptionOutcome::Failed(_)
++        ));
++    }
++
++    #[tokio::test]
++    async fn membership_loopback_waits_for_ack_and_fifo_drain() {
++        use futures_util::{SinkExt, StreamExt};
++        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
++        let address = listener.local_addr().unwrap();
++        let server = tokio::spawn(async move {
++            let (socket, _) = listener.accept().await.unwrap();
++            let mut ws = tokio_tungstenite::accept_async(socket).await.unwrap();
++            for expected in ["SUBSCRIBE", "UNSUBSCRIBE"] {
++                let message = ws.next().await.unwrap().unwrap();
++                let request: serde_json::Value =
++                    serde_json::from_str(message.to_text().unwrap()).unwrap();
++                assert_eq!(request["method"], expected);
++                assert_eq!(request["params"].as_array().unwrap().len(), 2);
++                ws.send(tokio_tungstenite::tungstenite::Message::Text(
++                    serde_json::json!({"id": request["id"], "result": null})
++                        .to_string()
++                        .into(),
++                ))
++                .await
++                .unwrap();
++            }
++            // Hold the connection active while receipts are checked.
++            std::future::pending::<()>().await;
++        });
++        let mut client = BinanceFuturesWebSocketClient::new(
++            BinanceProductType::UsdM,
++            BinanceEnvironment::Testnet,
++            None,
++            None,
++            Some(format!("ws://{address}")),
++            None,
++            TransportBackend::default(),
++        )
++        .unwrap();
++        client.connect().await.unwrap();
++        let mut output = Box::pin(client.stream());
++        let drain = tokio::spawn(async move { while output.next().await.is_some() {} });
++        let streams = vec!["btc@trade".into(), "btc@depth".into()];
++        let subscribed = client
++            .membership_command(streams.clone(), "btc".into(), 7, true)
++            .await
++            .unwrap();
++        let native = tokio::time::timeout(
++            std::time::Duration::from_secs(2),
++            client.wait_membership(&subscribed, "btc", 7, true),
++        )
++        .await
++        .unwrap()
++        .unwrap();
++        assert_eq!(native.len(), 1);
++        let unsubscribed = client
++            .membership_command(streams.clone(), "btc".into(), 7, false)
++            .await
++            .unwrap();
++        let native = tokio::time::timeout(
++            std::time::Duration::from_secs(2),
++            client.wait_membership(&unsubscribed, "btc", 7, false),
++        )
++        .await
++        .unwrap()
++        .unwrap();
++        assert!(native[0].drained_for("btc", 7));
++        assert!(!native[0].drained_for("btc", 8));
++        client.forget_streams(&streams);
++        assert!(client.instrument_streams("btc").is_empty());
++        client.close().await.unwrap();
++        drain.abort();
++        server.abort();
++    }
++
+     #[tokio::test]
+     async fn test_cancelled_close_retains_connection_slot() {
+         let mut client = BinanceFuturesWebSocketClient::new(
+@@ -862,7 +1173,10 @@ mod tests {
+         )
+         .unwrap();
+         let (cmd_tx, mut cmd_rx) = tokio::sync::mpsc::unbounded_channel();
++        let (membership_tx, _membership_rx) = tokio::sync::mpsc::unbounded_channel();
+         client.slots.lock().push(ConnectionSlot {
++            membership_tx,
++            transport_epoch: Arc::new(AtomicU64::new(1)),
+             cmd_tx,
+             streams: Vec::new(),
+             subscriptions_state: SubscriptionState::new('@'),
+diff --git a/crates/adapters/binance/src/futures/websocket/streams/handler.rs b/crates/adapters/binance/src/futures/websocket/streams/handler.rs
+index fd7dd8cbbb..1dd5406be3 100644
+--- a/crates/adapters/binance/src/futures/websocket/streams/handler.rs
++++ b/crates/adapters/binance/src/futures/websocket/streams/handler.rs
+@@ -31,6 +31,7 @@ use nautilus_network::{
+     RECONNECTED,
+     websocket::{SubscriptionState, WebSocketClient},
+ };
++use parking_lot::Mutex;
+ 
+ use super::{
+     messages::{
+@@ -43,6 +44,7 @@ use super::{
+         BinanceFuturesWsStreamsMessage, BinanceFuturesWsSubscribeRequest,
+         BinanceFuturesWsSubscribeResponse,
+     },
++    outcome::{IngressFrame, SubscriptionReceipts},
+     parse_data::extract_event_type,
+ };
+ use crate::common::{
+@@ -53,6 +55,17 @@ use crate::common::{
+     },
+ };
+ 
++use crate::futures::producer::ProducerRegistry;
++
++pub(crate) enum OwnedWsMessage {
++    Data(BinanceFuturesWsStreamsMessage, Option<ProducerRegistry>),
++    Ack {
++        request_id: u64,
++        connection_epoch: u64,
++        sequence: u64,
++    },
++}
++
+ /// Handler for Binance Futures WebSocket JSON streams.
+ ///
+ /// Deserializes raw JSON into venue-specific types without performing
+@@ -69,6 +82,15 @@ pub struct BinanceFuturesDataWsFeedHandler {
+     subscriptions_state: SubscriptionState,
+     request_id_counter: Arc<AtomicU64>,
+     pending_requests: PendingSubscriptionRequests,
++    receipts: Arc<Mutex<SubscriptionReceipts>>,
++    connection_epoch: u64,
++    sequence: u64,
++    owned_rx: Option<tokio::sync::mpsc::UnboundedReceiver<IngressFrame<Option<ProducerRegistry>>>>,
++    owned_tx: Option<tokio::sync::mpsc::UnboundedSender<OwnedWsMessage>>,
++    pub(crate) frame_owner: Option<ProducerRegistry>,
++    memberships: Option<Arc<Mutex<Vec<(String, u64)>>>>,
++    membership_rx: Option<tokio::sync::mpsc::UnboundedReceiver<super::outcome::MembershipCommand>>,
++    transport_epoch: Option<Arc<AtomicU64>>,
+ }
+ 
+ impl Debug for BinanceFuturesDataWsFeedHandler {
+@@ -89,6 +111,7 @@ impl BinanceFuturesDataWsFeedHandler {
+         subscriptions_state: SubscriptionState,
+         request_id_counter: Arc<AtomicU64>,
+     ) -> Self {
++        let connection_epoch = request_id_counter.fetch_add(1, Ordering::Relaxed);
+         Self {
+             signal,
+             cmd_rx,
+@@ -98,40 +121,185 @@ impl BinanceFuturesDataWsFeedHandler {
+             subscriptions_state,
+             request_id_counter,
+             pending_requests: PendingSubscriptionRequests::default(),
++            receipts: Arc::new(Mutex::new(SubscriptionReceipts::default())),
++            connection_epoch,
++            sequence: 0,
++            owned_rx: None,
++            owned_tx: None,
++            frame_owner: None,
++            memberships: None,
++            membership_rx: None,
++            transport_epoch: None,
+         }
+     }
+ 
++    pub(crate) fn set_connection_epoch(&mut self, epoch: u64) {
++        self.connection_epoch = epoch;
++    }
++
++    pub(crate) fn set_receipts(&mut self, receipts: Arc<Mutex<SubscriptionReceipts>>) {
++        self.receipts = receipts;
++    }
++
++    pub(crate) fn set_ingress(
++        &mut self,
++        rx: tokio::sync::mpsc::UnboundedReceiver<IngressFrame<Option<ProducerRegistry>>>,
++        tx: tokio::sync::mpsc::UnboundedSender<OwnedWsMessage>,
++        memberships: Arc<Mutex<Vec<(String, u64)>>>,
++    ) {
++        self.owned_rx = Some(rx);
++        self.owned_tx = Some(tx);
++        self.memberships = Some(memberships);
++    }
++
++    pub(crate) fn set_membership_commands(
++        &mut self,
++        rx: tokio::sync::mpsc::UnboundedReceiver<super::outcome::MembershipCommand>,
++        epoch: Arc<AtomicU64>,
++    ) {
++        self.membership_rx = Some(rx);
++        self.transport_epoch = Some(epoch);
++    }
++
+     /// Returns the next message from the handler.
+     ///
+     /// Processes both commands and raw WebSocket messages.
+     pub async fn next(&mut self) -> Option<BinanceFuturesWsStreamsMessage> {
+         loop {
+             if self.signal.load(Ordering::Relaxed) {
++                self.receipts.lock().invalidate_epoch(self.connection_epoch);
+                 return None;
+             }
+ 
+             tokio::select! {
++                biased;
+                 Some(cmd) = self.cmd_rx.recv() => {
+                     self.handle_command(cmd).await;
+                 }
+-                Some(raw) = self.raw_rx.recv() => {
++                Some(cmd) = async {
++                    match &mut self.membership_rx {
++                        Some(rx) => rx.recv().await,
++                        None => std::future::pending().await,
++                    }
++                } => { self.send_membership(cmd).await; }
++                Some(frame) = async {
++                    match &mut self.owned_rx {
++                        Some(rx) => rx.recv().await,
++                        None => std::future::pending().await,
++                    }
++                } => {
++                    if frame.connection_epoch < self.connection_epoch { continue; }
++                    if frame.connection_epoch != self.connection_epoch {
++                        self.receipts.lock().invalidate_epoch(self.connection_epoch);
++                        self.connection_epoch = frame.connection_epoch;
++                        self.sequence = 0;
++                        reset_requests_after_reconnect(&mut self.pending_requests, &self.subscriptions_state);
++                    }
++                    self.frame_owner = frame.owner;
++                    if let Some(msg) = self.handle_raw_message(frame.data).await {
++                        return Some(msg);
++                    }
++                }
++                Some(raw) = self.raw_rx.recv(), if self.owned_rx.is_none() => {
+                     if let Some(msg) = self.handle_raw_message(raw).await {
+                         return Some(msg);
+                     }
+                 }
+                 else => {
++                    self.receipts.lock().invalidate_epoch(self.connection_epoch);
+                     return None;
+                 }
+             }
+         }
+     }
+ 
++    async fn send_membership(&mut self, cmd: super::outcome::MembershipCommand) {
++        let current = self
++            .transport_epoch
++            .as_ref()
++            .map_or(self.connection_epoch, |e| e.load(Ordering::Acquire));
++        if current != cmd.connection_epoch || self.inner.is_none() {
++            self.receipts.lock().resolve(
++                cmd.request_id,
++                cmd.connection_epoch,
++                Err("connection changed before send".into()),
++                self.sequence,
++            );
++            return;
++        }
++        if self.connection_epoch != current {
++            self.receipts.lock().invalidate_epoch(self.connection_epoch);
++            self.connection_epoch = current;
++            self.sequence = 0;
++            reset_requests_after_reconnect(&mut self.pending_requests, &self.subscriptions_state);
++        }
++        for stream in &cmd.streams {
++            if cmd.subscribe {
++                self.subscriptions_state.mark_subscribe(stream);
++            } else {
++                self.subscriptions_state.mark_unsubscribe(stream);
++            }
++        }
++        let request = BinanceFuturesWsSubscribeRequest {
++            method: if cmd.subscribe {
++                BinanceWsMethod::Subscribe
++            } else {
++                BinanceWsMethod::Unsubscribe
++            },
++            params: cmd.streams.clone(),
++            id: cmd.request_id,
++        };
++        let json = match serde_json::to_string(&request) {
++            Ok(json) => json,
++            Err(e) => {
++                self.receipts.lock().resolve(
++                    cmd.request_id,
++                    cmd.connection_epoch,
++                    Err(e.to_string()),
++                    self.sequence,
++                );
++                return;
++            }
++        };
++        let pending = if cmd.subscribe {
++            PendingSubscriptionRequest::subscribe(cmd.streams)
++        } else {
++            PendingSubscriptionRequest::unsubscribe(cmd.streams)
++        };
++        self.pending_requests.insert(cmd.request_id, pending);
++        let result = self
++            .inner
++            .as_ref()
++            .unwrap()
++            .send_text(json, Some(BINANCE_RATE_LIMIT_KEY_SUBSCRIPTION.as_slice()))
++            .await;
++        let after = self
++            .transport_epoch
++            .as_ref()
++            .map_or(self.connection_epoch, |e| e.load(Ordering::Acquire));
++        if result.is_err() || after != cmd.connection_epoch {
++            if let Some(pending) = self.pending_requests.take(cmd.request_id) {
++                pending.mark_failure(&self.subscriptions_state);
++            }
++            self.receipts.lock().resolve(
++                cmd.request_id,
++                cmd.connection_epoch,
++                Err(result.err().map_or_else(
++                    || "connection changed during send".into(),
++                    |e| e.to_string(),
++                )),
++                self.sequence,
++            );
++        }
++    }
++
+     async fn handle_command(&mut self, cmd: BinanceFuturesWsStreamsCommand) {
+         match cmd {
+             BinanceFuturesWsStreamsCommand::SetClient(client) => {
+                 self.inner = Some(client);
+             }
+             BinanceFuturesWsStreamsCommand::Disconnect => {
++                self.receipts.lock().invalidate_epoch(self.connection_epoch);
+                 if let Some(client) = &self.inner {
+                     let () = client.disconnect().await;
+                 }
+@@ -151,13 +319,21 @@ impl BinanceFuturesDataWsFeedHandler {
+             self.subscriptions_state.mark_subscribe(stream);
+         }
+ 
++        let request_id = self.request_id_counter.fetch_add(1, Ordering::Relaxed);
++        self.receipts
++            .lock()
++            .begin(request_id, self.connection_epoch, true, streams.clone());
+         let Some(client) = &self.inner else {
++            self.receipts.lock().resolve(
++                request_id,
++                self.connection_epoch,
++                Err("No client connected".into()),
++                self.sequence,
++            );
+             log::warn!("Cannot subscribe: no client connected");
+             return;
+         };
+ 
+-        let request_id = self.request_id_counter.fetch_add(1, Ordering::Relaxed);
+-
+         let request = BinanceFuturesWsSubscribeRequest {
+             method: BinanceWsMethod::Subscribe,
+             params: streams.clone(),
+@@ -167,6 +343,12 @@ impl BinanceFuturesDataWsFeedHandler {
+         let json = match serde_json::to_string(&request) {
+             Ok(j) => j,
+             Err(e) => {
++                self.receipts.lock().resolve(
++                    request_id,
++                    self.connection_epoch,
++                    Err(e.to_string()),
++                    self.sequence,
++                );
+                 log::error!("Failed to serialize subscribe request: {e}");
+                 return;
+             }
+@@ -182,6 +364,12 @@ impl BinanceFuturesDataWsFeedHandler {
+             if let Some(request) = self.pending_requests.take(request_id) {
+                 request.mark_failure(&self.subscriptions_state);
+             }
++            self.receipts.lock().resolve(
++                request_id,
++                self.connection_epoch,
++                Err(e.to_string()),
++                self.sequence,
++            );
+             log::error!("Failed to send subscribe request: {e}");
+         }
+     }
+@@ -191,13 +379,38 @@ impl BinanceFuturesDataWsFeedHandler {
+             self.subscriptions_state.mark_unsubscribe(stream);
+         }
+ 
++        let request_id = self.request_id_counter.fetch_add(1, Ordering::Relaxed);
++        self.receipts
++            .lock()
++            .begin(request_id, self.connection_epoch, false, streams.clone());
++        if let Some(memberships) = &self.memberships {
++            let bindings = memberships
++                .lock()
++                .iter()
++                .filter(|(symbol, _)| {
++                    streams.iter().any(|stream| {
++                        stream
++                            .split_once('@')
++                            .is_some_and(|(name, _)| name == symbol)
++                    })
++                })
++                .cloned()
++                .collect();
++            self.receipts
++                .lock()
++                .bind_memberships(request_id, self.connection_epoch, bindings);
++        }
+         let Some(client) = &self.inner else {
++            self.receipts.lock().resolve(
++                request_id,
++                self.connection_epoch,
++                Err("No client connected".into()),
++                self.sequence,
++            );
+             log::warn!("Cannot unsubscribe: no client connected");
+             return;
+         };
+ 
+-        let request_id = self.request_id_counter.fetch_add(1, Ordering::Relaxed);
+-
+         let request = BinanceFuturesWsSubscribeRequest {
+             method: BinanceWsMethod::Unsubscribe,
+             params: streams.clone(),
+@@ -207,6 +420,12 @@ impl BinanceFuturesDataWsFeedHandler {
+         let json = match serde_json::to_string(&request) {
+             Ok(j) => j,
+             Err(e) => {
++                self.receipts.lock().resolve(
++                    request_id,
++                    self.connection_epoch,
++                    Err(e.to_string()),
++                    self.sequence,
++                );
+                 log::error!("Failed to serialize unsubscribe request: {e}");
+                 return;
+             }
+@@ -220,14 +439,26 @@ impl BinanceFuturesDataWsFeedHandler {
+             .await
+         {
+             self.pending_requests.take(request_id);
++            self.receipts.lock().resolve(
++                request_id,
++                self.connection_epoch,
++                Err(e.to_string()),
++                self.sequence,
++            );
+             log::error!("Failed to send unsubscribe request: {e}");
+         }
+     }
+ 
+     async fn handle_raw_message(&mut self, raw: Vec<u8>) -> Option<BinanceFuturesWsStreamsMessage> {
++        self.sequence += 1;
+         if let Ok(text) = std::str::from_utf8(&raw)
+             && text == RECONNECTED
+         {
++            self.receipts.lock().invalidate_epoch(self.connection_epoch);
++            if self.owned_rx.is_none() {
++                self.connection_epoch = self.request_id_counter.fetch_add(1, Ordering::Relaxed);
++            }
++            self.sequence = 0;
+             reset_requests_after_reconnect(&mut self.pending_requests, &self.subscriptions_state);
+             log::debug!("WebSocket reconnected signal received");
+             return Some(BinanceFuturesWsStreamsMessage::Reconnected);
+@@ -268,21 +499,50 @@ impl BinanceFuturesDataWsFeedHandler {
+                 && let Some(request) = self.pending_requests.take(id)
+             {
+                 request.mark_failure(&self.subscriptions_state);
++                self.receipts.lock().resolve(
++                    id,
++                    self.connection_epoch,
++                    Err(format!("{}: {}", error.code, error.msg)),
++                    self.sequence,
++                );
+             }
+             log::warn!(
+                 "WebSocket error response: code={}, msg={}",
+                 error.code,
+                 error.msg
+             );
+-        } else if let Ok(response) =
+-            serde_json::from_value::<BinanceFuturesWsSubscribeResponse>(json.clone())
++        } else if json.get("result").is_some()
++            && let Ok(response) =
++                serde_json::from_value::<BinanceFuturesWsSubscribeResponse>(json.clone())
+             && let Some(request) = self.pending_requests.take(response.id)
+         {
+             if response.result.is_none() {
+                 request.confirm(&self.subscriptions_state);
++                self.receipts.lock().resolve(
++                    response.id,
++                    self.connection_epoch,
++                    Ok(()),
++                    self.sequence,
++                );
++                if let Some(tx) = &self.owned_tx {
++                    let _ = tx.send(OwnedWsMessage::Ack {
++                        request_id: response.id,
++                        connection_epoch: self.connection_epoch,
++                        sequence: self.sequence,
++                    });
++                }
+                 log::debug!("Subscription request confirmed: request={request:?}");
+             } else {
+                 request.mark_failure(&self.subscriptions_state);
++                self.receipts.lock().resolve(
++                    response.id,
++                    self.connection_epoch,
++                    Err(format!(
++                        "Unexpected subscription result: {:?}",
++                        response.result
++                    )),
++                    self.sequence,
++                );
+                 log::warn!(
+                     "Subscription request failed: request={request:?}, result={:?}",
+                     response.result
+@@ -451,6 +711,12 @@ impl BinanceFuturesDataWsFeedHandler {
+     }
+ }
+ 
++impl Drop for BinanceFuturesDataWsFeedHandler {
++    fn drop(&mut self) {
++        self.receipts.lock().invalidate_epoch(self.connection_epoch);
++    }
++}
++
+ #[cfg(test)]
+ mod tests {
+     use rstest::rstest;
+@@ -559,4 +825,93 @@ mod tests {
+         assert_eq!(subscriptions.len(), 0);
+         assert_eq!(handler.pending_requests.len(), 0);
+     }
++    #[tokio::test]
++    async fn test_receipts_require_explicit_ack_and_invalidate_on_reconnect() {
++        let (_cmd_tx, cmd_rx) = tokio::sync::mpsc::unbounded_channel();
++        let (_raw_tx, raw_rx) = tokio::sync::mpsc::unbounded_channel();
++        let (out_tx, _out_rx) = tokio::sync::mpsc::unbounded_channel();
++        let mut handler = BinanceFuturesDataWsFeedHandler::new(
++            Arc::new(AtomicBool::new(false)),
++            cmd_rx,
++            raw_rx,
++            out_tx,
++            SubscriptionState::new('@'),
++            Arc::new(AtomicU64::new(1)),
++        );
++        let epoch = handler.connection_epoch;
++        handler
++            .receipts
++            .lock()
++            .begin(1, epoch, true, vec!["btc@trade".into()]);
++        handler.pending_requests.insert(
++            1,
++            PendingSubscriptionRequest::subscribe(vec!["btc@trade".into()]),
++        );
++        handler.handle_raw_message(br#"{"id":1}"#.to_vec()).await;
++        assert_eq!(
++            handler
++                .receipts
++                .lock()
++                .snapshot(std::time::Duration::from_secs(60))[0]
++                .status,
++            super::super::outcome::SubscriptionOutcome::Pending
++        );
++        handler
++            .handle_raw_message(br#"{"id":1,"result":null}"#.to_vec())
++            .await;
++        assert_eq!(
++            handler
++                .receipts
++                .lock()
++                .snapshot(std::time::Duration::from_secs(60))[0]
++                .ack_sequence,
++            Some(2)
++        );
++        handler
++            .handle_raw_message(RECONNECTED.as_bytes().to_vec())
++            .await;
++        assert_ne!(handler.connection_epoch, epoch);
++        assert_eq!(
++            handler
++                .receipts
++                .lock()
++                .snapshot(std::time::Duration::from_secs(60))[0]
++                .status,
++            super::super::outcome::SubscriptionOutcome::Invalidated
++        );
++    }
++
++    #[tokio::test]
++    async fn test_unsubscribe_error_receipt_carries_venue_failure() {
++        let (_cmd_tx, cmd_rx) = tokio::sync::mpsc::unbounded_channel();
++        let (_raw_tx, raw_rx) = tokio::sync::mpsc::unbounded_channel();
++        let (out_tx, _out_rx) = tokio::sync::mpsc::unbounded_channel();
++        let mut handler = BinanceFuturesDataWsFeedHandler::new(
++            Arc::new(AtomicBool::new(false)),
++            cmd_rx,
++            raw_rx,
++            out_tx,
++            SubscriptionState::new('@'),
++            Arc::new(AtomicU64::new(1)),
++        );
++        handler
++            .receipts
++            .lock()
++            .begin(1, handler.connection_epoch, false, vec!["btc@trade".into()]);
++        handler.pending_requests.insert(
++            1,
++            PendingSubscriptionRequest::unsubscribe(vec!["btc@trade".into()]),
++        );
++        handler
++            .handle_raw_message(br#"{"id":1,"code":2,"msg":"Invalid request"}"#.to_vec())
++            .await;
++        assert_eq!(
++            handler
++                .receipts
++                .lock()
++                .snapshot(std::time::Duration::from_secs(60))[0]
++                .status,
++            super::super::outcome::SubscriptionOutcome::Failed("2: Invalid request".into())
++        );
++    }
+ }
+diff --git a/crates/adapters/binance/src/futures/websocket/streams/mod.rs b/crates/adapters/binance/src/futures/websocket/streams/mod.rs
+index 327d4462ec..d643eee4d4 100644
+--- a/crates/adapters/binance/src/futures/websocket/streams/mod.rs
++++ b/crates/adapters/binance/src/futures/websocket/streams/mod.rs
+@@ -22,8 +22,10 @@ pub mod client;
+ pub mod error;
+ pub mod handler;
+ pub mod messages;
++pub mod outcome;
+ pub mod parse_data;
+ pub mod parse_exec;
++pub mod retirement;
+ 
+ pub(crate) mod dispatch;
+ pub(crate) mod recovery;
+diff --git a/crates/adapters/binance/src/futures/websocket/streams/outcome.rs b/crates/adapters/binance/src/futures/websocket/streams/outcome.rs
+new file mode 100644
+index 0000000000..d6df35834c
+--- /dev/null
++++ b/crates/adapters/binance/src/futures/websocket/streams/outcome.rs
+@@ -0,0 +1,403 @@
++// -------------------------------------------------------------------------------------------------
++//  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
++//  https://nautechsystems.io
++//
++//  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
++//  You may not use this file except in compliance with the License.
++//  You may obtain a copy of the License at https://www.gnu.org/licenses/lgpl-3.0.en.html
++//
++//  Unless required by applicable law or agreed to in writing, software
++//  distributed under the License is distributed on an "AS IS" BASIS,
++//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++//  See the License for the specific language governing permissions and
++//  limitations under the License.
++// -------------------------------------------------------------------------------------------------
++
++//! Bounded transport receipts. An ACK sequence is not a downstream callback barrier.
++use std::{
++    collections::VecDeque,
++    time::{Duration, Instant},
++};
++
++/// Ownership captured synchronously before the first transport queue.
++#[derive(Debug, Clone)]
++pub(crate) struct IngressFrame<O> {
++    pub(crate) connection_epoch: u64,
++    pub(crate) owner: O,
++    pub(crate) data: Vec<u8>,
++}
++
++#[derive(Debug)]
++pub(crate) struct IngressBinding<O> {
++    pub(crate) connection_epoch: u64,
++    pub(crate) reader_epoch: u64,
++    pub(crate) owner: O,
++}
++
++impl<O: Clone> IngressBinding<O> {
++    pub(crate) fn new(connection_epoch: u64, owner: O) -> Self {
++        Self {
++            connection_epoch,
++            reader_epoch: 0,
++            owner,
++        }
++    }
++
++    pub(crate) fn capture(&mut self, reader_epoch: u64, data: Vec<u8>) -> Option<IngressFrame<O>> {
++        if reader_epoch < self.reader_epoch {
++            return None;
++        }
++        self.reader_epoch = reader_epoch;
++        Some(IngressFrame {
++            connection_epoch: self.connection_epoch,
++            owner: self.owner.clone(),
++            data,
++        })
++    }
++}
++
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub enum SubscriptionOutcome {
++    Pending,
++    Acknowledged,
++    Failed(String),
++    TimedOut,
++    Invalidated,
++}
++
++#[derive(Debug, Clone)]
++pub struct SubscriptionReceipt {
++    pub request_id: u64,
++    pub connection_epoch: u64,
++    pub subscribe: bool,
++    pub streams: Vec<String>,
++    pub status: SubscriptionOutcome,
++    /// Raw-message sequence at receipt of the matching venue ACK only.
++    pub ack_sequence: Option<u64>,
++    identity: std::sync::Arc<()>,
++    memberships: Vec<(String, u64)>,
++    consumed_sequence: Option<u64>,
++    started: Instant,
++}
++
++#[derive(Debug, Default)]
++pub struct SubscriptionReceipts {
++    entries: VecDeque<SubscriptionReceipt>,
++}
++
++/// Command identity and generation are fixed before entering the handler queue.
++#[derive(Debug)]
++pub(crate) struct MembershipCommand {
++    pub request_id: u64,
++    pub connection_epoch: u64,
++    pub subscribe: bool,
++    pub streams: Vec<String>,
++}
++
++pub(crate) fn verified_coverage(
++    receipts: &[SubscriptionReceipt],
++    streams: &[String],
++    symbol: &str,
++    epoch: u64,
++    subscribe: bool,
++) -> bool {
++    streams.iter().all(|stream| {
++        receipts.iter().any(|receipt| {
++            receipt.streams.contains(stream)
++                && receipt.subscribe == subscribe
++                && receipt.acknowledged_for(symbol, epoch)
++                && (subscribe || receipt.drained_for(symbol, epoch))
++        })
++    })
++}
++
++impl SubscriptionReceipt {
++    pub(crate) fn acknowledged_for(&self, symbol: &str, epoch: u64) -> bool {
++        self.status == SubscriptionOutcome::Acknowledged
++            && self.ack_sequence.is_some()
++            && self.memberships.contains(&(symbol.to_string(), epoch))
++    }
++
++    pub(crate) fn same_request(&self, other: &Self) -> bool {
++        std::sync::Arc::ptr_eq(&self.identity, &other.identity)
++    }
++    pub(crate) fn drained_for(&self, symbol: &str, epoch: u64) -> bool {
++        !self.subscribe
++            && self.status == SubscriptionOutcome::Acknowledged
++            && self.ack_sequence.is_some()
++            && self.consumed_sequence == self.ack_sequence
++            && self.memberships.contains(&(symbol.to_string(), epoch))
++    }
++}
++
++impl SubscriptionReceipts {
++    pub(crate) fn bind_memberships(
++        &mut self,
++        id: u64,
++        connection: u64,
++        memberships: Vec<(String, u64)>,
++    ) {
++        if let Some(entry) = self.entries.iter_mut().find(|e| {
++            e.request_id == id
++                && e.connection_epoch == connection
++                && e.status == SubscriptionOutcome::Pending
++        }) {
++            entry.memberships = memberships;
++        }
++    }
++
++    pub(crate) fn consume_ack(&mut self, id: u64, connection: u64, sequence: u64) {
++        if let Some(entry) = self.entries.iter_mut().find(|e| {
++            e.request_id == id
++                && e.connection_epoch == connection
++                && e.status == SubscriptionOutcome::Acknowledged
++                && e.ack_sequence == Some(sequence)
++        }) {
++            entry.consumed_sequence = Some(sequence);
++        }
++    }
++    pub fn begin(
++        &mut self,
++        request_id: u64,
++        connection_epoch: u64,
++        subscribe: bool,
++        streams: Vec<String>,
++    ) {
++        if self.entries.len() == 256 {
++            self.entries.pop_front();
++        }
++        self.entries.push_back(SubscriptionReceipt {
++            request_id,
++            connection_epoch,
++            subscribe,
++            streams,
++            status: SubscriptionOutcome::Pending,
++            ack_sequence: None,
++            identity: std::sync::Arc::new(()),
++            memberships: Vec::new(),
++            consumed_sequence: None,
++            started: Instant::now(),
++        });
++    }
++    pub fn resolve(
++        &mut self,
++        request_id: u64,
++        connection_epoch: u64,
++        result: Result<(), String>,
++        sequence: u64,
++    ) {
++        if let Some(entry) = self.entries.iter_mut().find(|entry| {
++            entry.request_id == request_id && entry.connection_epoch == connection_epoch
++        }) && entry.status == SubscriptionOutcome::Pending
++        {
++            match result {
++                Ok(()) => {
++                    entry.status = SubscriptionOutcome::Acknowledged;
++                    entry.ack_sequence = Some(sequence);
++                }
++                Err(error) => {
++                    entry.status = SubscriptionOutcome::Failed(error);
++                }
++            }
++        }
++    }
++    pub fn invalidate_epoch(&mut self, connection_epoch: u64) {
++        for entry in &mut self.entries {
++            if entry.connection_epoch == connection_epoch {
++                entry.status = SubscriptionOutcome::Invalidated;
++                entry.ack_sequence = None;
++            }
++        }
++    }
++
++    pub fn invalidate(&mut self) {
++        for entry in &mut self.entries {
++            entry.status = SubscriptionOutcome::Invalidated;
++            entry.ack_sequence = None;
++        }
++    }
++    /// Deadline is caller supplied. Timing out never fabricates venue confirmation.
++    pub fn snapshot(&self, deadline: Duration) -> Vec<SubscriptionReceipt> {
++        self.entries
++            .iter()
++            .cloned()
++            .map(|mut entry| {
++                if entry.status == SubscriptionOutcome::Pending
++                    && entry.started.elapsed() >= deadline
++                {
++                    entry.status = SubscriptionOutcome::TimedOut;
++                }
++                entry
++            })
++            .collect()
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use std::time::Duration;
++
++    #[test]
++    fn coverage_requires_every_stream_and_exact_admitted_generation() {
++        let mut receipts = SubscriptionReceipts::default();
++        receipts.begin(1, 10, false, vec!["btc@trade".into()]);
++        receipts.bind_memberships(1, 10, vec![("btc".into(), 7)]);
++        receipts.resolve(1, 10, Ok(()), 9);
++        receipts.consume_ack(1, 10, 9);
++        let snapshot = receipts.snapshot(Duration::MAX);
++        assert!(verified_coverage(
++            &snapshot,
++            &["btc@trade".into()],
++            "btc",
++            7,
++            false
++        ));
++        assert!(!verified_coverage(
++            &snapshot,
++            &["btc@trade".into(), "btc@depth".into()],
++            "btc",
++            7,
++            false
++        ));
++        assert!(!verified_coverage(
++            &snapshot,
++            &["btc@trade".into()],
++            "btc",
++            8,
++            false
++        ));
++        receipts.invalidate_epoch(10);
++        assert!(!verified_coverage(
++            &receipts.snapshot(Duration::MAX),
++            &["btc@trade".into()],
++            "btc",
++            7,
++            false
++        ));
++    }
++
++    #[rstest::rstest]
++    fn identical_numeric_requests_from_different_pools_are_foreign() {
++        let mut first = SubscriptionReceipts::default();
++        let mut second = SubscriptionReceipts::default();
++        first.begin(1, 1, false, vec!["btc@trade".into()]);
++        second.begin(1, 1, false, vec!["btc@trade".into()]);
++        let a = first.snapshot(Duration::MAX).remove(0);
++        let b = second.snapshot(Duration::MAX).remove(0);
++        assert!(!a.same_request(&b));
++        assert!(a.same_request(&a.clone()));
++    }
++
++    #[rstest::rstest]
++    fn queued_frame_preserves_owner_and_reader_after_readd() {
++        let mut ingress = IngressBinding::new(10, 7_u64);
++        let queued = ingress.capture(0, b"old".to_vec()).unwrap();
++        ingress.owner = 8;
++        let fresh = ingress.capture(0, b"new".to_vec()).unwrap();
++        assert_eq!(queued.owner, 7);
++        assert_eq!(queued.data, b"old");
++        assert_eq!(fresh.owner, 8);
++        assert_eq!(queued.connection_epoch, fresh.connection_epoch);
++        ingress.capture(1, Vec::new()).unwrap();
++        assert!(ingress.capture(0, b"late reader".to_vec()).is_none());
++    }
++
++    #[rstest::rstest]
++    fn ack_requires_matching_fifo_consumption_and_membership() {
++        let mut receipts = SubscriptionReceipts::default();
++        receipts.begin(1, 10, false, vec!["btc@trade".into()]);
++        receipts.bind_memberships(1, 10, vec![("btc".into(), 7)]);
++        receipts.resolve(1, 10, Ok(()), 9);
++        assert!(!receipts.snapshot(Duration::MAX)[0].drained_for("btc", 7));
++        receipts.consume_ack(1, 11, 9);
++        assert!(!receipts.snapshot(Duration::MAX)[0].drained_for("btc", 7));
++        receipts.consume_ack(1, 10, 8);
++        assert!(!receipts.snapshot(Duration::MAX)[0].drained_for("btc", 7));
++        receipts.consume_ack(1, 10, 9);
++        let receipt = &receipts.snapshot(Duration::MAX)[0];
++        assert!(receipt.drained_for("btc", 7));
++        assert!(!receipt.drained_for("btc", 8));
++        receipts.invalidate_epoch(10);
++        assert!(!receipts.snapshot(Duration::MAX)[0].drained_for("btc", 7));
++    }
++
++    #[rstest::rstest]
++    fn delivery_and_deadline_never_confirm_an_ack() {
++        let mut receipts = SubscriptionReceipts::default();
++        receipts.begin(1, 1, true, vec!["btc@trade".into()]);
++        assert_eq!(
++            receipts.snapshot(Duration::ZERO)[0].status,
++            SubscriptionOutcome::TimedOut
++        );
++        receipts.resolve(1, 1, Ok(()), 9);
++        let receipt = receipts.snapshot(Duration::from_secs(1)).remove(0);
++        assert_eq!(receipt.status, SubscriptionOutcome::Acknowledged);
++        assert_eq!(receipt.ack_sequence, Some(9));
++    }
++}
++
++#[cfg(test)]
++mod epoch_tests {
++    use super::*;
++
++    #[rstest::rstest]
++    fn stale_epoch_cannot_acknowledge_a_new_request() {
++        let mut receipts = SubscriptionReceipts::default();
++        receipts.begin(1, 10, true, vec!["btc@trade".into()]);
++        receipts.invalidate_epoch(10);
++        receipts.begin(2, 11, false, vec!["btc@trade".into()]);
++        receipts.resolve(2, 10, Ok(()), 3);
++        let snapshot = receipts.snapshot(Duration::from_secs(60));
++        assert_eq!(snapshot[0].status, SubscriptionOutcome::Invalidated);
++        assert_eq!(snapshot[1].status, SubscriptionOutcome::Pending);
++        receipts.resolve(2, 11, Ok(()), 4);
++        let snapshot = receipts.snapshot(Duration::from_secs(60));
++        assert_eq!(snapshot[1].status, SubscriptionOutcome::Acknowledged);
++        assert_eq!(snapshot[1].connection_epoch, 11);
++        assert_eq!(snapshot[1].ack_sequence, Some(4));
++    }
++
++    #[rstest::rstest]
++    fn invalidation_is_limited_to_its_connection_epoch() {
++        let mut receipts = SubscriptionReceipts::default();
++        receipts.begin(1, 10, true, vec![]);
++        receipts.begin(2, 11, true, vec![]);
++        receipts.resolve(1, 10, Ok(()), 5);
++        receipts.invalidate_epoch(11);
++        let snapshot = receipts.snapshot(Duration::from_secs(60));
++        assert_eq!(snapshot[0].status, SubscriptionOutcome::Acknowledged);
++        assert_eq!(snapshot[1].status, SubscriptionOutcome::Invalidated);
++    }
++    #[rstest::rstest]
++    fn venue_failure_and_invalidation_cannot_be_overwritten_by_late_ack() {
++        let mut receipts = SubscriptionReceipts::default();
++        receipts.begin(1, 10, false, vec!["btc@trade".into()]);
++        receipts.resolve(1, 10, Err("2: Invalid request".into()), 5);
++        receipts.resolve(1, 10, Ok(()), 6);
++        let snapshot = receipts.snapshot(Duration::from_secs(60));
++        assert_eq!(
++            snapshot[0].status,
++            SubscriptionOutcome::Failed("2: Invalid request".into())
++        );
++        assert_eq!(snapshot[0].ack_sequence, None);
++        receipts.invalidate_epoch(10);
++        receipts.resolve(1, 10, Ok(()), 7);
++        assert_eq!(
++            receipts.snapshot(Duration::from_secs(60))[0].status,
++            SubscriptionOutcome::Invalidated
++        );
++    }
++
++    #[rstest::rstest]
++    fn bounded_history_keeps_the_latest_requests() {
++        let mut receipts = SubscriptionReceipts::default();
++        for id in 0..257 {
++            receipts.begin(id, 10, true, vec![]);
++        }
++        let snapshot = receipts.snapshot(Duration::from_secs(60));
++        assert_eq!(snapshot.len(), 256);
++        assert_eq!(snapshot[0].request_id, 1);
++        assert_eq!(snapshot[255].request_id, 256);
++    }
++}
+diff --git a/crates/adapters/binance/src/futures/websocket/streams/retirement.rs b/crates/adapters/binance/src/futures/websocket/streams/retirement.rs
+new file mode 100644
+index 0000000000..3eb2d652b8
+--- /dev/null
++++ b/crates/adapters/binance/src/futures/websocket/streams/retirement.rs
+@@ -0,0 +1,41 @@
++// -------------------------------------------------------------------------------------------------
++//  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
++//  https://nautechsystems.io
++//
++//  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
++//  You may not use this file except in compliance with the License.
++//  You may obtain a copy of the License at https://www.gnu.org/licenses/lgpl-3.0.en.html
++//
++//  Unless required by applicable law or agreed to in writing, software
++//  distributed under the License is distributed on an "AS IS" BASIS,
++//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++//  See the License for the specific language governing permissions and
++//  limitations under the License.
++// -------------------------------------------------------------------------------------------------
++
++use super::outcome::{SubscriptionOutcome, SubscriptionReceipt};
++
++/// Failures preventing retirement of an unsubscribed callback generation.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum CallbackBarrierError {
++    UnsubscribeNotAcknowledged,
++    OwnerConsumptionUnavailable,
++}
++
++/// Rejects retirement until the data owner exposes actual callback consumption.
++///
++/// A future owner seam must fence every producer for the retired subscription generation,
++/// enqueue a marker after their final events on the same FIFO, and complete that marker only
++/// after the data engine and strategy callbacks consume those events. Binance's raw WS ACK
++/// sequence alone cannot supply any of those observations.
++pub fn require_owner_consumed_barrier(
++    receipt: &SubscriptionReceipt,
++) -> Result<(), CallbackBarrierError> {
++    if receipt.subscribe
++        || receipt.status != SubscriptionOutcome::Acknowledged
++        || receipt.ack_sequence.is_none()
++    {
++        return Err(CallbackBarrierError::UnsubscribeNotAcknowledged);
++    }
++    Err(CallbackBarrierError::OwnerConsumptionUnavailable)
++}
+diff --git a/crates/adapters/binance/tests/futures.rs b/crates/adapters/binance/tests/futures.rs
+index 93d3838659..65a865cee8 100644
+--- a/crates/adapters/binance/tests/futures.rs
++++ b/crates/adapters/binance/tests/futures.rs
+@@ -21,6 +21,8 @@ mod data_client;
+ mod exec_client;
+ #[path = "futures/http.rs"]
+ mod http;
++#[path = "futures/retirement.rs"]
++mod retirement;
+ #[path = "futures/websocket_streams.rs"]
+ mod websocket_streams;
+ #[path = "futures/websocket_trading.rs"]
+diff --git a/crates/adapters/binance/tests/futures/data_client.rs b/crates/adapters/binance/tests/futures/data_client.rs
+index 0212c7ba85..ddd6efbcc3 100644
+--- a/crates/adapters/binance/tests/futures/data_client.rs
++++ b/crates/adapters/binance/tests/futures/data_client.rs
+@@ -3644,3 +3644,41 @@ fn expected_l1_deltas(quote: QuoteTick, sequence: u64) -> OrderBookDeltas {
+ 
+     OrderBookDeltas::new(quote.instrument_id, vec![bid, ask])
+ }
++
++#[tokio::test]
++async fn test_callable_metadata_refresh_populates_both_parser_caches() {
++    let addr = start_data_test_server().await;
++    let (mut client, mut rx) =
++        create_test_data_client(format!("http://{addr}"), format!("ws://{addr}/ws"));
++    let receipt = client
++        .refresh_metadata(Duration::from_secs(5))
++        .await
++        .unwrap();
++    assert!(!receipt.instruments.is_empty());
++    assert!(receipt.data_parser_ready);
++    assert!(receipt.public_parser_ready);
++    assert_eq!(receipt.generation, 1);
++    let emitted = std::iter::from_fn(|| rx.try_recv().ok())
++        .filter(|event| matches!(event, DataEvent::Instrument(_)))
++        .count();
++    assert_eq!(emitted, receipt.instruments.len());
++    let next = client
++        .refresh_metadata(Duration::from_secs(5))
++        .await
++        .unwrap();
++    assert_eq!(next.generation, receipt.generation + 1);
++}
++
++#[tokio::test]
++async fn test_callable_metadata_refresh_does_not_claim_delivery_when_receiver_closed() {
++    let addr = start_data_test_server().await;
++    let (mut client, rx) =
++        create_test_data_client(format!("http://{addr}"), format!("ws://{addr}/ws"));
++    drop(rx);
++    assert!(
++        client
++            .refresh_metadata(Duration::from_secs(5))
++            .await
++            .is_err()
++    );
++}
+diff --git a/crates/adapters/binance/tests/futures/exec_client.rs b/crates/adapters/binance/tests/futures/exec_client.rs
+index 206993d429..a78917b72b 100644
+--- a/crates/adapters/binance/tests/futures/exec_client.rs
++++ b/crates/adapters/binance/tests/futures/exec_client.rs
+@@ -7298,3 +7298,76 @@ async fn test_query_account_does_not_block_within_runtime() {
+         other => panic!("Expected Account event, was {other:?}"),
+     }
+ }
++
++#[tokio::test]
++async fn test_callable_execution_metadata_refresh_requires_synchronous_cache_update() {
++    let addr = start_exec_test_server().await;
++    let (mut client, _rx, cache) =
++        create_test_execution_client(format!("http://{addr}"), format!("ws://{addr}/ws"));
++    let receipt = client
++        .refresh_metadata(Duration::from_secs(5), |instruments| {
++            for instrument in instruments {
++                cache.borrow_mut().add_instrument(instrument.clone())?;
++            }
++            Ok(())
++        })
++        .await
++        .unwrap();
++    assert_eq!(receipt.generation, 1);
++    assert!(!receipt.instruments.is_empty());
++    assert!(receipt.execution_parser_ready);
++    assert!(receipt.cache_ready);
++    for id in receipt.instruments {
++        assert!(cache.borrow().instrument(&id).is_some());
++    }
++}
++
++#[tokio::test]
++async fn test_callable_execution_metadata_refresh_rejects_unapplied_cache_update() {
++    let addr = start_exec_test_server().await;
++    let (mut client, _rx, _cache) =
++        create_test_execution_client(format!("http://{addr}"), format!("ws://{addr}/ws"));
++    let result = client
++        .refresh_metadata(Duration::from_secs(5), |_| Ok(()))
++        .await;
++    assert!(result.unwrap_err().to_string().contains("Cache readback"));
++}
++
++#[tokio::test]
++async fn test_callable_execution_metadata_refresh_rejects_stale_same_id_metadata() {
++    let addr = start_exec_test_server().await;
++    let (mut client, _rx, cache) =
++        create_test_execution_client(format!("http://{addr}"), format!("ws://{addr}/ws"));
++    let result = client
++        .refresh_metadata(Duration::from_secs(5), |instruments| {
++            for instrument in instruments {
++                let mut value = serde_json::to_value(instrument)?;
++                let fields = value.as_object_mut().unwrap().values_mut().next().unwrap();
++                fields["maker_fee"] = json!("0.123");
++                cache
++                    .borrow_mut()
++                    .add_instrument(serde_json::from_value(value)?)?;
++            }
++            Ok(())
++        })
++        .await;
++    assert!(result.unwrap_err().to_string().contains("Cache readback"));
++}
++
++#[tokio::test]
++async fn test_callable_execution_metadata_refresh_propagates_cache_update_failure() {
++    let addr = start_exec_test_server().await;
++    let (mut client, _rx, _cache) =
++        create_test_execution_client(format!("http://{addr}"), format!("ws://{addr}/ws"));
++    let result = client
++        .refresh_metadata(Duration::from_secs(5), |_| {
++            anyhow::bail!("owner update failed")
++        })
++        .await;
++    assert!(
++        result
++            .unwrap_err()
++            .to_string()
++            .contains("synchronously update")
++    );
++}
+diff --git a/crates/adapters/binance/tests/futures/retirement.rs b/crates/adapters/binance/tests/futures/retirement.rs
+new file mode 100644
+index 0000000000..b336986af8
+--- /dev/null
++++ b/crates/adapters/binance/tests/futures/retirement.rs
+@@ -0,0 +1,33 @@
++// -------------------------------------------------------------------------------------------------
++//  Copyright (C) 2015-2026 Nautech Systems Pty Ltd. All rights reserved.
++//  https://nautechsystems.io
++//
++//  Licensed under the GNU Lesser General Public License Version 3.0 (the "License");
++//  You may not use this file except in compliance with the License.
++//  You may obtain a copy of the License at https://www.gnu.org/licenses/lgpl-3.0.en.html
++//
++//  Unless required by applicable law or agreed to in writing, software
++//  distributed under the License is distributed on an "AS IS" BASIS,
++//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++//  See the License for the specific language governing permissions and
++//  limitations under the License.
++// -------------------------------------------------------------------------------------------------
++
++// Tests the adapter's fail-closed retirement seam independently of transport ACKs.
++use nautilus_binance::futures::websocket::streams::{
++    outcome::SubscriptionReceipts,
++    retirement::{CallbackBarrierError, require_owner_consumed_barrier},
++};
++use std::time::Duration;
++
++#[rstest::rstest]
++fn unsubscribe_ack_cannot_confirm_owner_callback_consumption() {
++    let mut receipts = SubscriptionReceipts::default();
++    receipts.begin(1, 1, false, vec!["btcusdt@trade".into()]);
++    receipts.resolve(1, 1, Ok(()), 8);
++    let receipt = receipts.snapshot(Duration::from_secs(60)).remove(0);
++    assert_eq!(
++        require_owner_consumed_barrier(&receipt),
++        Err(CallbackBarrierError::OwnerConsumptionUnavailable),
++    );
++}
+-- 
+2.43.0
+

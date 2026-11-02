@@ -1,0 +1,9 @@
+# M1b account-equity observation request — pending approval
+
+Existing owner: market_maker_rs::risk::CircuitBreaker, retained by lattice_py::PersistentProtectionOwner. Existing source only has record_trade(pnl, timestamp) advancing internal equity and update_volatility; there is no independent authoritative account-equity update. A balance/equity delta must never be fed as a trade: record_trade increments cumulative losses and loss streak for every negative input and updates equity again. The current app establishes one baseline and updates volatility; this does not establish continuous equity protection.
+
+Needed narrow extension on the SAME breaker: an account equity observation input with timestamp and explicit numeraire, plus defined external-flow adjustment. Trade realized results and equity observations must be separate: trade events drive deduplicated closed-trade policy; equity facts drive account drawdown without double-counting previously recorded trades. No second breaker/history owner in Python.
+
+Before implementation approve the accounting contract: day timezone/period identifier, baseline and external deposits/withdrawals treatment, daily loss as cumulative negative realized trades versus net account loss, count definition for a closed trade (not fill or repeated cumulative Position PnL), authorized reset, and restart replay/duplicate event identities. Current MMRS daily_loss is sum of negative trade PnL, not net daily equity drawdown. Reset currently clears state; do not automatically invoke it at midnight or grant automatic recovery.
+
+Missing facts deny risk increase when this policy is required. Existing manual/volatility guards and managed-stop remain in place. No new stateful wire or vendor method implemented by this document. Source/API, binding, canonical event caller, loaded artifact and remote action/readback must each be verified independently.

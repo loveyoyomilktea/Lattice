@@ -1,0 +1,35 @@
+{
+  "red": {
+    "command": "python3 evidence/construction/S1/persistence/test_native_mailbox.py",
+    "exit_code": 1,
+    "observed": "AssertionError: native nonblocking mailbox missing"
+  },
+  "green": [
+    {
+      "command": "python3 evidence/construction/S1/persistence/test_native_mailbox.py",
+      "cwd": "/root/lattice-native-integration",
+      "exit_code": 0,
+      "stdout": "\nrunning 3 tests\ntest protection_checkpoint::tests::failures_disconnect_and_wrong_versions_never_confirm ... ok\ntest protection_checkpoint::tests::receipt_is_pending_until_real_confirmation_and_consumed_once ... ok\ntest protection_checkpoint::tests::capacity_deadlines_and_unsent_cleanup_are_bounded ... ok\n\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n\n",
+      "stderr": ""
+    },
+    {
+      "command": "python3 evidence/construction/S1/persistence/test_wire_source.py",
+      "cwd": "/root/lattice-native-integration",
+      "exit_code": 0,
+      "stdout": "PASS: native owner/worker/Python source guards (not compiled integration)\n",
+      "stderr": ""
+    },
+    {
+      "command": "git diff --check",
+      "cwd": "/root/lattice-native-integration/vendor/nautilus-trader",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "limitations": [
+    "No Cargo build/check/test run (delegated to parent).",
+    "No rebuilt PyO3 module/API runtime test or Redis integration test.",
+    "Source guards do not prove Rust trait or PyO3 compatibility."
+  ]
+}

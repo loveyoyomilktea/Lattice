@@ -1,0 +1,272 @@
+{
+  "acceptance": {
+    "canonical_offline_runner_exercised": true,
+    "local_watchdog_fault_injection": true,
+    "network_zero": true,
+    "orders_zero": true,
+    "readonly_authorization_kill_switch_local_contract": true,
+    "release_manifest_archive_verified": true,
+    "source_slot_rollback_readback": true
+  },
+  "caller": "app/lattice_live.py --run-data-only --ops-state-dir; release tool performs offline inventory only",
+  "code_revision": "7be1805c751f361309837227fec462a64719686c",
+  "credentials_used": false,
+  "deployment": {
+    "iam_egress_isolation": "NOT_VERIFIED",
+    "production_unit": "NOT_IMPLEMENTED",
+    "read_only_production_canary": "NOT_RUN",
+    "service_stop_graceful_teardown": "NOT_VERIFIED",
+    "service_unit": "SYNTAX_CHECKED_NOT_INSTALLED_NOT_ENABLED"
+  },
+  "environment": "LOCAL_OFFLINE",
+  "errors": [],
+  "evidence_boundary": "Local-only prep and source candidate integrity. Does not prove Paper/Shadow, Testnet, service deployment, remote alerting, production release, or full phase P10.",
+  "execution_client": true,
+  "execution_client_context": "Constructed by canonical offline data-only mode; orders disabled, no network",
+  "exercised_code_revision": "7be1805c751f361309837227fec462a64719686c",
+  "formal_phase_advancement": "BLOCKED_P8_P9_PREREQUISITES",
+  "full_release_baseline": "NOT_VERIFIED",
+  "gate": "P10_local_release_operations_preparation",
+  "historical_audit": {
+    "hash_manifest": "evidence/p10-local-20261006/prior-receipt-audit.json",
+    "matching_revision_count": 0,
+    "prior_receipt_count": 70,
+    "stale_revision_count": 70
+  },
+  "local_gates": {
+    "all_commands_exit_zero": true,
+    "python_tests_passed": 145,
+    "rust_test_groups": [
+      0,
+      9,
+      1,
+      2,
+      2,
+      0,
+      0,
+      9
+    ],
+    "rust_tests_passed": 23
+  },
+  "metadata_revision_resolution": "git log -1 --format=%H -- evidence/P10-Local-Release-Ops-Preparation-20261006.json",
+  "network_started": false,
+  "ops_contract": {
+    "blocked_restart_exit_code": 1,
+    "blocked_restart_reason": "OPS_KILL_SWITCH_BLOCKED",
+    "config_binding": "BYTE_HASH_PLUS_LOADED_OBJECT_EQUALITY",
+    "external_alert_delivered": false,
+    "metrics": "LOCAL_FILE_OUTPUT_ONLY",
+    "native_handle_stop": "LOCAL_FAKE_NODE_REGRESSION_ONLY",
+    "offline_runner_exit_code": 0,
+    "offline_terminal_health": "STOPPED",
+    "single_state_owner": "LOCAL_EXCLUSIVE_FLOCK_REGRESSION",
+    "watchdog_fault_injection_exit_code": 1
+  },
+  "order_gate": "CLOSED",
+  "orders_submitted": 0,
+  "owner": "Existing NT LiveNode/Data/Execution/reconciliation; OpsControl local process permission only",
+  "paper_shadow": "NOT_RUN",
+  "production": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "project": "Lattice Native Integration",
+  "recorded_at": "2026-10-06T09:46:33.365490+00:00",
+  "release_candidate": {
+    "archive_path": ".evidence-local/p10-final/candidate-code/source.tar",
+    "archive_sha256": "e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa",
+    "archive_verify_exit_code": 0,
+    "excludes_credentials_and_build_output": true,
+    "file_count": 113,
+    "formal_receipt_count": 70,
+    "manifest": "evidence/p10-local-20261006/code-release-manifest.json",
+    "remote": {
+      "names": [],
+      "present": false,
+      "synchronization": "NOT_VERIFIED"
+    },
+    "status": "LOCAL_RELEASE_CANDIDATE",
+    "tracked_clean_at_capture": true
+  },
+  "review": {
+    "deployed_service_stop": "NOT_VERIFIED",
+    "ops_independent_rereview": {
+      "delegation_id": "deleg_52663060",
+      "remaining_concrete_blockers_reported": [],
+      "scope": "local read-only ops preparation only; before final parent lock-state regression additions",
+      "status": "PASS_LOCAL_REVIEW_AT_REVIEWED_SNAPSHOT",
+      "tests_passed": 18
+    },
+    "ops_initial_review": {
+      "findings": [
+        "loaded config/hash mismatch",
+        "shared state process overlap",
+        "huge JSON timestamp overflow",
+        "existing public directory permissions changed"
+      ],
+      "resolution": "Regression tests observed RED, fixed byte snapshot/equality, exclusive flock, numeric validation, private-dir refusal. Parent also fixed repeat begin/retry status by RED/GREEN.",
+      "status": "FAIL_LOCAL_REVIEW_FIXED"
+    },
+    "production_readiness": "NOT_READY",
+    "release_independent_review": {
+      "delegation_ids": [
+        "deleg_c977e118",
+        "deleg_59ffbf5d"
+      ],
+      "independent_pass_claimed": false,
+      "status": "INCOMPLETE_MODEL_TIMEOUT"
+    },
+    "release_parent_review": {
+      "findings_fixed": [
+        "scanner self-private-key-string false positive"
+      ],
+      "limits": [
+        "local checksum is not publisher authentication",
+        "vendor tree hashes NOT_VERIFIED",
+        "archive excludes runtime binaries/vendor files",
+        "no remote sync",
+        "no deployed rollback"
+      ],
+      "scope": "offline local candidate integrity and source-slot rehearsal",
+      "status": "PASS_LOCAL_PARENT_REVIEW_AND_TESTS"
+    }
+  },
+  "rollback": {
+    "running_service_rollback": "NOT_VERIFIED",
+    "runtime_artifact_rollback": "NOT_VERIFIED",
+    "source_slot": "PASS_LOCAL_SOURCE_SLOT_ROLLBACK",
+    "steps": [
+      {
+        "current": "572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86",
+        "exit_code": 0,
+        "readback_all_files_valid": true,
+        "step": "candidate-a"
+      },
+      {
+        "current": "e59c2976476519392a3cfed0c9de2f5306c830320c701e8040b238a0f8ff78fa",
+        "exit_code": 0,
+        "readback_all_files_valid": true,
+        "step": "candidate-b"
+      },
+      {
+        "current": "572d1dae43ec4fd4528af89eaba3b0a5c4fa73ea1c02934a447b456f46f46d86",
+        "exit_code": 0,
+        "readback_all_files_valid": true,
+        "step": "rollback-a"
+      }
+    ]
+  },
+  "runner_exit_code": 0,
+  "runtime_provenance": {
+    "artifacts": [
+      {
+        "loaded_path": "/root/lattice-native-integration/target/release/lattice_py.so",
+        "module": "lattice_py",
+        "sha256": "8f457f019264dfce0743636d8da02a3f5494a3f522d3f4ef5d9da8ee2324fce6",
+        "size": 1337528
+      },
+      {
+        "loaded_path": "/root/lattice-native-integration/.venv-nt-wheel/lib/python3.12/site-packages/nautilus_trader/_libnautilus.cpython-312-x86_64-linux-gnu.so",
+        "module": "nautilus_trader",
+        "sha256": "d34dba3d7814a03e0c50e62b9bb47e5a8be6d57dfdcc1945ddd171ccdaf8fef2",
+        "size": 246895408
+      },
+      {
+        "activated": false,
+        "module": "fresh_lattice_py_build_output",
+        "path": "/root/lattice-native-integration/target/release/liblattice_py.so",
+        "sha256": "b509cfb529e41dba35bda9fd3a7e42d7cbddc5ecbdfeca40878e122a97210354",
+        "size": 1344456
+      }
+    ],
+    "binance_native_api_present": true,
+    "fresh_lattice_py_build_output_activated": false,
+    "nt_loaded_source_revision": "daf06389ecce9fbd19760c65046ecc4c073f71ad",
+    "nt_provenance_reference": "LATTICE_BUILD_BASELINE.md",
+    "runtime_source_directory_is_not_git_checkout": true,
+    "vendor_gitlinks": [
+      {
+        "checkout_revision": "36899f3e910997400bc95c3a8f3606776c002fbe",
+        "declared_tree_hash_validation": "NOT_VERIFIED",
+        "declared_tree_sha256": "0fd3a7e027187590c95e6d73f5fa8c0771eb9b052b719ccb90145d93ff3f4719",
+        "dirty_tracked_paths": [],
+        "gitlink_revision": "36899f3e910997400bc95c3a8f3606776c002fbe",
+        "name": "market-maker-rs",
+        "path": "vendor/market-maker-rs",
+        "revision": "36899f3e910997400bc95c3a8f3606776c002fbe",
+        "tracked_clean": true
+      },
+      {
+        "checkout_revision": "ca9fe4c1dd0b14587e0658ad23d41b7ba836d447",
+        "declared_tree_hash_validation": "NOT_VERIFIED",
+        "declared_tree_sha256": "22038aedfc623ce15b0dcf777bc7ff0908d36c62f405625cd0ecb532728dd5f5",
+        "dirty_tracked_paths": [],
+        "gitlink_revision": "ca9fe4c1dd0b14587e0658ad23d41b7ba836d447",
+        "name": "microstructure-sim",
+        "path": "vendor/microstructure-sim",
+        "revision": "ca9fe4c1dd0b14587e0658ad23d41b7ba836d447",
+        "tracked_clean": true
+      },
+      {
+        "checkout_revision": "9a34c92e8db532a0f463a76c0d65580ea8a4881a",
+        "declared_tree_hash_validation": "NOT_VERIFIED",
+        "declared_tree_sha256": "66ff8fc354733273769bbe4bbfd6ec95d42049c6ba41f4954bc5c8b9b10cde5f",
+        "dirty_tracked_paths": [],
+        "gitlink_revision": "9a34c92e8db532a0f463a76c0d65580ea8a4881a",
+        "name": "nautilus-trader",
+        "path": "vendor/nautilus-trader",
+        "revision": "9a34c92e8db532a0f463a76c0d65580ea8a4881a",
+        "tracked_clean": true
+      }
+    ]
+  },
+  "status": "PASS_LOCAL_PREPARATION_ONLY",
+  "supporting_evidence": [
+    {
+      "path": "evidence/p10-local-20261006/local-gates.json",
+      "sha256": "e0eeeba3bb0eef69fff98bb8b4a87cf72fdbfbb4b9c0e94b4028debde78cf5ef"
+    },
+    {
+      "path": "evidence/p10-local-20261006/rust-gates.json",
+      "sha256": "494bd5c184593899c6c6723ff59c65a3ffaa207e14b3a5f9150482b5badc9a95"
+    },
+    {
+      "path": "evidence/p10-local-20261006/ops-rehearsal.json",
+      "sha256": "a8966ccde4dcd4eb4bc1f2751cb460a2a3557b18239de0a9efdb005c88b9cbb5"
+    },
+    {
+      "path": "evidence/p10-local-20261006/canonical-offline-receipt.json",
+      "sha256": "1200b8c5f4c8f53e63000c5faf08e701778db8c87cfc665b1eae4dad6a0641a0"
+    },
+    {
+      "path": "evidence/p10-local-20261006/rollback-rehearsal.json",
+      "sha256": "4f67e6fe3ac0d4efad40678d94bb3ba45804f43cfa9233e903045a2010ab0fee"
+    },
+    {
+      "path": "evidence/p10-local-20261006/review-summary.json",
+      "sha256": "743c9a313e917a42fecaa61820f0df9e06bff51547cbc29a74c2b5037949f696"
+    },
+    {
+      "path": "evidence/p10-local-20261006/code-release-manifest.json",
+      "sha256": "ed846411248a732683e87d870eabf5aeffff7ab65997fa496129b0dec0e45721"
+    },
+    {
+      "path": "evidence/p10-local-20261006/raw-log-manifest.json",
+      "sha256": "3f1b63c9a94301449090918839df7c81042e683f9abcf9c0d43b6ff53698d4fd"
+    },
+    {
+      "path": "evidence/p10-local-20261006/prior-receipt-audit.json",
+      "sha256": "6fa77732980d8c4006008d9e22762db016cb2bfd28ff57902861654116f4e5c6"
+    }
+  ],
+  "testnet": "NOT_RUN",
+  "unproven": [
+    "P8 runtime fill/position-close attribution",
+    "P9 fresh observation/stability closure",
+    "remote HEAD synchronization",
+    "independent release review incomplete model timeout",
+    "deployed graceful stop and service/artifact rollback",
+    "Production credentials/account/IAM/egress isolation",
+    "external alert delivery",
+    "read-only Production canary and separate authorization"
+  ],
+  "venue_requests": 0
+}

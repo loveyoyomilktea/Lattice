@@ -1,0 +1,5 @@
+# Dynamic inventory scale V2
+
+RELATIVE_MID_V1 remains unchanged. RELATIVE_RISK_V2 uses the same relative price/gamma/kappa/sigma/time units and gamma/kappa uncalibrated status, with quantity_scale_source OBSERVED_EQUITY_RISK_OVER_MID. Runtime quote scale = reported USDT equity × configured daily-loss risk fraction / current observed midpoint, calculated by Rust. It is an inventory normalization unit, not an order size or a total risk authorization. No leverage multiplies this scale. Venue minimum quantities never define it. Dynamic order sizes remain target/inventory/portfolio/financing outputs. Absent/nonpositive equity, risk fraction or quote rejects; V2 constructor has no synthetic quantity. Account provenance/freshness must still be checked at financing admission before any submit.
+
+Cost: changing the normalization is a new explicitly tagged policy; it is not claimed semantically identical to V1. V1 calibration/provenance remains preserved and no quote alpha calibration is claimed for V2. Caller must not persist a V2 runtime scale as an executable configured base_qty.

@@ -1,0 +1,21 @@
+{
+  "observed_at": "2026-10-20T14:59:24.108525+00:00",
+  "source_head": "b6bff3a5cf4ef2d9fcd692e421766195dd89bc8a",
+  "vendor_commits": {
+    "nautilus-trader": "6c913ef07430376acf2f78512e6ea95b22b4e525",
+    "market-maker-rs": "48e746debdd09644f56edfc953b25bcf1ca3ee71",
+    "microstructure-sim": "ca9fe4c1dd0b14587e0658ad23d41b7ba836d447"
+  },
+  "protected_file_hashes": {
+    "evidence/M1A-Local-Current-Revision.json": "1caf57b5835b8cc41469f6236e9e76121aa31980852ef68b5b0ff687cec7e0c9",
+    "config/production.json": "19d8b111df299c945feba8525c12034b826bf93f30f688571dd6a6718613f71d",
+    "runtime/recovery-provider-quarantine.json": "6eb6954d65ba27b0e676a55f7a52930ea8a50e60c32a6024dfd2022cc0237754"
+  },
+  "trading_enabled": false,
+  "clearance": "NOT_GRANTED",
+  "network_requests_permitted": false,
+  "remote_historical_state": "UNKNOWN",
+  "venue_requests": 0,
+  "evidence_boundary": "LOCAL_BASELINE_ONLY",
+  "free_bytes": 6433173504
+}

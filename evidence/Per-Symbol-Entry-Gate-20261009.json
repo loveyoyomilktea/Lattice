@@ -1,0 +1,1881 @@
+{
+  "acceptance": {
+    "active_symbol_nonzero_isolation": "LOCAL_PASS",
+    "full_suite": "240 passed in 22.78s",
+    "canonical_capture_active_symbol_wired": true,
+    "fresh_signed_readonly_preflight_clean": true,
+    "testnet_entry_isolation": "UNEXERCISED_STALE_PROOF",
+    "order_e2e": "NOT_RUN_PRE_ENTRY_REJECTED",
+    "independent_remote_terminal_clean": true,
+    "order_gate": "CLOSED"
+  },
+  "code_revision": "4bd475a60d596060863ac12e40c47d76b68bd067",
+  "credentials_used": true,
+  "environment": "TESTNET_ORDER_ENABLED",
+  "errors": [
+    "native entry preflight unavailable, stale, incomplete or nonzero",
+    "native entry preflight unavailable, stale, incomplete or nonzero",
+    "lifecycle observation remains fail closed"
+  ],
+  "evidence_boundary": "本地 gate 修复通过；单次 canonical Testnet 验证两 symbol 均因固定五秒 signed proof 过期拒绝，无订单提交。未证明真实订单共存，不重试、不延长窗口。",
+  "execution_client": true,
+  "external_timeout": false,
+  "gate": "Testnet_OrderLifecycle_SeparateAuthorization",
+  "input_trading_enabled": true,
+  "lifecycle_callbacks": [
+    "on_start",
+    "on_market_exit",
+    "post_market_exit",
+    "on_stop",
+    "post_market_exit"
+  ],
+  "lifecycle_status": "FAIL_CLOSED",
+  "native_terminal_readback": {
+    "captured_at_ns": 1791525021272058898,
+    "errors": [],
+    "partial_reasons": [],
+    "per_symbol": {
+      "ETHUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "ETHUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "ETHUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791525021272035310
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791525020260113188,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791525020205915474,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "SOLUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "SOLUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "SOLUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791525021272035310
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791525020260113188,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791525020205915474,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "raw_receipts": {
+      "BINANCE": {
+        "account_id": "BINANCE-001",
+        "clean": true,
+        "client_id": "BINANCE",
+        "coverage_complete": true,
+        "error": null,
+        "expected_instruments": [
+          "ETHUSDT-PERP.BINANCE",
+          "SOLUSDT-PERP.BINANCE"
+        ],
+        "missing_instruments": [],
+        "native_query_source": "BINANCE_FUTURES_SIGNED_HTTP",
+        "per_instrument": {
+          "ETHUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "SOLUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          }
+        },
+        "phase": "TERMINAL",
+        "queried_instruments": [
+          "ETHUSDT-PERP.BINANCE",
+          "SOLUSDT-PERP.BINANCE"
+        ],
+        "query_failures": {},
+        "received": true,
+        "received_at_ns": 1791525020260113188,
+        "report_id": "663d9db1-96e5-4b44-bdc9-ad6732f4094c",
+        "reports_complete": true,
+        "requested_at_ns": 1791525020205915474,
+        "status": "COMPLETE",
+        "unexpected_instruments": []
+      }
+    },
+    "remote_zero_verified": true,
+    "requested_after_ns": 1791525003642711390,
+    "status": "PASS_TESTNET_NATIVE_REMOTE_READBACK"
+  },
+  "order_lifecycle": "OBSERVED",
+  "orders_submitted": 0,
+  "overall": {
+    "all_targets_observed": true,
+    "configured_symbols": [
+      "ETHUSDT",
+      "SOLUSDT"
+    ],
+    "duplicate_symbols": [],
+    "failed_symbols": [
+      "ETHUSDT",
+      "SOLUSDT"
+    ],
+    "foreign_symbols": [],
+    "incomplete_symbols": [
+      "ETHUSDT",
+      "SOLUSDT"
+    ],
+    "local_completion_verified": false,
+    "missing_symbols": [],
+    "observed_symbols": [
+      "ETHUSDT",
+      "SOLUSDT"
+    ],
+    "remote_zero_verified": null,
+    "status": "FAIL_CLOSED",
+    "unknown_symbols": [
+      "ETHUSDT",
+      "SOLUSDT"
+    ]
+  },
+  "per_symbol": {
+    "ETHUSDT": {
+      "admission": {
+        "instrument_id": "ETHUSDT-PERP.BINANCE",
+        "metadata": {
+          "allowed": true,
+          "attempted": true,
+          "max_notional": "300000000",
+          "reason": null,
+          "source": "NATIVE_BINANCE_STATUS_QUERY",
+          "status": "TRADING"
+        },
+        "venue": {
+          "allowed": null,
+          "attempted": false,
+          "reason": "preflight_nonzero_state",
+          "result": null
+        }
+      },
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "entry_filled_qty": "0",
+      "entry_submitted": false,
+      "entry_terminal": false,
+      "events": [
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_NOT_POSITIVE"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_NOT_POSITIVE"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_NOT_POSITIVE"
+        },
+        {
+          "event": "native_quote_observation_blocked",
+          "reason": "non-monotonic NT quote timestamp"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_NOT_POSITIVE"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_NOT_POSITIVE"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_NOT_POSITIVE"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_NOT_POSITIVE"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_NOT_POSITIVE"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_NOT_POSITIVE"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_NOT_POSITIVE"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_NOT_POSITIVE"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_NOT_POSITIVE"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_NOT_POSITIVE"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_NOT_POSITIVE"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_NOT_POSITIVE"
+        }
+      ],
+      "failure": "native entry preflight unavailable, stale, incomplete or nonzero",
+      "fill": {
+        "client_order_id": null,
+        "failure": "native entry preflight unavailable, stale, incomplete or nonzero",
+        "filled_qty": null,
+        "observation": "NOT_SUBMITTED",
+        "requested_qty": null,
+        "source": "NT_ENTRY_ORDER",
+        "terminal": null
+      },
+      "flatten": {
+        "client_order_id": null,
+        "failure": "native entry preflight unavailable, stale, incomplete or nonzero",
+        "filled_qty": null,
+        "leaves_qty": null,
+        "position": {
+          "closed": null,
+          "instrument_id": "ETHUSDT-PERP.BINANCE",
+          "open_positions_count": 0,
+          "position_id": null,
+          "remote_zero_verified": false,
+          "residual_abs_qty": "0",
+          "source": "NT_CACHE_OWNED_POSITIONS",
+          "strategy_id": "LATTICE-ORDER-001"
+        },
+        "reduce_only": null,
+        "requested_qty": null,
+        "source": "NT_FLATTEN_ORDER",
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": null,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "flatten_filled_qty": "0",
+      "flatten_submitted": false,
+      "preflight": {
+        "account_all_symbols_zero": false,
+        "active_symbol": "ETHUSDT",
+        "captured_at_ns": 1791525009541665949,
+        "errors": [
+          "entry proof exceeds fixed five-second validity window",
+          "invalid PRE_ENTRY request/receive freshness boundary"
+        ],
+        "partial_reasons": [],
+        "per_symbol": {
+          "ETHUSDT": {
+            "completion_evidence": "UNAVAILABLE",
+            "errors": [
+              "entry proof exceeds fixed five-second validity window",
+              "invalid PRE_ENTRY request/receive freshness boundary"
+            ],
+            "instrument_id": "ETHUSDT-PERP.BINANCE",
+            "local_compare": {
+              "instrument_id": "ETHUSDT-PERP.BINANCE",
+              "nt_cache_inflight_orders_count": 0,
+              "nt_cache_open_orders_count": 0,
+              "nt_cache_open_positions_count": 0,
+              "nt_cache_terminal_clean": true,
+              "remote_reconciliation_exercised": false,
+              "snapshot_at_ns": 1791525009541657848
+            },
+            "local_verified": false,
+            "native_proof": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "partial_reasons": [
+              "local triple-query scope/time/count invalid"
+            ],
+            "received_at_ns": 1791525004402356472,
+            "remote_zero_verified": false,
+            "requested_at_ns": 1791525004355024471,
+            "source": "NT_NATIVE_PRE_ENTRY_REMOTE_READBACK",
+            "status": "ERROR"
+          },
+          "SOLUSDT": {
+            "completion_evidence": "UNAVAILABLE",
+            "errors": [
+              "entry proof exceeds fixed five-second validity window",
+              "invalid PRE_ENTRY request/receive freshness boundary"
+            ],
+            "instrument_id": "SOLUSDT-PERP.BINANCE",
+            "local_compare": {
+              "instrument_id": "SOLUSDT-PERP.BINANCE",
+              "nt_cache_inflight_orders_count": 0,
+              "nt_cache_open_orders_count": 0,
+              "nt_cache_open_positions_count": 0,
+              "nt_cache_terminal_clean": true,
+              "remote_reconciliation_exercised": false,
+              "snapshot_at_ns": 1791525009541657848
+            },
+            "local_verified": false,
+            "native_proof": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "partial_reasons": [
+              "local triple-query scope/time/count invalid"
+            ],
+            "received_at_ns": 1791525004402356472,
+            "remote_zero_verified": false,
+            "requested_at_ns": 1791525004355024471,
+            "source": "NT_NATIVE_PRE_ENTRY_REMOTE_READBACK",
+            "status": "ERROR"
+          }
+        },
+        "raw_receipts": {
+          "BINANCE": {
+            "account_id": "BINANCE-001",
+            "clean": true,
+            "client_id": "BINANCE",
+            "coverage_complete": true,
+            "error": null,
+            "expected_instruments": [
+              "ETHUSDT-PERP.BINANCE",
+              "SOLUSDT-PERP.BINANCE"
+            ],
+            "missing_instruments": [],
+            "native_query_source": "BINANCE_FUTURES_SIGNED_HTTP",
+            "per_instrument": {
+              "ETHUSDT-PERP.BINANCE": {
+                "covered": true,
+                "order_reports": [],
+                "position_reports": [],
+                "query_error": null
+              },
+              "SOLUSDT-PERP.BINANCE": {
+                "covered": true,
+                "order_reports": [],
+                "position_reports": [],
+                "query_error": null
+              }
+            },
+            "phase": "PRE_ENTRY",
+            "queried_instruments": [
+              "ETHUSDT-PERP.BINANCE",
+              "SOLUSDT-PERP.BINANCE"
+            ],
+            "query_failures": {},
+            "received": true,
+            "received_at_ns": 1791525004402356472,
+            "report_id": "5a1ea647-b882-46c3-90b2-bde71715ccaf",
+            "reports_complete": true,
+            "requested_at_ns": 1791525004355024471,
+            "status": "COMPLETE",
+            "unexpected_instruments": []
+          }
+        },
+        "remote_zero_verified": false,
+        "requested_after_ns": 1,
+        "status": "FAIL_CLOSED_NATIVE_ENTRY_PREFLIGHT"
+      },
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "ETHUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "ETHUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791525021272035310
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791525020260113188,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791525020205915474,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "reconciliation": {
+        "completion_evidence": "UNAVAILABLE",
+        "failure": "native entry preflight unavailable, stale, incomplete or nonzero",
+        "inflight_orders_count": 0,
+        "instrument_id": "ETHUSDT-PERP.BINANCE",
+        "local_status": "CLEAN",
+        "open_orders_count": 0,
+        "open_positions_count": 0,
+        "remote_verified": null,
+        "source": "NT_CACHE_RECONCILIATION_OBSERVATION",
+        "strategy_id": "LATTICE-ORDER-001"
+      },
+      "terminal": true,
+      "terminal_reason": "preflight_nonzero_state"
+    },
+    "SOLUSDT": {
+      "admission": {
+        "instrument_id": "SOLUSDT-PERP.BINANCE",
+        "metadata": {
+          "allowed": true,
+          "attempted": true,
+          "max_notional": "30000000",
+          "reason": null,
+          "source": "NATIVE_BINANCE_STATUS_QUERY",
+          "status": "TRADING"
+        },
+        "venue": {
+          "allowed": null,
+          "attempted": false,
+          "reason": "preflight_nonzero_state",
+          "result": null
+        }
+      },
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "entry_filled_qty": "0",
+      "entry_submitted": false,
+      "entry_terminal": false,
+      "events": [
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_observation_blocked",
+          "reason": "non-monotonic NT quote timestamp"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_blocked",
+          "parameters": {
+            "dynamic_gamma": false,
+            "inventory_horizon_ms": 3600000,
+            "max_spread_bps": 50,
+            "min_spread_bps": 5,
+            "model": "GLFT",
+            "order_intensity": 1.5,
+            "parameter_sources": {
+              "inventory_horizon_ms": "INITIAL_DEFAULT",
+              "order_intensity": "INITIAL_DEFAULT"
+            },
+            "risk_aversion": 0.5,
+            "terminal_penalty": 0.0
+          },
+          "reason": "VOLATILITY_WARMUP"
+        },
+        {
+          "event": "native_quote_observation_blocked",
+          "reason": "non-monotonic NT quote timestamp"
+        }
+      ],
+      "failure": "native entry preflight unavailable, stale, incomplete or nonzero",
+      "fill": {
+        "client_order_id": null,
+        "failure": "native entry preflight unavailable, stale, incomplete or nonzero",
+        "filled_qty": null,
+        "observation": "NOT_SUBMITTED",
+        "requested_qty": null,
+        "source": "NT_ENTRY_ORDER",
+        "terminal": null
+      },
+      "flatten": {
+        "client_order_id": null,
+        "failure": "native entry preflight unavailable, stale, incomplete or nonzero",
+        "filled_qty": null,
+        "leaves_qty": null,
+        "position": {
+          "closed": null,
+          "instrument_id": "SOLUSDT-PERP.BINANCE",
+          "open_positions_count": 0,
+          "position_id": null,
+          "remote_zero_verified": false,
+          "residual_abs_qty": "0",
+          "source": "NT_CACHE_OWNED_POSITIONS",
+          "strategy_id": "LATTICE-ORDER-001"
+        },
+        "reduce_only": null,
+        "requested_qty": null,
+        "source": "NT_FLATTEN_ORDER",
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": null,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "flatten_filled_qty": "0",
+      "flatten_submitted": false,
+      "preflight": {
+        "account_all_symbols_zero": false,
+        "active_symbol": "SOLUSDT",
+        "captured_at_ns": 1791525010083045339,
+        "errors": [
+          "entry proof exceeds fixed five-second validity window",
+          "invalid PRE_ENTRY request/receive freshness boundary"
+        ],
+        "partial_reasons": [],
+        "per_symbol": {
+          "ETHUSDT": {
+            "completion_evidence": "UNAVAILABLE",
+            "errors": [
+              "entry proof exceeds fixed five-second validity window",
+              "invalid PRE_ENTRY request/receive freshness boundary"
+            ],
+            "instrument_id": "ETHUSDT-PERP.BINANCE",
+            "local_compare": {
+              "instrument_id": "ETHUSDT-PERP.BINANCE",
+              "nt_cache_inflight_orders_count": 0,
+              "nt_cache_open_orders_count": 0,
+              "nt_cache_open_positions_count": 0,
+              "nt_cache_terminal_clean": true,
+              "remote_reconciliation_exercised": false,
+              "snapshot_at_ns": 1791525010083031573
+            },
+            "local_verified": false,
+            "native_proof": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "partial_reasons": [
+              "local triple-query scope/time/count invalid"
+            ],
+            "received_at_ns": 1791525004402356472,
+            "remote_zero_verified": false,
+            "requested_at_ns": 1791525004355024471,
+            "source": "NT_NATIVE_PRE_ENTRY_REMOTE_READBACK",
+            "status": "ERROR"
+          },
+          "SOLUSDT": {
+            "completion_evidence": "UNAVAILABLE",
+            "errors": [
+              "entry proof exceeds fixed five-second validity window",
+              "invalid PRE_ENTRY request/receive freshness boundary"
+            ],
+            "instrument_id": "SOLUSDT-PERP.BINANCE",
+            "local_compare": {
+              "instrument_id": "SOLUSDT-PERP.BINANCE",
+              "nt_cache_inflight_orders_count": 0,
+              "nt_cache_open_orders_count": 0,
+              "nt_cache_open_positions_count": 0,
+              "nt_cache_terminal_clean": true,
+              "remote_reconciliation_exercised": false,
+              "snapshot_at_ns": 1791525010083031573
+            },
+            "local_verified": false,
+            "native_proof": {
+              "covered": true,
+              "order_reports": [],
+              "position_reports": [],
+              "query_error": null
+            },
+            "partial_reasons": [
+              "local triple-query scope/time/count invalid"
+            ],
+            "received_at_ns": 1791525004402356472,
+            "remote_zero_verified": false,
+            "requested_at_ns": 1791525004355024471,
+            "source": "NT_NATIVE_PRE_ENTRY_REMOTE_READBACK",
+            "status": "ERROR"
+          }
+        },
+        "raw_receipts": {
+          "BINANCE": {
+            "account_id": "BINANCE-001",
+            "clean": true,
+            "client_id": "BINANCE",
+            "coverage_complete": true,
+            "error": null,
+            "expected_instruments": [
+              "ETHUSDT-PERP.BINANCE",
+              "SOLUSDT-PERP.BINANCE"
+            ],
+            "missing_instruments": [],
+            "native_query_source": "BINANCE_FUTURES_SIGNED_HTTP",
+            "per_instrument": {
+              "ETHUSDT-PERP.BINANCE": {
+                "covered": true,
+                "order_reports": [],
+                "position_reports": [],
+                "query_error": null
+              },
+              "SOLUSDT-PERP.BINANCE": {
+                "covered": true,
+                "order_reports": [],
+                "position_reports": [],
+                "query_error": null
+              }
+            },
+            "phase": "PRE_ENTRY",
+            "queried_instruments": [
+              "ETHUSDT-PERP.BINANCE",
+              "SOLUSDT-PERP.BINANCE"
+            ],
+            "query_failures": {},
+            "received": true,
+            "received_at_ns": 1791525004402356472,
+            "report_id": "5a1ea647-b882-46c3-90b2-bde71715ccaf",
+            "reports_complete": true,
+            "requested_at_ns": 1791525004355024471,
+            "status": "COMPLETE",
+            "unexpected_instruments": []
+          }
+        },
+        "remote_zero_verified": false,
+        "requested_after_ns": 1,
+        "status": "FAIL_CLOSED_NATIVE_ENTRY_PREFLIGHT"
+      },
+      "readback": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "SOLUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "SOLUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791525021272035310
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791525020260113188,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791525020205915474,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "reconciliation": {
+        "completion_evidence": "UNAVAILABLE",
+        "failure": "native entry preflight unavailable, stale, incomplete or nonzero",
+        "inflight_orders_count": 0,
+        "instrument_id": "SOLUSDT-PERP.BINANCE",
+        "local_status": "CLEAN",
+        "open_orders_count": 0,
+        "open_positions_count": 0,
+        "remote_verified": null,
+        "source": "NT_CACHE_RECONCILIATION_OBSERVATION",
+        "strategy_id": "LATTICE-ORDER-001"
+      },
+      "terminal": true,
+      "terminal_reason": "preflight_nonzero_state"
+    }
+  },
+  "pid": 485151,
+  "production_readiness": "NOT_READY",
+  "project": "Lattice Native Integration",
+  "raw_receipts": {
+    "BINANCE": {
+      "account_id": "BINANCE-001",
+      "clean": true,
+      "client_id": "BINANCE",
+      "coverage_complete": true,
+      "error": null,
+      "expected_instruments": [
+        "ETHUSDT-PERP.BINANCE",
+        "SOLUSDT-PERP.BINANCE"
+      ],
+      "missing_instruments": [],
+      "native_query_source": "BINANCE_FUTURES_SIGNED_HTTP",
+      "per_instrument": {
+        "ETHUSDT-PERP.BINANCE": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "SOLUSDT-PERP.BINANCE": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        }
+      },
+      "phase": "TERMINAL",
+      "queried_instruments": [
+        "ETHUSDT-PERP.BINANCE",
+        "SOLUSDT-PERP.BINANCE"
+      ],
+      "query_failures": {},
+      "received": true,
+      "received_at_ns": 1791525020260113188,
+      "report_id": "663d9db1-96e5-4b44-bdc9-ad6732f4094c",
+      "reports_complete": true,
+      "requested_at_ns": 1791525020205915474,
+      "status": "COMPLETE",
+      "unexpected_instruments": []
+    }
+  },
+  "runner_autonomous_shutdown": true,
+  "runner_exit_code": 1,
+  "shutdown": {
+    "managed_stop_clean": true,
+    "market_exit_interval_ms": 100,
+    "market_exit_max_attempts": 50,
+    "market_exit_reduce_only": true,
+    "native_market_exit_requested": true,
+    "native_on_stop_observed": true,
+    "node_delay_post_stop_secs": 10,
+    "terminate_on_lifecycle_terminal": true
+  },
+  "shutdown_source": "CANONICAL_COORDINATOR_DEFERRED_SHUTDOWN_SYSTEM",
+  "status": "PARTIAL_TESTNET_ENTRY_GATE_SCOPE_FIXED_PREFLIGHT_EXPIRED",
+  "symbols": [
+    "ETHUSDT",
+    "SOLUSDT"
+  ],
+  "testnet": "OBSERVATION_ONLY_PRE_ENTRY_REJECTED_STALE_PROOF",
+  "trading_enabled": true,
+  "verify_zero_position_termination": false,
+  "owner": "NT canonical per-symbol entry gate",
+  "caller": "app/lattice_live.py --config config/testnet.json --run-order-lifecycle --terminate-on-lifecycle-terminal",
+  "processes": {
+    "preflight": {
+      "pid": 484916,
+      "command": [
+        ".venv-nt-wheel/bin/python",
+        "app/lattice_live.py",
+        "--config",
+        "config/testnet.json",
+        "--run-order-lifecycle",
+        "--verify-zero-position-termination"
+      ],
+      "code_revision": "4bd475a60d596060863ac12e40c47d76b68bd067",
+      "started_at_ns": 1791524972781289278,
+      "ended_at_ns": 1791524985256019745,
+      "elapsed_secs": 12.474730795016512,
+      "exit_code": 0,
+      "observation_limit_secs": 180,
+      "external_safety_stop": null,
+      "config_before_sha256": "538f80517ab24522f1696e78f24de8ef474f32766037aa7a879ca8fec46f7c5b",
+      "config_after_sha256": "538f80517ab24522f1696e78f24de8ef474f32766037aa7a879ca8fec46f7c5b"
+    },
+    "order": {
+      "pid": 485151,
+      "command": [
+        ".venv-nt-wheel/bin/python",
+        "app/lattice_live.py",
+        "--config",
+        "config/testnet.json",
+        "--run-order-lifecycle",
+        "--terminate-on-lifecycle-terminal"
+      ],
+      "code_revision": "4bd475a60d596060863ac12e40c47d76b68bd067",
+      "started_at_ns": 1791525003177992904,
+      "ended_at_ns": 1791525021495671809,
+      "elapsed_secs": 18.31767784798285,
+      "exit_code": 1,
+      "observation_limit_secs": 180,
+      "external_safety_stop": null,
+      "config_before_sha256": "538f80517ab24522f1696e78f24de8ef474f32766037aa7a879ca8fec46f7c5b",
+      "config_after_sha256": "538f80517ab24522f1696e78f24de8ef474f32766037aa7a879ca8fec46f7c5b"
+    },
+    "independent-readback": {
+      "pid": 485250,
+      "command": [
+        ".venv-nt-wheel/bin/python",
+        "app/lattice_live.py",
+        "--config",
+        "config/testnet.json",
+        "--run-order-lifecycle",
+        "--verify-zero-position-termination"
+      ],
+      "code_revision": "4bd475a60d596060863ac12e40c47d76b68bd067",
+      "started_at_ns": 1791525287938969418,
+      "ended_at_ns": 1791525300615000451,
+      "elapsed_secs": 12.676031162962317,
+      "exit_code": 0,
+      "observation_limit_secs": 180,
+      "external_safety_stop": null,
+      "config_before_sha256": "538f80517ab24522f1696e78f24de8ef474f32766037aa7a879ca8fec46f7c5b",
+      "config_after_sha256": "538f80517ab24522f1696e78f24de8ef474f32766037aa7a879ca8fec46f7c5b"
+    }
+  },
+  "all_runner_pids_absent": {
+    "preflight": true,
+    "order": true,
+    "independent-readback": true
+  },
+  "external_safety_stop": false,
+  "per_symbol_summary": {
+    "ETHUSDT": {
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "fill": {
+        "client_order_id": null,
+        "failure": "native entry preflight unavailable, stale, incomplete or nonzero",
+        "filled_qty": null,
+        "observation": "NOT_SUBMITTED",
+        "requested_qty": null,
+        "source": "NT_ENTRY_ORDER",
+        "terminal": null
+      },
+      "failure": "native entry preflight unavailable, stale, incomplete or nonzero",
+      "active_symbol": "ETHUSDT",
+      "preflight_errors": [
+        "entry proof exceeds fixed five-second validity window",
+        "invalid PRE_ENTRY request/receive freshness boundary"
+      ],
+      "proof_age_ns": 5186641478
+    },
+    "SOLUSDT": {
+      "entry": {
+        "client_order_id": null,
+        "status": null,
+        "submit_event_count": 0,
+        "submitted": false,
+        "terminal": false,
+        "terminal_event": null,
+        "terminal_reason": null,
+        "venue_order_id": null
+      },
+      "fill": {
+        "client_order_id": null,
+        "failure": "native entry preflight unavailable, stale, incomplete or nonzero",
+        "filled_qty": null,
+        "observation": "NOT_SUBMITTED",
+        "requested_qty": null,
+        "source": "NT_ENTRY_ORDER",
+        "terminal": null
+      },
+      "failure": "native entry preflight unavailable, stale, incomplete or nonzero",
+      "active_symbol": "SOLUSDT",
+      "preflight_errors": [
+        "entry proof exceeds fixed five-second validity window",
+        "invalid PRE_ENTRY request/receive freshness boundary"
+      ],
+      "proof_age_ns": 5728020868
+    }
+  },
+  "event_and_log_counts": {
+    "preflight": {
+      "stdout_lines": 468,
+      "stderr_lines": 1011,
+      "unknown_currency_count": 1011,
+      "hedge_mode_true": true,
+      "order_submitted_events": 0,
+      "order_filled_events": 0
+    },
+    "order": {
+      "stdout_lines": 473,
+      "stderr_lines": 1011,
+      "unknown_currency_count": 1011,
+      "hedge_mode_true": true,
+      "order_submitted_events": 0,
+      "order_filled_events": 0
+    },
+    "independent-readback": {
+      "stdout_lines": 468,
+      "stderr_lines": 1011,
+      "unknown_currency_count": 1011,
+      "hedge_mode_true": true,
+      "order_submitted_events": 0,
+      "order_filled_events": 0
+    }
+  },
+  "independent_readback": {
+    "captured_at_ns": 1791525300459184907,
+    "errors": [],
+    "partial_reasons": [],
+    "per_symbol": {
+      "ETHUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "ETHUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "ETHUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791525300459162926
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791525299446531359,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791525299380920321,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "SOLUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "SOLUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "SOLUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791525300459162926
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791525299446531359,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791525299380920321,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "raw_receipts": {
+      "BINANCE": {
+        "account_id": "BINANCE-001",
+        "clean": true,
+        "client_id": "BINANCE",
+        "coverage_complete": true,
+        "error": null,
+        "expected_instruments": [
+          "ETHUSDT-PERP.BINANCE",
+          "SOLUSDT-PERP.BINANCE"
+        ],
+        "missing_instruments": [],
+        "native_query_source": "BINANCE_FUTURES_SIGNED_HTTP",
+        "per_instrument": {
+          "ETHUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "SOLUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          }
+        },
+        "phase": "TERMINAL",
+        "queried_instruments": [
+          "ETHUSDT-PERP.BINANCE",
+          "SOLUSDT-PERP.BINANCE"
+        ],
+        "query_failures": {},
+        "received": true,
+        "received_at_ns": 1791525299446531359,
+        "report_id": "8702a2fb-c9e9-480e-801d-b35bd958004c",
+        "reports_complete": true,
+        "requested_at_ns": 1791525299380920321,
+        "status": "COMPLETE",
+        "unexpected_instruments": []
+      }
+    },
+    "remote_zero_verified": true,
+    "requested_after_ns": 1791525288385252108,
+    "status": "PASS_TESTNET_NATIVE_REMOTE_READBACK"
+  },
+  "readonly_preflight": {
+    "captured_at_ns": 1791524985171690637,
+    "errors": [],
+    "partial_reasons": [],
+    "per_symbol": {
+      "ETHUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "ETHUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "ETHUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791524985171672662
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791524984162409852,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791524984099606814,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      },
+      "SOLUSDT": {
+        "completion_evidence": "NATIVE_TERMINAL_EXACT_SCOPE_AND_LOCAL_TRIPLE_QUERY",
+        "errors": [],
+        "instrument_id": "SOLUSDT-PERP.BINANCE",
+        "local_compare": {
+          "instrument_id": "SOLUSDT-PERP.BINANCE",
+          "nt_cache_inflight_orders_count": 0,
+          "nt_cache_open_orders_count": 0,
+          "nt_cache_open_positions_count": 0,
+          "nt_cache_terminal_clean": true,
+          "remote_reconciliation_exercised": false,
+          "snapshot_at_ns": 1791524985171672662
+        },
+        "local_verified": true,
+        "native_proof": {
+          "covered": true,
+          "order_reports": [],
+          "position_reports": [],
+          "query_error": null
+        },
+        "partial_reasons": [],
+        "received_at_ns": 1791524984162409852,
+        "remote_zero_verified": true,
+        "requested_at_ns": 1791524984099606814,
+        "source": "NT_NATIVE_TERMINAL_REMOTE_READBACK",
+        "status": "CLEAN"
+      }
+    },
+    "raw_receipts": {
+      "BINANCE": {
+        "account_id": "BINANCE-001",
+        "clean": true,
+        "client_id": "BINANCE",
+        "coverage_complete": true,
+        "error": null,
+        "expected_instruments": [
+          "ETHUSDT-PERP.BINANCE",
+          "SOLUSDT-PERP.BINANCE"
+        ],
+        "missing_instruments": [],
+        "native_query_source": "BINANCE_FUTURES_SIGNED_HTTP",
+        "per_instrument": {
+          "ETHUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          },
+          "SOLUSDT-PERP.BINANCE": {
+            "covered": true,
+            "order_reports": [],
+            "position_reports": [],
+            "query_error": null
+          }
+        },
+        "phase": "TERMINAL",
+        "queried_instruments": [
+          "ETHUSDT-PERP.BINANCE",
+          "SOLUSDT-PERP.BINANCE"
+        ],
+        "query_failures": {},
+        "received": true,
+        "received_at_ns": 1791524984162409852,
+        "report_id": "f315e9fe-5e6d-490d-b783-6ef7707fc679",
+        "reports_complete": true,
+        "requested_at_ns": 1791524984099606814,
+        "status": "COMPLETE",
+        "unexpected_instruments": []
+      }
+    },
+    "remote_zero_verified": true,
+    "requested_after_ns": 1791524973176742466,
+    "status": "PASS_TESTNET_NATIVE_REMOTE_READBACK"
+  },
+  "new_blocker": {
+    "id": "CANONICAL_PRE_ENTRY_STARTUP_SIGNED_PROOF_EXPIRES_BEFORE_ENTRY",
+    "owner": "canonical PRE_ENTRY snapshot refresh caller",
+    "status": "OUT_OF_SCOPE_UNRESOLVED",
+    "freshness_window_ns": 5000000000
+  },
+  "unchanged": {
+    "config_sha256": "538f80517ab24522f1696e78f24de8ef474f32766037aa7a879ca8fec46f7c5b",
+    "native_artifact_path": ".venv-nt-wheel/lib/python3.12/site-packages/nautilus_trader/_libnautilus.cpython-312-x86_64-linux-gnu.so",
+    "native_artifact_sha256": "4d3bfa94cbbf58ad3c6460c80c5570d31cae27460de5a5e9e197dd005103ab56",
+    "artifact_rebuilt": false,
+    "old_untracked_evidence_sha256": "8b180cb50b53cf525f30f2b21c8a9f81e2bef73d26ec85071368f5e49875a36b",
+    "old_runtime_and_evidence_files_checked": 35982,
+    "changed_old_files": []
+  },
+  "runtime_artifact_hashes": {
+    "runtime/per-symbol-entry-gate-20261009/assemble_evidence.py": "9cc3ebeeb3e0dc8f8aab61c781766c2c69e226d0cd52fafdef2aa24b76c845a4",
+    "runtime/per-symbol-entry-gate-20261009/capture_process.py": "aad2d320ec716b9f184aedd282a3db2e120bf0a2c8706a878ee52d46908bce80",
+    "runtime/per-symbol-entry-gate-20261009/focused-green.log": "57bbca6cc7e30a9a454ff65f1dfedb1fac4e8ccf3cd82396b9ab14cd25bed885",
+    "runtime/per-symbol-entry-gate-20261009/focused-red.log": "3f727ebd610ff260a470313c80064d736b4905f3d6771dd3f95b3dabe359a13b",
+    "runtime/per-symbol-entry-gate-20261009/full-suite.log": "a76c18ab6bc13601416741e0b9debbd1514ee807492a06a859a4abcf62a64e66",
+    "runtime/per-symbol-entry-gate-20261009/independent-readback.observer.log": "f724f969bc8094b8de6ef78c4a69377d165087c06d85592eb7ad9c2fe35fe5d8",
+    "runtime/per-symbol-entry-gate-20261009/independent-readback.pid": "9ed40831b0f5a95537deb9c8630a64001a2763b99ab4b90a3b67e11b549bc221",
+    "runtime/per-symbol-entry-gate-20261009/independent-readback.process.json": "8966d074adf41a2b0ad5662460f99af3b5520245b10b84ffdda8c9e0ee811933",
+    "runtime/per-symbol-entry-gate-20261009/independent-readback.receipt.json": "f0887f3ac38e107bfaf5ccb8ff1dbf240319e75a0b583c27bcf5a1c3d22ec674",
+    "runtime/per-symbol-entry-gate-20261009/independent-readback.stderr.log": "eb0fab1f5bbc2874c467492517b31d9f99afac8a9bf55c4b15624438f06d3d6a",
+    "runtime/per-symbol-entry-gate-20261009/independent-readback.stdout.log": "d31391afc475e879462c794b864341cb27657ee3706eb68bcf76b2510f527a8c",
+    "runtime/per-symbol-entry-gate-20261009/old-evidence-hashes.json": "3ddc7125224f163f3b7aad1d3d23d4ea7daf3236f4fbf6e307a201579198962f",
+    "runtime/per-symbol-entry-gate-20261009/order.observer.log": "964c028c24159bd50968ca0d11f033a82c71e162986a727c04f64bffb44d671f",
+    "runtime/per-symbol-entry-gate-20261009/order.pid": "6265427b4d83615e923c19b40f2be35a821fcc87b320dead8c4dfa22c6a135e6",
+    "runtime/per-symbol-entry-gate-20261009/order.process.json": "59a2ddaaaf6910f87fdfdb8bd2191f663f1a290f7093d766526ade74f5e4dfdd",
+    "runtime/per-symbol-entry-gate-20261009/order.receipt.json": "7150d7eceac53912d6e347cea620835419aad4558e0b3ae7856d695719073a28",
+    "runtime/per-symbol-entry-gate-20261009/order.stderr.log": "4dfa3b29423bf46aa02c4a669bb82cfe31f04a19dcf2725e4e7b052f519be134",
+    "runtime/per-symbol-entry-gate-20261009/order.stdout.log": "47aacf2e22398a22e12ca1aac788657d4aef4b59a8f82ee3ccfb03c224a66353",
+    "runtime/per-symbol-entry-gate-20261009/preflight.observer.log": "446fbe2642e4861679ec787afaa524a31a4cb3883378dab435107c8e3c689f6d",
+    "runtime/per-symbol-entry-gate-20261009/preflight.pid": "afe4ba32a8eb1f8b4400a81d11c240e1179637492e3038b3a2648e37fdcdefd6",
+    "runtime/per-symbol-entry-gate-20261009/preflight.process.json": "4b2821bfb19646f5d5ab1abb696274bbed0e5db2909f154d3f8679763a759f1e",
+    "runtime/per-symbol-entry-gate-20261009/preflight.receipt.json": "0da41f666cd9151e4ce7d1aa675037c7e30a13db4d4784a7b133d8026a3d5eca",
+    "runtime/per-symbol-entry-gate-20261009/preflight.stderr.log": "f3cd6f957b4579287719f6bfbe68681a08b0272d5f0544bb29ef3a9a4a317e5e",
+    "runtime/per-symbol-entry-gate-20261009/preflight.stdout.log": "7d179c6d79ba47eae938bd8388a71ef15362a6370731ffc0ef8976d94c3f8bae"
+  }
+}

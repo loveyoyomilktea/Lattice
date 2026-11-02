@@ -1,0 +1,63 @@
+{
+  "acceptance": {
+    "admission_allowed": true,
+    "admission_attempted": true,
+    "bounded_shutdown": true,
+    "callback_error_count": 0,
+    "callback_owner": "NT Strategy callback",
+    "config_validated": true,
+    "data_client_constructed": true,
+    "data_tester_constructed": true,
+    "data_tester_subscription_commands_issued": 0,
+    "draining_state_rejected": true,
+    "duplicate_state_rejected": true,
+    "execution_client_registered": true,
+    "foreign_state_rejected": true,
+    "history_ready": true,
+    "independent_remote_readback": false,
+    "independent_remote_readback_terminal_clean": false,
+    "live_node_built": true,
+    "live_orderbook_updates": 0,
+    "live_quote_updates": 0,
+    "live_trade_updates": 0,
+    "network_started": false,
+    "node_disposed": true,
+    "nt_cache_open_orders_count": 0,
+    "nt_cache_open_positions_count": 0,
+    "nt_cache_terminal_clean": false,
+    "orderbook_updates_by_instrument": {
+      "BTCUSDT": 0
+    },
+    "per_instrument_state_isolated": true,
+    "reconciliation_configured": true,
+    "remote_readback_exercised": false,
+    "remote_reconciliation_exercised": false,
+    "runtime_universe_initialized": true,
+    "sequence_monotonic": true,
+    "strategy_registered": true,
+    "strategy_subscription_commands_issued": 0,
+    "trade_updates_by_instrument": {
+      "BTCUSDT": 0
+    },
+    "unknown_state_rejected": true
+  },
+  "caller": "app/lattice_live.py --run-data-only -> NT LiveNode/Data/Execution/reconciliation",
+  "canonical_path": "config -> RuntimeUniverse -> native admission -> NT LiveNode/Data/Execution -> reconciliation/readback",
+  "code_revision": "7be1805c751f361309837227fec462a64719686c",
+  "environment": "TESTNET",
+  "errors": [],
+  "evidence_boundary": "NT LiveNode/Data/ExecutionClient/reconciliation path. Network and native startup reconciliation are enabled only by explicit runtime.network_enabled; independent remote readback remains a separate gate.",
+  "execution_client": true,
+  "gate": "P5_nt_data_only_canonical_callback",
+  "orders_submitted": 0,
+  "owner": "NT LiveNode/DataClient/ExecutionClient/reconciliation (orders disabled)",
+  "production_readiness": "NOT_READY",
+  "project": "Lattice Native Integration",
+  "runner_exit_code": 0,
+  "status": "PASS_LOCAL_NT_DATA_ONLY_CALLBACK",
+  "symbols": [
+    "BTCUSDT"
+  ],
+  "testnet": "NOT_RUN",
+  "trading_enabled": false
+}

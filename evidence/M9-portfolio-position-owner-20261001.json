@@ -1,0 +1,67 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "M9_native_portfolio_position_projection_owner_research",
+  "status": "WIRED_PARTIAL_LOCAL_CURRENT_REVISION",
+  "code_revision": "a2ad0081054d1b0abc1d79b1722382d8ee4e830d",
+  "runner_exit_code": 0,
+  "environment": "LOCAL_PORTFOLIO_POSITION_RESEARCH",
+  "owner": "market_maker_rs::risk::PortfolioPosition",
+  "caller": "app/lattice_live.py --run-portfolio-position-research -> lattice_py.vendor_portfolio_position_py -> lattice-adapter::vendor_portfolio_position",
+  "orders_submitted": 0,
+  "execution_client": false,
+  "acceptance": {
+    "native_portfolio_position_owner_called": true,
+    "canonical_portfolio_position_research_caller_wired": true,
+    "projection_readback_semantics": true,
+    "nt_portfolio_authoritative": false,
+    "live_nt_portfolio_projection_wired": false,
+    "canonical_admission_caller_wired": false,
+    "duplicate_live_position_store": false,
+    "default_quote_impact": false,
+    "orders_enabled": false
+  },
+  "portfolio_position": {
+    "assets": 2,
+    "btc_position": 1.5,
+    "eth_position": -2.0,
+    "total_absolute_position": 3.5,
+    "net_position": -0.5,
+    "native_owner": "market_maker_rs::risk::PortfolioPosition",
+    "nt_portfolio_authoritative": false,
+    "live_nt_portfolio_projection_wired": false,
+    "canonical_admission_caller_wired": false,
+    "duplicate_live_position_store": false,
+    "default_quote_impact": false
+  },
+  "native_source": {
+    "name": "market-maker-rs",
+    "revision": "36899f3e910997400bc95c3a8f3606776c002fbe",
+    "api": "vendor/market-maker-rs/src/risk/portfolio.rs::PortfolioPosition",
+    "semantic_contract": "short-lived multi-asset position/volatility risk-input container with readback totals",
+    "live_position_authority": "NautilusTrader Portfolio/Cache, not vendor PortfolioPosition"
+  },
+  "release_artifact": {
+    "path": "target/release/lattice_py.so",
+    "sha256": "d77fbbd90e2a7927657bc96fa70ead13fb38426427ade0b16a66ab61ddceb47d",
+    "exported_symbol": "vendor_portfolio_position_py"
+  },
+  "local_gates": {
+    "red_subprocess_exit_code": 2,
+    "targeted_python_test_exit_code": 0,
+    "targeted_python_tests_passed": 1,
+    "python_tests_exit_code": 0,
+    "python_tests_passed": 16,
+    "python_compileall_exit_code": 0,
+    "rust_workspace_tests_exit_code": 0,
+    "cargo_clippy_workspace_all_targets_exit_code": 0,
+    "cargo_fmt_project_crates_exit_code": 0,
+    "self_containment_guard_exit_code": 0,
+    "git_diff_check_exit_code": 0
+  },
+  "errors": [],
+  "evidence_boundary": "Local pinned MMRS PortfolioPosition short-lived projection/readback research only. NT portfolio remains authoritative; no second live position store, no canonical admission wiring, no orders, Testnet, or Production evidence.",
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "credentials_used": false,
+  "next_task": "M10_HedgeCalculator"
+}

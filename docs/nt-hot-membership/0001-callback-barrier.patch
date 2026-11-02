@@ -1,0 +1,248 @@
+From b1749194896b7bb9ad63bcd6faa063a3e49d42cc Mon Sep 17 00:00:00 2001
+From: Hermes Agent <hermes@localhost>
+Date: Mon, 12 Oct 2026 19:50:28 +0800
+Subject: [PATCH] Add generation scoped data callback barrier
+
+---
+ crates/common/src/live/runner.rs  | 53 ++++++++++++++++++++++++
+ crates/common/src/messages/mod.rs | 65 +++++++++++++++++++++++++++++
+ crates/live/src/runner.rs         | 69 +++++++++++++++++++++++++++++++
+ 3 files changed, 187 insertions(+)
+
+diff --git a/crates/common/src/live/runner.rs b/crates/common/src/live/runner.rs
+index be5de6031a..10b078f6a5 100644
+--- a/crates/common/src/live/runner.rs
++++ b/crates/common/src/live/runner.rs
+@@ -21,6 +21,59 @@ use std::cell::RefCell;
+ 
+ use crate::messages::{DataEvent, ExecutionEvent, SystemCommand, SystemEvent};
+ 
++pub use crate::messages::{DataCallbackReceipt, DataEventGeneration};
++
++/// A generation-scoped producer whose clones share one send/fence lock.
++///
++/// Every producer for the generation must use this handle before its receipt can
++/// authorize retirement. Raw sender users are outside this receipt's coverage.
++#[derive(Debug, Clone)]
++pub struct DataEventProducer {
++    generation: DataEventGeneration,
++    sender:
++        std::sync::Arc<parking_lot::Mutex<Option<tokio::sync::mpsc::UnboundedSender<DataEvent>>>>,
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum DataEventProducerError {
++    Fenced,
++    OwnerUnavailable,
++}
++
++impl DataEventProducer {
++    #[must_use]
++    pub fn new(
++        sender: tokio::sync::mpsc::UnboundedSender<DataEvent>,
++        generation: DataEventGeneration,
++    ) -> Self {
++        Self {
++            generation,
++            sender: std::sync::Arc::new(parking_lot::Mutex::new(Some(sender))),
++        }
++    }
++
++    /// Enqueues an event unless this generation has been fenced.
++    pub fn send(&self, event: DataEvent) -> Result<(), DataEventProducerError> {
++        let sender = self.sender.lock();
++        sender
++            .as_ref()
++            .ok_or(DataEventProducerError::Fenced)?
++            .send(event)
++            .map_err(|_| DataEventProducerError::OwnerUnavailable)
++    }
++
++    /// Fences every clone and enqueues a marker after the last accepted event.
++    pub fn fence(&self) -> Result<DataCallbackReceipt, DataEventProducerError> {
++        let mut sender = self.sender.lock();
++        let sender = sender.take().ok_or(DataEventProducerError::Fenced)?;
++        let (marker, receipt) = crate::messages::DataCallbackBarrier::new(self.generation);
++        sender
++            .send(DataEvent::CallbackBarrier(marker))
++            .map_err(|_| DataEventProducerError::OwnerUnavailable)?;
++        Ok(receipt)
++    }
++}
++
+ /// Gets the global data event sender.
+ ///
+ /// # Panics
+diff --git a/crates/common/src/messages/mod.rs b/crates/common/src/messages/mod.rs
+index e55aec42d8..b39dc264a8 100644
+--- a/crates/common/src/messages/mod.rs
++++ b/crates/common/src/messages/mod.rs
+@@ -39,6 +39,69 @@ pub mod defi;
+ pub use data::{DataResponse, SubscribeCommand, UnsubscribeCommand};
+ pub use execution::ExecutionReport;
+ 
++/// Identifies an instrument's callback generation, independently of transport ACKs.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub struct DataEventGeneration {
++    pub instrument_id: nautilus_model::identifiers::InstrumentId,
++    pub membership_epoch: u64,
++}
++
++/// Read-only observation of a marker dispatched by the canonical data owner.
++///
++/// Covers only events submitted through the fenced producer handle and its clones.
++/// Other producers and asynchronous work spawned by callbacks require separate fencing.
++#[derive(Debug, Clone)]
++pub struct DataCallbackReceipt {
++    generation: DataEventGeneration,
++    consumed: std::sync::Arc<std::sync::atomic::AtomicBool>,
++}
++
++impl DataCallbackReceipt {
++    #[must_use]
++    pub const fn generation(&self) -> DataEventGeneration {
++        self.generation
++    }
++
++    #[must_use]
++    pub fn is_consumed(&self) -> bool {
++        self.consumed.load(std::sync::atomic::Ordering::Acquire)
++    }
++}
++
++/// Single-use FIFO marker. Only the producer fence can construct this marker.
++#[derive(Debug)]
++pub struct DataCallbackBarrier {
++    receipt: DataCallbackReceipt,
++}
++
++impl DataCallbackBarrier {
++    #[allow(
++        dead_code,
++        reason = "constructed by the live runner producer when live support is enabled"
++    )]
++    pub(crate) fn new(generation: DataEventGeneration) -> (Self, DataCallbackReceipt) {
++        let receipt = DataCallbackReceipt {
++            generation,
++            consumed: std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false)),
++        };
++        (
++            Self {
++                receipt: receipt.clone(),
++            },
++            receipt,
++        )
++    }
++
++    /// Records consumption after all earlier FIFO events finish synchronous dispatch.
++    ///
++    /// Called only by the data owner while consuming its data-event channel.
++    pub fn complete(self) {
++        self.receipt
++            .consumed
++            .store(true, std::sync::atomic::Ordering::Release);
++    }
++}
++
+ // TODO: Refine this to reduce disparity between enum sizes
+ #[allow(
+     clippy::large_enum_variant,
+@@ -46,6 +109,8 @@ pub use execution::ExecutionReport;
+ )]
+ #[derive(Debug, Display)]
+ pub enum DataEvent {
++    /// FIFO marker completed by the canonical data owner after prior dispatch returns.
++    CallbackBarrier(DataCallbackBarrier),
+     Response(DataResponse),
+     Data(Data),
+     // Kept separate from `Data` pending the decision on generic dispatch versus this routing enum
+diff --git a/crates/live/src/runner.rs b/crates/live/src/runner.rs
+index 43e677755d..aae545c716 100644
+--- a/crates/live/src/runner.rs
++++ b/crates/live/src/runner.rs
+@@ -426,6 +426,7 @@ impl AsyncRunner {
+     #[inline]
+     pub fn handle_data_event(event: DataEvent) {
+         match event {
++            DataEvent::CallbackBarrier(marker) => marker.complete(),
+             DataEvent::Data(data) => {
+                 msgbus::send_data(MessagingSwitchboard::data_engine_process_data(), data);
+             }
+@@ -676,6 +677,74 @@ mod tests {
+ 
+     use super::*;
+ 
++    #[rstest]
++    fn callback_barrier_waits_for_fifo_owner_dispatch() {
++        use nautilus_common::live::runner::{DataEventGeneration, DataEventProducer};
++        let mut runner = AsyncRunner::new();
++        let generation = DataEventGeneration {
++            instrument_id: InstrumentId::from("EUR/USD.SIM"),
++            membership_epoch: 7,
++        };
++        let producer = DataEventProducer::new(runner.data_evt_tx.clone(), generation);
++        let late_producer = producer.clone();
++        producer
++            .send(DataEvent::Data(Data::Quote(test_quote())))
++            .unwrap();
++        let receipt = producer.fence().unwrap();
++        let callback_returned = Rc::new(std::cell::Cell::new(false));
++        let callback_flag = callback_returned.clone();
++        let callback_receipt = receipt.clone();
++        msgbus::register_data_endpoint(
++            MessagingSwitchboard::data_engine_process_data(),
++            TypedIntoHandler::from(move |_: Data| {
++                assert!(!callback_receipt.is_consumed());
++                callback_flag.set(true);
++            }),
++        );
++        assert!(!receipt.is_consumed());
++        assert!(
++            late_producer
++                .send(DataEvent::Data(Data::Quote(test_quote())))
++                .is_err()
++        );
++        assert!(late_producer.fence().is_err());
++        assert_eq!(receipt.generation(), generation);
++        AsyncRunner::handle_data_event(runner.channels.data_evt_rx.try_recv().unwrap());
++        assert!(callback_returned.get());
++        assert!(!receipt.is_consumed());
++        AsyncRunner::handle_data_event(runner.channels.data_evt_rx.try_recv().unwrap());
++        assert!(receipt.is_consumed());
++        assert!(runner.channels.data_evt_rx.try_recv().is_err());
++    }
++
++    #[rstest]
++    fn callback_barrier_dropped_owner_never_confirms_consumption() {
++        use nautilus_common::live::runner::{
++            DataEventGeneration, DataEventProducer, DataEventProducerError,
++        };
++        let (sender, receiver) = tokio::sync::mpsc::unbounded_channel();
++        let generation = DataEventGeneration {
++            instrument_id: InstrumentId::from("EUR/USD.SIM"),
++            membership_epoch: 7,
++        };
++        let producer = DataEventProducer::new(sender.clone(), generation);
++        let receipt = producer.fence().unwrap();
++        drop(receiver);
++        assert!(!receipt.is_consumed());
++        let next = DataEventProducer::new(
++            sender,
++            DataEventGeneration {
++                membership_epoch: 8,
++                ..generation
++            },
++        );
++        assert_eq!(
++            next.fence().unwrap_err(),
++            DataEventProducerError::OwnerUnavailable
++        );
++        assert!(!receipt.is_consumed());
++    }
++
+     // Test fixture for creating test quotes
+     fn test_quote() -> QuoteTick {
+         QuoteTick {
+-- 
+2.43.0
+

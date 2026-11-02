@@ -1,0 +1,15 @@
+# Five authorized items: implemented boundaries and required wire
+
+1. retirement reference: structured RETIREMENT_REFERENCE_V1 schema, read-only lookup validates explicit epoch/remove/retirement/instrument/strategy/archive scope; old epoch survives readd. Local archive lookup not signed-clean proof.
+2. DynamicSignalProducer: Rust source owner proposals with bounded per-symbol flow speed, complete-day base volume/buckets, VPIN quantile, caller-supplied weight provenance and insufficient Pause/Widen. Seven native tests. Not wired: new instance/observe/apply requires write/control cross-module API outside automatic getter rule. Current complete-day policy requires boundary coverage (exact midnight observation), strict source-only limitation; no guaranteed live readiness. Weight values sourced from explicit policy, not empirically calibrated.
+3. policy: config/production.json contains approved fractions .05/.03, annual sigma3.0, consecutive10, window600000ms, max leverage10; gross/net2/1 unchanged. Ignored credential-authority file not committed. Load validator committed; execution circuit-breaker owner not yet wired.
+4. revalidate_final_dispatch returns ALLOW/SCALE/REJECT using native owners and raw signed/Cache structured evidence. Local callee tested. Canonical app currently lacks owner-bound complete stable-generation evidence producer; no fabricated stamps inserted. Actual dispatch integration remains PARTIAL. SCALE requires rebuild/reserve/revalidate exact order, not submit proposal directly.
+5. prepare_and_submit_maker_batch completes shared admission/prepare/register before transport. Helper tested, canonical immediate-callback dispatcher not yet migrated. Hedge close remains failclosed: loaded offline request-routing probe unavailable; native owner cannot release reject/deny terminals. No openingSELL-as-closeLONG workaround.
+
+## Minimal missing wire list (outside auto scope; pending approval)
+- Signal instance observe/apply is state-changing and crosses PyO3/adapter/canonical modules, not getter. Required policy fields/units/freshness in SECOND-BATCH-SIGNAL-PRODUCER-GAPS.md and native DynamicSignalPolicy. Do not bind as read-only pretence.
+- Finaldispatch owner-bound Cache state generation + account scope evidence needed. Existing readback snapshot caller accepts generation function; canonical actual producer missing. No constant generation or fabricated completeness flags.
+- Offline Binance Hedge order route builder/probe and close rejection/denial owner terminal extension: current module functionality needs controls/signature/crossmodule/vendor proof, not approved automatically. Source route != loaded route.
+- Batch transport integration needs coherent command batch readiness semantics; helper alone doesn't prove canonical batch HTTP. No remote requests in this task.
+
+No Production/no flag modification/no vendor edits/no artifact rollback/old evidence untouched. Five isolated commits correspond to delivered source/config/local helper boundaries, NOT five complete canonical capability PASSes.

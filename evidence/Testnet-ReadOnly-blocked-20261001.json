@@ -1,0 +1,60 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "Testnet_ReadOnly",
+  "status": "BLOCKED_NOT_CONFIGURED",
+  "code_revision": "9087d367c1c08e2dc116f3c8aa4a86f5ded629ea",
+  "runner_exit_code": 78,
+  "environment": "TESTNET_READONLY_PREFLIGHT_AUDIT",
+  "owner": "NautilusTrader Binance Futures ExecutionClient/HTTP native owner; vendor API exposed but current Lattice caller is absent",
+  "caller": "none; app/lattice_live.py has no signed read-only preflight mode and does not register BinanceExecutionClient",
+  "orders_submitted": 0,
+  "execution_client": false,
+  "canonical_path": "config -> RuntimeUniverse -> native admission -> NT LiveNode/Data/Execution -> reconciliation/readback",
+  "acceptance": {
+    "project_local_testnet_config_required": true,
+    "project_local_testnet_config_present": false,
+    "project_local_testnet_config_tracked": false,
+    "credentials_available": false,
+    "old_testnet_credential_rotation_required": true,
+    "signed_preflight_api_exposed_in_pinned_nt": true,
+    "signed_preflight_canonical_caller_wired": false,
+    "binance_execution_client_config_api_exposed": true,
+    "binance_execution_client_registered": false,
+    "account_state_native_api": "BinanceFuturesHttpClient::request_account_state",
+    "open_orders_native_api": "BinanceFuturesHttpClient::request_order_status_reports(open_only=true)",
+    "canonical_signed_preflight_flag": false,
+    "independent_remote_readback": false,
+    "network_attempted": false,
+    "order_gate_closed": true,
+    "fail_closed": true,
+    "example_config_validate_only_exit_code": 0,
+    "example_config_validate_only_is_testnet_evidence": false
+  },
+  "vendor_source": {
+    "execution_config": "vendor/nautilus-trader/crates/adapters/binance/src/config.rs:292",
+    "execution_config_python_type": "nautilus_trader.adapters.binance.BinanceExecutionClientConfig",
+    "futures_http_client": "vendor/nautilus-trader/crates/adapters/binance/src/futures/http/client.rs:1459",
+    "account_state_method": "request_account_state",
+    "open_orders_method": "request_order_status_reports",
+    "pinned_nautilus_trader_revision": "a0400251110653b6d8ae6a9b5b89c4543fa85a2d"
+  },
+  "errors": [
+    {
+      "stage": "config",
+      "reason": "config/testnet.json is absent; config/testnet.example.json contains placeholders only"
+    },
+    {
+      "stage": "credential_boundary",
+      "reason": "old Testnet credential must be revoked/rotated before the first new Testnet run; no credential was loaded"
+    },
+    {
+      "stage": "canonical_caller",
+      "reason": "app/lattice_live.py has no signed read-only preflight mode and no Binance ExecutionClient registration"
+    }
+  ],
+  "evidence_boundary": "Blocked before network access. This is a current-HEAD configuration and canonical-owner audit, not Testnet evidence. No signed preflight, public metadata, remote account readback, orders, positions, Paper run, lifecycle, or Production evidence was produced.",
+  "testnet": "BLOCKED_NOT_CONFIGURED",
+  "production_readiness": "NOT_READY",
+  "credentials_used": false,
+  "next_task": "Testnet_ReadOnly"
+}

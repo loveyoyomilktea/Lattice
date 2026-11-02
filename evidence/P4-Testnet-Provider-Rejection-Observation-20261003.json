@@ -1,0 +1,117 @@
+{
+  "caller": "app/lattice_live.py --run-order-lifecycle -> observation_mode -> NT order callbacks -> readback",
+  "canonical_path": "config -> RuntimeUniverse -> NT LiveNode/Data/Execution -> observation order -> rejection/fill callbacks -> reconciliation/readback",
+  "code_revision": "74beffb61e039c12139c6c05bfc6e53262d60665",
+  "config_restored_after_run": true,
+  "config_restored_trading_enabled": false,
+  "environment": "TESTNET_ORDER_OBSERVATION",
+  "errors": [],
+  "evidence_boundary": "Provider rejection observation only. Both explicit canonical observation modes triggered real Binance Testnet provider rejection: post-only crossing returned -5022 and reduce-only no-position returned -2022. The receipts preserve error messages and event sequences; the reduce-only path was fixed locally so no normal entry followed the rejection. No lifecycle PASS or expected rejection requirement is inferred.",
+  "execution_client": true,
+  "gate": "P4_Testnet_Provider_Rejection_Observation",
+  "independent_final_readback": {
+    "errors": [],
+    "live_quote_updates": 86,
+    "open_orders": 0,
+    "open_positions": 0,
+    "orders_submitted": 0,
+    "runner_exit_code": 0,
+    "status": "PASS_TESTNET_READONLY_NATIVE_RECONCILIATION",
+    "terminal_clean": true
+  },
+  "next_task": "P5_Multi_Instrument_Isolation",
+  "observation_policy": "Rejection trigger is not required. Triggered and not-triggered outcomes are both observation-only; clean readback does not promote lifecycle PASS.",
+  "acceptance": {
+    "post_only_observation_completed": true,
+    "reduce_only_observation_completed": true,
+    "post_only_error_preserved": true,
+    "reduce_only_error_preserved": true,
+    "event_sequences_preserved": true,
+    "local_state_cleanup": true,
+    "independent_readback_clean": true,
+    "orders_submitted": 0
+  },
+  "order_gate": "CLOSED",
+  "orders_submitted": 0,
+  "owner": "NautilusTrader ExecutionClient + canonical lifecycle rejection observation modes",
+  "post_only_cross": {
+    "error_code": "submit-order-error: Binance error -5022: Due to the order could not be executed as maker, the Post Only order will be rejected. The order will not be recorded in the order history",
+    "error_message": "submit-order-error: Binance error -5022: Due to the order could not be executed as maker, the Post Only order will be rejected. The order will not be recorded in the order history",
+    "event_sequence": [
+      {
+        "event": "entry_submit",
+        "post_only": true,
+        "price": "84497.40",
+        "quantity": "0.001",
+        "reduce_only": false,
+        "side": "BUY"
+      },
+      {
+        "client_order_id": "O-20261003-052050-001-001-1",
+        "event": "order_submitted"
+      },
+      {
+        "client_order_id": "O-20261003-052050-001-001-1",
+        "event": "order_rejected",
+        "reason": "submit-order-error: Binance error -5022: Due to the order could not be executed as maker, the Post Only order will be rejected. The order will not be recorded in the order history"
+      }
+    ],
+    "local_terminal_clean": true,
+    "observation_mode": "POST_ONLY_CROSS",
+    "open_orders": 0,
+    "open_positions": 0,
+    "orders_submitted": 1,
+    "readback_stderr": "/tmp/lattice-p4-post-only-cross-readback.stderr",
+    "readback_stdout": "/tmp/lattice-p4-post-only-cross-readback.stdout",
+    "rejection_event_observed": true,
+    "rejection_stage": "ENTRY",
+    "remote_terminal_clean": true,
+    "runner_exit_code": 0,
+    "status": "OBSERVATION_ONLY_REJECTION_TRIGGERED",
+    "stderr": "/tmp/lattice-p4-post-only-cross.stderr",
+    "stdout": "/tmp/lattice-p4-post-only-cross.stdout"
+  },
+  "production_readiness": "NOT_READY",
+  "project": "Lattice Native Integration",
+  "reduce_only_no_position": {
+    "entry_submitted": false,
+    "error_code": "submit-order-error: Binance error -2022: ReduceOnly Order is rejected.",
+    "error_message": "submit-order-error: Binance error -2022: ReduceOnly Order is rejected.",
+    "event_sequence": [
+      {
+        "event": "observation_flatten_submit",
+        "position_id": null,
+        "quantity": "0.001",
+        "reduce_only": true,
+        "side": "SELL"
+      },
+      {
+        "client_order_id": "O-20261003-053238-001-001-1",
+        "event": "order_submitted"
+      },
+      {
+        "client_order_id": "O-20261003-053238-001-001-1",
+        "event": "order_rejected",
+        "reason": "submit-order-error: Binance error -2022: ReduceOnly Order is rejected."
+      }
+    ],
+    "local_terminal_clean": true,
+    "observation_mode": "REDUCE_ONLY_NO_POSITION",
+    "open_orders": 0,
+    "open_positions": 0,
+    "orders_submitted": 1,
+    "readback_stderr": "/tmp/lattice-p4-reduce-only-fixed-readback.stderr",
+    "readback_stdout": "/tmp/lattice-p4-reduce-only-fixed-readback.stdout",
+    "rejection_event_observed": true,
+    "rejection_stage": "FLATTEN",
+    "remote_terminal_clean": true,
+    "runner_exit_code": 0,
+    "status": "OBSERVATION_ONLY_REJECTION_TRIGGERED",
+    "stderr": "/tmp/lattice-p4-reduce-only-no-position-fixed.stderr",
+    "stdout": "/tmp/lattice-p4-reduce-only-no-position-fixed.stdout"
+  },
+  "runner_exit_code": 0,
+  "status": "PASS_TESTNET_OBSERVATION_ONLY",
+  "testnet": "OBSERVATION_ONLY",
+  "trading_enabled": false
+}

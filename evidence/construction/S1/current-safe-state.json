@@ -1,0 +1,14 @@
+{
+  "observed_at": "2026-10-20T16:28:52.560556+00:00",
+  "stage": "S1_IN_PROGRESS",
+  "q_level": "Q0",
+  "trading_enabled": false,
+  "clearance": "NOT_GRANTED",
+  "network_requests_permitted": false,
+  "historical_remote_state": "UNKNOWN",
+  "venue_requests_this_execution": 0,
+  "b1_wheel_builds": 0,
+  "b2_wheel_builds": 0,
+  "protected_hashes_match": true,
+  "disk_free_bytes": 4683857920
+}

@@ -1,0 +1,246 @@
+{
+  "project": "Lattice Native Integration",
+  "plan": "LATTICE_CLEAN_ROOM_P0_P10",
+  "current_phase": "P8",
+  "active_task": "P8_paper_shadow_attribution",
+  "order_gate": "CLOSED",
+  "production_readiness": "NOT_READY",
+  "evidence_rule": "Do not promote partial, fail-closed, local, or read-only evidence to a stronger gate.",
+  "stages": [
+    {
+      "id": "P0",
+      "name": "Provenance and source-build cleanup",
+      "state": "COMPLETED",
+      "native_owner": "Pinned NT source/provenance plus project lattice_py runtime boundary",
+      "canonical_caller": "app/lattice_live.py --run-data-only --config config/testnet.json",
+      "local_regression": "Wheel NT import, lattice_py import, Python tests, JSON/receipt/self-containment checks",
+      "testnet_boundary": "Read-only canonical smoke only; zero orders",
+      "production_boundary": "NOT_READY",
+      "acceptance": [
+        "Pinned NT/MMRS/SIM revisions and existing receipts preserved",
+        "Vendor NT source is clean at pinned revision after cleanup",
+        "Source-built NT target, source artifact, source venv, diagnostics venv removed",
+        "Prebuilt .venv-nt-wheel remains importable with NT 2.0.0rc4",
+        "Project target/release/lattice_py.so remains importable",
+        "Canonical read-only smoke exits 0 with zero orders and zero positions",
+        "Order gate remains CLOSED"
+      ],
+      "evidence": "evidence/P0-Provenance-Source-Build-Cleanup-20261003.json"
+    },
+    {
+      "id": "P1",
+      "name": "Lifecycle classification regressions",
+      "state": "COMPLETED",
+      "native_owner": "NT typed order events plus canonical Lattice lifecycle state machine",
+      "canonical_caller": "app/lattice_live.py --run-order-lifecycle",
+      "local_regression": "Deterministic mock full-fill, no-fill, and partial-fill venue paths plus cycle classifier",
+      "testnet_boundary": "Actual venue outcome observation only; no expected fill-result gate",
+      "production_boundary": "NOT_READY",
+      "acceptance": [
+        "Full-fill -> actual flatten -> clean",
+        "No-fill -> cancel -> clean",
+        "Partial-fill -> actual-quantity flatten -> clean",
+        "Deterministic event sequences"
+      ],
+      "evidence": "evidence/P1-Local-Mock-Venue-Lifecycle-Matrix-20261003.json"
+    },
+    {
+      "id": "P2",
+      "name": "Full-fill multi-cycle stability",
+      "state": "OBSERVATION_ONLY",
+      "native_owner": "NT ExecutionClient plus canonical Lattice lifecycle strategy",
+      "canonical_caller": "app/lattice_live.py --run-order-lifecycle",
+      "local_regression": "Cycle isolation, actual fill/flatten quantity, hold completion, autonomous shutdown",
+      "testnet_boundary": "Actual venue outcome observation only; no expected full-fill gate; no pass/fail promotion from fill outcome",
+      "production_boundary": "NOT_READY",
+      "acceptance": [
+        "Record actual cycle outcomes",
+        "Preserve entry/flatten/reconciliation evidence",
+        "Do not require full-fill outcome"
+      ],
+      "evidence": "evidence/P2-Full-Fill-Multi-Cycle-Stability-Fail-Closed-20261003.json"
+    },
+    {
+      "id": "P3",
+      "name": "Maker no-fill timeout and cancellation",
+      "state": "OBSERVATION_ONLY",
+      "native_owner": "NT order terminal callbacks plus canonical Lattice timeout owner",
+      "canonical_caller": "app/lattice_live.py --run-order-lifecycle",
+      "local_regression": "Accepted zero-fill entry, cancel/expire callback, no flatten, timer cancellation",
+      "testnet_boundary": "Actual venue outcome observation only; no expected no-fill gate; fixture divergence remains PARTIAL",
+      "production_boundary": "NOT_READY",
+      "acceptance": [
+        "Record actual fill/no-fill/partial outcome",
+        "Preserve cancel/flatten/readback evidence",
+        "Do not require no-fill outcome"
+      ],
+      "evidence": "evidence/P3-Maker-No-Fill-Fixture-Divergence-20261003.json"
+    },
+    {
+      "id": "P4",
+      "name": "Post-only and reduce-only rejection gates",
+      "state": "COMPLETED",
+      "native_owner": "NT typed rejection events and Binance adapter wire semantics",
+      "canonical_caller": "app/lattice_live.py --run-order-lifecycle",
+      "local_regression": "Typed local risk denial versus venue rejection, terminal state and no blind retry",
+      "testnet_boundary": "Provider rejection observation only; trigger is not required",
+      "production_boundary": "NOT_READY",
+      "acceptance": [
+        "Deterministic local rejection paths",
+        "Record provider error code/message/event",
+        "Local state cleanup",
+        "Independent zero-state readback",
+        "No expected rejection requirement"
+      ],
+      "evidence": "evidence/P4-Testnet-Provider-Rejection-Observation-20261003.json"
+    },
+    {
+      "id": "P5",
+      "name": "Multi-instrument isolation",
+      "state": "COMPLETED",
+      "native_owner": "NT per-instrument callback state plus RuntimeUniverse/admission",
+      "canonical_caller": "app/lattice_live.py --run-data-only",
+      "local_regression": "Per-instrument sequence/history/error isolation",
+      "testnet_boundary": "Read-only two-or-more-symbol canonical run; zero orders",
+      "production_boundary": "NOT_READY",
+      "acceptance": [
+        "Independent callbacks per instrument",
+        "Monotonic sequences",
+        "No cross-instrument state contamination",
+        "Clean native readback",
+        "Receipt exposes unproven lower fields explicitly"
+      ],
+      "evidence": "evidence/P5-Multi-Instrument-Isolation-20261003.json"
+    },
+    {
+      "id": "P6",
+      "name": "Active-position and trading-stream reconnect",
+      "state": "COMPLETED",
+      "native_owner": "NT ExecutionClient socket/reconciliation plus canonical lifecycle strategy",
+      "canonical_caller": "app/lattice_live.py --run-order-lifecycle with reconnect_after_position=true -> NT LiveNode/Data/Execution -> position/socket callbacks -> single reduce-only flatten -> reconciliation/readback",
+      "local_regression": "Active position state, stream restoration, reconciliation, duplicate-action prevention",
+      "testnet_boundary": "PASS_TESTNET_ACTIVE_POSITION_RECONNECT; separate current-revision no-fill observation preserved; no long-duration promotion",
+      "production_boundary": "NOT_READY",
+      "acceptance": [
+        "Deterministic local active-position contract",
+        "Market/user-data stream transitions",
+        "Active NT position observed",
+        "Single reduce-only flatten only after both reconnects ready",
+        "Final zero-state readback",
+        "No duplicate flatten"
+      ],
+      "evidence": "evidence/P6-Testnet-Active-Position-Reconnect-20261003.json"
+    },
+    {
+      "id": "P7",
+      "name": "Canonical circuit-breaker wiring",
+      "state": "COMPLETED",
+      "native_owner": "Native market-maker-rs CircuitBreaker",
+      "canonical_caller": "app/lattice_live.py --run-circuit-breaker-canonical -> RuntimeUniverse/admission -> lattice_py.vendor_circuit_breaker_py",
+      "local_regression": "Trigger denies normal maker quote, de-risk exception remains scoped, reset restores permission",
+      "testnet_boundary": "NOT_RUN; local permission wiring only; order gate CLOSED",
+      "production_boundary": "NOT_READY",
+      "acceptance": [
+        "Native owner preserved",
+        "Canonical caller wired",
+        "Normal maker permission allowed before trigger",
+        "Normal maker permission denied after trigger",
+        "Reduce-only de-risking exception remains scoped",
+        "Reset restores normal maker permission",
+        "Default quote impact false",
+        "Orders disabled"
+      ],
+      "evidence": "evidence/P7-Canonical-Circuit-Breaker-Wiring-20261003.json"
+    },
+    {
+      "id": "P8",
+      "name": "Paper/Shadow attribution",
+      "state": "WIRED_WITH_LAYERED_OWNERS",
+      "native_owner": "NT event source plus SIM metrics-engine attribution",
+      "canonical_caller": "app/lattice_live.py --run-order-lifecycle -> NT Strategy.on_quote/on_order_filled/on_position_closed -> lattice_py.vendor_sim_attribution_bridge",
+      "local_regression": "Typed NT quote/fill/position bridge, deterministic local event cohort, native SIM tracker state, NT field passthrough, owner/caller audit, zero-order boundary",
+      "testnet_boundary": "WIRED_WITH_DATA_DEPENDENCY; bounded Testnet read-only NT QuoteTick callback cohort observed; no OrderFilled/PositionClosed event and no Testnet orders",
+      "production_boundary": "NOT_READY",
+      "acceptance": [
+        "RuntimeUniverse/admission caller wired",
+        "Canonical NT quote callback reaches the typed bridge",
+        "Canonical NT fill callback preserves price, quantity, side, commission, and timestamp",
+        "Canonical NT position-close callback preserves realized_pnl when present",
+        "Native SIM markout/spread/adverse-selection tracker is the sole SIM attribution owner",
+        "SIM fee/execution-deviation/realized-net owner gaps remain diagnostic only; NT_RAW_FIELD and NT_DERIVED_OBSERVATION owners are used",
+        "Fresh bounded NT LiveNode/DataClient/Strategy.on_quote callbacks reach the typed bridge",
+        "No OrderFilled or PositionClosed runtime event occurred; dependent fields remain NOT_APPLICABLE_NO_FILL",
+        "Zero orders"
+      ],
+      "evidence": "evidence/P8-Paper-Shadow-Attribution-20261006-orderfilled-positionclosed-cohort.json"
+    },
+    {
+      "id": "P9",
+      "name": "Parameter calibration",
+      "state": "PENDING",
+      "native_owner": "Native quote/risk owners; research comparison only",
+      "canonical_caller": "Canonical Paper/Shadow quote observation path",
+      "local_regression": "Frozen baseline/candidate and identifiability checks",
+      "testnet_boundary": "No promotion from small Testnet samples",
+      "production_boundary": "NOT_READY",
+      "acceptance": [
+        "Sufficient stratified cohort",
+        "Fee-adjusted comparison",
+        "No default behavior change without promotion gate",
+        "Lifecycle/risk gates preserved"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "P10",
+      "name": "Production readiness",
+      "state": "PENDING",
+      "native_owner": "Production operations plus same canonical application path",
+      "canonical_caller": "Production config -> RuntimeUniverse -> NT LiveNode/Data/Execution -> reconciliation",
+      "local_regression": "Account isolation, kill switch, watchdog, metrics, rollback, release artifact",
+      "testnet_boundary": "All prior Testnet gates must be evidenced",
+      "production_boundary": "Separate production authorization and read-only canary required",
+      "acceptance": [
+        "Production credentials/account isolation",
+        "Service unit and release directory",
+        "Kill switch/watchdog/alerting",
+        "Rollback rehearsal",
+        "Read-only canary",
+        "Independent production review"
+      ],
+      "evidence": null,
+      "local_preparation": {
+        "status": "PASS_LOCAL_PREPARATION_ONLY",
+        "receipt": "evidence/P10-Local-Release-Ops-Preparation-20261006.json",
+        "exercised_code_revision": "7be1805c751f361309837227fec462a64719686c",
+        "formal_p10_state": "PENDING",
+        "full_release_baseline": "NOT_VERIFIED",
+        "testnet": "NOT_RUN",
+        "orders_submitted": 0,
+        "production_readiness": "NOT_READY",
+        "boundary": "Offline canonical run, local permission/watchdog/metrics contracts, default-off unit syntax and source-slot rollback only. No deployment, remote alert, production canary or phase advancement."
+      }
+    }
+  ],
+  "p9_plan_override": {
+    "plan_file": ".hermes/plans/2026-10-03_201624-lattice-convergence.md",
+    "plan_definition": "P9 = Fresh bounded Testnet lifecycle",
+    "repository_phase_row_definition": "P9 = Parameter calibration",
+    "conflict": "Plan file is authoritative for the user-requested P9 execution; repository row was not relabeled.",
+    "state": "BLOCKED_PREREQUISITE",
+    "receipt": "evidence/P9-Fresh-Testnet-Lifecycle-20261004-fail-closed.json",
+    "code_revision": "335c1632165ba938c39cc1a628e5cbbcf21b588c",
+    "next_action": "Repair/currently expose initial NT InstrumentStatus through canonical NT caller or equivalent native status owner; rerun fresh signed preflight before any order retry."
+  },
+  "latest_local_operations_preparation": {
+    "status": "PASS_LOCAL_PREPARATION_ONLY",
+    "receipt": "evidence/P10-Local-Release-Ops-Preparation-20261006.json",
+    "exercised_code_revision": "7be1805c751f361309837227fec462a64719686c",
+    "formal_p10_state": "PENDING",
+    "full_release_baseline": "NOT_VERIFIED",
+    "testnet": "NOT_RUN",
+    "orders_submitted": 0,
+    "production_readiness": "NOT_READY",
+    "boundary": "Offline canonical run, local permission/watchdog/metrics contracts, default-off unit syntax and source-slot rollback only. No deployment, remote alert, production canary or phase advancement."
+  }
+}

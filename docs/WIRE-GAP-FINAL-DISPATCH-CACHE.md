@@ -1,0 +1,27 @@
+# Final dispatch Cache wire gap
+
+## Outcome and scope
+
+BLOCKED / LOCAL FAIL-CLOSED ONLY. No canonical adapter or fabricated producer was added. No native wire, Production run, signed query, execution client, order, or commit was performed in this slice.
+
+Audited root HEAD: `3de7c194664927f1eedde62dbc801c8b43b6555f` with an already-dirty worktree. NT gitlink and NT HEAD both: `8650f203c0d7af7357aef8c1b2f016a7d4be27a6`. The NT worktree already contains instrument-binding edits; these are not mutation-fence evidence. All pre-existing changes are preserved.
+
+## Five-layer matrix
+
+| Layer | Finding | Classification / boundary |
+|---|---|---|
+| 1. Pinned NT owner source | `crates/common/src/cache/mod.rs`: separate owned collection reads (`orders_open`, `orders_inflight`, `positions_open`); mutation entrypoints (`add_order`, `update_order`, pending-cancel and position updates) do not publish an account-wide mutation generation. Pinned cache/common Python source search has no such fence. | MISSING_SOURCE for the required account-wide fence. Position snapshots and database control snapshot versions are unrelated. |
+| 2. Loaded wheel/API | `.venv-nt-wheel/bin/python`, NT `2.0.0rc4`, imported `_libnautilus.cpython-312-x86_64-linux-gnu.so` under that venv. `dir(Cache)` exposes position snapshots/control persistence and separate collection reads, no generation/version getter. Distribution direct URL points to `runtime/nt-source-p9/dist-canonical/nautilus_trader-2.0.0rc4-cp312-cp312-manylinux_2_39_x86_64.whl`. | API absence verified; wheel/source reproducibility is NOT established merely by version or direct URL. Default `.venv` has no NT package. |
+| 3. Authoritative external report producer | NT Binance Futures `generate_mass_status_for_instruments`, `crates/adapters/binance/src/futures/execution.rs:3456`, invokes signed native open-order and position report queries per instrument, records coverage, failures and `BINANCE_FUTURES_SIGNED_HTTP`. `crates/live/src/node/state.rs:1308` serializes full reports with `serde_json::to_value`, not counts, including unexpected observed instruments. | SOURCE_PRESENT: authoritative scoped producer exists. Serial, scoped requests are NOT an atomic account-wide external snapshot, nor proof of absence of positions/orders outside queried scope. No external query performed. |
+| 4. Local adapter and final-dispatch composition | `app/maker_readback.py:native_owned_cache_snapshot` rejects an omitted owner fence. An explicit `state_generation` callback is only a seam, not a verified producer. `compare_native_owned_state` validates full nonzero rows and equal local generations. `app/maker_command_admission.py:revalidate_final_dispatch` composes structured facts and native venue/portfolio risk. | LOCAL_COMPOSITION_ONLY. Fixtures/constants/request IDs/slot generations/timestamps/hashes cannot establish Cache mutation ownership. No supported canonical snapshot adapter can be installed from the audited API. |
+| 5. Canonical dispatch/runtime | `app/lattice_live.py:_continuous_drive_commands` invokes `continuous_submit_admission` immediately before exposure measurement and `submit_order`. That guard validates slot/reservation identity, flags, price/quantity, quote freshness, instrument bounds, residual orders on other configured instruments, local portfolio row and native venue admission. Initial PRE_ENTRY proof is separately checked before first submission. No canonical call to `revalidate_final_dispatch` or `native_owned_cache_snapshot` exists. | PARTIAL / final-dispatch integration BLOCKED. Existing narrower guard is not full fresh account-wide owned reconciliation or all-symbol final portfolio revalidation. No Testnet or Production claim. |
+
+## Required owner contract before wiring
+
+The NT owner must expose either an account-wide detached orders/open positions/inflight snapshot with a real owner mutation generation, or a generation fence whose mutation coverage and serialization interval are proven for every relevant state mutation. Owner coverage must include order lifecycle, pending/inflight changes, fills, position changes, removal/reset/adoption and account/scope identity. A Python callback counter, refresh request generation, slot generation, timestamp, matching row count or content hash is not a replacement. Current snapshot helper obtains owned collections before serializing them; any future wire must also prove that serialized rows stay covered by the owner fence.
+
+External signed reports must retain request identity, freshness, account, coverage/failure and full row semantics. The current scoped external producer cannot be silently relabeled account-wide. A future canonical adapter must resolve this isolation/scope boundary, then feed current command, all configured symbols, reservation partition, portfolio and venue evidence into final dispatch immediately before submission. Do not restore a parallel runner.
+
+## Changes and validation boundary
+
+Only this document and `tests/test_final_dispatch_cache_gap.py` are new in this slice. No application/native behavior was changed because the prerequisite owner is absent. New tests preserve fail-closed behavior before any Cache row reads or native risk calls and check the loaded Cache API boundary. These are regression tests of existing behavior, not a claimed RED/GREEN implementation. Existing maker-readback and final-dispatch tests were also run with the loaded wheel interpreter; execution results are reported in the task handoff.

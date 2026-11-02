@@ -1,0 +1,50 @@
+{
+  "acceptance": {
+    "native_status_query_api_source_present": true,
+    "native_status_query_imported_runtime_available": false,
+    "native_status_query_python_wire_exposed": true,
+    "order_gate": "CLOSED",
+    "orders_enabled": false,
+    "runtime_artifact_loaded": false,
+    "runtime_universe_admission_attempted": false
+  },
+  "attempt_status": "BLOCKED_IMPORTED_RUNTIME_FACADE_MISSING",
+  "caller": "app/lattice_live.py --run-order-lifecycle -> load_binance_instrument_statuses -> RuntimeUniverse/admission",
+  "code_revision": "a9d4f374de13fdbbda8a4f0926b44afb5303f0cb",
+  "credentials_used": false,
+  "environment": "TESTNET_ORDER_ENABLED",
+  "errors": [
+    "load_binance_instrument_statuses is unavailable in the loaded NT runtime; source facade exists but prebuilt wheel was not replaced"
+  ],
+  "evidence_boundary": "Fresh canonical order-runner invocation failed closed before LiveNode construction and before any venue request because the retained prebuilt NT wheel does not expose the newly wired native status-query facade. Native source/API and source Python facade are present; imported runtime capability is unproven. No Testnet order/fill/flatten/readback evidence.",
+  "evidence_revision": "a9d4f374de13fdbbda8a4f0926b44afb5303f0cb",
+  "execution_client": false,
+  "gate": "P9_Fresh_Bounded_Testnet_Lifecycle",
+  "native_status_query_audit": {
+    "canonical_caller_wired_source": true,
+    "default_true_substitution": false,
+    "loaded_runtime_package": "nautilus-trader==2.0.0rc4 prebuilt wheel",
+    "loaded_runtime_symbol_present": false,
+    "python_facade_source_present": true,
+    "python_facade_symbol": "load_binance_instrument_statuses",
+    "rest_bypass_added": false,
+    "runtime_artifact_loaded": false,
+    "runtime_query_exercised": false,
+    "source_api_present": true,
+    "source_method": "BinanceFuturesHttpClient::request_symbol_statuses"
+  },
+  "next_gate": "Build/install the pinned NT source runtime containing load_binance_instrument_statuses, verify the project interpreter imports the symbol, then run fresh signed read-only and bounded Testnet lifecycle.",
+  "orders_submitted": 0,
+  "owner": "NautilusTrader BinanceFuturesHttpClient::request_symbol_statuses",
+  "phase": "P9_FRESH_BOUNDED_TESTNET_LIFECYCLE",
+  "production_readiness": "NOT_READY",
+  "project": "Lattice Native Integration",
+  "runner_exit_code": 1,
+  "source_revision": "nautilus-trader:daf06389ecce9fbd19760c65046ecc4c073f71ad",
+  "status": "BLOCKED_NATIVE_STATUS_QUERY_RUNTIME_UNAVAILABLE",
+  "symbols": [
+    "BTCUSDT"
+  ],
+  "testnet": "NOT_RUN",
+  "trading_enabled": true
+}

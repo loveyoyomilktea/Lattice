@@ -1,0 +1,372 @@
+From 2b369bceba18d0b4ccb239bb5c44e8cfaca431d7 Mon Sep 17 00:00:00 2001
+From: Local Development <local@localhost>
+Date: Mon, 12 Oct 2026 23:27:15 +0800
+Subject: [PATCH] Expose owned data membership futures through canonical
+ adapter
+
+---
+ crates/common/src/clients/data.rs | 132 ++++++++++++++++++++++-
+ crates/common/src/clients/mod.rs  |   6 +-
+ crates/data/src/client.rs         | 167 ++++++++++++++++++++++++++++++
+ 3 files changed, 303 insertions(+), 2 deletions(-)
+
+diff --git a/crates/common/src/clients/data.rs b/crates/common/src/clients/data.rs
+index 8d7a45a46b..8f9c766926 100644
+--- a/crates/common/src/clients/data.rs
++++ b/crates/common/src/clients/data.rs
+@@ -15,8 +15,15 @@
+ 
+ //! Data client trait definition.
+ 
++use std::{future::Future, pin::Pin, time::Duration};
++
+ use async_trait::async_trait;
+-use nautilus_model::identifiers::{ClientId, Venue};
++use nautilus_model::{
++    identifiers::{ClientId, Venue},
++    instruments::InstrumentAny,
++};
++
++use crate::messages::{DataCallbackReceipt, DataEventGeneration};
+ 
+ use super::log_not_implemented;
+ use crate::messages::data::{
+@@ -39,6 +46,72 @@ use crate::messages::defi::{
+     UnsubscribePoolLiquidityUpdates, UnsubscribePoolSwaps,
+ };
+ 
++/// Exact instrument generation and canonical client lifetime for membership evidence.
++///
++/// The session identifier must change whenever the client owner is recreated.
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub struct DataMembershipBinding {
++    pub client_id: ClientId,
++    pub session_id: String,
++    pub generation: DataEventGeneration,
++}
++
++/// Confirmed native transport ACK bound to one connection in a named stream pool.
++///
++/// Implementations return only acknowledged requests, never pending or timed-out requests.
++/// Connection epochs are scoped by both the client session and the connection identifier.
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub struct DataMembershipAck {
++    pub connection_id: String,
++    pub connection_epoch: u64,
++    pub request_id: u64,
++    pub ack_sequence: u64,
++    pub streams: Vec<String>,
++}
++
++/// Bounded preparation request for one exact instrument and fresh membership epoch.
++///
++/// Every subscription command must target `generation.instrument_id` and this client.
++#[derive(Debug, Clone)]
++pub struct DataMembershipPrepare {
++    pub generation: DataEventGeneration,
++    pub subscriptions: Vec<crate::messages::data::SubscribeCommand>,
++    pub deadline: Duration,
++}
++
++/// Readiness and subscribe evidence returned only after native parser metadata readback.
++///
++/// `instrument` must match `binding.generation.instrument_id`. The metadata generation
++/// identifies the completed refresh used to prepare the parser. ACKs must cover every
++/// requested native stream on the current session and connections. This receipt does
++/// not assert execution-client or canonical Cache readiness; the node verifies those.
++#[derive(Debug, Clone)]
++pub struct DataMembershipPrepared {
++    pub binding: DataMembershipBinding,
++    pub instrument: InstrumentAny,
++    pub metadata_generation: u64,
++    pub subscribe_acks: Vec<DataMembershipAck>,
++}
++
++/// Native unsubscribe evidence plus a canonical owner callback marker.
++///
++/// The marker may still be pending when returned. The node must allow its data owner
++/// to consume the marker and require `callbacks.is_consumed()` before retirement.
++#[derive(Debug, Clone)]
++pub struct DataMembershipFenceReceipt {
++    pub binding: DataMembershipBinding,
++    pub unsubscribe_acks: Vec<DataMembershipAck>,
++    pub callbacks: DataCallbackReceipt,
++}
++
++/// Owned local preparation task; it cannot retain a borrow of the client or data engine.
++pub type DataMembershipPrepareFuture =
++    Pin<Box<dyn Future<Output = anyhow::Result<DataMembershipPrepared>> + 'static>>;
++
++/// Owned local fencing task; callback consumption remains on the canonical owner.
++pub type DataMembershipFenceFuture =
++    Pin<Box<dyn Future<Output = anyhow::Result<DataMembershipFenceReceipt>> + 'static>>;
++
+ /// Defines the interface for a data client, managing connections, subscriptions, and requests.
+ ///
+ /// # Thread Safety
+@@ -111,6 +184,63 @@ pub trait DataClient {
+         Ok(())
+     }
+ 
++    /// Prepares exact instrument metadata, a fresh callback generation, and native subscribe ACKs.
++    ///
++    /// Implementations reject mismatched commands, reused epochs, disconnected sessions,
++    /// metadata readback failures, and missing or stale ACKs within the request deadline.
++    ///
++    /// # Errors
++    ///
++    /// Returns an error when unsupported or any preparation requirement fails.
++    fn begin_membership_prepare(
++        &mut self,
++        request: DataMembershipPrepare,
++    ) -> anyhow::Result<DataMembershipPrepareFuture> {
++        let _ = request;
++        anyhow::bail!(
++            "membership preparation unsupported for data client {}",
++            self.client_id()
++        )
++    }
++
++    /// Unsubscribes the prepared streams, verifies native ACKs, and fences the callback producer.
++    ///
++    /// Implementations validate the supplied binding and native evidence against their own
++    /// current session, connections, and active generation. They reject foreign or stale receipts.
++    /// Returns the queued owner marker without waiting for owner consumption on this task.
++    ///
++    /// # Errors
++    ///
++    /// Returns an error when unsupported, the deadline expires, or fencing cannot be proven.
++    fn begin_membership_fence(
++        &mut self,
++        prepared: DataMembershipPrepared,
++        deadline: Duration,
++    ) -> anyhow::Result<DataMembershipFenceFuture> {
++        let _ = (prepared, deadline);
++        anyhow::bail!(
++            "membership fencing unsupported for data client {}",
++            self.client_id()
++        )
++    }
++
++    /// Awaits an owned preparation task.
++    async fn prepare_membership(
++        &mut self,
++        request: DataMembershipPrepare,
++    ) -> anyhow::Result<DataMembershipPrepared> {
++        self.begin_membership_prepare(request)?.await
++    }
++
++    /// Awaits an owned fencing task.
++    async fn fence_membership(
++        &mut self,
++        prepared: DataMembershipPrepared,
++        deadline: Duration,
++    ) -> anyhow::Result<DataMembershipFenceReceipt> {
++        self.begin_membership_fence(prepared, deadline)?.await
++    }
++
+     /// Subscribes to custom data types according to the command.
+     ///
+     /// # Errors
+diff --git a/crates/common/src/clients/mod.rs b/crates/common/src/clients/mod.rs
+index fdca1031de..90b12e2a83 100644
+--- a/crates/common/src/clients/mod.rs
++++ b/crates/common/src/clients/mod.rs
+@@ -23,7 +23,11 @@ mod execution;
+ 
+ use std::fmt::{Debug, Display};
+ 
+-pub use data::DataClient;
++pub use data::{
++    DataClient, DataMembershipAck, DataMembershipBinding, DataMembershipFenceFuture,
++    DataMembershipFenceReceipt, DataMembershipPrepare, DataMembershipPrepareFuture,
++    DataMembershipPrepared,
++};
+ pub use execution::{DEFAULT_POSITION_RECONCILIATION_TOLERANCE, ExecutionClient};
+ 
+ #[inline(always)]
+diff --git a/crates/data/src/client.rs b/crates/data/src/client.rs
+index c79b5ea998..a3191b9930 100644
+--- a/crates/data/src/client.rs
++++ b/crates/data/src/client.rs
+@@ -179,6 +179,51 @@ impl DataClientAdapter {
+         &self.client
+     }
+ 
++    /// Begins an owned task on the existing client without retaining the engine borrow.
++    pub fn begin_membership_prepare(
++        &mut self,
++        request: nautilus_common::clients::DataMembershipPrepare,
++    ) -> anyhow::Result<nautilus_common::clients::DataMembershipPrepareFuture> {
++        self.client.begin_membership_prepare(request)
++    }
++
++    /// Begins an owned fence task on the existing client.
++    pub fn begin_membership_fence(
++        &mut self,
++        prepared: nautilus_common::clients::DataMembershipPrepared,
++        deadline: std::time::Duration,
++    ) -> anyhow::Result<nautilus_common::clients::DataMembershipFenceFuture> {
++        self.client.begin_membership_fence(prepared, deadline)
++    }
++
++    /// Prepares membership through the canonical client owner.
++    ///
++    /// # Errors
++    ///
++    /// Returns the underlying capability error, including unsupported adapters.
++    pub async fn prepare_membership(
++        &mut self,
++        request: nautilus_common::clients::DataMembershipPrepare,
++    ) -> anyhow::Result<nautilus_common::clients::DataMembershipPrepared> {
++        self.begin_membership_prepare(request)?.await
++    }
++
++    /// Queues a membership fence through the same canonical client owner.
++    ///
++    /// The returned callback receipt requires subsequent data-owner consumption.
++    /// This does not update the adapter's ordinary subscription bookkeeping.
++    ///
++    /// # Errors
++    ///
++    /// Returns the underlying capability error, including unsupported adapters.
++    pub async fn fence_membership(
++        &mut self,
++        prepared: nautilus_common::clients::DataMembershipPrepared,
++        deadline: std::time::Duration,
++    ) -> anyhow::Result<nautilus_common::clients::DataMembershipFenceReceipt> {
++        self.begin_membership_fence(prepared, deadline)?.await
++    }
++
+     /// Connects the underlying client to the data provider.
+     ///
+     /// # Errors
+@@ -809,3 +854,125 @@ impl DataClientAdapter {
+         self.client.request_book_depth(req)
+     }
+ }
++
++#[cfg(test)]
++mod membership_tests {
++    use std::{cell::Cell, rc::Rc, time::Duration};
++
++    use async_trait::async_trait;
++    use nautilus_common::{clients::DataMembershipPrepare, messages::DataEventGeneration};
++
++    use super::*;
++
++    struct UnsupportedClient;
++
++    #[async_trait(?Send)]
++    impl DataClient for UnsupportedClient {
++        fn client_id(&self) -> ClientId {
++            ClientId::new("MEMBERSHIP_TEST")
++        }
++        fn venue(&self) -> Option<Venue> {
++            None
++        }
++        fn start(&mut self) -> anyhow::Result<()> {
++            Ok(())
++        }
++        fn stop(&mut self) -> anyhow::Result<()> {
++            Ok(())
++        }
++        fn reset(&mut self) -> anyhow::Result<()> {
++            Ok(())
++        }
++        fn dispose(&mut self) -> anyhow::Result<()> {
++            Ok(())
++        }
++        fn is_connected(&self) -> bool {
++            true
++        }
++        fn is_disconnected(&self) -> bool {
++            false
++        }
++    }
++
++    struct OwnerClient(Rc<Cell<u64>>);
++
++    #[async_trait(?Send)]
++    impl DataClient for OwnerClient {
++        fn client_id(&self) -> ClientId {
++            ClientId::new("MEMBERSHIP_TEST")
++        }
++        fn venue(&self) -> Option<Venue> {
++            None
++        }
++        fn start(&mut self) -> anyhow::Result<()> {
++            Ok(())
++        }
++        fn stop(&mut self) -> anyhow::Result<()> {
++            Ok(())
++        }
++        fn reset(&mut self) -> anyhow::Result<()> {
++            Ok(())
++        }
++        fn dispose(&mut self) -> anyhow::Result<()> {
++            Ok(())
++        }
++        fn is_connected(&self) -> bool {
++            true
++        }
++        fn is_disconnected(&self) -> bool {
++            false
++        }
++        fn begin_membership_prepare(
++            &mut self,
++            request: DataMembershipPrepare,
++        ) -> anyhow::Result<nautilus_common::clients::DataMembershipPrepareFuture> {
++            let state = Rc::clone(&self.0);
++            Ok(Box::pin(async move {
++                state.set(request.generation.membership_epoch);
++                anyhow::bail!("existing owner preparation failure")
++            }))
++        }
++    }
++
++    fn request() -> DataMembershipPrepare {
++        DataMembershipPrepare {
++            generation: DataEventGeneration {
++                instrument_id: InstrumentId::from("BTCUSDT-PERP.BINANCE"),
++                membership_epoch: 42,
++            },
++            subscriptions: Vec::new(),
++            deadline: Duration::from_secs(1),
++        }
++    }
++
++    #[tokio::test]
++    async fn unsupported_membership_preparation_fails_closed() {
++        let mut adapter = DataClientAdapter::new(
++            ClientId::new("MEMBERSHIP_TEST"),
++            None,
++            false,
++            false,
++            Box::new(UnsupportedClient),
++        );
++        let e = adapter.prepare_membership(request()).await.unwrap_err();
++        assert!(e.to_string().contains("membership preparation unsupported"));
++    }
++
++    #[tokio::test]
++    async fn preparation_uses_existing_non_send_owner_and_preserves_failure() {
++        let state = Rc::new(Cell::new(0));
++        let mut adapter = DataClientAdapter::new(
++            ClientId::new("MEMBERSHIP_TEST"),
++            None,
++            false,
++            false,
++            Box::new(OwnerClient(Rc::clone(&state))),
++        );
++        let future = adapter.begin_membership_prepare(request()).unwrap();
++        adapter.stop().unwrap();
++        drop(adapter);
++        let e = future.await.unwrap_err();
++        assert_eq!(state.get(), 42);
++        assert_eq!(e.to_string(), "existing owner preparation failure");
++    }
++}
+-- 
+2.43.0
+

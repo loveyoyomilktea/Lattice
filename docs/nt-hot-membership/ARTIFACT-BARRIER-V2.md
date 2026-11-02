@@ -1,0 +1,11 @@
+# Barrier v2 loaded artifact and authorized G1 startup
+
+Vendor revision 564f106d01c4663b5221bab33e02e100dc434d81; tree a17a4280cb352781032f6ad4953cae05c6b7a78f. Canonical full-feature thin-LTO Rust1.98 jobs1 wheel build exit0, no ENOSPC and no debug deletion. Build log /tmp/lattice-nt-wheel-barrier-v2.log.
+
+Wheel runtime/nt-source-p9/dist-canonical/nautilus_trader-2.0.0rc4-cp312-cp312-manylinux_2_39_x86_64.whl SHA256 d4fec22e686311401ed69b8914f8fee7077b0e4720e908b928d712abac91160e. Installed .venv-nt-wheel; actual loaded _libnautilus SHA256 5ce1a232310a92d3dc6ff04b61fb2ca05eda92c8a2b4a6e1f72d1e48c314fae1. Lattice artifact remains6074a84bfbf92e882d5bfe85bac2c730be88181c86a08abab0d73371e319116d. Source live436passed; loaded completePython638passed,47subtests. /tmp/lattice-barrier-v2-loaded-full.log.
+
+Production configured30 and explicitBTC/ETH/LTC read-only sessions exit0/orders0. Exact signed native coverage; raw independent_remote_readback=false and production_readiness=NOT_READY preserved. These are not lifecycle or whole-account claims. runtime/barrier-v2-validation receipts preserve results. Actual real-owner Fenced subscription_barrier receipt remains NOT_EXERCISED.
+
+User explicitly authorized temporary trading_enabled=true. After new freshconfigured30 signed preflight and canonical preparedCache manifest absent, parent changed only trading_enabled, preserving all other parsed values, launched canonical G1 with initial Active SPYUSDT,QQQUSDT. Startup failed before strategy creation/node.run at app/lattice_live.py SymbolObservation quote_calibration import: ModuleNotFoundError: No module named 'app'. Runner exit1, noorder submission. Gate immediately restoredfalse. Independent terminalcanonical configured30 signed readback exit0, PRE_ENTRY/TERMINAL remote_zero_verified=true. No signals, no REST cleanup, no external timeout termination. Socket observer never found an active canonical socket and did not prove managedstop.
+
+Evidence runtime/hot-membership-production-final/g1-failed. S1 BLOCKED_STARTUP, S2-S5 NOT_RUN. Clean terminal does not upgrade failed startup. Narrow directCLI/package import fix is in progress; no automatic order retry authorized by a late notification. Preserve prior Patch8 artifact docs as historical, do not overwrite.

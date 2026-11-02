@@ -1,0 +1,46 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "PRE_ENTRY_REFRESH_CALLER",
+  "status": "BLOCKED_NATIVE_PRE_ENTRY_REFRESH_SURFACE_UNAVAILABLE",
+  "code_revision": "214fb13b4c9897904034e8800067c230856e8259",
+  "environment": "LOCAL_CANONICAL_API_INSPECTION",
+  "owner": "NT LiveNode scoped signed reconciliation owner",
+  "caller": "app/lattice_live.py::_capture_entry_preflight",
+  "acceptance": {
+    "read_surface_available": true,
+    "runtime_refresh_surface_available": false,
+    "proof_validity_ns": 5000000000,
+    "fresh_entry_runtime_proven": false,
+    "orders_run": false
+  },
+  "evidence_boundary": "Loaded API and source inspection only. No Testnet query or order attempted. Existing freshness and per-symbol gate preserved. Vendor and artifacts excluded by user.",
+  "errors": ["Native in-run PRE_ENTRY refresh API is not exposed; vendor/artifact changes are outside authorized scope"],
+  "execution_client": false,
+  "testnet": "NOT_RUN",
+  "orders_submitted": 0,
+  "runner_exit_code": null,
+  "production_readiness": "DEFERRED",
+  "source_evidence": {
+    "startup_call": "vendor/nautilus-trader/crates/live/src/node/mod.rs:1020",
+    "private_method": "vendor/nautilus-trader/crates/live/src/node/mod.rs:2384",
+    "read_only_binding": "vendor/nautilus-trader/crates/live/src/python/node.rs:202",
+    "handle_methods": [
+      "entry_preflight_receipts",
+      "is_running",
+      "is_stopping",
+      "reconciliation_receipts",
+      "state",
+      "stop"
+    ],
+    "strategy_query_methods": [
+      "query_account",
+      "query_order"
+    ]
+  },
+  "required_next_scope": "Native in-run scoped signed refresh request/receipt API, serialized by existing Node owner; rebuild/load then wire existing entry caller. Requires explicit relaxation of vendor/artifact boundary.",
+  "artifacts": {
+    "native_path": "/root/lattice-native-integration/.venv-nt-wheel/lib/python3.12/site-packages/nautilus_trader/_libnautilus.cpython-312-x86_64-linux-gnu.so",
+    "native_sha256": "4d3bfa94cbbf58ad3c6460c80c5570d31cae27460de5a5e9e197dd005103ab56"
+  },
+  "preserved_old_evidence_sha256": "8b180cb50b53cf525f30f2b21c8a9f81e2bef73d26ec85071368f5e49875a36b"
+}

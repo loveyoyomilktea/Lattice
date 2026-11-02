@@ -1,0 +1,64 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "V1_native_default_quote_owner_research",
+  "status": "PASS_LOCAL_CURRENT_REVISION",
+  "code_revision": "8ac9ce0eafec4a72165ed8a2e9679547cf331387",
+  "runner_exit_code": 0,
+  "environment": "LOCAL_QUOTE_RESEARCH",
+  "owner": "market_maker_rs::strategy::avellaneda_stoikov::calculate_optimal_quotes",
+  "caller": "app/lattice_live.py --run-quote-research -> lattice_py.default_as_quote_plan_py -> lattice-adapter::default_as_quote_plan",
+  "orders_submitted": 0,
+  "execution_client": false,
+  "acceptance": {
+    "native_as_owner_called": true,
+    "canonical_quote_research_caller_wired": true,
+    "default_selector": "market_maker_rs::strategy::avellaneda_stoikov",
+    "glft_default": false,
+    "orders_enabled": false,
+    "default_quote_impact": false,
+    "maker_semantics_preserved": true,
+    "bid_less_than_ask": true,
+    "invalid_input_fail_closed": true,
+    "native_vendor_tests_passed": 2,
+    "project_python_tests_passed": 4
+  },
+  "quote_plan": {
+    "mid_price": 100.0,
+    "inventory": 0.0,
+    "risk_aversion": 0.1,
+    "volatility": 0.2,
+    "time_to_terminal_ms": 3600000,
+    "order_intensity": 1.5,
+    "bid_price": 99.35461456031379,
+    "ask_price": 100.64538543968621,
+    "native_owner": "market_maker_rs::strategy::avellaneda_stoikov::calculate_optimal_quotes",
+    "glft_default": false,
+    "orders_enabled": false
+  },
+  "native_source": {
+    "name": "market-maker-rs",
+    "revision": "36899f3e910997400bc95c3a8f3606776c002fbe",
+    "as_api": "vendor/market-maker-rs/src/strategy/avellaneda_stoikov.rs::calculate_optimal_quotes",
+    "glft_api": "vendor/market-maker-rs/src/strategy/glft.rs::GLFTStrategy::calculate_optimal_quotes",
+    "glft_default": false
+  },
+  "release_artifact": {
+    "path": "target/release/lattice_py.so",
+    "sha256": "e7a26a4807ffeab5b72f33dc683f590635410f6130bccca144d03e84dd3d7f30"
+  },
+  "local_gates": {
+    "rust_workspace_tests_exit_code": 0,
+    "cargo_fmt_project_crates_exit_code": 0,
+    "cargo_clippy_project_crates_exit_code": 0,
+    "native_as_tests_passed": 2,
+    "python_tests_exit_code": 0,
+    "python_tests_passed": 4,
+    "python_compileall_exit_code": 0,
+    "self_containment_guard_exit_code": 0
+  },
+  "errors": [],
+  "evidence_boundary": "Local pinned MMRS A&S owner/parity research only. A&S is the native default quote owner at the research selector; GLFT remains explicit default-off. No real-data Paper, network, Testnet lifecycle, orders, profitability, or Production evidence.",
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "credentials_used": false
+}

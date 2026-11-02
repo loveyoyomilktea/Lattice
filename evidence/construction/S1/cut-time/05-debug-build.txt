@@ -1,0 +1,55 @@
+warning: unused import: `Shared`
+ --> vendor/microstructure-sim/orderbook-core/src/price_level.rs:8:60
+  |
+8 | use crossbeam_epoch::{self as epoch, Atomic, Guard, Owned, Shared};
+  |                                                            ^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `std::cmp::Reverse`
+  --> vendor/microstructure-sim/orderbook-core/src/book.rs:16:5
+   |
+16 | use std::cmp::Reverse;
+   |     ^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `info` and `warn`
+  --> vendor/microstructure-sim/orderbook-core/src/book.rs:19:22
+   |
+19 | use tracing::{debug, info, warn};
+   |                      ^^^^  ^^^^
+
+warning: unused import: `crate::price_level::PriceLevel`
+  --> vendor/microstructure-sim/orderbook-core/src/matching.rs:11:5
+   |
+11 | use crate::price_level::PriceLevel;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `self as epoch`
+  --> vendor/microstructure-sim/orderbook-core/src/matching.rs:13:23
+   |
+13 | use crossbeam_epoch::{self as epoch, Guard};
+   |                       ^^^^^^^^^^^^^
+
+warning: unused imports: `debug` and `warn`
+  --> vendor/microstructure-sim/orderbook-core/src/matching.rs:16:15
+   |
+16 | use tracing::{debug, trace, warn};
+   |               ^^^^^         ^^^^
+
+warning: unused variable: `maker_ref`
+   --> vendor/microstructure-sim/orderbook-core/src/matching.rs:208:33
+    |
+208 |                     if let Some(maker_ref) = orders.get(&maker_id) {
+    |                                 ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_maker_ref`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `guard`
+   --> vendor/microstructure-sim/orderbook-core/src/matching.rs:260:9
+    |
+260 |         guard: &Guard,
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_guard`
+
+warning: `orderbook-core` (lib) generated 8 warnings (run `cargo fix --lib -p orderbook-core` to apply 8 suggestions)
+   Compiling lattice-py v0.1.0 (/root/lattice-native-integration/crates/lattice-py)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.60s

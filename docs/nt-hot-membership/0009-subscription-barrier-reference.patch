@@ -1,0 +1,387 @@
+From 564f106d01c4663b5221bab33e02e100dc434d81 Mon Sep 17 00:00:00 2001
+From: Local Development <local@localhost>
+Date: Tue, 13 Oct 2026 12:22:55 +0800
+Subject: [PATCH] Publish consumed multi-pool subscription fence references
+
+---
+ crates/live/src/node/mod.rs   | 169 +++++++++++++++++++++++++++++++++-
+ crates/live/src/node/state.rs |  86 +++++++++++++++--
+ 2 files changed, 242 insertions(+), 13 deletions(-)
+
+diff --git a/crates/live/src/node/mod.rs b/crates/live/src/node/mod.rs
+index 8f4dfaf3e6..9563da5c5b 100644
+--- a/crates/live/src/node/mod.rs
++++ b/crates/live/src/node/mod.rs
+@@ -2725,10 +2725,7 @@ impl LiveNode {
+                 .membership_epochs
+                 .get(&fenced.binding.generation.instrument_id)
+                 != Some(&fenced.binding.generation.membership_epoch)
+-            || !fenced
+-                .unsubscribe_acks
+-                .iter()
+-                .any(|ack| ack.connection_epoch == command.subscription_barrier.connection_epoch)
++            || trusted.subscription_barrier.as_ref() != Some(&command.subscription_barrier)
+             || !trusted.quiescent
+             || self
+                 .handle
+@@ -5319,7 +5316,11 @@ mod tests {
+             handle.membership_operation_receipt("prepare").unwrap()["status"],
+             "Blocked"
+         );
+-        assert!(handle.request_membership_fence("prepare".into(), 0, "fence".into(), 1000).is_err());
++        assert!(
++            handle
++                .request_membership_fence("prepare".into(), 0, "fence".into(), 1000)
++                .is_err()
++        );
+         assert_eq!(starts.get(), 1);
+     }
+ 
+@@ -5393,6 +5394,164 @@ mod tests {
+     use super::*;
+     use crate::{execution::manager::ReportClientCoverage, socket::SocketControl};
+ 
++    #[rstest]
++    #[case(false)]
++    #[case(true)]
++    fn retirement_requires_exact_published_multi_pool_barrier_reference(
++        #[case] differing_epochs: bool,
++    ) {
++        use nautilus_common::{
++            clients::{
++                DataMembershipAck, DataMembershipBinding, DataMembershipFenceReceipt,
++                DataMembershipPrepared,
++            },
++            live::runner::DataEventProducer,
++            messages::DataEventGeneration,
++        };
++        let instrument = InstrumentAny::CryptoPerpetual(crypto_perpetual_ethusdt());
++        let id = instrument.id();
++        let config = LiveNodeConfig {
++            exec_engine: crate::config::LiveExecutionEngineConfig {
++                reconciliation_instrument_ids: Some(vec![id.to_string()]),
++                ..Default::default()
++            },
++            ..Default::default()
++        };
++        let node = LiveNode::build("BarrierReferenceNode".into(), Some(config)).unwrap();
++        let handle = node.handle();
++        handle.set_starting();
++        handle.try_set_running();
++        let generation = DataEventGeneration {
++            instrument_id: id,
++            membership_epoch: 7,
++        };
++        let client_id = ClientId::new("BINANCE");
++        let command = state::MembershipCommand {
++            operation_id: "prepare-reference".into(),
++            session: node.exec_manager.reconciliation_scope_snapshot().session,
++            scope_version: 0,
++            client_id,
++            generation,
++            subscriptions: Vec::new(),
++            deadline_ms: 1000,
++            accepted_at: std::time::Instant::now(),
++            prepared_operation_id: None,
++        };
++        handle.reserve_membership_epoch(&command).unwrap();
++        let acks = vec![
++            DataMembershipAck {
++                connection_id: "market:1".into(),
++                connection_epoch: 3,
++                request_id: 11,
++                ack_sequence: 21,
++                streams: vec!["ethusdt@bookTicker".into()],
++            },
++            DataMembershipAck {
++                connection_id: "public:1".into(),
++                connection_epoch: if differing_epochs { 9 } else { 3 },
++                request_id: 12,
++                ack_sequence: 22,
++                streams: vec!["ethusdt@markPrice".into()],
++            },
++        ];
++        let prepared = DataMembershipPrepared {
++            binding: DataMembershipBinding {
++                client_id,
++                session_id: "adapter-reference".into(),
++                generation,
++            },
++            instrument,
++            metadata_generation: 1,
++            subscribe_acks: acks.clone(),
++        };
++        handle.complete_membership_command(
++            &command,
++            Ok(state::MembershipCompletion::Prepared(prepared.clone())),
++        );
++        handle
++            .request_membership_fence(
++                command.operation_id.clone(),
++                0,
++                "fence-reference".into(),
++                1000,
++            )
++            .unwrap();
++        let fence_command = handle.next_membership_command().unwrap();
++        handle.reserve_membership_epoch(&fence_command).unwrap();
++        let (sender, mut receiver) = tokio::sync::mpsc::unbounded_channel();
++        let producer = DataEventProducer::new(sender, generation);
++        let callbacks = producer.fence().unwrap();
++        handle.complete_membership_command(
++            &fence_command,
++            Ok(state::MembershipCompletion::Fenced(
++                DataMembershipFenceReceipt {
++                    binding: prepared.binding,
++                    unsubscribe_acks: acks,
++                    callbacks: callbacks.clone(),
++                },
++            )),
++        );
++        AsyncRunner::handle_data_event(receiver.try_recv().unwrap());
++        handle.settle_consumed_membership_fences();
++        let receipt = handle
++            .membership_operation_receipt("fence-reference")
++            .unwrap();
++        assert_eq!(receipt["callbacks_consumed"], true);
++        assert_eq!(receipt["subscription_barrier_schema"], "opaque_fence_v2");
++        assert_eq!(
++            receipt["subscription_barrier_anchor_connection_id"],
++            "market:1"
++        );
++        assert_eq!(
++            receipt["unsubscribe_acks"][1]["connection_epoch"],
++            if differing_epochs { 9 } else { 3 }
++        );
++        let reference: SubscriptionBarrierReference =
++            serde_json::from_value(receipt["subscription_barrier"].clone()).unwrap();
++        assert_eq!(reference.connection_epoch, 3);
++        for (operation_id, candidate, expected) in [
++            ("exact-reference", reference.clone(), Ok(())),
++            (
++                "foreign-pool-epoch",
++                SubscriptionBarrierReference {
++                    connection_epoch: 9,
++                    ..reference.clone()
++                },
++                Err(RetirementBarrierError::StaleOperation),
++            ),
++            (
++                "prepared-alias",
++                SubscriptionBarrierReference {
++                    receipt_id: command.operation_id.clone(),
++                    ..reference.clone()
++                },
++                Err(RetirementBarrierError::StaleOperation),
++            ),
++        ] {
++            handle
++                .request_reconciliation_scope_retirement(
++                    IndexSet::new(),
++                    0,
++                    operation_id.into(),
++                    RetirementIntent {
++                        remove_operation_id: "remove-reference".into(),
++                        membership_epochs: [(id, generation.membership_epoch)].into(),
++                    },
++                    candidate,
++                )
++                .unwrap();
++            assert_eq!(
++                node.require_retirement_callback_barriers(
++                    operation_id,
++                    std::slice::from_ref(&callbacks)
++                ),
++                expected
++            );
++        }
++        assert_eq!(handle.reconciliation_scope_version(), 0);
++        assert_eq!(handle.reconciliation_instrument_ids(), [id].into());
++    }
++
+     struct ExternalIngressLogCapture {
+         messages: Mutex<Vec<String>>,
+     }
+diff --git a/crates/live/src/node/state.rs b/crates/live/src/node/state.rs
+index 31de8a6b08..b25b6abc6b 100644
+--- a/crates/live/src/node/state.rs
++++ b/crates/live/src/node/state.rs
+@@ -166,6 +166,7 @@ pub(crate) struct TrustedMembership {
+     pub scope_version: u64,
+     pub prepared: nautilus_common::clients::DataMembershipPrepared,
+     pub fenced: Option<nautilus_common::clients::DataMembershipFenceReceipt>,
++    pub subscription_barrier: Option<SubscriptionBarrierReference>,
+     pub activity_revision: u64,
+     pub quiescent: bool,
+ }
+@@ -198,6 +199,12 @@ pub struct RetirementIntent {
+ }
+ 
+ /// References a native subscription barrier whose validity must be checked by the owner.
++///
++/// This is an opaque owner-registry identity for the complete multi-connection fence.
++/// `receipt_id` names the fenced operation covering all pool ACKs. `connection_epoch` is the
++/// authentic epoch of the lexicographically smallest named ACK connection. The receipt explicitly
++/// identifies that anchor and the full ACK set. This tuple names the whole stored proof; it does
++/// not assert that all connections share the anchor epoch. Both fields must match the trusted entry.
+ #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+ #[serde(deny_unknown_fields)]
+ pub struct SubscriptionBarrierReference {
+@@ -531,7 +538,8 @@ impl LiveNodeHandle {
+                         || prepared.metadata_generation == 0
+                         || prepared.subscribe_acks.is_empty()
+                         || prepared.subscribe_acks.iter().any(|ack| {
+-                            ack.connection_epoch == 0
++                            ack.connection_id.is_empty()
++                                || ack.connection_epoch == 0
+                                 || ack.request_id == 0
+                                 || ack.ack_sequence == 0
+                                 || ack.streams.is_empty()
+@@ -546,6 +554,7 @@ impl LiveNodeHandle {
+                             scope_version: command.scope_version,
+                             prepared,
+                             fenced: None,
++                            subscription_barrier: None,
+                             activity_revision: revision,
+                             quiescent: false,
+                         },
+@@ -561,7 +570,8 @@ impl LiveNodeHandle {
+                         || fenced.callbacks.generation() != command.generation
+                         || fenced.unsubscribe_acks.is_empty()
+                         || fenced.unsubscribe_acks.iter().any(|ack| {
+-                            ack.connection_epoch == 0
++                            ack.connection_id.is_empty()
++                                || ack.connection_epoch == 0
+                                 || ack.request_id == 0
+                                 || ack.ack_sequence == 0
+                                 || ack.streams.is_empty()
+@@ -569,6 +579,15 @@ impl LiveNodeHandle {
+                     {
+                         anyhow::bail!("invalid native fence evidence");
+                     }
++                    let anchor = fenced
++                        .unsubscribe_acks
++                        .iter()
++                        .min_by(|left, right| left.connection_id.cmp(&right.connection_id))
++                        .expect("validated nonempty native fence ACKs");
++                    entry.subscription_barrier = Some(SubscriptionBarrierReference {
++                        receipt_id: command.operation_id.clone(),
++                        connection_epoch: anchor.connection_epoch,
++                    });
+                     entry.fenced = Some(fenced);
+                     entry.activity_revision = revision;
+                     entry.quiescent = false;
+@@ -646,17 +665,44 @@ impl LiveNodeHandle {
+                 entry.activity_revision =
+                     self.target_activity_revision(entry.prepared.binding.generation.instrument_id);
+                 entry.quiescent = true;
+-                consumed.push(operation_id.clone());
++                if let Some(reference) = &entry.subscription_barrier
++                    && reference.receipt_id == *operation_id
++                {
++                    consumed.push((
++                        operation_id.clone(),
++                        reference.clone(),
++                        entry.fenced.clone().unwrap(),
++                    ));
++                }
+             }
+         }
+         drop(trusted);
+         let mut operations = self.membership_operations.lock();
+-        for id in consumed {
++        for (id, reference, fenced) in consumed {
+             if let Some(receipt) = operations.get_mut(&id)
+                 && receipt["status"] == "Fenced"
+             {
+                 receipt["remaining_barriers"] = serde_json::json!([]);
++                receipt["subscription_barrier_schema"] = serde_json::json!("opaque_fence_v2");
++                receipt["subscription_barrier_anchor_connection_id"] = serde_json::json!(
++                    fenced
++                        .unsubscribe_acks
++                        .iter()
++                        .map(|ack| &ack.connection_id)
++                        .min()
++                        .unwrap()
++                );
++                receipt["unsubscribe_acks"] = serde_json::json!(
++                    fenced
++                        .unsubscribe_acks
++                        .iter()
++                        .map(|ack| serde_json::json!({"connection_id": ack.connection_id,
++                        "connection_epoch": ack.connection_epoch, "request_id": ack.request_id,
++                        "ack_sequence": ack.ack_sequence, "streams": ack.streams}))
++                        .collect::<Vec<_>>()
++                );
+                 receipt["callbacks_consumed"] = serde_json::json!(true);
++                receipt["subscription_barrier"] = serde_json::json!(reference);
+             }
+         }
+     }
+@@ -906,7 +952,12 @@ impl LiveNodeHandle {
+             || !self.is_running()
+             || !matches!(operation.status, RetirementStatus::Querying)
+             || operation.targets != command.targets
+-            || command.targets != scope.ids.difference(&command.ids).copied().collect::<IndexSet<_>>()
++            || command.targets
++                != scope
++                    .ids
++                    .difference(&command.ids)
++                    .copied()
++                    .collect::<IndexSet<_>>()
+             || command.ids.iter().any(|id| !scope.ids.contains(id))
+             || command
+                 .targets
+@@ -1334,8 +1385,7 @@ mod tests {
+     use std::collections::HashMap;
+ 
+     use super::{
+-        LiveNodeHandle, RetirementIntent, RetirementStatus, ScopeMode,
+-        SubscriptionBarrierReference,
++        LiveNodeHandle, RetirementIntent, RetirementStatus, ScopeMode, SubscriptionBarrierReference,
+     };
+     use nautilus_model::identifiers::InstrumentId;
+ 
+@@ -1483,11 +1533,22 @@ mod tests {
+             Ok(super::MembershipCompletion::Fenced(
+                 DataMembershipFenceReceipt {
+                     binding: prepared.binding,
+-                    unsubscribe_acks: vec![ack],
++                    unsubscribe_acks: vec![
++                        ack,
++                        DataMembershipAck {
++                            connection_id: "public-streams-1".into(),
++                            connection_epoch: 1,
++                            request_id: 2,
++                            ack_sequence: 2,
++                            streams: vec!["ethusdt@markPrice".into()],
++                        },
++                    ],
+                     callbacks,
+                 },
+             )),
+         );
++        let before = handle.membership_operation_receipt("fence-native").unwrap();
++        assert_eq!(before["subscription_barrier"], Value::Null);
+         handle.settle_consumed_membership_fences();
+         assert!(
+             !handle
+@@ -1502,6 +1563,15 @@ mod tests {
+         }
+         handle.settle_consumed_membership_fences();
+         let trusted = handle.trusted_membership_fence("fence-native").unwrap();
++        let receipt = handle.membership_operation_receipt("fence-native").unwrap();
++        let wire = serde_json::to_string(&receipt).unwrap();
++        let serialized: Value = serde_json::from_str(&wire).unwrap();
++        let reference: SubscriptionBarrierReference =
++            serde_json::from_value(serialized["subscription_barrier"].clone())
++                .expect("consumed native fence must publish its barrier reference");
++        assert_eq!(reference.receipt_id, "fence-native");
++        assert_eq!(reference.connection_epoch, 1);
++        assert_eq!(trusted.fenced.as_ref().unwrap().unsubscribe_acks.len(), 2);
+         assert!(trusted.quiescent);
+         assert_eq!(
+             trusted.activity_revision,
+-- 
+2.43.0
+

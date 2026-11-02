@@ -1,0 +1,66 @@
+{
+  "authority": "latest nine-step continuous execution",
+  "active_step": 1,
+  "steps": {
+    "1": {
+      "state": "IN_PROGRESS",
+      "runtime_acceptance": false
+    },
+    "2": {
+      "state": "PENDING",
+      "runtime_acceptance": false
+    },
+    "3": {
+      "state": "PENDING",
+      "runtime_acceptance": false
+    },
+    "4": {
+      "state": "PENDING",
+      "runtime_acceptance": false
+    },
+    "5": {
+      "state": "PENDING",
+      "runtime_acceptance": false
+    },
+    "6": {
+      "state": "PENDING",
+      "runtime_acceptance": false
+    },
+    "7": {
+      "state": "PENDING",
+      "runtime_acceptance": false
+    },
+    "8": {
+      "state": "PENDING",
+      "runtime_acceptance": false
+    },
+    "9": {
+      "state": "PENDING",
+      "runtime_acceptance": false
+    }
+  },
+  "native_builds_this_rebuild": {
+    "NTwheel": 0,
+    "LatticeRelease": 0
+  },
+  "production": "DEFERRED",
+  "step1_observations": {
+    "canonical_help_exit": 0,
+    "offline_startup_exit": 2,
+    "nt_node_constructed": true,
+    "controller_bound": true,
+    "native_exports_installed": false,
+    "native_shares_owner_loaded": false,
+    "caller_tests": {
+      "passed": 39,
+      "deselected_loaded_owner_tests": 2
+    },
+    "acceptance": "PENDING_FINAL_NATIVE_BUILD"
+  },
+  "review_current": {
+    "python_source_findings": 8,
+    "economics_findings": 5,
+    "protection_findings_unresolved": 5,
+    "all_acceptance_pending_native_build": true
+  }
+}

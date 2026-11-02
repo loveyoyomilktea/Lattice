@@ -1,0 +1,60 @@
+{
+  "project": "Lattice Native Integration",
+  "gate": "M6_native_portfolio_risk_owner_research",
+  "status": "PASS_LOCAL_CURRENT_REVISION",
+  "code_revision": "568dd9fe74dfb417a02cb69fadf8ba98f0d3bfcc",
+  "runner_exit_code": 0,
+  "environment": "LOCAL_PORTFOLIO_RISK_RESEARCH",
+  "owner": "market_maker_rs::risk::PortfolioRiskCalculator",
+  "caller": "app/lattice_live.py --run-portfolio-risk-research -> lattice_py.vendor_portfolio_risk_py -> lattice-adapter::vendor_portfolio_risk",
+  "orders_submitted": 0,
+  "execution_client": false,
+  "acceptance": {
+    "native_portfolio_risk_owner_called": true,
+    "canonical_portfolio_risk_research_caller_wired": true,
+    "portfolio_variance_semantics": true,
+    "portfolio_volatility_semantics": true,
+    "portfolio_var_semantics": true,
+    "invalid_input_fail_closed": true,
+    "default_quote_impact": false,
+    "orders_enabled": false
+  },
+  "portfolio_risk": {
+    "portfolio_variance": 0.03,
+    "portfolio_volatility": 0.1732050807568877,
+    "portfolio_var": 0.28492235784508024,
+    "native_owner": "market_maker_rs::risk::PortfolioRiskCalculator",
+    "default_quote_impact": false
+  },
+  "native_source": {
+    "name": "market-maker-rs",
+    "revision": "36899f3e910997400bc95c3a8f3606776c002fbe",
+    "api": "vendor/market-maker-rs/src/risk/portfolio.rs::PortfolioRiskCalculator",
+    "semantic_contract": "correlation-aware portfolio variance, volatility, and parametric VaR",
+    "portfolio_budget_admission_owner": false
+  },
+  "release_artifact": {
+    "path": "target/release/lattice_py.so",
+    "sha256": "b1b7c8b3f7c9f3c8fef7f112ef6c0ce399c5f4f3eb11aeb0c22d1732186a0f8f",
+    "exported_symbol": "vendor_portfolio_risk_py"
+  },
+  "local_gates": {
+    "red_subprocess_exit_code": 2,
+    "targeted_python_test_exit_code": 0,
+    "targeted_python_tests_passed": 1,
+    "python_tests_exit_code": 0,
+    "python_tests_passed": 13,
+    "python_compileall_exit_code": 0,
+    "rust_workspace_tests_exit_code": 0,
+    "cargo_clippy_workspace_all_targets_exit_code": 0,
+    "cargo_fmt_project_crates_exit_code": 0,
+    "self_containment_guard_exit_code": 0,
+    "git_diff_check_exit_code": 0
+  },
+  "errors": [],
+  "evidence_boundary": "Local pinned MMRS PortfolioRiskCalculator owner/parity research only. Portfolio variance/volatility/VaR are observation-only and do not replace Lattice portfolio budget/admission owners or alter default quotes/orders. No Testnet, profitability, or Production evidence.",
+  "testnet": "NOT_RUN",
+  "production_readiness": "NOT_READY",
+  "credentials_used": false,
+  "next_task": "M7_CorrelationMatrix"
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "module": "nautilus_trader._libnautilus",
+    "path": "/root/lattice-native-integration/.venv-nt-wheel/lib/python3.12/site-packages/nautilus_trader/_libnautilus.cpython-312-x86_64-linux-gnu.so",
+    "sha256": "1122b58739a9441372edf2471bf31d28e17dc398f3eda57776857d9456ab3f26"
+  },
+  {
+    "module": "lattice_py",
+    "path": "/root/lattice-native-integration/target/release/lattice_py.so",
+    "sha256": "8850298f2b86476255abc9078204461b30a3b21e98a948ff91872243c396af4e"
+  }
+]

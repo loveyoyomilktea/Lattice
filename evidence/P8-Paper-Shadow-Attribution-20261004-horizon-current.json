@@ -1,0 +1,68 @@
+{
+  "acceptance": {
+    "default_quote_impact": false,
+    "native_adverse_selection_owner_present": true,
+    "native_fee_owner_present": false,
+    "native_flatten_execution_deviation_owner_present": false,
+    "native_maker_execution_deviation_owner_present": false,
+    "native_markout_owner_present": true,
+    "native_realized_net_owner_present": false,
+    "native_spread_capture_owner_present": true,
+    "nt_event_source_to_sim_caller_wired": false,
+    "orders_enabled": false,
+    "paired_horizon_fields_present": true,
+    "runtime_universe_admission_allowed": true,
+    "runtime_universe_admission_attempted": true
+  },
+  "admission": {
+    "admitted": true,
+    "draining_rejected": true,
+    "duplicate_rejected": true,
+    "foreign_rejected": true,
+    "symbols": [
+      "BTCUSDT"
+    ],
+    "unknown_rejected": true
+  },
+  "artifact": {
+    "path": "target/release/lattice_py.so",
+    "sha256": "fa85acae360dbc4de454ba4a4453e7f087f976a649991e6bfafe168f91a2c24a"
+  },
+  "caller": "app/lattice_live.py --run-paper-shadow-attribution -> RuntimeUniverse/admission -> lattice_py.vendor_sim_attribution_py",
+  "code_revision": "62952beb5a5ec736fc6aaf5d2f1d228c57770cf1",
+  "credentials_used": false,
+  "environment": "LOCAL_PAPER_SHADOW_ATTRIBUTION",
+  "errors": [],
+  "evidence_boundary": "Partial local native attribution only. The pinned metrics-engine owner and canonical admission caller expose and exercise markout_1s, markout_5s, markout_30s, markout_5min, spread capture, and adverse selection. This is not complete Paper/Shadow attribution: fees, maker/flatten execution deviation, realized net, and NT event source -> SIM caller remain unavailable. No local duplicate formulas were created; no orders, Testnet, or Production evidence.",
+  "execution_client": false,
+  "gate": "P8_paper_shadow_attribution",
+  "missing_native_fields": [
+    "fees",
+    "maker_execution_deviation",
+    "flatten_execution_deviation",
+    "realized_net",
+    "nt_event_source_to_sim_caller"
+  ],
+  "native_available_fields": {
+    "adverse_selection": 0.0,
+    "markout_1s": -0.75,
+    "markout_30s": -0.75,
+    "markout_5min": -0.75,
+    "markout_5s": -0.75,
+    "spread_capture": 1.5
+  },
+  "native_source_revision": "microstructure-sim:ca9fe4c1dd0b14587e0658ad23d41b7ba836d447",
+  "order_gate": "CLOSED",
+  "orders_submitted": 0,
+  "owner": "microstructure-sim::{orderbook-core,metrics-engine}",
+  "production_readiness": "NOT_READY",
+  "project": "Lattice Native Integration",
+  "runner": ".venv-nt-wheel/bin/python app/lattice_live.py --run-paper-shadow-attribution --config /tmp/p8-paper-shadow-config.json",
+  "runner_exit_code": 1,
+  "status": "BLOCKED_NATIVE_ATTRIBUTION_FIELDS",
+  "symbols": [
+    "BTCUSDT"
+  ],
+  "testnet": "NOT_RUN",
+  "trading_enabled": false
+}

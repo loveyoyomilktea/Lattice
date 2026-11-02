@@ -1,0 +1,276 @@
+diff --git a/crates/adapters/binance/src/futures/http/client.rs b/crates/adapters/binance/src/futures/http/client.rs
+index 522ad02ea3..d3e0a22f85 100644
+--- a/crates/adapters/binance/src/futures/http/client.rs
++++ b/crates/adapters/binance/src/futures/http/client.rs
+@@ -62,21 +62,21 @@ use super::{
+         BinanceFuturesCoinSymbol, BinanceFuturesCommissionRate, BinanceFuturesKline,
+         BinanceFuturesMarkPrice, BinanceFuturesOrder, BinanceFuturesTicker24hr,
+         BinanceFuturesTrade, BinanceFuturesUsdExchangeInfo, BinanceFuturesUsdSymbol,
+-        BinanceHedgeModeResponse, BinanceLeverageResponse, BinanceOpenInterest,
+-        BinanceOpenInterestHistRecord, BinanceOrderBook, BinancePositionRisk, BinancePriceTicker,
+-        BinanceServerTime, BinanceUserTrade, ListenKeyResponse,
++        BinanceHedgeModeResponse, BinanceIncomeRecord, BinanceLeverageResponse,
++        BinanceOpenInterest, BinanceOpenInterestHistRecord, BinanceOrderBook, BinancePositionRisk,
++        BinancePriceTicker, BinanceServerTime, BinanceUserTrade, ListenKeyResponse,
+     },
+     query::{
+         BatchCancelItem, BatchModifyItem, BatchOrderItem, BinanceAggTradesParams,
+         BinanceAlgoOrderQueryParams, BinanceAllAlgoOrdersParams, BinanceAllOrdersParams,
+         BinanceBookTickerParams, BinanceCancelAllAlgoOrdersParams, BinanceCancelAllOrdersParams,
+         BinanceCancelOrderParams, BinanceCommissionRateParams, BinanceDepthParams,
+-        BinanceFundingRateParams, BinanceKlinesParams, BinanceMarkPriceParams,
+-        BinanceModifyOrderParams, BinanceNewAlgoOrderParams, BinanceNewOrderParams,
+-        BinanceOpenAlgoOrdersParams, BinanceOpenInterestHistParams, BinanceOpenInterestParams,
+-        BinanceOpenOrdersParams, BinanceOrderQueryParams, BinancePositionRiskParams,
+-        BinanceSetLeverageParams, BinanceSetMarginTypeParams, BinanceTicker24hrParams,
+-        BinanceTradesParams, BinanceUserTradesParams, ListenKeyParams,
++        BinanceFundingRateParams, BinanceIncomeHistoryParams, BinanceKlinesParams,
++        BinanceMarkPriceParams, BinanceModifyOrderParams, BinanceNewAlgoOrderParams,
++        BinanceNewOrderParams, BinanceOpenAlgoOrdersParams, BinanceOpenInterestHistParams,
++        BinanceOpenInterestParams, BinanceOpenOrdersParams, BinanceOrderQueryParams,
++        BinancePositionRiskParams, BinanceSetLeverageParams, BinanceSetMarginTypeParams,
++        BinanceTicker24hrParams, BinanceTradesParams, BinanceUserTradesParams, ListenKeyParams,
+     },
+ };
+ use crate::{
+@@ -1049,6 +1049,18 @@ impl BinanceRawFuturesHttpClient {
+         self.get("userTrades", Some(params), true, false).await
+     }
+ 
++    /// Fetches account income history for the supplied filters.
++    ///
++    /// # Errors
++    ///
++    /// Returns an error if credentials are missing, the request fails, or deserialization fails.
++    pub async fn query_income_history(
++        &self,
++        params: &BinanceIncomeHistoryParams,
++    ) -> BinanceFuturesHttpResult<Vec<BinanceIncomeRecord>> {
++        self.get("income", Some(params), true, false).await
++    }
++
+     /// Queries a single order by order ID or client order ID.
+     ///
+     /// # Errors
+@@ -2116,6 +2128,18 @@ impl BinanceFuturesHttpClient {
+         self.inner.query_user_trades(params).await
+     }
+ 
++    /// Fetches account income history for the supplied filters.
++    ///
++    /// # Errors
++    ///
++    /// Returns an error if credentials are missing, the request fails, or deserialization fails.
++    pub async fn query_income_history(
++        &self,
++        params: &BinanceIncomeHistoryParams,
++    ) -> BinanceFuturesHttpResult<Vec<BinanceIncomeRecord>> {
++        self.inner.query_income_history(params).await
++    }
++
+     /// Submits a new order.
+     ///
+     /// # Errors
+diff --git a/crates/adapters/binance/src/futures/websocket/streams/client.rs b/crates/adapters/binance/src/futures/websocket/streams/client.rs
+index 3966c672e1..d191abf586 100644
+--- a/crates/adapters/binance/src/futures/websocket/streams/client.rs
++++ b/crates/adapters/binance/src/futures/websocket/streams/client.rs
+@@ -518,6 +518,7 @@ impl BinanceFuturesWebSocketClient {
+     }
+ 
+     /// Captures command generation, native request identity and connection before queue admission.
++    #[cfg(test)]
+     pub(crate) async fn membership_command(
+         &self,
+         streams: Vec<String>,
+diff --git a/crates/adapters/binance/tests/futures/http.rs b/crates/adapters/binance/tests/futures/http.rs
+index 8b71df7867..bd1a3cdc8b 100644
+--- a/crates/adapters/binance/tests/futures/http.rs
++++ b/crates/adapters/binance/tests/futures/http.rs
+@@ -34,13 +34,16 @@ use axum::{
+ };
+ use nautilus_binance::{
+     common::enums::{
+-        BinanceEnvironment, BinanceFuturesOrderType, BinanceProductType, BinanceSide,
+-        BinanceTimeInForce,
++        BinanceEnvironment, BinanceFuturesOrderType, BinanceIncomeType, BinanceProductType,
++        BinanceSide, BinanceTimeInForce,
+     },
+     config::BinanceInstrumentProviderConfig,
+     futures::http::{
+         client::{BinanceFuturesHttpClient, BinanceRawFuturesHttpClient},
+-        query::{BinanceNewOrderParamsBuilder, BinanceOpenInterestHistParams},
++        error::BinanceFuturesHttpError,
++        query::{
++            BinanceIncomeHistoryParams, BinanceNewOrderParamsBuilder, BinanceOpenInterestHistParams,
++        },
+     },
+ };
+ use nautilus_common::cache::InstrumentLookupError;
+@@ -333,6 +336,32 @@ async fn handle_hedge_mode(headers: HeaderMap) -> Response {
+     json_response(&json!({"dualSidePosition": false}))
+ }
+ 
++async fn handle_income_history(
++    headers: HeaderMap,
++    RawQuery(query): RawQuery,
++    State(state): State<TestServerState>,
++) -> Response {
++    if !has_auth_headers(&headers) {
++        return unauthorized_response();
++    }
++    if state.increment_and_check() {
++        return rate_limit_response();
++    }
++    *state.last_query.lock() = query;
++    json_response(&json!([
++        {
++            "symbol": "BTCUSDT", "incomeType": "FUNDING_FEE",
++            "income": "-0.000000000000000001", "asset": "USDT",
++            "time": 1700000000123_i64, "tranId": 9007199254740993_i64,
++            "info": "funding", "tradeId": 123_i64
++        },
++        {
++            "incomeType": "FUNDING_FEE", "income": "0.00000001",
++            "asset": "BTC", "time": 1700000000456_i64
++        }
++    ]))
++}
++
+ async fn handle_user_trades(headers: HeaderMap, State(state): State<TestServerState>) -> Response {
+     if !has_auth_headers(&headers) {
+         return unauthorized_response();
+@@ -414,6 +443,8 @@ fn create_router(state: TestServerState) -> Router {
+         )
+         .route("/fapi/v1/positionSide/dual", get(handle_hedge_mode))
+         .route("/fapi/v1/userTrades", get(handle_user_trades))
++        .route("/fapi/v1/income", get(handle_income_history))
++        .route("/dapi/v1/income", get(handle_income_history))
+         .with_state(state)
+ }
+ 
+@@ -511,6 +542,124 @@ async fn test_public_market_data_request_missing_cached_instrument_returns_looku
+     );
+ }
+ 
++#[rstest]
++#[case::usdm_raw(BinanceProductType::UsdM, false)]
++#[case::coinm_raw(BinanceProductType::CoinM, false)]
++#[case::usdm_facade(BinanceProductType::UsdM, true)]
++#[case::coinm_facade(BinanceProductType::CoinM, true)]
++#[tokio::test]
++async fn test_income_history_signed_typed_response(
++    #[case] product_type: BinanceProductType,
++    #[case] through_facade: bool,
++) {
++    let state = TestServerState::default();
++    let addr = start_test_server(state.clone()).await.unwrap();
++    let client = BinanceFuturesHttpClient::new(
++        product_type,
++        BinanceEnvironment::Live,
++        get_atomic_clock_realtime(),
++        Some("test_api_key".to_string()),
++        Some("test_api_secret".to_string()),
++        Some(format!("http://{addr}")),
++        Some(5000),
++        Some(5),
++        None,
++        false,
++    )
++    .unwrap();
++    let params = BinanceIncomeHistoryParams {
++        symbol: Some("BTCUSDT".to_string()),
++        income_type: Some(BinanceIncomeType::FundingFee),
++        start_time: Some(1700000000000),
++        end_time: Some(1700000001000),
++        limit: Some(50),
++        recv_window: None,
++    };
++    let rows = if through_facade {
++        client.query_income_history(&params).await.unwrap()
++    } else {
++        client.inner().query_income_history(&params).await.unwrap()
++    };
++    assert_eq!(rows.len(), 2);
++    assert_eq!(rows[0].income, "-0.000000000000000001");
++    assert_eq!(rows[0].asset, Ustr::from("USDT"));
++    assert_eq!(rows[0].income_type, BinanceIncomeType::FundingFee);
++    assert_eq!(rows[0].symbol, Some(Ustr::from("BTCUSDT")));
++    assert_eq!(rows[0].time, 1700000000123);
++    assert_eq!(rows[0].tran_id, Some(9007199254740993));
++    assert_eq!(rows[0].info.as_deref(), Some("funding"));
++    assert_eq!(rows[0].trade_id, Some(123));
++    assert_eq!(rows[1].income, "0.00000001");
++    assert_eq!(rows[1].asset, Ustr::from("BTC"));
++    assert_eq!(rows[1].time, 1700000000456);
++    assert_eq!(rows[1].tran_id, None);
++    assert_eq!(rows[1].symbol, None);
++    assert_eq!(rows[1].info, None);
++    assert_eq!(rows[1].trade_id, None);
++
++    let query = state.last_query.lock().clone().unwrap();
++    let pairs: Vec<(String, String)> = serde_urlencoded::from_str(&query).unwrap();
++    let values: HashMap<_, _> = pairs.iter().cloned().collect();
++    for (key, expected) in [
++        ("symbol", "BTCUSDT"),
++        ("incomeType", "FUNDING_FEE"),
++        ("startTime", "1700000000000"),
++        ("endTime", "1700000001000"),
++        ("limit", "50"),
++        ("recvWindow", "5000"),
++    ] {
++        assert_eq!(values.get(key).map(String::as_str), Some(expected));
++    }
++    assert!(values["timestamp"].parse::<i64>().unwrap() > 0);
++    let (signed_query, signature) = query.rsplit_once("&signature=").unwrap();
++    let credential = nautilus_binance::common::credential::SigningCredential::new(
++        "test_api_key".to_string(),
++        "test_api_secret".to_string(),
++    );
++    assert_eq!(signature, credential.sign(signed_query));
++    assert_eq!(
++        pairs.iter().filter(|(key, _)| key == "recvWindow").count(),
++        1
++    );
++    assert_eq!(state.request_count.load(Ordering::Relaxed), 1);
++}
++
++#[rstest]
++#[tokio::test]
++async fn test_income_history_requires_credentials() {
++    let state = TestServerState::default();
++    let addr = start_test_server(state.clone()).await.unwrap();
++    let client = create_raw_client(&addr, None, None);
++    let result = client
++        .query_income_history(&BinanceIncomeHistoryParams::default())
++        .await;
++    assert!(matches!(
++        result,
++        Err(BinanceFuturesHttpError::MissingCredentials)
++    ));
++    assert_eq!(state.request_count.load(Ordering::Relaxed), 0);
++}
++
++#[rstest]
++#[tokio::test]
++async fn test_income_history_propagates_venue_error() {
++    let addr = start_test_server(TestServerState::default().with_rate_limit(0))
++        .await
++        .unwrap();
++    let client = create_raw_client(
++        &addr,
++        Some("test_api_key".to_string()),
++        Some("test_api_secret".to_string()),
++    );
++    let result = client
++        .query_income_history(&BinanceIncomeHistoryParams::default())
++        .await;
++    assert!(matches!(
++        result,
++        Err(BinanceFuturesHttpError::BinanceError { code: -1015, .. })
++    ));
++}
++
+ #[rstest]
+ fn test_raw_client_accepts_demo_environment() {
+     let result = BinanceRawFuturesHttpClient::new(

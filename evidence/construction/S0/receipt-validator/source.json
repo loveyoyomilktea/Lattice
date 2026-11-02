@@ -1,0 +1,13 @@
+{
+  "schema": "S0_VALIDATOR_LOCAL_EVIDENCE_V1",
+  "parent_revision": "b6bff3a5cf4ef2d9fcd692e421766195dd89bc8a",
+  "created_at": "2026-10-20T15:06:24.390222+00:00",
+  "files_sha256": {
+    "tools/receipt_validator.py": "64f6a7abdd19633b16e997f10e421dc2c1131b67dda8ddcee63fcfd45929d125",
+    "tests/test_construction_receipts.py": "784e0fd3c22db567e2f2b47256a3e2542fe7068bad6acfa88b16dbab0bc433f5"
+  },
+  "owner": "tools/receipt_validator.py",
+  "caller": "validate(data) -> list[str]",
+  "future_commit_required": false,
+  "boundary": "Q0 LOCAL ONLY; no network, venue, native build, install or commit performed"
+}

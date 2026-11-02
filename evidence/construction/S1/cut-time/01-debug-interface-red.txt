@@ -1,0 +1,25 @@
+test_v3_delayed_cut_uses_account_cut_watermark (test_protection_restore_v2.ProtectionRestoreV2Tests.test_v3_delayed_cut_uses_account_cut_watermark) ... FAIL
+test_v3_wire_api_available (test_protection_restore_v2.ProtectionRestoreV2Tests.test_v3_wire_api_available) ... FAIL
+
+======================================================================
+FAIL: test_v3_delayed_cut_uses_account_cut_watermark (test_protection_restore_v2.ProtectionRestoreV2Tests.test_v3_delayed_cut_uses_account_cut_watermark)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/lattice-native-integration/tests/test_protection_restore_v2.py", line 62, in test_v3_delayed_cut_uses_account_cut_watermark
+    self.test_v3_wire_api_available()
+  File "/root/lattice-native-integration/tests/test_protection_restore_v2.py", line 48, in test_v3_wire_api_available
+    self.fail(message)
+AssertionError: NOT_LOADED: missing observe_reported_income_equity_v3
+
+======================================================================
+FAIL: test_v3_wire_api_available (test_protection_restore_v2.ProtectionRestoreV2Tests.test_v3_wire_api_available)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/lattice-native-integration/tests/test_protection_restore_v2.py", line 48, in test_v3_wire_api_available
+    self.fail(message)
+AssertionError: NOT_LOADED: missing observe_reported_income_equity_v3
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.004s
+
+FAILED (failures=2)

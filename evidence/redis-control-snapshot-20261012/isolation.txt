@@ -1,0 +1,15 @@
+Before temporary startup: 127.0.0.1:6379 listening; 16379 unused.
+Redis server: 7.0.15, 64-bit, jemalloc-5.3.0.
+Temporary config: independent /tmp/lattice-redis-cas-MHbN8G/redis.conf.
+Startup: redis-server /tmp/lattice-redis-cas-MHbN8G/redis.conf; exit 0.
+Endpoint-specific PING at 16379: PONG.
+Endpoint-specific initial DBSIZE at 16379: 0.
+CONFIG GET: port=16379, bind=127.0.0.1, dir=/tmp/lattice-redis-cas-MHbN8G, save=(empty), appendonly=no.
+Concurrent sockets after startup:
+127.0.0.1:6379 redis-server PID 251764.
+127.0.0.1:16379 redis-server PID 966104.
+Test exit code: 0.
+Post-test DBSIZE at 16379: 8. All keys under trader-CONTROL-TEST:8b062d2b-2a32-4897-b148-0b4ec7112bf1:.
+Shutdown: redis-cli -h 127.0.0.1 -p 16379 SHUTDOWN NOSAVE; exit 0.
+Follow-up ss: 16379 absent; 127.0.0.1:6379 still listening, redis-server PID 251764.
+No Redis client commands sent to 6379 by this task. No existing Redis configuration/data modified.

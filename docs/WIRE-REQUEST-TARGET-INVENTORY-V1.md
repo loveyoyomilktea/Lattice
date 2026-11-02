@@ -1,0 +1,11 @@
+# M2 target-inventory typed control wire request (not yet approved)
+
+Authority: approved delivery plan section 6 requires an explicit interface gap request before implementation. Existing native sizing owner is lattice_adapter::maker_inventory::decide_with_pending; current PyO3 maker_sizing wire has static InventoryConfig maps without symbol/epoch/validity/hypothesis identity. Do not replace it or create another sizer.
+
+Proposed minimum contract: caller supplies explicit symbol-count, symbol-byte and hypothesis-byte limits; epoch tombstones are retained at capacity. Per-symbol check time is monotonic so an expired intent cannot revive on clock rollback. One per-symbol native intent state with symbol, monotonically increasing epoch, observed_at_ns, valid_until_ns, target_notional, lower_notional, upper_notional, status (Paused/Active/Invalidated), and immutable hypothesis ID. Decimal notionals share the existing quote-currency numeraire; all timestamps nanoseconds. No execution quantity or GLFT price output. Validate lower <= target <= upper, explicit finite validity and identity, stale epochs rejected without changing state. Missing/expired/invalidated intent denies risk increase, never manufactures a neutral target.
+
+Adapter: derive target/hard bounds for the existing inventory owner, preserving configured account hard limits and both pending worst-case directions. Pending and reservations remain authoritative in the existing execution/risk owners and are never deleted by a target epoch change. GLFT base_qty normalization unchanged. Target owner is policy intent, not a position/account/order owner.
+
+Requested binding/caller: typed intent ingestion/read and validated sizing-input adaptation inside native; Python only passes actual typed snapshots and dispatches the existing inventory->ladder->risk->slot path. Existing methods stay unchanged until caller migration is verified. This is mutating control wire, not a read-only getter. Approval pending; no PyO3 method added by this request.
+
+Acceptance before enablement: Rust epoch/expiry/band/pending tests; loaded binding tests; canonical same-Strategy consumption; missing signal paused; no orders from the intent owner; runtime evidence gated by M1 and M6 authorization. A pure Rust policy implementation alone remains source-only PARTIAL.
